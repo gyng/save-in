@@ -15,7 +15,8 @@ Visual mode.
 4. Select **Add automation rule**. Save In inserts a disabled starter rule.
 5. Replace the example page and source conditions, choose the destination,
    enable the rule, and select **Apply**.
-6. Return to Page Sources and enable **Save matches automatically**.
+6. Return to Page Sources and open **Preview automatic saves**. Select a regular tab and check the projected paths.
+7. Enable **Save matches automatically**.
 
 As a shortcut, open a source row's actions and select **Create automatic
 rule**. Save In opens a disabled draft in the shared rule editor, scoped to the
@@ -57,6 +58,27 @@ before length limits, the matched rule's transform edits the final filename
 component without touching its folders. See
 [Integrations](../integrating/INTEGRATIONS.md#config-messages) for the clause's syntax and
 error identifiers.
+
+## Preview a tab and check its allowance
+
+Open **Preview automatic saves** and choose an HTTP or HTTPS tab. Private tabs and
+pages on the general disable list are omitted. The preview uses saved rules and
+can run while automatic saving is off or paused. In that case **Would save**
+shows what enabling or resuming would allow. Select **Refresh** after changing
+settings, navigating, or waiting for the next allowance.
+
+The preview reads the page, including text requested by applicable rules. It
+shows up to 500 candidates within a size limit, groups repeated addresses and
+explains skips. Background images, playlist hints and buffered script media
+depend on the corresponding scan settings. The two remaining counts describe
+the current visit and this site's allowance in the tab before projected saves.
+The estimated time for another tab slot assumes no further saves. The visit
+limit still applies.
+
+Previewing does not download files, spend allowance or advance counters.
+Server filenames, content-dependent variables, counters, existing files and
+changes on a live page can affect actual results. If History blocks a duplicate,
+choose **Download again with Save As** on that row to request a separate copy.
 
 ## Pause automatic saves for one site
 

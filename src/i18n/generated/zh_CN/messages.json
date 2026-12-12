@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "每行输入一个匹配模式。删除对应行即可恢复。仍可手动保存。"
+  },
+  "autoPreviewTitle": {
+    "message": "预览自动保存"
+  },
+  "autoPreviewHelp": {
+    "message": "选择普通标签页，无需下载即可检查已保存的规则。服务器提供的文件名和文件内容可能会改变最终路径。"
+  },
+  "autoPreviewTab": {
+    "message": "选择标签页"
+  },
+  "autoPreviewSave": {
+    "message": "将保存"
+  },
+  "autoPreviewDisabled": {
+    "message": "来源类型已禁用或不受支持"
+  },
+  "autoPreviewUnmatched": {
+    "message": "无匹配的自动规则"
+  },
+  "autoPreviewDuplicate": {
+    "message": "已保存在历史记录中"
+  },
+  "autoPreviewSeen": {
+    "message": "本次访问已处理"
+  },
+  "autoPreviewVisit": {
+    "message": "已达本次访问上限"
+  },
+  "autoPreviewBudget": {
+    "message": "已达此网站的标签页上限"
+  },
+  "autoPreviewInvalid": {
+    "message": "下载地址无效"
+  },
+  "autoPreviewAllowance": {
+    "message": "本次访问剩余 $P1$/$P2$ · 此标签页中该网站剩余 $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "此标签页预计于 $P1$ 恢复一个名额",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "自动保存已关闭。"
+  },
+  "autoPreviewPaused": {
+    "message": "此处已暂停自动保存。"
+  },
+  "autoPreviewPartial": {
+    "message": "已达预览上限，部分来源已省略。"
+  },
+  "autoPreviewEmpty": {
+    "message": "未找到来源。"
+  },
+  "autoPreviewScanning": {
+    "message": "正在检查…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "请打开普通网页并刷新。"
+  },
+  "autoPreviewUnavailable": {
+    "message": "无法预览此标签页。请刷新或选择其他标签页。"
   }
 }

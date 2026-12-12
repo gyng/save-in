@@ -1,3 +1,4 @@
+import { handleAutomaticPreview } from "./automatic-preview.ts";
 import { webExtensionApi } from "../../platform/web-extension-api.ts";
 
 import { splitLines } from "../../shared/util.ts";
@@ -98,6 +99,7 @@ const internalHandlers = {
     // Sent by content scripts on combo keydown purely to wake the MV3 worker.
     sendResponse({ type: MESSAGE_TYPES.OK });
   },
+  [MESSAGE_TYPES.AUTOMATIC_PREVIEW]: handleAutomaticPreview,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: handleAutoDownloadSource,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: handleAutoDownloadLimitReached,
   [MESSAGE_TYPES.SCRIPT_MEDIA_AUTO_REPLAY]: handleScriptMediaAutoReplay,
@@ -601,6 +603,7 @@ const READY_MESSAGE_TYPES = new Set<InternalMessage["type"]>([
   MESSAGE_TYPES.SOURCE_PANEL_COPY,
   MESSAGE_TYPES.CHECK_ROUTES,
   MESSAGE_TYPES.DOWNLOAD,
+  MESSAGE_TYPES.AUTOMATIC_PREVIEW,
   MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE,
   // Its gate reads the automatic-save toggles, which are still the seeded
   // "off" defaults until init: an ungated replay answers "nothing buffered".

@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Ein Übereinstimmungsmuster pro Zeile. Zum Fortsetzen die Zeile entfernen. Manuelles Speichern bleibt möglich."
+  },
+  "autoPreviewTitle": {
+    "message": "Automatische Speicherungen prüfen"
+  },
+  "autoPreviewHelp": {
+    "message": "Regulären Tab auswählen, um gespeicherte Regeln ohne Download zu prüfen. Serverdateinamen und Dateiinhalte können den endgültigen Pfad ändern."
+  },
+  "autoPreviewTab": {
+    "message": "Tab auswählen"
+  },
+  "autoPreviewSave": {
+    "message": "Würde gespeichert"
+  },
+  "autoPreviewDisabled": {
+    "message": "Quelltyp deaktiviert oder nicht unterstützt"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Keine passende automatische Regel"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Bereits im Verlauf gespeichert"
+  },
+  "autoPreviewSeen": {
+    "message": "Bei diesem Besuch bereits verarbeitet"
+  },
+  "autoPreviewVisit": {
+    "message": "Besuchslimit erreicht"
+  },
+  "autoPreviewBudget": {
+    "message": "Tab-Limit für diese Website erreicht"
+  },
+  "autoPreviewInvalid": {
+    "message": "Ungültige Downloadadresse"
+  },
+  "autoPreviewAllowance": {
+    "message": "Dieser Besuch noch $P1$/$P2$ · Diese Website in diesem Tab $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Nächster Platz im Tab gegen $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Automatisches Speichern ist aus."
+  },
+  "autoPreviewPaused": {
+    "message": "Automatisches Speichern ist hier pausiert."
+  },
+  "autoPreviewPartial": {
+    "message": "Vorschaulimit erreicht. Einige Quellen fehlen."
+  },
+  "autoPreviewEmpty": {
+    "message": "Keine Quellen gefunden."
+  },
+  "autoPreviewScanning": {
+    "message": "Prüfung läuft…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Normale Webseite öffnen und aktualisieren."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Keine Vorschau verfügbar. Aktualisieren oder anderen Tab wählen."
   }
 }

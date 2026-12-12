@@ -2243,6 +2243,20 @@ Explain each rule briefly, check for regex and path mistakes, then provide one f
             __MSG_autoDownloadManageRules__
           </button>
         </div>
+        <details id="automatic-preview">
+          <summary>__MSG_autoPreviewTitle__</summary>
+          <p class="caption">__MSG_autoPreviewHelp__</p>
+          <div class="automatic-preview-controls">
+            <select
+              aria-label="__MSG_autoPreviewTab__"
+              data-runtime-control="true"
+              id="automatic-preview-tab"
+            ></select>
+            <button type="button">__MSG_diagnosticsRefresh__</button>
+          </div>
+          <div role="status"></div>
+          <ol></ol>
+        </details>
       </section>
 
       <section class="source-disable" aria-labelledby="per-site-disable-heading">

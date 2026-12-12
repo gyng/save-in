@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Voer één overeenkomstpatroon per regel in. Verwijder de regel om te hervatten. Handmatig opslaan blijft mogelijk."
+  },
+  "autoPreviewTitle": {
+    "message": "Automatisch opslaan bekijken"
+  },
+  "autoPreviewHelp": {
+    "message": "Kies een normaal tabblad om opgeslagen regels te testen zonder te downloaden. De bestandsnaam van de server en de bestandsinhoud kunnen het uiteindelijke pad wijzigen."
+  },
+  "autoPreviewTab": {
+    "message": "Tabblad kiezen"
+  },
+  "autoPreviewSave": {
+    "message": "Zou worden opgeslagen"
+  },
+  "autoPreviewDisabled": {
+    "message": "Brontype uitgeschakeld of niet ondersteund"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Geen passende automatische regel"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Al opgeslagen in de geschiedenis"
+  },
+  "autoPreviewSeen": {
+    "message": "Dit bezoek al verwerkt"
+  },
+  "autoPreviewVisit": {
+    "message": "Bezoeklimiet bereikt"
+  },
+  "autoPreviewBudget": {
+    "message": "Tabbladlimiet voor deze site bereikt"
+  },
+  "autoPreviewInvalid": {
+    "message": "Ongeldig downloadadres"
+  },
+  "autoPreviewAllowance": {
+    "message": "Dit bezoek nog $P1$/$P2$ · Deze site in dit tabblad $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Volgende plek in dit tabblad rond $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Automatisch opslaan staat uit."
+  },
+  "autoPreviewPaused": {
+    "message": "Automatisch opslaan is hier gepauzeerd."
+  },
+  "autoPreviewPartial": {
+    "message": "Voorbeeldlimiet bereikt. Sommige bronnen ontbreken."
+  },
+  "autoPreviewEmpty": {
+    "message": "Geen bronnen gevonden."
+  },
+  "autoPreviewScanning": {
+    "message": "Controleren…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Open een gewone webpagina en vernieuw."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Geen voorbeeld beschikbaar. Vernieuw of kies een ander tabblad."
   }
 }

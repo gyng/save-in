@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Inserisci un modello di corrispondenza per riga. Rimuovi la riga per riprendere. Puoi sempre salvare manualmente."
+  },
+  "autoPreviewTitle": {
+    "message": "Anteprima salvataggi automatici"
+  },
+  "autoPreviewHelp": {
+    "message": "Scegli una scheda normale per verificare le regole salvate senza scaricare. Il nome fornito dal server e il contenuto del file possono cambiare il percorso finale."
+  },
+  "autoPreviewTab": {
+    "message": "Scegli una scheda"
+  },
+  "autoPreviewSave": {
+    "message": "Verrebbe salvato"
+  },
+  "autoPreviewDisabled": {
+    "message": "Tipo di origine disattivato o non supportato"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Nessuna regola automatica corrispondente"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Già salvato nella cronologia"
+  },
+  "autoPreviewSeen": {
+    "message": "Già elaborato in questa visita"
+  },
+  "autoPreviewVisit": {
+    "message": "Limite della visita raggiunto"
+  },
+  "autoPreviewBudget": {
+    "message": "Limite della scheda raggiunto per questo sito"
+  },
+  "autoPreviewInvalid": {
+    "message": "Indirizzo di download non valido"
+  },
+  "autoPreviewAllowance": {
+    "message": "Rimanenti per questa visita $P1$/$P2$ · Questo sito in questa scheda $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Prossimo posto nella scheda verso le $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Salvataggi automatici disattivati."
+  },
+  "autoPreviewPaused": {
+    "message": "Salvataggi automatici in pausa qui."
+  },
+  "autoPreviewPartial": {
+    "message": "Limite di anteprima raggiunto. Alcune origini sono omesse."
+  },
+  "autoPreviewEmpty": {
+    "message": "Nessuna origine trovata."
+  },
+  "autoPreviewScanning": {
+    "message": "Verifica…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Apri una pagina normale e aggiorna."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Anteprima non disponibile. Aggiorna o scegli un’altra scheda."
   }
 }

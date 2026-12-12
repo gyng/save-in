@@ -6111,5 +6111,104 @@
   "autoPausedSitesHelp": {
     "message": "Enter one match pattern per line. Remove a line to resume. Manual saves stay available.",
     "description": "Instruction for the pause list in src/options/options.html. Manual saves remain available."
+  },
+  "autoPreviewTitle": {
+    "message": "Preview automatic saves",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Title."
+  },
+  "autoPreviewHelp": {
+    "message": "Select a regular tab to check saved rules without downloading. Server filenames and file contents can change the final path.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Help."
+  },
+  "autoPreviewTab": {
+    "message": "Choose a tab",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Tab."
+  },
+  "autoPreviewSave": {
+    "message": "Would save",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Save."
+  },
+  "autoPreviewDisabled": {
+    "message": "Source type disabled or unsupported",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Disabled."
+  },
+  "autoPreviewUnmatched": {
+    "message": "No matching automatic rule",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Unmatched."
+  },
+  "autoPreviewDuplicate": {
+    "message": "Already saved in History",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Duplicate."
+  },
+  "autoPreviewSeen": {
+    "message": "Already handled this visit",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Seen."
+  },
+  "autoPreviewVisit": {
+    "message": "Visit limit reached",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Visit."
+  },
+  "autoPreviewBudget": {
+    "message": "Tab limit reached for this site",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Budget."
+  },
+  "autoPreviewInvalid": {
+    "message": "Invalid download address",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Invalid."
+  },
+  "autoPreviewAllowance": {
+    "message": "Remaining this visit $P1$/$P2$ · This site in this tab $P3$/$P4$",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Allowance.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Next tab slot around $P1$",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Next.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Automatic saves are off.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Off."
+  },
+  "autoPreviewPaused": {
+    "message": "Automatic saves are paused here.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Paused."
+  },
+  "autoPreviewPartial": {
+    "message": "Preview limit reached. Some sources are omitted.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Partial."
+  },
+  "autoPreviewEmpty": {
+    "message": "No sources found.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Empty."
+  },
+  "autoPreviewScanning": {
+    "message": "Checking…",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Scanning."
+  },
+  "autoPreviewNoTabs": {
+    "message": "Open a regular web page and refresh.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. NoTabs."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Cannot preview this tab. Refresh or choose another tab.",
+    "description": "Automatic save preview in src/options/core/automatic-preview-panel.ts and src/options/options.html. Unavailable."
   }
 }

@@ -399,3 +399,30 @@ export const closeLocal = (server) =>
     // server, so drop the rest rather than wait on the browser to let go.
     server.closeAllConnections?.();
   });
+
+// Exercise the production Options → background → content round trip on the
+// same page that just spent its last visit slot.
+/**
+ * @param {(expression:string,timeoutMs?:number)=>Promise<unknown>} evaluate
+ * @param {string} pageUrl
+ * @param {string} folder
+ */
+export const checkAutomaticPreview = async (evaluate, pageUrl, folder) => {
+  await evaluate('document.querySelector("#automatic-preview").open=true');
+  await waitForPageCondition(
+    evaluate,
+    `Array.from(document.querySelector("#automatic-preview-tab").options).some(option=>option.text.endsWith(${JSON.stringify(pageUrl)}))`,
+    { description: "automatic preview tab list" },
+  );
+  await evaluate(`(()=>{
+ const select=document.querySelector("#automatic-preview-tab");
+ select.value=Array.from(select.options).find(option=>option.text.endsWith(${JSON.stringify(pageUrl)})).value;
+ select.dispatchEvent(new Event("change"));
+ })()`);
+  await waitForPageCondition(
+    evaluate,
+    `Array.from(document.querySelectorAll("#automatic-preview li")).some(row=>row.querySelector("code")?.textContent.includes(${JSON.stringify(folder + "/over-limit.png")}) && row.querySelector("strong").textContent==="Visit limit reached")`,
+    { description: "automatic preview of skipped source" },
+  );
+  await evaluate('document.querySelector("#automatic-preview").open=false');
+};

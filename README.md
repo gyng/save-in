@@ -48,8 +48,9 @@ Page Sources can automatically save newly discovered matching media. Automatic
 saves are off by default and use guarded routing rules with an
 explicit `context: ^auto$`, a page condition, and a source condition. Rules can
 be created from a Page Sources row or in **Visual** mode under **Routing rules**
-and remain subject to
-private-window and per-page safety limits. See
+and remain subject to private-window and per-page safety limits. In **Page Sources**,
+preview a tab’s destinations and remaining allowance, pause automatic saves on
+specific sites, or use **Download again with Save As** for a saved address. See
 [Automatic source saves](docs/using/AUTOMATIC-SOURCE-SAVES.md).
 
 Optionally include matching ordinary browser downloads in local history. Chrome

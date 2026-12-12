@@ -1,5 +1,6 @@
 import {
   AUTOMATIC_BUDGET_WINDOW_MS,
+  automaticAllowance,
   automaticBudgetKey,
   automaticBudgetLimit,
   refundAutomaticSave,
@@ -67,6 +68,29 @@ describe("automatic save budget", () => {
     expect(halfway.firstRefusals).toBe(1);
     // Two windows on, nothing from the burst remains.
     expect(reserveMany(full, key, 60, START + WINDOW * 2, 100).allowed).toBe(60);
+  });
+
+  test("forecasts the next available slot without making a reservation", () => {
+    const key = "7|https://example.org";
+    const full = reserveMany(undefined, key, 4, START, 4).state;
+    expect(automaticAllowance(undefined, key, 4, START)).toEqual({
+      remaining: 4,
+      limit: 4,
+      nextAt: null,
+    });
+    expect(automaticAllowance(full, key, 4, START)).toEqual({
+      remaining: 0,
+      limit: 4,
+      nextAt: START + WINDOW * 1.25,
+    });
+    expect(automaticAllowance(full, key, 4, START + WINDOW * 1.5)).toEqual({
+      remaining: 2,
+      limit: 4,
+      nextAt: START + WINDOW * 1.75,
+    });
+    const next = automaticAllowance(full, key, 2, START).nextAt!;
+    expect(reserveAutomaticSave(full, key, 2, next - 1).allowed).toBe(false);
+    expect(reserveAutomaticSave(full, key, 2, next).allowed).toBe(true);
   });
 
   test("a new window logs its first refusal again", () => {

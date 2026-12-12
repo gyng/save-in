@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Saisissez un motif de correspondance par ligne. Supprimez la ligne pour reprendre. L’enregistrement manuel reste disponible."
+  },
+  "autoPreviewTitle": {
+    "message": "Aperçu des enregistrements automatiques"
+  },
+  "autoPreviewHelp": {
+    "message": "Choisissez un onglet normal pour tester les règles enregistrées sans téléchargement. Le nom fourni par le serveur et le contenu du fichier peuvent modifier le chemin final."
+  },
+  "autoPreviewTab": {
+    "message": "Choisir un onglet"
+  },
+  "autoPreviewSave": {
+    "message": "Serait enregistré"
+  },
+  "autoPreviewDisabled": {
+    "message": "Type de source désactivé ou non pris en charge"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Aucune règle automatique correspondante"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Déjà enregistré dans l’historique"
+  },
+  "autoPreviewSeen": {
+    "message": "Déjà traité lors de cette visite"
+  },
+  "autoPreviewVisit": {
+    "message": "Limite de la visite atteinte"
+  },
+  "autoPreviewBudget": {
+    "message": "Limite de cet onglet atteinte pour ce site"
+  },
+  "autoPreviewInvalid": {
+    "message": "Adresse de téléchargement incorrecte"
+  },
+  "autoPreviewAllowance": {
+    "message": "Restant pour cette visite $P1$/$P2$ · Ce site dans cet onglet $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Prochaine place dans l’onglet vers $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Enregistrements automatiques désactivés."
+  },
+  "autoPreviewPaused": {
+    "message": "Enregistrements automatiques en pause ici."
+  },
+  "autoPreviewPartial": {
+    "message": "Limite de l’aperçu atteinte. Certaines sources sont omises."
+  },
+  "autoPreviewEmpty": {
+    "message": "Aucune source trouvée."
+  },
+  "autoPreviewScanning": {
+    "message": "Vérification…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Ouvrez une page normale et actualisez."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Aperçu indisponible. Actualisez ou choisissez un autre onglet."
   }
 }

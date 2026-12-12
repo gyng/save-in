@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "每行輸入一個符合模式。移除該行即可繼續。仍可手動儲存。"
+  },
+  "autoPreviewTitle": {
+    "message": "預覽自動儲存"
+  },
+  "autoPreviewHelp": {
+    "message": "選擇一般分頁，無需下載即可檢查已儲存的規則。伺服器提供的檔名和檔案內容可能會改變最終路徑。"
+  },
+  "autoPreviewTab": {
+    "message": "選擇分頁"
+  },
+  "autoPreviewSave": {
+    "message": "將儲存"
+  },
+  "autoPreviewDisabled": {
+    "message": "來源類型已停用或不支援"
+  },
+  "autoPreviewUnmatched": {
+    "message": "沒有相符的自動規則"
+  },
+  "autoPreviewDuplicate": {
+    "message": "已儲存在歷史紀錄中"
+  },
+  "autoPreviewSeen": {
+    "message": "本次造訪已處理"
+  },
+  "autoPreviewVisit": {
+    "message": "已達本次造訪上限"
+  },
+  "autoPreviewBudget": {
+    "message": "已達此網站的分頁上限"
+  },
+  "autoPreviewInvalid": {
+    "message": "下載位址無效"
+  },
+  "autoPreviewAllowance": {
+    "message": "本次造訪剩餘 $P1$/$P2$ · 此分頁中該網站剩餘 $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "此分頁預計於 $P1$ 恢復一個名額",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "自動儲存已關閉。"
+  },
+  "autoPreviewPaused": {
+    "message": "此處已暫停自動儲存。"
+  },
+  "autoPreviewPartial": {
+    "message": "已達預覽上限，部分來源已省略。"
+  },
+  "autoPreviewEmpty": {
+    "message": "找不到來源。"
+  },
+  "autoPreviewScanning": {
+    "message": "正在檢查…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "請開啟一般網頁並重新整理。"
+  },
+  "autoPreviewUnavailable": {
+    "message": "無法預覽此分頁。請重新整理或選擇其他分頁。"
   }
 }

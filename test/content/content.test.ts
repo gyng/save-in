@@ -1891,6 +1891,31 @@ describe("content.js initialisation", () => {
     expect(respond).toHaveBeenLastCalledWith(null);
   });
 
+  test("scans on demand while automation is off and refuses a disabled page", async () => {
+    await importContentWithOptions({ autoDownloadEnabled: false });
+    document.body.innerHTML = '<a href="/page">link</a><img src="/photo.png">';
+    const listener = vi.mocked(chrome.runtime.onMessage.addListener).mock.calls[0]?.[0];
+    const respond = vi.fn();
+    listener?.({ type: "SAVE_IN_AUTOMATIC_SCAN" }, {}, respond);
+    expect(respond).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        sources: [expect.objectContaining({ kind: "image" })],
+        seen: [],
+        truncated: false,
+      }),
+    );
+    document.body.innerHTML = Array.from(
+      { length: 501 },
+      (_, n) => '<img src="/' + n + '.png">',
+    ).join("");
+    listener?.({ type: "SAVE_IN_AUTOMATIC_SCAN" }, {}, respond);
+    expect(respond).toHaveBeenLastCalledWith(expect.objectContaining({ truncated: true }));
+    pushContentOptions({ perSiteDisableList: "*://localhost/*" });
+    listener?.({ type: "SAVE_IN_AUTOMATIC_SCAN" }, {}, respond);
+    expect(respond).toHaveBeenLastCalledWith(null);
+    document.body.replaceChildren();
+  });
+
   test("answers a hovered-source request from the element under the pointer", async () => {
     await importContentWithOptions({ contentClickToSave: false });
     document.body.innerHTML = '<a href="/full.jpg"><img src="/thumb.jpg"></a>';

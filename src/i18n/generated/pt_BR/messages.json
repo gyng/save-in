@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Insira um padrão de correspondência por linha. Remova a linha para retomar. Ainda é possível salvar manualmente."
+  },
+  "autoPreviewTitle": {
+    "message": "Prévia dos salvamentos automáticos"
+  },
+  "autoPreviewHelp": {
+    "message": "Selecione uma aba normal para verificar as regras salvas sem baixar. O nome fornecido pelo servidor e o conteúdo do arquivo podem alterar o caminho final."
+  },
+  "autoPreviewTab": {
+    "message": "Escolher aba"
+  },
+  "autoPreviewSave": {
+    "message": "Seria salvo"
+  },
+  "autoPreviewDisabled": {
+    "message": "Tipo de origem desativado ou incompatível"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Nenhuma regra automática correspondente"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Já salvo no histórico"
+  },
+  "autoPreviewSeen": {
+    "message": "Já processado nesta visita"
+  },
+  "autoPreviewVisit": {
+    "message": "Limite da visita atingido"
+  },
+  "autoPreviewBudget": {
+    "message": "Limite da aba atingido para este site"
+  },
+  "autoPreviewInvalid": {
+    "message": "Endereço de download inválido"
+  },
+  "autoPreviewAllowance": {
+    "message": "Restam nesta visita $P1$/$P2$ · Este site nesta aba $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Próxima vaga na aba por volta de $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Salvamentos automáticos desativados."
+  },
+  "autoPreviewPaused": {
+    "message": "Salvamentos automáticos pausados aqui."
+  },
+  "autoPreviewPartial": {
+    "message": "Limite de prévia atingido. Algumas origens foram omitidas."
+  },
+  "autoPreviewEmpty": {
+    "message": "Nenhuma origem encontrada."
+  },
+  "autoPreviewScanning": {
+    "message": "Verificando…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Abra uma página normal e atualize."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Prévia indisponível. Atualize ou escolha outra aba."
   }
 }

@@ -48,6 +48,21 @@ const scriptMediaVisit = (
       }
     : null;
 
+export const automaticScanGates = () => ({
+  includeLinks: normalizeContentOption("autoDownloadLinks", options.autoDownloadLinks),
+  includeDocuments: normalizeContentOption("autoDownloadDocuments", options.autoDownloadDocuments),
+  includeBackgrounds: normalizeContentOption(
+    "autoDownloadBackgrounds",
+    options.autoDownloadBackgrounds,
+  ),
+  resourceHints: normalizeContentOption("autoDownloadManifests", options.autoDownloadManifests),
+  includeDataUrls: normalizeContentOption("autoDownloadDataUrls", options.autoDownloadDataUrls),
+  includeScriptMedia: normalizeContentOption(
+    "autoDownloadScriptMedia",
+    options.autoDownloadScriptMedia,
+  ),
+});
+
 export const handleAutoDownloadSource = async (
   request: MessageOf<typeof MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE>,
   sender: MessageSender,
@@ -93,23 +108,7 @@ export const handleAutoDownloadSource = async (
   // the current options forbid, even if it was allowed when the page loaded.
   // Mirrors the disable-list backstop above by re-deriving the same gates a
   // freshly mounted scan would use and re-running the shared admission rule.
-  const gates = {
-    includeLinks: normalizeContentOption("autoDownloadLinks", options.autoDownloadLinks),
-    includeDocuments: normalizeContentOption(
-      "autoDownloadDocuments",
-      options.autoDownloadDocuments,
-    ),
-    includeBackgrounds: normalizeContentOption(
-      "autoDownloadBackgrounds",
-      options.autoDownloadBackgrounds,
-    ),
-    resourceHints: normalizeContentOption("autoDownloadManifests", options.autoDownloadManifests),
-    includeDataUrls: normalizeContentOption("autoDownloadDataUrls", options.autoDownloadDataUrls),
-    includeScriptMedia: normalizeContentOption(
-      "autoDownloadScriptMedia",
-      options.autoDownloadScriptMedia,
-    ),
-  };
+  const gates = automaticScanGates();
   if (!isAdmittedAutomaticSource(request.body.sourceKind, request.body.sourceChannel, gates)) {
     skip();
     return;

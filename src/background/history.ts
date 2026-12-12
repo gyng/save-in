@@ -67,7 +67,7 @@ const isBrowserStartedEntry = (entry: HistoryEntry): boolean =>
   entry.mechanism === "firefox-replacement";
 
 // A row without a status predates statuses and is shown as complete.
-const completedHistoryUrl = (entry: HistoryEntry | null): string | null => {
+export const completedHistoryUrl = (entry: HistoryEntry | null): string | null => {
   if (!entry || (entry.status || "complete") !== "complete") return null;
   if (isBrowserStartedEntry(entry)) return null;
   const { url } = entry;

@@ -1,3 +1,4 @@
+import type { AutomaticPreview, PreviewTab } from "./automatic-preview.ts";
 import { MESSAGE_TYPES } from "./constants.ts";
 import type { DownloadInfo } from "../downloads/download-types.ts";
 import type { HistoryEntry } from "./history-types.ts";
@@ -207,6 +208,10 @@ type AutoDownloadSourceResponse = Response<
 
 export type InternalResponseMap = {
   [MESSAGE_TYPES.WAKE_WARM]: OkResponse;
+  [MESSAGE_TYPES.AUTOMATIC_PREVIEW]: Response<
+    typeof MESSAGE_TYPES.AUTOMATIC_PREVIEW,
+    { tabs: PreviewTab[] } | { preview: AutomaticPreview | null }
+  >;
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: AutoDownloadSourceResponse;
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: OkResponse;
   [MESSAGE_TYPES.SOURCE_PANEL_READY]: OkResponse;
@@ -420,6 +425,7 @@ export type CreateSourceRuleRequestBody = {
 
 export type InternalMessage =
   | Message<typeof MESSAGE_TYPES.WAKE_WARM>
+  | OptionalBodyMessage<typeof MESSAGE_TYPES.AUTOMATIC_PREVIEW, { tabId: number; pageUrl: string }>
   | RequiredBodyMessage<typeof MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE, AutoDownloadSourceRequestBody>
   | RequiredBodyMessage<
       typeof MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED,
@@ -507,6 +513,7 @@ export type SuccessfulApplyConfigResponse = Extract<
 
 const INTERNAL_MESSAGE_TYPE_MAP = {
   [MESSAGE_TYPES.WAKE_WARM]: true,
+  [MESSAGE_TYPES.AUTOMATIC_PREVIEW]: true,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: true,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: true,
   [MESSAGE_TYPES.SOURCE_PANEL_READY]: true,
@@ -730,6 +737,14 @@ const hasOptionalBody = (
 
 const isMessageBodyValid = (message: Record<string, unknown> & { type: string }): boolean => {
   switch (message.type) {
+    case MESSAGE_TYPES.AUTOMATIC_PREVIEW:
+      return hasOptionalBody(
+        message,
+        (body) =>
+          isStringKeyedRecord(body) &&
+          Number.isSafeInteger(body.tabId) &&
+          typeof body.pageUrl === "string",
+      );
     case MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE:
       return (
         isStringKeyedRecord(message.body) &&

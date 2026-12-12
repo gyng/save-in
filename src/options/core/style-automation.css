@@ -121,3 +121,66 @@
 .auto-download-rules h4 {
   max-inline-size: 68ch;
 }
+
+#automatic-preview {
+  max-inline-size: 48rem;
+  font-size: var(--text-base);
+  line-height: var(--leading-copy);
+  margin-block-start: var(--space-4);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+
+#automatic-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.automatic-preview-controls {
+  margin-block-start: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+#automatic-preview-tab {
+  text-overflow: ellipsis;
+  padding-inline-end: var(--space-5);
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+#automatic-preview [role="status"] {
+  font-size: var(--text-sm);
+  margin-block-start: var(--space-2);
+  white-space: pre-line;
+}
+
+#automatic-preview ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-block-size: 50dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#automatic-preview li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--panel-border);
+  overflow-wrap: anywhere;
+}
+
+#automatic-preview li:first-child {
+  margin-block-start: var(--space-3);
+}
+
+#automatic-preview bdi {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

@@ -1,3 +1,5 @@
+import { AUTOMATIC_SCAN_REQUEST } from "../shared/automatic-preview.ts";
+import { scanAutomaticPreview } from "./automatic-preview.ts";
 import {
   mergeScriptMediaSources,
   replaceSourcePanel,
@@ -1357,6 +1359,14 @@ try {
       // Callback-style Chrome listeners must keep the channel open for the
       // storage-read acknowledgement; Firefox honors the same return value.
       return true;
+    }
+    if (message?.type === AUTOMATIC_SCAN_REQUEST) {
+      sendResponse(
+        receivedInitialOptions && !isCurrentPageDisabled()
+          ? scanAutomaticPreview(currentOptions, autoDownloadDedup.seen, pageVisit.start())
+          : null,
+      );
+      return;
     }
     if (message?.type === CONTEXT_LINK_METADATA_REQUEST) {
       const expectedHref = message.body?.linkUrl;

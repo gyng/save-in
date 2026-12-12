@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "一致パターンを 1 行に 1 つ入力します。行を削除すると再開します。手動保存は引き続き利用できます。"
+  },
+  "autoPreviewTitle": {
+    "message": "自動保存のプレビュー"
+  },
+  "autoPreviewHelp": {
+    "message": "通常のタブを選択し、ダウンロードせずに保存済みのルールを確認します。サーバーが指定するファイル名やファイルの内容によって最終パスが変わる場合があります。"
+  },
+  "autoPreviewTab": {
+    "message": "タブを選択"
+  },
+  "autoPreviewSave": {
+    "message": "保存予定"
+  },
+  "autoPreviewDisabled": {
+    "message": "ソースの種類が無効または非対応"
+  },
+  "autoPreviewUnmatched": {
+    "message": "一致する自動ルールなし"
+  },
+  "autoPreviewDuplicate": {
+    "message": "履歴に保存済み"
+  },
+  "autoPreviewSeen": {
+    "message": "今回の訪問で処理済み"
+  },
+  "autoPreviewVisit": {
+    "message": "訪問ごとの上限に到達"
+  },
+  "autoPreviewBudget": {
+    "message": "このサイトのタブ上限に到達"
+  },
+  "autoPreviewInvalid": {
+    "message": "無効なダウンロード先 URL"
+  },
+  "autoPreviewAllowance": {
+    "message": "今回の訪問の残り $P1$/$P2$ · このタブのこのサイト $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "次のタブ枠は $P1$ 頃",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "自動保存はオフです。"
+  },
+  "autoPreviewPaused": {
+    "message": "ここでは自動保存を一時停止中です。"
+  },
+  "autoPreviewPartial": {
+    "message": "プレビューの上限に達し、一部のソースを省略しました。"
+  },
+  "autoPreviewEmpty": {
+    "message": "ソースが見つかりません。"
+  },
+  "autoPreviewScanning": {
+    "message": "確認中…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "通常のウェブページを開いて更新してください。"
+  },
+  "autoPreviewUnavailable": {
+    "message": "プレビューできません。更新するか別のタブを選択してください。"
   }
 }

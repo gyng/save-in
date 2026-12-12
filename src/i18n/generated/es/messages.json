@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Escribe un patrón de coincidencia por línea. Elimina la línea para reanudar. Podrás seguir guardando manualmente."
+  },
+  "autoPreviewTitle": {
+    "message": "Vista previa de guardados automáticos"
+  },
+  "autoPreviewHelp": {
+    "message": "Selecciona una pestaña normal para comprobar las reglas guardadas sin descargar. El nombre del servidor y el contenido del archivo pueden cambiar la ruta final."
+  },
+  "autoPreviewTab": {
+    "message": "Elegir pestaña"
+  },
+  "autoPreviewSave": {
+    "message": "Se guardaría"
+  },
+  "autoPreviewDisabled": {
+    "message": "Tipo de origen desactivado o no compatible"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Ninguna regla automática coincide"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Ya guardado en el historial"
+  },
+  "autoPreviewSeen": {
+    "message": "Ya procesado en esta visita"
+  },
+  "autoPreviewVisit": {
+    "message": "Límite de la visita alcanzado"
+  },
+  "autoPreviewBudget": {
+    "message": "Límite de pestaña alcanzado para este sitio"
+  },
+  "autoPreviewInvalid": {
+    "message": "Dirección de descarga no válida"
+  },
+  "autoPreviewAllowance": {
+    "message": "Restantes en esta visita $P1$/$P2$ · Este sitio en esta pestaña $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Próximo cupo en la pestaña hacia las $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Guardados automáticos desactivados."
+  },
+  "autoPreviewPaused": {
+    "message": "Guardados automáticos en pausa aquí."
+  },
+  "autoPreviewPartial": {
+    "message": "Límite de vista previa alcanzado. Se omiten algunos orígenes."
+  },
+  "autoPreviewEmpty": {
+    "message": "No se encontraron orígenes."
+  },
+  "autoPreviewScanning": {
+    "message": "Comprobando…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Abre una página normal y actualiza."
+  },
+  "autoPreviewUnavailable": {
+    "message": "No se puede previsualizar esta pestaña. Actualiza o elige otra."
   }
 }

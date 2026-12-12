@@ -4,6 +4,7 @@
 // noted below as load-bearing at import time.
 import { webExtensionApi } from "../../platform/web-extension-api.ts";
 import { getMessage } from "../../platform/localization.ts";
+import { setupAutomaticPreview } from "./automatic-preview-panel.ts";
 import { renderHistory } from "../history/history-panel.ts";
 import { CURRENT_BROWSER, WEB_EXTENSION_CAPABILITIES } from "../../platform/chrome-detector.ts";
 import { createManualEditorState } from "../syntax-editor/manual-editor-controller.ts";
@@ -268,6 +269,7 @@ export const setupOptionsPage = bootstrapOptionsPage({
     setupPickerGesture,
     setupCheckboxRows,
     setupThemePicker,
+    setupAutomaticPreview,
     pendingChanges.setupAllFieldsAutosave,
     manualEditorActions.setupApplyButtons,
     manualEditorActions.setupDiscardButtons,

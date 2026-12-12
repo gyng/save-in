@@ -26,6 +26,7 @@ import {
   runScriptMediaVisitScenario,
 } from "./script-media-visit-scenario.mjs";
 import {
+  checkAutomaticPreview,
   appendImageAndWaitForSourceExpression,
   arrayOf,
   beginResourceScope,
@@ -1345,6 +1346,7 @@ into: e2e/automatic-firefox/:filename:`,
       (item) => item.url === `http://localhost:${port}/over-limit.png`,
     );
     expect(rows).toHaveLength(0);
+    await checkAutomaticPreview(evalOptions, pageUrl, "automatic-firefox");
   } finally {
     await Promise.all([
       control.storage.local.set(previous),

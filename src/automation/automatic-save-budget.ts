@@ -155,3 +155,19 @@ export const refundAutomaticSave = (
   const next = bucket && entry[bucket] > 0 ? { ...entry, [bucket]: entry[bucket] - 1 } : entry;
   return withEntry(stored, key, next, now);
 };
+
+// Read-only snapshot. Find the first millisecond that permits another start
+// using the reservation test itself. A reduced limit can need both windows.
+export const automaticAllowance = (stored: unknown, key: string, limit: number, now: number) => {
+  const entry = rolled(storedEntry(stored, key), now);
+  const remaining = Math.max(0, limit - Math.ceil(used(entry, now)));
+  if (remaining === limit) return { remaining, limit, nextAt: null };
+  let low = now;
+  let high = entry.start + 2 * AUTOMATIC_BUDGET_WINDOW_MS;
+  while (high - low > 1) {
+    const mid = Math.floor((low + high) / 2);
+    if (used(rolled(entry, mid), mid) + remaining + 1 <= limit) high = mid;
+    else low = mid;
+  }
+  return { remaining, limit, nextAt: high };
+};

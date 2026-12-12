@@ -534,3 +534,13 @@ describe("message protocol runtime validation", () => {
     expect(isWireDownloadState({ info: { mimeExtension: 42 } })).toBe(false);
   });
 });
+
+test("preview accepts a tab list request or a specific page, only internally", () => {
+  const type = MESSAGE_TYPES.AUTOMATIC_PREVIEW;
+  expect(isInternalMessage({ type })).toBe(true);
+  expect(isInternalMessage({ type, body: { tabId: 3, pageUrl: "https://example.test/" } })).toBe(
+    true,
+  );
+  expect(isInternalMessage({ type, body: { tabId: 3 } })).toBe(false);
+  expect(isExternalMessage({ type })).toBe(false);
+});

@@ -43,7 +43,7 @@ export const showInFolder = async (downloadId: number | null): Promise<void> => 
   }
 };
 
-const repeatSave = async (historyId: string): Promise<boolean> => {
+export const repeatSave = async (historyId: string): Promise<boolean> => {
   try {
     const response = await sendInternalMessage(webExtensionApi.runtime, {
       type: MESSAGE_TYPES.HISTORY_REPEAT,

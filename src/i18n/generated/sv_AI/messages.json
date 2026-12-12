@@ -4764,5 +4764,84 @@
   },
   "autoPausedSitesHelp": {
     "message": "Ange ett matchningsmönster per rad. Ta bort raden för att återuppta. Du kan fortfarande spara manuellt."
+  },
+  "autoPreviewTitle": {
+    "message": "Förhandsgranska automatiska sparningar"
+  },
+  "autoPreviewHelp": {
+    "message": "Välj en vanlig flik för att testa sparade regler utan att hämta något. Filnamnet från servern och filinnehållet kan ändra den slutliga sökvägen."
+  },
+  "autoPreviewTab": {
+    "message": "Välj en flik"
+  },
+  "autoPreviewSave": {
+    "message": "Skulle sparas"
+  },
+  "autoPreviewDisabled": {
+    "message": "Källtypen är avstängd eller stöds inte"
+  },
+  "autoPreviewUnmatched": {
+    "message": "Ingen automatisk regel matchar"
+  },
+  "autoPreviewDuplicate": {
+    "message": "Redan sparad i historiken"
+  },
+  "autoPreviewSeen": {
+    "message": "Redan hanterad under besöket"
+  },
+  "autoPreviewVisit": {
+    "message": "Besöksgränsen har nåtts"
+  },
+  "autoPreviewBudget": {
+    "message": "Flikgränsen för webbplatsen har nåtts"
+  },
+  "autoPreviewInvalid": {
+    "message": "Ogiltig hämtningsadress"
+  },
+  "autoPreviewAllowance": {
+    "message": "Kvar detta besök $P1$/$P2$ · Webbplatsen i denna flik $P3$/$P4$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "autoPreviewNext": {
+    "message": "Nästa plats i fliken kring $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "autoPreviewOff": {
+    "message": "Automatiska sparningar är avstängda."
+  },
+  "autoPreviewPaused": {
+    "message": "Automatiska sparningar är pausade här."
+  },
+  "autoPreviewPartial": {
+    "message": "Gränsen för förhandsgranskning har nåtts. Vissa källor visas inte."
+  },
+  "autoPreviewEmpty": {
+    "message": "Inga källor hittades."
+  },
+  "autoPreviewScanning": {
+    "message": "Kontrollerar…"
+  },
+  "autoPreviewNoTabs": {
+    "message": "Öppna en vanlig webbsida och uppdatera."
+  },
+  "autoPreviewUnavailable": {
+    "message": "Förhandsgranskning saknas. Uppdatera eller välj en annan flik."
   }
 }
