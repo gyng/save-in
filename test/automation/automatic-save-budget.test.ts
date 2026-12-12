@@ -83,11 +83,16 @@ describe("automatic save budget", () => {
     const full = reserveMany(undefined, key, 3, START, 3).state;
     expect(reserveAutomaticSave(full, key, 3, START).allowed).toBe(false);
 
-    const refunded = refundAutomaticSave(full, key, START);
+    const refunded = refundAutomaticSave(full, key, START, START);
 
     expect(reserveAutomaticSave(refunded, key, 3, START).allowed).toBe(true);
     // Refunding with nothing reserved never goes below zero.
-    const empty = refundAutomaticSave(refundAutomaticSave(undefined, key, START), key, START);
+    const empty = refundAutomaticSave(
+      refundAutomaticSave(undefined, key, START, START),
+      key,
+      START,
+      START,
+    );
     expect(reserveMany(empty, key, 3, START, 10).allowed).toBe(3);
   });
 
@@ -95,11 +100,22 @@ describe("automatic save budget", () => {
     const key = "7|https://a.test";
     const full = reserveMany(undefined, key, 4, START, 4).state;
 
-    const refunded = refundAutomaticSave(full, key, START + WINDOW);
+    const refunded = refundAutomaticSave(full, key, START + WINDOW, START);
 
     expect(refunded[key]).toMatchObject({ count: 0, previous: 3 });
     expect(reserveAutomaticSave(refunded, key, 4, START + WINDOW).allowed).toBe(true);
     expect(reserveAutomaticSave(full, key, 4, START + WINDOW).allowed).toBe(false);
+  });
+
+  test("late refunds leave newer saves charged, even after the original window expires", () => {
+    const key = "7|https://a.test";
+    const first = reserveAutomaticSave(undefined, key, 3, START);
+    const second = reserveAutomaticSave(first.state, key, 3, START + WINDOW);
+    const refunded = refundAutomaticSave(second.state, key, START + WINDOW, START);
+    expect(refunded[key]).toMatchObject({ count: 1, previous: 0 });
+
+    const third = reserveAutomaticSave(second.state, key, 3, START + 2 * WINDOW);
+    expect(refundAutomaticSave(third.state, key, START + 2 * WINDOW, START)).toEqual(third.state);
   });
 
   test("a clock that moved backwards starts the entry over", () => {
@@ -149,9 +165,7 @@ describe("automatic save budget", () => {
 
     expect(allowed).toBe(3);
     expect(Object.keys(state as object)).toEqual(["7|https://a.test"]);
-    expect(Object.keys(refundAutomaticSave(stored, "7|https://a.test", START))).toEqual([
-      "7|https://a.test",
-    ]);
+    expect(Object.keys(refundAutomaticSave(stored, "7|https://a.test", START, START))).toEqual([]);
   });
 
   test("the key names a tab and its page origin, and nothing else of the address", () => {

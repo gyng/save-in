@@ -79,13 +79,15 @@ const withEntry = (
   key: string,
   entry: BudgetEntry,
   now: number,
-): AutomaticBudgetState =>
-  Object.fromEntries([
+): AutomaticBudgetState => {
+  const keep = entry.count > 0 || entry.previous > 0 || entry.logged;
+  return Object.fromEntries([
     ...liveEntries(stored, key, now)
       .toSorted(([, a], [, b]) => b.start - a.start)
-      .slice(0, AUTOMATIC_BUDGET_KEY_LIMIT - 1),
-    [key, entry],
+      .slice(0, AUTOMATIC_BUDGET_KEY_LIMIT - (keep ? 1 : 0)),
+    ...(keep ? [[key, entry] as const] : []),
   ]);
+};
 
 const storedEntry = (stored: unknown, key: string): BudgetEntry | undefined => {
   const value = isStringKeyedRecord(stored) ? stored[key] : undefined;
@@ -109,6 +111,7 @@ export const automaticBudgetLimit = (maxPerPage: number): number =>
 
 export type AutomaticBudgetReservation = {
   state: AutomaticBudgetState;
+  windowStart: number;
   allowed: boolean;
   // True for the first refusal in a window, so the caller logs it once.
   firstRefusal: boolean;
@@ -128,6 +131,7 @@ export const reserveAutomaticSave = (
   const next = allowed ? { ...entry, count: entry.count + 1 } : { ...entry, logged: true };
   return {
     state: withEntry(stored, key, next, now),
+    windowStart: entry.start,
     allowed,
     firstRefusal: !allowed && !entry.logged,
   };
@@ -137,12 +141,17 @@ export const refundAutomaticSave = (
   stored: unknown,
   key: string,
   now: number,
+  windowStart: number,
 ): AutomaticBudgetState => {
   const entry = rolled(storedEntry(stored, key), now);
-  // The window may have rolled between the reservation and its refund.
-  const next =
-    entry.count > 0
-      ? { ...entry, count: entry.count - 1 }
-      : { ...entry, previous: Math.max(0, entry.previous - 1) };
+  // A slow save may finish after newer saves have spent the next window.
+  // Once its own window expires there is nothing left to refund.
+  const bucket =
+    entry.start === windowStart
+      ? "count"
+      : entry.start === windowStart + AUTOMATIC_BUDGET_WINDOW_MS
+        ? "previous"
+        : undefined;
+  const next = bucket && entry[bucket] > 0 ? { ...entry, [bucket]: entry[bucket] - 1 } : entry;
   return withEntry(stored, key, next, now);
 };

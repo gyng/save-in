@@ -1155,6 +1155,19 @@ into: automatic/
       ]);
     });
 
+    test.each(["get", "set"] as const)(
+      "a failed reservation %s never refunds another save",
+      async (operation) => {
+        options.autoDownloadMaxPerPage = 1;
+        await offerMany(2);
+        session[operation].mockRejectedValueOnce(new Error("storage unavailable"));
+        vi.mocked(Download.launchDownload).mockResolvedValueOnce({ status: "failed" });
+
+        expect(await offer(3)).toBe("failed");
+        expect(await offerMany(2)).toEqual(["started", "skipped"]);
+      },
+    );
+
     test("a storage failure does not stop automatic saves", async () => {
       options.autoDownloadMaxPerPage = 1;
       session.get.mockImplementation(() => Promise.reject(new Error("storage unavailable")));

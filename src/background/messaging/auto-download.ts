@@ -28,7 +28,7 @@ import {
   refundAutomaticSave,
   reserveAutomaticSave,
 } from "../../automation/automatic-save-budget.ts";
-import { updateSession } from "../../shared/session-state.ts";
+import { updateSession, updateSessionStrict } from "../../shared/session-state.ts";
 import { extensionSessionStorage } from "../../platform/storage-areas.ts";
 import { AUTOMATIC_SAVE_BUDGET_SESSION_KEY } from "../../shared/storage-keys.ts";
 import { sessionWriteState } from "../application-state.ts";
@@ -209,8 +209,11 @@ export const handleAutoDownloadSource = async (
   const budgetLimit = automaticBudgetLimit(
     normalizeContentOption("autoDownloadMaxPerPage", options.autoDownloadMaxPerPage),
   );
-  let reservation = { allowed: true, firstRefusal: false };
-  await updateSession(
+  let reservation: { allowed: boolean; firstRefusal: boolean; windowStart?: number } = {
+    allowed: true,
+    firstRefusal: false,
+  };
+  await updateSessionStrict(
     sessionWriteState,
     extensionSessionStorage,
     AUTOMATIC_SAVE_BUDGET_SESSION_KEY,
@@ -219,7 +222,10 @@ export const handleAutoDownloadSource = async (
       reservation = reserved;
       return reserved.state;
     },
-  );
+  ).catch(() => {
+    // The session queue records the failure. Never refund an unwritten charge.
+    delete reservation.windowStart;
+  });
   if (!reservation.allowed) {
     if (reservation.firstRefusal) {
       void addLogEntry(
@@ -238,12 +244,13 @@ export const handleAutoDownloadSource = async (
     launched = result.status === "started";
   } finally {
     // Only a save that actually launched spends the budget.
-    if (!launched) {
+    const { windowStart } = reservation;
+    if (!launched && windowStart !== undefined) {
       await updateSession(
         sessionWriteState,
         extensionSessionStorage,
         AUTOMATIC_SAVE_BUDGET_SESSION_KEY,
-        (stored) => refundAutomaticSave(stored, budgetKey, Date.now()),
+        (stored) => refundAutomaticSave(stored, budgetKey, Date.now(), windowStart),
       );
     }
   }
