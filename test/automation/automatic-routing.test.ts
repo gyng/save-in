@@ -529,3 +529,34 @@ describe("normalizeAutomaticSourceUrl", () => {
     expect(normalizeAutomaticSourceUrl("not a URL", dataOn)).toBeNull();
   });
 });
+
+test("keeps the safe inline fallback live when the earlier image rule exposes the address", () => {
+  const parsed = parseRulesCollecting(`
+context: ^auto$
+pageurl: gallery
+sourcekind: image
+into: web/:sourceurl:
+
+context: ^auto$
+pageurl: gallery
+sourcekind: ^image$
+into: inline/
+`);
+  expect(
+    matchAutomaticRoutingRule(parsed.rules, {
+      ...candidate,
+      sourceUrl: "data:image/png;base64,AA==",
+    })?.destination,
+  ).toBe("inline/");
+  expect(parsed.errors).toEqual([]);
+});
+
+test("a capture that expands to an empty automatic destination leaves the fallback reachable", () => {
+  const matchers = "context: ^auto$\npageurl: gallery\nsourcekind: ^(video)?image$\n";
+  const parsed = parseRulesCollecting(
+    matchers + "capturegroups: sourcekind\ninto: :$1:\n\n" + matchers + "into: fallback/",
+  );
+  expect(parsed.rules).toHaveLength(2);
+  expect(matchAutomaticRoutingRule(parsed.rules, candidate)?.destination).toBe("fallback/");
+  expect(parsed.errors.some((error) => error.message === "ruleShadowed")).toBe(false);
+});

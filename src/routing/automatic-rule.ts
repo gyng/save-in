@@ -1,3 +1,6 @@
+import { RULE_TYPES } from "../shared/constants.ts";
+import type { RoutingRule } from "./rule-types.ts";
+
 export const AUTOMATIC_CONTEXT = "AUTO";
 export const AUTOMATIC_CONTEXT_PATTERN = "^auto$";
 
@@ -52,3 +55,41 @@ export const automaticRuleClauseIssues = (
   if (!AUTOMATIC_SOURCE_MATCHERS.some((name) => names.has(name))) issues.push("source");
   return issues;
 };
+
+// Matchers that read the source URL itself, so capturing one on a data:
+// candidate would carry page-controlled payload into $1 and out through the
+// destination. This is the same payload DATA_PAYLOAD_OUTPUT_VARIABLE below
+// blocks, named as matchers rather than variables: the two lists describe one
+// boundary and have to grow together. `capture:` resolves against the full
+// matcher set, not the narrower automatic-source vocabulary.
+const DATA_PAYLOAD_CAPTURE_MATCHERS = new Set([
+  "fileext",
+  "naivefilename",
+  "sourceurl",
+  "urlfileext",
+]);
+
+const hasDataPayloadCapture = (rule: RoutingRule): boolean => {
+  const capture = rule.find((clause) => clause.type === RULE_TYPES.CAPTURE);
+  if (!capture) return false;
+  return capture.value
+    .split(",")
+    .some((name) => DATA_PAYLOAD_CAPTURE_MATCHERS.has(name.trim().toLowerCase()));
+};
+
+const DATA_PAYLOAD_OUTPUT_VARIABLE =
+  /:(?:sourceurl|sourcepath|naivefilename|naivefileext|urlfileext|finalurl|redirecturl):/;
+
+const hasDataPayloadOutput = (rule: RoutingRule): boolean =>
+  rule.some(
+    (clause) =>
+      (clause.type === RULE_TYPES.DESTINATION && DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.value)) ||
+      (clause.type === RULE_TYPES.RENAME &&
+        DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.replacement)) ||
+      (clause.type === RULE_TYPES.FETCH && DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.value)),
+  );
+
+// The matcher and the shadow diagnostic must agree on which automatic
+// rules can consume inline sources.
+export const acceptsInlineSource = (rule: RoutingRule): boolean =>
+  !hasDataPayloadCapture(rule) && !hasDataPayloadOutput(rule);

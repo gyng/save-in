@@ -3,6 +3,7 @@ import { parseRoutingRuleAst } from "../routing/rule-syntax.ts";
 import type { RoutingInfo, RoutingRule } from "../routing/rule-types.ts";
 import {
   AUTOMATIC_CONTEXT,
+  acceptsInlineSource,
   automaticRuleClauseIssues,
   isAutomaticRuleClauses,
   type AutomaticRuleIssue,
@@ -13,7 +14,6 @@ import {
   type PageSourceKind,
 } from "../shared/page-source.ts";
 import { isDataUrl, isDataUrlWithinCap, parseDataUrlMediaType } from "../shared/data-url.ts";
-import { RULE_TYPES } from "../shared/constants.ts";
 import type { PageTextCapture } from "../shared/page-text-capture.ts";
 
 export type AutomaticRoutingCandidate = {
@@ -159,46 +159,12 @@ export type AutomaticRoutingMatch = RuleMatch;
 export const isEligibleAutomaticRoutingRule = (rule: RoutingRule): boolean =>
   isAutomaticRuleClauses(rule) && automaticRuleClauseIssues(rule).length === 0;
 
-// Matchers that read the source URL itself, so capturing one on a data:
-// candidate would carry page-controlled payload into $1 and out through the
-// destination. This is the same payload DATA_PAYLOAD_OUTPUT_VARIABLE below
-// blocks, named as matchers rather than variables: the two lists describe one
-// boundary and have to grow together. `capture:` resolves against the full
-// matcher set, not the narrower automatic-source vocabulary.
-const DATA_PAYLOAD_CAPTURE_MATCHERS = new Set([
-  "fileext",
-  "naivefilename",
-  "sourceurl",
-  "urlfileext",
-]);
-
-const hasDataPayloadCapture = (rule: RoutingRule): boolean => {
-  const capture = rule.find((clause) => clause.type === RULE_TYPES.CAPTURE);
-  if (!capture) return false;
-  return capture.value
-    .split(",")
-    .some((name) => DATA_PAYLOAD_CAPTURE_MATCHERS.has(name.trim().toLowerCase()));
-};
-
-const DATA_PAYLOAD_OUTPUT_VARIABLE =
-  /:(?:sourceurl|sourcepath|naivefilename|naivefileext|urlfileext|finalurl|redirecturl):/;
-
-const hasDataPayloadOutput = (rule: RoutingRule): boolean =>
-  rule.some(
-    (clause) =>
-      (clause.type === RULE_TYPES.DESTINATION && DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.value)) ||
-      (clause.type === RULE_TYPES.RENAME &&
-        DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.replacement)) ||
-      (clause.type === RULE_TYPES.FETCH && DATA_PAYLOAD_OUTPUT_VARIABLE.test(clause.value)),
-  );
-
 export const isEligibleAutomaticRoutingRuleForCandidate = (
   rule: RoutingRule,
   candidate: AutomaticRoutingCandidate,
 ): boolean =>
   isEligibleAutomaticRoutingRule(rule) &&
-  (!isDataUrl(candidate.sourceUrl) ||
-    (!hasDataPayloadCapture(rule) && !hasDataPayloadOutput(rule)));
+  (!isDataUrl(candidate.sourceUrl) || acceptsInlineSource(rule));
 
 const candidateInfo = (candidate: AutomaticRoutingCandidate): RoutingInfo => ({
   context: AUTOMATIC_CONTEXT,

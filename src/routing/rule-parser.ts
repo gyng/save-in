@@ -24,7 +24,11 @@ import {
   MAX_CSS_SELECTOR_MATCHES,
   MAX_CSS_SELECTORS_PER_ORIGIN,
 } from "../shared/css-selector-attestation.ts";
-import { automaticRuleClauseIssues, isAutomaticRuleClauses } from "./automatic-rule.ts";
+import {
+  acceptsInlineSource,
+  automaticRuleClauseIssues,
+  isAutomaticRuleClauses,
+} from "./automatic-rule.ts";
 import {
   findBannedFetchVariables,
   findUnknownFetchVariables,
@@ -200,9 +204,6 @@ const hasDynamicOutputCapture = (rule: readonly RuleClause[]): boolean =>
       (clause.type === RULE_TYPES.DESTINATION && /:\$\d+:/.test(clause.value)) ||
       (clause.type === RULE_TYPES.RENAME && /:\$\d+:/.test(clause.replacement)),
   );
-
-const isAlwaysRenameOnlyEligibleRule = (rule: RoutingRule): boolean =>
-  isRenameOnlyEligibleRule(rule) && !hasDynamicOutputCapture(rule);
 
 const issueFallsWithinRule = (issue: RuleSyntaxIssue, rule: RoutingRuleNode): boolean =>
   issue.span.start.offset >= rule.span.start.offset &&
@@ -897,17 +898,19 @@ export const parseRulesCollecting = (
   for (let index = 1; index < parsedRules.length; index += 1) {
     const laterEntry = parsedRules[index] as (typeof parsedRules)[number];
     const laterRule = laterEntry.rule;
+    const automatic = isAutomaticRuleClauses(laterRule);
     const blocker = parsedRules.slice(0, index).find(({ rule: earlier }) => {
-      if (isAutomaticRuleClauses(earlier) !== isAutomaticRuleClauses(laterRule)) return false;
+      if (isAutomaticRuleClauses(earlier) !== automatic) return false;
+      // Captures can turn a matching destination into an empty or unsafe
+      // path, in which case the matcher continues to the fallback.
+      if (hasDynamicOutputCapture(earlier)) return false;
+      if (automatic && !acceptsInlineSource(earlier) && acceptsInlineSource(laterRule))
+        return false;
       // A rule that ordinary browser routing may skip leaves an always-eligible
       // plain twin live in that pipeline. This includes fetch/hash rules and a
       // captured output that can become a hash token after matching. The
       // reverse order is genuinely shadowed in every shared pipeline.
-      if (
-        !isAutomaticRuleClauses(laterRule) &&
-        !isAlwaysRenameOnlyEligibleRule(earlier) &&
-        isRenameOnlyEligibleRule(laterRule)
-      )
+      if (!automatic && !isRenameOnlyEligibleRule(earlier) && isRenameOnlyEligibleRule(laterRule))
         return false;
       const earlierMatchers = earlier.filter((clause) => clause.type === RULE_TYPES.MATCHER);
       const laterMatchers = laterRule.filter((clause) => clause.type === RULE_TYPES.MATCHER);
