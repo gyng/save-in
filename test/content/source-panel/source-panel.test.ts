@@ -1071,74 +1071,87 @@ describe("Page Sources panel interactions", () => {
     expect(shadow.querySelectorAll(".row").length).toBeLessThan(sourceCount);
   });
 
-  test("evicts detached rows after filtering a deeply-scrolled result set", () => {
-    vi.useFakeTimers();
-    const sourceCount = 201;
-    appendResourceLinks(sourceCount);
-    toggleSourcePanel(vi.fn(), {
-      includeBackgrounds: false,
-      live: false,
-      resourceHints: false,
-    });
-    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
-    const list = shadow.querySelector<HTMLElement>(".list")!;
-    Object.defineProperties(list, {
-      scrollTop: { configurable: true, writable: true, value: 900 },
-      clientHeight: { configurable: true, value: 100 },
-      scrollHeight: { configurable: true, value: 1000 },
-    });
-    list.dispatchEvent(new Event("scroll"));
-    list.dispatchEvent(new Event("scroll"));
-    expect(shadow.querySelectorAll(".row")).toHaveLength(200);
-    const firstRow = shadow.querySelector<HTMLElement>(".row")!;
+  // Crossing the 200-row cache boundary requires building hundreds of full
+  // rows in jsdom. With coverage and four workers these two synchronous cases
+  // took 5.2 and 6.8 seconds. Keep the real row counts and allow for contention.
+  const largeListTimeout = 15_000;
 
-    const filter = shadow.querySelector<HTMLInputElement>('input[type="search"]')!;
-    filter.value = "no-such-source";
-    filter.dispatchEvent(new Event("input"));
-    vi.advanceTimersByTime(80);
-    filter.value = "";
-    filter.dispatchEvent(new Event("input"));
-    vi.advanceTimersByTime(80);
+  test(
+    "evicts detached rows after filtering a deeply-scrolled result set",
+    () => {
+      vi.useFakeTimers();
+      const sourceCount = 201;
+      appendResourceLinks(sourceCount);
+      toggleSourcePanel(vi.fn(), {
+        includeBackgrounds: false,
+        live: false,
+        resourceHints: false,
+      });
+      const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+      const list = shadow.querySelector<HTMLElement>(".list")!;
+      Object.defineProperties(list, {
+        scrollTop: { configurable: true, writable: true, value: 900 },
+        clientHeight: { configurable: true, value: 100 },
+        scrollHeight: { configurable: true, value: 1000 },
+      });
+      list.dispatchEvent(new Event("scroll"));
+      list.dispatchEvent(new Event("scroll"));
+      expect(shadow.querySelectorAll(".row")).toHaveLength(200);
+      const firstRow = shadow.querySelector<HTMLElement>(".row")!;
 
-    expect(shadow.querySelector(".row")).not.toBe(firstRow);
-    expect(shadow.querySelectorAll(".row")).toHaveLength(100);
-  });
+      const filter = shadow.querySelector<HTMLInputElement>('input[type="search"]')!;
+      filter.value = "no-such-source";
+      filter.dispatchEvent(new Event("input"));
+      vi.advanceTimersByTime(80);
+      filter.value = "";
+      filter.dispatchEvent(new Event("input"));
+      vi.advanceTimersByTime(80);
 
-  test("bounds connected rows while traversing a large result set in both directions", () => {
-    appendResourceLinks(250);
-    toggleSourcePanel(vi.fn(), {
-      includeBackgrounds: false,
-      live: false,
-      resourceHints: false,
-    });
-    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
-    const list = shadow.querySelector<HTMLElement>(".list")!;
-    Object.defineProperties(list, {
-      scrollTop: { configurable: true, writable: true, value: 900 },
-      clientHeight: { configurable: true, value: 100 },
-      scrollHeight: { configurable: true, value: 1000 },
-    });
+      expect(shadow.querySelector(".row")).not.toBe(firstRow);
+      expect(shadow.querySelectorAll(".row")).toHaveLength(100);
+    },
+    largeListTimeout,
+  );
 
-    const retained = list.querySelector<HTMLInputElement>(
-      '.row:last-child input[type="checkbox"]',
-    )!;
-    retained.focus();
-    for (let index = 0; index < 3; index += 1) list.dispatchEvent(new Event("scroll"));
-    expect(shadow.activeElement).toBe(retained);
-    const forwardPosition = Number(
-      shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset"),
-    );
-    expect(forwardPosition).toBeGreaterThan(1);
-    expect(shadow.querySelectorAll(".row").length).toBeLessThanOrEqual(200);
+  test(
+    "bounds connected rows while traversing a large result set in both directions",
+    () => {
+      appendResourceLinks(250);
+      toggleSourcePanel(vi.fn(), {
+        includeBackgrounds: false,
+        live: false,
+        resourceHints: false,
+      });
+      const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+      const list = shadow.querySelector<HTMLElement>(".list")!;
+      Object.defineProperties(list, {
+        scrollTop: { configurable: true, writable: true, value: 900 },
+        clientHeight: { configurable: true, value: 100 },
+        scrollHeight: { configurable: true, value: 1000 },
+      });
 
-    list.scrollTop = 0;
-    list.dispatchEvent(new Event("scroll"));
-    expect(shadow.activeElement).toBe(retained);
-    expect(
-      Number(shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset")),
-    ).toBeLessThan(forwardPosition);
-    expect(shadow.querySelectorAll(".row").length).toBeLessThanOrEqual(200);
-  });
+      const retained = list.querySelector<HTMLInputElement>(
+        '.row:last-child input[type="checkbox"]',
+      )!;
+      retained.focus();
+      for (let index = 0; index < 3; index += 1) list.dispatchEvent(new Event("scroll"));
+      expect(shadow.activeElement).toBe(retained);
+      const forwardPosition = Number(
+        shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset"),
+      );
+      expect(forwardPosition).toBeGreaterThan(1);
+      expect(shadow.querySelectorAll(".row").length).toBeLessThanOrEqual(200);
+
+      list.scrollTop = 0;
+      list.dispatchEvent(new Event("scroll"));
+      expect(shadow.activeElement).toBe(retained);
+      expect(
+        Number(shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset")),
+      ).toBeLessThan(forwardPosition);
+      expect(shadow.querySelectorAll(".row").length).toBeLessThanOrEqual(200);
+    },
+    largeListTimeout,
+  );
 
   test("shows one empty state and deactivates cached rows when nothing matches", () => {
     vi.useFakeTimers();
