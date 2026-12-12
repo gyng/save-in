@@ -470,8 +470,13 @@
     "description": "Cross-browser validation error for a routing rule that tries to rewrite a URL after Chrome learns the final filename. Keep the literal clause names. Used in src/routing/rule-parser.ts."
   },
   "ruleShadowed": {
-    "message": "Earlier rule already matches every download this rule can match",
-    "description": "Warning for a routing rule shadowed by an earlier rule. Used in src/routing/rule-parser.ts."
+    "message": "Rule $P1$ already matches every download this rule can match",
+    "description": "Routing editor warning in src/routing/rule-parser.ts. P1 is the earlier rule number, including disabled rules.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Use name: value syntax",

@@ -626,7 +626,12 @@
     "message": "Ogiltigt reguljärt uttryck"
   },
   "ruleShadowed": {
-    "message": "Den här regeln körs aldrig eftersom en tidigare regel matchar samma eller flera nedladdningar"
+    "message": "Regel $P1$ matchar redan alla hämtningar som den här regeln matchar",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Använd syntaxen namn: värde"

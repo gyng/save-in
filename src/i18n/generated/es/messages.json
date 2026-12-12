@@ -626,7 +626,12 @@
     "message": "El patrón o los indicadores no forman una expresión regular válida"
   },
   "ruleShadowed": {
-    "message": "Una regla anterior ya coincide con todas las descargas con las que puede coincidir esta regla"
+    "message": "La regla $P1$ ya coincide con todas las descargas que coinciden con esta regla",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Use la sintaxis nombre: valor"

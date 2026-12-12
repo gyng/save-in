@@ -5,7 +5,7 @@ export type RoutingTab = { title?: string | undefined } | null | undefined;
 export type ProtectedRequestMethod = "get" | "head";
 
 export type RoutingPorts = {
-  getMessage(key: string): string;
+  getMessage(key: string, substitutions?: string): string;
   getCurrentTab(): RoutingTab;
   isDebug(): boolean;
   recordRuleErrors(errors: RuleError[]): void;

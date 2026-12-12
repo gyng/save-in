@@ -189,7 +189,12 @@
     "message": "Il pattern o i flag non costituiscono un'espressione regolare valida"
   },
   "ruleShadowed": {
-    "message": "Una regola precedente corrisponde già a tutti i download a cui può corrispondere questa regola"
+    "message": "La regola $P1$ copre già tutti i download a cui si applica questa regola",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Usa la sintassi nome: valore"

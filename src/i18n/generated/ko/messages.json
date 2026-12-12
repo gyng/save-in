@@ -201,7 +201,12 @@
     "message": "패턴 또는 플래그가 올바른 정규 표현식이 아닙니다"
   },
   "ruleShadowed": {
-    "message": "이전 규칙이 동일하거나 더 많은 다운로드와 일치하므로 이 규칙은 실행되지 않습니다."
+    "message": "이 규칙에 해당하는 모든 다운로드가 이미 규칙 $P1$과 일치합니다",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "name: value 구문을 사용하세요"

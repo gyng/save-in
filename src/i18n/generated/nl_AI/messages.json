@@ -626,7 +626,12 @@
     "message": "Patroon of vlaggen vormen geen geldige reguliere expressie"
   },
   "ruleShadowed": {
-    "message": "Deze regel wordt nooit uitgevoerd omdat een eerdere regel overeenkomt met dezelfde of meer downloads"
+    "message": "Regel $P1$ geldt al voor alle downloads die aan deze regel voldoen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Gebruik de syntaxis naam: waarde"

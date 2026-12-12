@@ -7,6 +7,26 @@ const destinationFor = (source: string, filename = "report.jpg"): string | null 
 };
 
 describe("routing grammar hardening", () => {
+  test.each([
+    ["filename/i: \\.(?:jpg|png)$", "filename: ^cat\\.JPG$", true],
+    ["filename: ^cat", "filename: ^catalog", true],
+    ["filename: photo", "filename: ^my-photo$", true],
+    ["filename: ^cat$", "filename: cat", false],
+    ["filename: ^cat", "filename: catalog$", false],
+    ["filename: cat$", "filename: ^cat", false],
+    ["filename: cat", "filename/i: CAT", false],
+    ["filename: cat", "filename: ^(cat|dog)$", false],
+    ["filename: cat", "filename: ^cat?$", false],
+    ["filename: ^(cat|dog)$", "filename: ^dog$", true],
+    ["filename: cat$", "filename: ^tomcat$", true],
+    ["filename: cat", "filename: ^(cat|catalog)$", true],
+  ])("checks containment of %s before %s", (first, second, shadowed) => {
+    const { errors } = parseRulesCollecting(
+      first + "\ninto: first/\n\n" + second + "\ninto: second/",
+    );
+    expect(errors.some(({ message }) => message === "ruleShadowed")).toBe(shadowed);
+  });
+
   test("a malformed line makes only its containing rule inert", () => {
     const parsed = parseRulesCollecting(
       [

@@ -638,7 +638,12 @@
     "message": "Le motif ou les indicateurs ne forment pas une expression régulière valide"
   },
   "ruleShadowed": {
-    "message": "Une règle précédente correspond déjà à tous les téléchargements auxquels cette règle peut correspondre"
+    "message": "La règle $P1$ couvre déjà tous les téléchargements correspondant à cette règle",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Utilisez la syntaxe nom: valeur"

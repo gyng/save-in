@@ -201,7 +201,12 @@
     "message": "模式或标志不是有效的正则表达式"
   },
   "ruleShadowed": {
-    "message": "前面的规则已匹配此规则能匹配的所有下载"
+    "message": "规则 $P1$ 已匹配此规则能匹配的所有下载",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "请使用 name: value 语法"

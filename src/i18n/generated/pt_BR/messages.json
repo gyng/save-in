@@ -626,7 +626,12 @@
     "message": "O padrão ou os sinalizadores não formam uma expressão regular válida"
   },
   "ruleShadowed": {
-    "message": "Esta regra nunca é executada porque uma regra anterior corresponde ao mesmo ou a mais downloads"
+    "message": "A regra $P1$ já abrange todos os downloads que correspondem a esta regra",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Use a sintaxe nome: valor"

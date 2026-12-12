@@ -149,6 +149,37 @@ const captureGroupCount = (regex: RegExp): number => {
 const isPlainMatchAll = (regex: RegExp): boolean =>
   /^(?:\(\?:\)|\.\*|\^\.\*\$)$/.test(regex.source);
 
+// Prove containment for literal prefixes, suffixes and a single finite group
+// (e.g. \.(jpg|png)$). Never run a user's expression against another pattern,
+// or guess what arbitrary regex syntax means.
+const literalAlternatives = (regex: RegExp) => {
+  const match = /^(\^?)((?:[\w /:-]|\\[./-])*)(?:\((?:\?:)?([\w-]+(?:\|[\w-]+)*)\))?(\$?)$/.exec(
+    regex.source,
+  );
+  if (!match) return null;
+  const [, start, prefix, group, end] = match;
+  const values = (group ?? "").split("|").map((part) => (prefix + part).replaceAll("\\", ""));
+  return { start, end, values };
+};
+
+const coversPattern = (a: RegExp, b: RegExp): boolean => {
+  if (isPlainMatchAll(a) || (a.source === b.source && a.flags === b.flags)) return true;
+  if (/[^i]/.test(a.flags + b.flags) || (b.ignoreCase && !a.ignoreCase)) return false;
+  const earlier = literalAlternatives(a);
+  const later = literalAlternatives(b);
+  if (!earlier || !later || (earlier.start && !later.start) || (earlier.end && !later.end))
+    return false;
+  const fold = (text: string) => (a.ignoreCase ? text.toLowerCase() : text);
+  return later.values.every((value) =>
+    earlier.values.some((part) => {
+      const text = fold(value);
+      const literal = fold(part);
+      if (earlier.start) return earlier.end ? text === literal : text.startsWith(literal);
+      return earlier.end ? text.endsWith(literal) : text.includes(literal);
+    }),
+  );
+};
+
 const clauseAcceptsRegexFlags = (line: RoutingRuleNode["clauses"][number]): boolean =>
   line.name === "rename" ||
   ![
@@ -866,7 +897,7 @@ export const parseRulesCollecting = (
   for (let index = 1; index < parsedRules.length; index += 1) {
     const laterEntry = parsedRules[index] as (typeof parsedRules)[number];
     const laterRule = laterEntry.rule;
-    const shadowed = parsedRules.slice(0, index).some(({ rule: earlier }) => {
+    const blocker = parsedRules.slice(0, index).find(({ rule: earlier }) => {
       if (isAutomaticRuleClauses(earlier) !== isAutomaticRuleClauses(laterRule)) return false;
       // A rule that ordinary browser routing may skip leaves an always-eligible
       // plain twin live in that pipeline. This includes fetch/hash rules and a
@@ -890,14 +921,14 @@ export const parseRulesCollecting = (
               const a = earlierClause.value;
               const b = laterClause.value;
               if (typeof a === "string" || typeof b === "string") return a === b;
-              return isPlainMatchAll(a) || (a.source === b.source && a.flags === b.flags);
+              return coversPattern(a, b);
             }),
       );
     });
-    if (shadowed) {
+    if (blocker) {
       appendError(
         errors,
-        routingPorts.getMessage("ruleShadowed"),
+        routingPorts.getMessage("ruleShadowed", String(blocker.sourceIndex + 1)),
         `rule ${laterEntry.sourceIndex + 1}`,
         laterEntry.ast.span,
         true,

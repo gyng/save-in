@@ -201,7 +201,12 @@
     "message": "正規表示式無效"
   },
   "ruleShadowed": {
-    "message": "此規則永遠不會執行，因為前面的規則會比對相同或更多下載項目"
+    "message": "規則 $P1$ 已涵蓋所有符合此規則的下載項目",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "請使用 name: value 語法"

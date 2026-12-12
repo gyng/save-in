@@ -626,7 +626,12 @@
     "message": "Muster oder Flags bilden keinen gültigen regulären Ausdruck"
   },
   "ruleShadowed": {
-    "message": "Eine frühere Regel deckt bereits alle Downloads ab, auf die diese Regel zutrifft"
+    "message": "Regel $P1$ erfasst bereits alle Downloads, auf die diese Regel zutrifft",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "ruleBadClause": {
     "message": "Verwenden Sie die Syntax name: value"
