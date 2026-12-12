@@ -212,31 +212,41 @@ describe("onMessage", () => {
     });
   });
 
-  test("repeats a selected completed HTTP save through Save As and keeps the original", async () => {
-    const url = "https://x.test/file.jpg";
-    const request = { type: "HISTORY_REPEAT", body: { historyId: "one" } };
-    const sender = {
-      id: browser.runtime.id,
-      url: browser.runtime.getURL("src/options/options.html"),
-    };
-    const send = vi.fn();
-    vi.mocked(SaveHistory.getHistoryEntries).mockResolvedValue([{ id: "one", url, private: true }]);
-    onMessage(request, sender, send);
-    await waitForCall(send);
-    expect(Download.launchDownload).toHaveBeenCalledWith(
-      expect.objectContaining({
-        info: expect.objectContaining({
-          url,
-          forcePrompt: true,
-          routingDisabled: true,
-          currentTab: { incognito: true },
+  test.each([
+    { storedPrivate: true, senderPrivate: false, isolated: true },
+    { storedPrivate: false, senderPrivate: true, isolated: true },
+    { storedPrivate: false, senderPrivate: false, isolated: false },
+  ])(
+    "repeats through Save As with storedPrivate=$storedPrivate and senderPrivate=$senderPrivate",
+    async ({ storedPrivate, senderPrivate, isolated }) => {
+      const url = "https://x.test/file.jpg";
+      const request = { type: "HISTORY_REPEAT", body: { historyId: "one" } };
+      const sender = {
+        id: browser.runtime.id,
+        tab: { incognito: senderPrivate },
+        url: browser.runtime.getURL("src/options/options.html"),
+      };
+      const send = vi.fn();
+      vi.mocked(SaveHistory.getHistoryEntries).mockResolvedValue([
+        { id: "one", url, private: storedPrivate },
+      ]);
+      onMessage(request, sender, send);
+      await waitForCall(send);
+      expect(Download.launchDownload).toHaveBeenCalledWith(
+        expect.objectContaining({
+          info: expect.objectContaining({
+            url,
+            forcePrompt: true,
+            routingDisabled: true,
+            currentTab: { incognito: isolated },
+          }),
         }),
-      }),
-    );
-    expect(send).toHaveBeenCalledWith({ type: "HISTORY_REPEAT", body: { started: true } });
-    expect(browser.downloads.removeFile).not.toHaveBeenCalled();
-    expect(browser.downloads.erase).not.toHaveBeenCalled();
-  });
+      );
+      expect(send).toHaveBeenCalledWith({ type: "HISTORY_REPEAT", body: { started: true } });
+      expect(browser.downloads.removeFile).not.toHaveBeenCalled();
+      expect(browser.downloads.erase).not.toHaveBeenCalled();
+    },
+  );
 
   test.each(["page", "pending", "blob", "missing"])("refuses a repeat from %s", async (kind) => {
     const send = vi.fn();
