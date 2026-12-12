@@ -34,6 +34,7 @@ import {
   completePendingHistoryMove,
   registerPendingHistoryMove,
 } from "../../downloads/history-move.ts";
+import { isHttpDownloadUrl } from "../../downloads/download-pipeline-state.ts";
 import { launchDownload } from "../../downloads/download.ts";
 import { Path } from "../../routing/path.ts";
 import type { DownloadPipelineState } from "../../downloads/download-types.ts";
@@ -220,6 +221,34 @@ const internalHandlers = {
       await setHistoryStatus(historyId, "USER_CANCELED", downloadId);
     }
     sendResponse({ type: MESSAGE_TYPES.HISTORY_CANCEL, body: { canceled } });
+  },
+  [MESSAGE_TYPES.HISTORY_REPEAT]: async ({ body }, sender, sendResponse) => {
+    const respond = (started: boolean) =>
+      sendResponse({ type: MESSAGE_TYPES.HISTORY_REPEAT, body: { started } });
+    if (!isOwnExtensionPageSender(sender)) return respond(false);
+    const entry = (await getHistoryEntries(body.historyId)).find(
+      (row) => row.id === body.historyId,
+    );
+    if (!entry || (entry.status || "complete") !== "complete") return respond(false);
+    const url = historySourceUrl(entry);
+    if (!isHttpDownloadUrl(url)) return respond(false);
+    // The user chose this exact address. Never apply a second fetch rewrite
+    // or register a move that could remove the original.
+    const result = await launchDownload({
+      path: new Path("."),
+      scratch: { repeatsSavedSource: true },
+      info: {
+        url,
+        selectedUrl: url,
+        sourceUrl: url,
+        context: DOWNLOAD_TYPES.LINK,
+        now: new Date(),
+        currentTab: { incognito: entry.private === true || sender.tab?.incognito === true },
+        routingDisabled: true,
+        forcePrompt: true,
+      },
+    });
+    respond(result.status === "started");
   },
   [MESSAGE_TYPES.HISTORY_UNDO]: async (request, _sender, sendResponse) => {
     const { historyId } = request.body;
@@ -584,6 +613,7 @@ const READY_MESSAGE_TYPES = new Set<InternalMessage["type"]>([
   // A move re-downloads through the routing rules and then deletes the
   // original, so an ungated handler on a failed init would route with seeded
   // defaults (no filenamePatterns, uniquify) and still destroy the only copy.
+  MESSAGE_TYPES.HISTORY_REPEAT,
   MESSAGE_TYPES.HISTORY_REROUTE,
 ]);
 

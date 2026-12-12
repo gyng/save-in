@@ -94,3 +94,12 @@ address is still recorded, and if so does not download that address again.
   not compare it with the regular profile's History.
 - A fetch rule whose address needs the file's hash is checked after that
   download has started, so it is saved rather than skipped.
+
+## Download a saved address again
+
+In **History**, filter by completed saves and search for the address. Choose
+**Download again with Save As** on the row you want. Save In requests the
+displayed HTTP or HTTPS address directly and lets you choose a filename.
+It skips duplicate checks and routing for this copy. Choose a different name
+to keep both files. The server may return different content or reject an
+expired link.

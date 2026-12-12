@@ -12,6 +12,7 @@ import {
   cancelSave,
   copyHistoryValue,
   debugHistorySave,
+  repeatHistorySave,
   rerouteDestinations,
   rerouteSave,
   showInFolder,
@@ -179,6 +180,20 @@ export const buildHistoryStatusCell = (row: HistoryRow): HTMLTableCellElement =>
   const known = row.status === "complete" && row.downloadId != null;
   if (known) status.append(showInFolderButton(row));
   if (known && row.historyId) status.append(undoButton(row, row.historyId));
+  const id = row.historyId;
+  if (id && row.status === "complete" && /^https?:\/\//i.test(row.url)) {
+    const repeat = actionButton(
+      "history-open history-repeat",
+      historyMessage("historyRepeat", "Download again with Save As"),
+    );
+    repeat.append(historyActionIcon("repeat"));
+    repeat.addEventListener("click", async () => {
+      repeat.disabled = true;
+      await repeatHistorySave(id);
+      repeat.disabled = false;
+    });
+    status.append(repeat);
+  }
   if (row.reroutable && row.historyId) status.append(moveButton(row, row.historyId, status));
   if (row.fullPath) {
     status.append(

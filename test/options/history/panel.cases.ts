@@ -360,6 +360,34 @@ describe("history filter controls", () => {
     await vi.waitFor(() => expect(cancel.disabled).toBe(false));
   });
 
+  test.each(["success", "declined", "offline"])("repeat a completed save: %s", async (outcome) => {
+    historyRuntime.entries = [
+      { id: "h1", status: "complete", url: "https://a.test/a.jpg" },
+      { id: "h2", status: "pending", url: "https://a.test/b.jpg" },
+      { id: "h3", status: "complete", url: "blob:https://a.test/expired" },
+    ];
+    await historyPanel.renderHistory();
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".history-repeat");
+    expect(buttons).toHaveLength(1);
+    if (outcome === "offline")
+      historyRuntime.sendMessage.mockRejectedValueOnce(new Error("offline"));
+    else
+      historyRuntime.sendMessage.mockResolvedValueOnce({
+        type: "HISTORY_REPEAT",
+        body: { started: outcome === "success" },
+      });
+    const button = buttons[0]!;
+    button.click();
+    await vi.waitFor(() => expect(button.disabled).toBe(false));
+    expect(historyRuntime.sendMessage).toHaveBeenCalledWith({
+      type: "HISTORY_REPEAT",
+      body: { historyId: "h1" },
+    });
+    expect(document.querySelector("#history-feedback")!.classList.contains("feedback-error")).toBe(
+      outcome !== "success",
+    );
+  });
+
   test("undo row action delegates to the background and reports the outcome", async () => {
     historyRuntime.entries = [
       { id: "h-complete", status: "complete", downloadId: 42, finalFullPath: "done.png" },

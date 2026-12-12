@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "このクリック操作を行うと、保存メニューのフォルダーがポインターの位置に表示されます。フォルダーを選ぶとそこに保存され、Esc キーで取り消せます。ブラウザーのコンテキストメニューは変わりません。"
+  },
+  "historyRepeat": {
+    "message": "名前を付けて再ダウンロード"
+  },
+  "historyRepeatStarted": {
+    "message": "新しいダウンロードを開始しました"
   }
 }

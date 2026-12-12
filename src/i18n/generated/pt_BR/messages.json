@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "O gesto abre as pastas do seu Menu de salvamento junto ao ponteiro. Escolha uma para salvar nela ou pressione Esc para cancelar. O menu de contexto do navegador não muda."
+  },
+  "historyRepeat": {
+    "message": "Baixar novamente com Salvar como"
+  },
+  "historyRepeatStarted": {
+    "message": "Novo download iniciado"
   }
 }

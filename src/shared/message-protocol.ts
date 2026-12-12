@@ -237,6 +237,10 @@ export type InternalResponseMap = {
     typeof MESSAGE_TYPES.HISTORY_CANCEL,
     { canceled: boolean }
   >;
+  [MESSAGE_TYPES.HISTORY_REPEAT]: Response<
+    typeof MESSAGE_TYPES.HISTORY_REPEAT,
+    { started: boolean }
+  >;
   [MESSAGE_TYPES.HISTORY_UNDO]: Response<
     typeof MESSAGE_TYPES.HISTORY_UNDO,
     { undone: boolean; fileMissing: boolean }
@@ -437,6 +441,7 @@ export type InternalMessage =
   | Message<typeof MESSAGE_TYPES.HISTORY_GET>
   | Message<typeof MESSAGE_TYPES.HISTORY_CLEAR>
   | RequiredBodyMessage<typeof MESSAGE_TYPES.HISTORY_CANCEL, { historyId: string }>
+  | RequiredBodyMessage<typeof MESSAGE_TYPES.HISTORY_REPEAT, { historyId: string }>
   | RequiredBodyMessage<typeof MESSAGE_TYPES.HISTORY_UNDO, { historyId: string }>
   | RequiredBodyMessage<
       typeof MESSAGE_TYPES.HISTORY_REROUTE,
@@ -517,6 +522,7 @@ const INTERNAL_MESSAGE_TYPE_MAP = {
   [MESSAGE_TYPES.HISTORY_GET]: true,
   [MESSAGE_TYPES.HISTORY_CLEAR]: true,
   [MESSAGE_TYPES.HISTORY_CANCEL]: true,
+  [MESSAGE_TYPES.HISTORY_REPEAT]: true,
   [MESSAGE_TYPES.HISTORY_UNDO]: true,
   [MESSAGE_TYPES.HISTORY_REROUTE]: true,
   [MESSAGE_TYPES.EXTERNAL_DOWNLOAD_REJECTIONS_GET]: true,
@@ -794,6 +800,7 @@ const isMessageBodyValid = (message: Record<string, unknown> & { type: string })
         message.body.menuItemId.length > 0
       );
     case MESSAGE_TYPES.HISTORY_CANCEL:
+    case MESSAGE_TYPES.HISTORY_REPEAT:
     case MESSAGE_TYPES.HISTORY_UNDO:
       return isStringKeyedRecord(message.body) && typeof message.body.historyId === "string";
     case MESSAGE_TYPES.HISTORY_REROUTE:

@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "此手势会在指针位置打开保存菜单中的文件夹。选择一个文件夹即可保存到其中，按 Esc 可取消。浏览器的上下文菜单不会改变。"
+  },
+  "historyRepeat": {
+    "message": "通过“另存为”重新下载"
+  },
+  "historyRepeatStarted": {
+    "message": "已开始新的下载"
   }
 }

@@ -6095,5 +6095,13 @@
   "o_cClickToSavePickerHelp": {
     "message": "The gesture opens your Save menu folders at the pointer. Choose one to save there, or press Esc to cancel. The browser context menu is not changed.",
     "description": "Help text under the \"Open the folder picker with a click gesture\" checkbox, describing what the gesture chosen in that section does. \"Save menu\" is the options tab name; reuse its translation. Keep the key name Esc. Used in src/options/options.html."
+  },
+  "historyRepeat": {
+    "message": "Download again with Save As",
+    "description": "Button in src/options/history/history-row-actions.ts. Re-download the selected address with a Save As dialog, without removing the original."
+  },
+  "historyRepeatStarted": {
+    "message": "New download started",
+    "description": "Status in src/options/history/history-actions.ts after a repeat download starts."
   }
 }

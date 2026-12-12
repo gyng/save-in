@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "此手勢會在指標位置開啟儲存選單中的資料夾。選擇一個資料夾即可儲存到其中，按 Esc 可取消。瀏覽器的內容選單不會改變。"
+  },
+  "historyRepeat": {
+    "message": "透過「另存新檔」重新下載"
+  },
+  "historyRepeatStarted": {
+    "message": "已開始新的下載"
   }
 }

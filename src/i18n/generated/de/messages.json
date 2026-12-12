@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "Die Geste öffnet die Ordner Ihres Speichermenüs am Mauszeiger. Wählen Sie einen Ordner, um dort zu speichern, oder drücken Sie Esc, um abzubrechen. Das Kontextmenü des Browsers bleibt unverändert."
+  },
+  "historyRepeat": {
+    "message": "Mit „Speichern unter“ erneut herunterladen"
+  },
+  "historyRepeatStarted": {
+    "message": "Neuer Download gestartet"
   }
 }

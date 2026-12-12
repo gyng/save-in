@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "El gesto abre las carpetas de su Menú de guardado junto al puntero. Elija una para guardar en ella o pulse Esc para cancelar. El menú contextual del navegador no cambia."
+  },
+  "historyRepeat": {
+    "message": "Volver a descargar con Guardar como"
+  },
+  "historyRepeatStarted": {
+    "message": "Nueva descarga iniciada"
   }
 }

@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "Le geste ouvre les dossiers de votre Menu d’enregistrement à l’emplacement du pointeur. Choisissez-en un pour y enregistrer, ou appuyez sur Esc pour annuler. Le menu contextuel du navigateur reste inchangé."
+  },
+  "historyRepeat": {
+    "message": "Télécharger à nouveau avec Enregistrer sous"
+  },
+  "historyRepeatStarted": {
+    "message": "Nouveau téléchargement lancé"
   }
 }

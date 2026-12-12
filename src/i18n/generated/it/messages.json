@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "Il gesto apre le cartelle del tuo Menu di salvataggio accanto al puntatore. Scegline una per salvare lì oppure premi Esc per annullare. Il menu contestuale del browser non cambia."
+  },
+  "historyRepeat": {
+    "message": "Scarica di nuovo con Salva con nome"
+  },
+  "historyRepeatStarted": {
+    "message": "Nuovo download avviato"
   }
 }

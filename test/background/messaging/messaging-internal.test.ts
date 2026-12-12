@@ -212,6 +212,61 @@ describe("onMessage", () => {
     });
   });
 
+  test("repeats a selected completed HTTP save through Save As and keeps the original", async () => {
+    const url = "https://x.test/file.jpg";
+    const request = { type: "HISTORY_REPEAT", body: { historyId: "one" } };
+    const sender = {
+      id: browser.runtime.id,
+      url: browser.runtime.getURL("src/options/options.html"),
+    };
+    const send = vi.fn();
+    vi.mocked(SaveHistory.getHistoryEntries).mockResolvedValue([{ id: "one", url, private: true }]);
+    onMessage(request, sender, send);
+    await waitForCall(send);
+    expect(Download.launchDownload).toHaveBeenCalledWith(
+      expect.objectContaining({
+        info: expect.objectContaining({
+          url,
+          forcePrompt: true,
+          routingDisabled: true,
+          currentTab: { incognito: true },
+        }),
+      }),
+    );
+    expect(send).toHaveBeenCalledWith({ type: "HISTORY_REPEAT", body: { started: true } });
+    expect(browser.downloads.removeFile).not.toHaveBeenCalled();
+    expect(browser.downloads.erase).not.toHaveBeenCalled();
+  });
+
+  test.each(["page", "pending", "blob", "missing"])("refuses a repeat from %s", async (kind) => {
+    const send = vi.fn();
+    vi.mocked(SaveHistory.getHistoryEntries).mockResolvedValue(
+      kind === "missing"
+        ? []
+        : [
+            {
+              id: "one",
+              url: kind === "blob" ? "blob:https://x.test/id" : "https://x.test/a",
+              status: kind === "pending" ? "pending" : "complete",
+            },
+          ],
+    );
+    onMessage(
+      { type: "HISTORY_REPEAT", body: { historyId: "one" } },
+      {
+        id: browser.runtime.id,
+        url:
+          kind === "page"
+            ? "https://example.test/"
+            : browser.runtime.getURL("src/options/options.html"),
+      },
+      send,
+    );
+    await waitForCall(send);
+    expect(send).toHaveBeenCalledWith({ type: "HISTORY_REPEAT", body: { started: false } });
+    expect(Download.launchDownload).not.toHaveBeenCalled();
+  });
+
   test("HISTORY_UNDO removes the file, erases the shelf entry, and marks the entry", async () => {
     vi.mocked(SaveHistory.getHistoryEntries).mockResolvedValue([
       { id: "history-9", url: "https://x.test/file.png", downloadId: 31, status: "complete" },

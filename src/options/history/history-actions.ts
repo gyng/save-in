@@ -43,6 +43,29 @@ export const showInFolder = async (downloadId: number | null): Promise<void> => 
   }
 };
 
+const repeatSave = async (historyId: string): Promise<boolean> => {
+  try {
+    const response = await sendInternalMessage(webExtensionApi.runtime, {
+      type: MESSAGE_TYPES.HISTORY_REPEAT,
+      body: { historyId },
+    });
+    return "started" in response.body && response.body.started;
+  } catch {
+    return false;
+  }
+};
+
+export const repeatHistorySave = async (historyId: string): Promise<void> => {
+  const started = await repeatSave(historyId);
+  if (started) await renderHistory();
+  renderHistoryFeedback(historyFeedback(), {
+    message: started
+      ? historyMessage("historyRepeatStarted", "New download started")
+      : historyMessage("historyStatusDownloadFailed", "Download failed"),
+    error: !started,
+  });
+};
+
 export const undoSave = async (historyId: string): Promise<void> => {
   try {
     const response = await sendInternalMessage(webExtensionApi.runtime, {

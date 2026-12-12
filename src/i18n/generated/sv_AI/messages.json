@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "Gesten öppnar mapparna i din Sparmeny vid pekaren. Välj en mapp för att spara där, eller tryck på Esc för att avbryta. Webbläsarens snabbmeny ändras inte."
+  },
+  "historyRepeat": {
+    "message": "Hämta igen med Spara som"
+  },
+  "historyRepeatStarted": {
+    "message": "Ny hämtning startad"
   }
 }

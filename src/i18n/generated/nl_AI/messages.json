@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "Het gebaar opent de mappen van uw Opslagmenu bij de aanwijzer. Kies een map om daar op te slaan of druk op Esc om te annuleren. Het contextmenu van de browser verandert niet."
+  },
+  "historyRepeat": {
+    "message": "Opnieuw downloaden via Opslaan als"
+  },
+  "historyRepeatStarted": {
+    "message": "Nieuwe download gestart"
   }
 }

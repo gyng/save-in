@@ -4752,5 +4752,11 @@
   },
   "o_cClickToSavePickerHelp": {
     "message": "이 제스처를 사용하면 저장 메뉴의 폴더가 포인터 위치에 열립니다. 폴더를 선택하면 그곳에 저장되고, Esc를 누르면 취소됩니다. 브라우저의 컨텍스트 메뉴는 바뀌지 않습니다."
+  },
+  "historyRepeat": {
+    "message": "다른 이름으로 다시 다운로드"
+  },
+  "historyRepeatStarted": {
+    "message": "새 다운로드를 시작했습니다"
   }
 }
