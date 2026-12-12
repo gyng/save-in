@@ -98,23 +98,17 @@ const project = async (
 
 const preview = async (tab: PreviewTab, scan: PreviewScan): Promise<AutomaticPreview> => {
   const gates = automaticScanGates();
-  if (gates.includeScriptMedia) {
-    for (const { url, kind } of await automaticScriptMediaForTab(tab.id, {
-      start: scan.visitStart,
-    })) {
-      if (scan.sources.length === PREVIEW_LIMIT) {
-        scan.truncated = true;
-        break;
-      }
-      scan.sources.push({ url, kind, channel: "script-media", css: [] });
-    }
-  }
   const groups = new Map<string, PreviewSource[]>();
   for (const source of scan.sources) {
     const url = normalizeAutomaticSourceUrl(source.url, gates);
     const key = url ?? source.url;
     const group = groups.get(key) ?? [];
-    if (url && isAdmittedAutomaticSource(source.kind, source.channel, gates)) group.push(source);
+    if (url && isAdmittedAutomaticSource(source.kind, source.channel, gates)) {
+      // A disabled link can precede the same URL as an enabled background.
+      // Only the first admitted occurrence determines its queue position.
+      if (!group.length) groups.delete(key);
+      group.push(source);
+    }
     groups.set(key, group);
   }
   const saved = new Map<string, string | undefined>();
@@ -151,15 +145,24 @@ const preview = async (tab: PreviewTab, scan: PreviewScan): Promise<AutomaticPre
     // Rule order wins across all eligible origins of the same address.
     for (const rule of rules) {
       for (const source of group) {
-        const match = matchAutomaticRoutingRule([rule], {
+        const candidate = {
           pageUrl: tab.url,
-          currentTab: tab,
+          currentTab: { title: scan.pageTitle },
           sourceUrl: url,
           sourceKind: source.kind,
           matchedCssSelectorsByOrigin: css,
           capturedPageText: scan.text,
-        });
-        if (!match) continue;
+        };
+        // Live discovery pre-matches document.title. The browser can invent a
+        // different tab title for untitled pages, then the background checks
+        // all rules again for the single kind the page actually offered.
+        const selected = matchAutomaticRoutingRule([rule], candidate);
+        if (!selected) continue;
+        const match =
+          selected.outcome === "exclude" || scan.pageTitle === tab.title
+            ? selected
+            : matchAutomaticRoutingRule(rules, { ...candidate, currentTab: tab });
+        if (!match) return row;
         if (match.outcome === "exclude") return { ...row, reason: "excluded" };
         const result = await project(tab, url, source, match);
         if (!result) return { ...row, reason: "invalid" };
@@ -180,11 +183,32 @@ const preview = async (tab: PreviewTab, scan: PreviewScan): Promise<AutomaticPre
     }
     return row;
   };
-  const rows: PreviewRow[] = [];
-  for (const [url, group] of groups) rows.push(await describe(url, group));
+  const results = new Map<string, PreviewRow>();
+  for (const [url, group] of groups) results.set(url, await describe(url, group));
+
+  // Discovery replays network observations separately after the page scan.
+  // A request has no element to attest CSS, even when its address also
+  // occurs on the page. Only reconsider addresses the page did not claim.
+  if (gates.includeScriptMedia) {
+    for (const media of await automaticScriptMediaForTab(tab.id, { start: scan.visitStart })) {
+      const url = normalizeAutomaticSourceUrl(media.url, gates);
+      if (!url || !isAdmittedAutomaticSource(media.kind, "script-media", gates)) continue;
+      const previous = results.get(url);
+      if (previous && previous.reason !== "disabled" && previous.reason !== "unmatched") continue;
+      if (!previous && results.size === PREVIEW_LIMIT) {
+        scan.truncated = true;
+        continue;
+      }
+      results.delete(url);
+      results.set(
+        url,
+        await describe(url, [{ url, kind: media.kind, channel: "script-media", css: [] }]),
+      );
+    }
+  }
   return {
     ...allowance,
-    rows,
+    rows: [...results.values()],
     visitLimit,
     visitRemaining,
     truncated: scan.truncated,

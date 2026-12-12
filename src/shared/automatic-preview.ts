@@ -25,6 +25,7 @@ export type PreviewSource = {
 
 export type PreviewScan = {
   pageUrl: string;
+  pageTitle: string;
   visitStart: number;
   seen: string[];
   sources: PreviewSource[];
@@ -35,6 +36,7 @@ export type PreviewScan = {
 export const isPreviewScan = (value: unknown): value is PreviewScan =>
   isStringKeyedRecord(value) &&
   typeof value.pageUrl === "string" &&
+  typeof value.pageTitle === "string" &&
   typeof value.visitStart === "number" &&
   Number.isFinite(value.visitStart) &&
   typeof value.truncated === "boolean" &&

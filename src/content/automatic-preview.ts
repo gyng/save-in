@@ -19,6 +19,7 @@ export const scanAutomaticPreview = (
   const rules = parseRulesCollecting(options.filenamePatterns).rules.filter(isAutomaticRuleClauses);
   const scan: PreviewScan = {
     pageUrl,
+    pageTitle: document.title,
     visitStart,
     seen: [...seen],
     text: capturePageText(document, pageTextSelectorsForPage(rules, pageUrl)),

@@ -25,6 +25,7 @@ const source = (file: string): PreviewSource => ({
 });
 const scan = (...sources: PreviewSource[]): PreviewScan => ({
   pageUrl,
+  pageTitle: tab.title,
   visitStart: 100,
   seen: [],
   sources,
@@ -139,6 +140,7 @@ test("shows exhaustion for buffered media without reserving another slot", async
   options.autoDownloadScriptMedia = true;
   vi.spyOn(media, "automaticScriptMediaForTab").mockResolvedValue([
     { ...source("movie"), at: 200 },
+    { url: "blob:https://site.test/id", kind: "image", at: 201 },
   ]);
   vi.spyOn(session, "getSession").mockResolvedValue({
     [AUTOMATIC_SAVE_BUDGET_SESSION_KEY]: {
@@ -152,12 +154,12 @@ test("shows exhaustion for buffered media without reserving another slot", async
   });
   options.filenamePatterns = "";
   vi.mocked(browser.tabs.sendMessage).mockResolvedValue(
-    scan(...Array.from({ length: PREVIEW_LIMIT }, () => source("one"))),
+    scan(...Array.from({ length: PREVIEW_LIMIT }, (_, index) => source(String(index)))),
   );
-  expect((await request(target)).preview).toMatchObject({
-    truncated: true,
-    rows: [{ reason: "unmatched" }],
-  });
+  const { preview } = await request(target);
+  expect(preview.truncated).toBe(true);
+  expect(preview.rows).toHaveLength(PREVIEW_LIMIT);
+  expect(preview.rows[0].reason).toBe("unmatched");
 });
 test("keeps inline data out of displayed addresses", async () => {
   options.autoDownloadDataUrls = true;
@@ -193,4 +195,66 @@ test("keeps unsupported addresses visible as skipped without sending inline byte
   const { preview } = await request(target);
   expect(preview.rows).toMatchObject([{ reason: "disabled" }]);
   expect(JSON.stringify(preview)).not.toContain("c2VjcmV0");
+});
+
+test("a buffered video cannot borrow CSS evidence from an image at the same address", async () => {
+  options.autoDownloadScriptMedia = true;
+  configure("sourcekind: video\ncss: img\ninto: incorrect/", "sourcekind: image\ninto: gallery/");
+  const image = { ...source("asset.mp4"), css: [["img"]] };
+  vi.mocked(browser.tabs.sendMessage).mockResolvedValue(scan(image));
+  vi.spyOn(media, "automaticScriptMediaForTab").mockResolvedValue([
+    { url: image.url, kind: "video", at: 110 },
+  ]);
+  expect((await request(target)).preview.rows).toMatchObject([
+    { reason: "save", path: "gallery/asset.mp4" },
+  ]);
+});
+
+test("replays buffered media after page matches without using their CSS or spending their slots", async () => {
+  options.autoDownloadScriptMedia = true;
+  options.autoDownloadMaxPerPage = 1;
+  configure(
+    "sourcekind: video\ncss: img\ninto: incorrect/",
+    "sourcekind: video\ninto: video/",
+    "sourceurl: still\ninto: gallery/",
+  );
+  const image = { ...source("asset.mp4"), css: [["img"]] };
+  vi.mocked(browser.tabs.sendMessage).mockResolvedValue(scan(image, source("still.png")));
+  vi.spyOn(media, "automaticScriptMediaForTab").mockResolvedValue([
+    { url: image.url, kind: "video", at: 110 },
+  ]);
+  expect((await request(target)).preview.rows).toMatchObject([
+    { reason: "save", path: "gallery/still.png" },
+    { reason: "visit", path: "video/asset.mp4" },
+  ]);
+});
+
+test("requires the declared page title before rechecking the browser's tab title", async () => {
+  configure("sourcekind: image\npagetitle: Gallery\ninto: gallery/");
+  vi.mocked(browser.tabs.sendMessage).mockResolvedValue({
+    ...scan(source("photo.jpg")),
+    pageTitle: "",
+  });
+  expect((await request(target)).preview.rows).toMatchObject([{ reason: "unmatched" }]);
+  configure("sourcekind: image\npagetitle: Original\ninto: gallery/");
+  vi.mocked(browser.tabs.sendMessage).mockResolvedValue({
+    ...scan(source("photo.jpg")),
+    pageTitle: "Original",
+  });
+  expect((await request(target)).preview.rows).toMatchObject([{ reason: "unmatched" }]);
+});
+
+test("a disabled origin cannot move a later eligible source ahead of the visit limit", async () => {
+  options.autoDownloadMaxPerPage = 1;
+  options.autoDownloadBackgrounds = true;
+  vi.mocked(browser.tabs.sendMessage).mockResolvedValue(
+    scan({ ...source("later.png"), channel: "anchor" }, source("first.png"), {
+      ...source("later.png"),
+      channel: "background",
+    }),
+  );
+  expect((await request(target)).preview.rows).toMatchObject([
+    { reason: "save", path: "pics/first.png" },
+    { reason: "visit", path: "pics/later.png" },
+  ]);
 });
