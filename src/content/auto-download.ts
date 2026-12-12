@@ -27,7 +27,7 @@ import { capturePageText } from "./page-text.ts";
 import type { PageTextCapture } from "../shared/page-text-capture.ts";
 import { isAutomaticRuleClauses } from "../routing/automatic-rule.ts";
 import { normalizeAutoDownloadLimit } from "../config/content-options.ts";
-import { isPageSourceKind } from "../shared/page-source.ts";
+import { isPageSourceKind, SCRIPT_MEDIA_SOURCE_LIMIT } from "../shared/page-source.ts";
 import {
   automaticSeenKey,
   DATA_URL_COLLECTION_CHARACTER_BUDGET,
@@ -220,6 +220,9 @@ export const setupAutoDownloadDiscovery = (
   // nothing would ever offer the dropped ones on a page that does not change:
   // the drain rescans once instead. Whether the limit was really reached is
   // only known after the drain, so that is when it is reported.
+  // A document rescan cannot rediscover network-only sources. Hold the
+  // overflow until this drain decides whether any slots came back.
+  const deferredMedia = new Map<string, ScriptMediaCandidate>();
   let limitPending = false;
   let declinedSinceScan = false;
   const recordFailure = (seenKey: string) => {
@@ -251,7 +254,18 @@ export const setupAutoDownloadDiscovery = (
     draining = true;
     while (true) {
       const candidate = queue.shift();
-      if (!candidate) break;
+      if (!candidate) {
+        if (!limitPending || !declinedSinceScan || stopped) break;
+        limitPending = false;
+        declinedSinceScan = false;
+        const retryMedia =
+          dedup.excludedPageUrl === String(window.location) ? [...deferredMedia.values()] : [];
+        deferredMedia.clear();
+        // Keep the drain active until both scans have queued their work.
+        scan();
+        if (retryMedia.length) addScriptMedia(retryMedia);
+        continue;
+      }
       const seenKey = seenKeyFor(candidate.sourceUrl);
       try {
         // Re-check between queueing and dispatch: the page may have navigated
@@ -280,14 +294,11 @@ export const setupAutoDownloadDiscovery = (
       }
     }
     draining = false;
-    const freedByDeclines = declinedSinceScan;
     declinedSinceScan = false;
+    deferredMedia.clear();
     if (limitPending && !stopped) {
       limitPending = false;
-      // The rescan settles idle waiters itself when it routes; falling through
-      // covers the one that returns early because the page is now disabled.
-      if (freedByDeclines) scan();
-      else if (!dedup.limitNotified) {
+      if (!dedup.limitNotified) {
         options.onLimitReached?.();
         // A slot this drain gave back (a skip, a failure, a dispatch-time
         // drop) leaves the notice armed for the budget a later scan refills.
@@ -410,6 +421,7 @@ export const setupAutoDownloadDiscovery = (
     const pageUrl = `${window.location}`;
     if (dedup.excludedPageUrl !== pageUrl) {
       excluded.clear();
+      deferredMedia.clear();
       dedup.excludedPageUrl = pageUrl;
     }
     const admittedSources = [];
@@ -502,6 +514,17 @@ export const setupAutoDownloadDiscovery = (
       )
         continue;
       if (seen.size >= maxPerPage) {
+        if (
+          selected.sourceChannel === "script-media" &&
+          firstSource?.detectedAt !== undefined &&
+          deferredMedia.size < SCRIPT_MEDIA_SOURCE_LIMIT
+        ) {
+          deferredMedia.set(sourceUrl, {
+            url: sourceUrl,
+            kind: selected.sourceKind,
+            at: firstSource.detectedAt,
+          });
+        }
         limitPending = true;
         continue;
       }
@@ -661,7 +684,8 @@ export const setupAutoDownloadDiscovery = (
     route(
       sources
         .filter(({ at }) => at >= visitStart)
-        .map(({ url, kind }): PageSourceCandidate => ({
+        .map(({ url, kind, at }): PageSourceCandidate => ({
+          detectedAt: at,
           url,
           kind,
           element: document.body,
@@ -687,6 +711,7 @@ export const setupAutoDownloadDiscovery = (
       window.clearTimeout(refreshTimer);
       window.clearTimeout(refreshMaxWaitTimer);
       pendingRoots.clear();
+      deferredMedia.clear();
       cancelBackgroundScans(document);
       // The dedup outlives this instance across a remount, so queued-but-
       // unsent candidates must return their slot and budget (symmetric with

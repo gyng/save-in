@@ -972,6 +972,42 @@ describe("script-media candidates", () => {
     controller.stop();
   });
 
+  test("reconsiders script media when a saved address gives back the last slot", async () => {
+    const offered: string[] = [];
+    const { controller } = mount({
+      maxPerPage: 1,
+      send: async ({ sourceUrl }) => {
+        offered.push(sourceUrl);
+        return offered.length === 1 ? "declined" : "started";
+      },
+    });
+    controller.addScriptMedia([clip("https://cdn.test/old.mp4"), clip()]);
+    await controller.idle();
+    expect(offered).toEqual(["https://cdn.test/old.mp4", "https://cdn.test/clip.mp4"]);
+    controller.stop();
+  });
+
+  test.each(["visit change", "in-page navigation"])(
+    "does not replay deferred media after %s",
+    async (change) => {
+      let start = 100;
+      const send = vi.fn(async () => {
+        if (change === "visit change") start = 300;
+        else history.pushState({}, "", "/other");
+        return "declined" as const;
+      });
+      const { controller } = mount({ maxPerPage: 1, scriptMediaVisitStart: () => start, send });
+      controller.addScriptMedia([
+        clip("https://cdn.test/old.mp4", 150),
+        clip("https://cdn.test/deferred.mp4", 200),
+      ]);
+      await controller.idle();
+      history.replaceState({}, "", "/");
+      expect(send).toHaveBeenCalledOnce();
+      controller.stop();
+    },
+  );
+
   test("ignores media the collector saw before this page visit began", async () => {
     const { send, controller } = mount();
     controller.addScriptMedia([
