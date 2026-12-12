@@ -172,6 +172,20 @@ describe("completed-address index", () => {
     expect(chunkReads()).toEqual([]);
   });
 
+  test("a warm lookup sees earlier queued completions and clears", async () => {
+    const url = "https://a/queued";
+    const id = SaveHistory.addHistoryEntry({ url });
+    expect(await SaveHistory.hasCompletedHistoryUrl(url)).toBe(false);
+
+    const completion = SaveHistory.setHistoryStatus(id, "complete");
+    const afterCompletion = SaveHistory.hasCompletedHistoryUrl(url);
+    const clear = SaveHistory.clearHistory();
+    const afterClear = SaveHistory.hasCompletedHistoryUrl(url);
+    await Promise.all([completion, clear]);
+    expect(await afterCompletion).toBe(true);
+    expect(await afterClear).toBe(false);
+  });
+
   test("keeps an address while any completed row still records it", async () => {
     const first = await complete("https://a/twice");
     const second = await complete("https://a/twice");

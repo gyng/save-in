@@ -720,12 +720,9 @@ export const getHistoryEntries = (onlyId?: string): Promise<HistoryEntry[]> =>
   queueHistoryRead(() => readStoredHistory(onlyId));
 
 // Whether a completed entry still records this exact address (see the index
-// constraints above). A built index answers without touching storage or the
-// queue; the first lookup builds it inside the queue so no write can land
-// between the read and the index it produces. Rejects when History cannot be
-// read: the caller decides what an unanswerable lookup means.
+// constraints above). Even an in-memory hit must follow earlier queued
+// completions, removals and clears. Only a cold index needs a storage read.
 export const hasCompletedHistoryUrl = (url: string): Promise<boolean> => {
-  if (completedUrlCounts) return Promise.resolve(completedUrlCounts.has(url));
   return queueHistoryRead(async () => {
     if (completedUrlCounts) return completedUrlCounts.has(url);
     const counts = new Map<string, number>();
