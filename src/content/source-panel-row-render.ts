@@ -89,7 +89,6 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   // rather than drop the save.
   const currentSourceRecord = (captured: PageSource): PageSource =>
     ctx.allSources.find(({ url }) => url === captured.url) ?? captured;
-  const cachedRows = new WeakMap<HTMLElement, CachedRow>();
   const deactivateAndRemove = ({ row, deactivate }: CachedRow) => {
     deactivate();
     row.remove();
@@ -161,7 +160,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   // Nothing to show: either the page has no sources at all, or the filters
   // hid them. Only the second case can be cleared.
   const renderEmptyState = () => {
-    const { copy, list, rowCache } = ctx;
+    const { copy, list } = ctx;
     const empty = document.createElement("li");
     empty.className = "empty";
     const emptyMessage = document.createElement("p");
@@ -189,9 +188,6 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       });
       empty.append(clearFilters);
     }
-    rowCache.forEach((cached) => {
-      if (cached.row.isConnected) deactivateAndRemove(cached);
-    });
     list.replaceChildren(empty);
     evictDetachedRows();
     ctx.copyUrls.disabled = true;
@@ -737,13 +733,15 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     ctx.sourceCount.setAttribute("aria-label", totalCount);
   };
 
-  // Rows for sources the page no longer has can never be reused.
-  const evictStaleRows = () => {
+  // Remove outgoing rows before positioning survivors. Moving every survivor
+  // ahead of a stale first row would blur a focused control and restart previews.
+  const evictStaleRows = (renderedSources: readonly PageSource[]) => {
+    const renderedUrls = new Set(renderedSources.map(({ url }) => url));
     const presentUrls = new Set(ctx.allSources.map(({ url }) => url));
     ctx.rowCache.forEach((cached, url) => {
-      if (presentUrls.has(url)) return;
-      deactivateAndRemove(cached);
-      ctx.rowCache.delete(url);
+      if (!renderedUrls.has(url) && cached.row.parentElement === ctx.list)
+        deactivateAndRemove(cached);
+      if (!presentUrls.has(url)) ctx.rowCache.delete(url);
     });
   };
 
@@ -780,7 +778,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     ctx.visibleSources = sources;
     ctx.updateSelectionUi();
     renderHeader();
-    evictStaleRows();
+    evictStaleRows(renderedSources);
     renderFacets();
 
     if (!sources.length) {
@@ -828,16 +826,14 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       cachedRow.row.setAttribute("aria-posinset", String(resultIndex + 1));
       cachedRow.row.setAttribute("aria-setsize", String(sources.length));
       rowCache.set(source.url, cachedRow);
-      cachedRows.set(cachedRow.row, cachedRow);
       placeRow(cachedRow.row);
     });
 
+    // Any remaining children were never in the row cache.
     while (insertionPoint) {
       const stale = insertionPoint;
       insertionPoint = stale.nextElementSibling as HTMLElement | null;
-      const cached = cachedRows.get(stale);
-      if (cached) deactivateAndRemove(cached);
-      else stale.remove();
+      stale.remove();
     }
     evictDetachedRows();
   };

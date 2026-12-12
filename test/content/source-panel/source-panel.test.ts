@@ -1119,7 +1119,12 @@ describe("Page Sources panel interactions", () => {
       scrollHeight: { configurable: true, value: 1000 },
     });
 
+    const retained = list.querySelector<HTMLInputElement>(
+      '.row:last-child input[type="checkbox"]',
+    )!;
+    retained.focus();
     for (let index = 0; index < 3; index += 1) list.dispatchEvent(new Event("scroll"));
+    expect(shadow.activeElement).toBe(retained);
     const forwardPosition = Number(
       shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset"),
     );
@@ -1128,6 +1133,7 @@ describe("Page Sources panel interactions", () => {
 
     list.scrollTop = 0;
     list.dispatchEvent(new Event("scroll"));
+    expect(shadow.activeElement).toBe(retained);
     expect(
       Number(shadow.querySelector<HTMLElement>(".row")!.getAttribute("aria-posinset")),
     ).toBeLessThan(forwardPosition);
