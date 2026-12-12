@@ -1477,25 +1477,28 @@ into: automatic/:filename:
     },
   );
 
-  test("backstops a stale content script on a disabled site", async () => {
-    configure();
-    // The sender-tab page matches the per-site disable list, so a save request
-    // from a content script that has not yet torn down must be refused.
-    options.perSiteDisableList = "*://example.test/*";
-    const sendResponse = vi.fn();
-    onMessage(
-      request,
-      { tab: { id: 7, url: "https://example.test/gallery/", incognito: false } },
-      sendResponse,
-    );
+  test.each(["perSiteDisableList", "autoDownloadPausedSites"] as const)(
+    "backstops a stale content script on a site blocked by %s",
+    async (setting) => {
+      configure();
+      // The sender-tab page matches the per-site disable list, so a save request
+      // from a content script that has not yet torn down must be refused.
+      options[setting] = "*://example.test/*";
+      const sendResponse = vi.fn();
+      onMessage(
+        request,
+        { tab: { id: 7, url: "https://example.test/gallery/", incognito: false } },
+        sendResponse,
+      );
 
-    await waitForCall(sendResponse);
-    expect(Download.launchDownload).not.toHaveBeenCalled();
-    expect(sendResponse).toHaveBeenCalledWith({
-      type: MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE,
-      body: { status: "skipped" },
-    });
-  });
+      await waitForCall(sendResponse);
+      expect(Download.launchDownload).not.toHaveBeenCalled();
+      expect(sendResponse).toHaveBeenCalledWith({
+        type: MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE,
+        body: { status: "skipped" },
+      });
+    },
+  );
 
   test("backstops a stale content script when the disable list cannot be read", async () => {
     configure();

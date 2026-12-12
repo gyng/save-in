@@ -68,6 +68,7 @@ const setupGlobals = () => {
     externalDownloadAllowlist: "trusted-extension",
     saveSourceSidecar: false,
     perSiteDisableList: "",
+    autoDownloadPausedSites: "",
   });
   vi.spyOn(Download, "launchDownload").mockResolvedValue({ status: "started", downloadId: 1 });
   vi.spyOn(HistoryMove, "registerPendingHistoryMove").mockResolvedValue(true);

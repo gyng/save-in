@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Nueva descarga iniciada"
+  },
+  "autoPausedSites": {
+    "message": "Pausar el guardado automático en estos sitios"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Escribe un patrón de coincidencia por línea. Elimina la línea para reanudar. Podrás seguir guardando manualmente."
   }
 }

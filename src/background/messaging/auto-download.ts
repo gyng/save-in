@@ -78,7 +78,14 @@ export const handleAutoDownloadSource = async (
   // written to exclude, and no gesture asked for this, so nobody would see it
   // happen. An unreadable list refuses every automatic save until it is fixed.
   const disableList = normalizeContentOption("perSiteDisableList", options.perSiteDisableList);
-  if (disableList && matchesAnyPatternOrUnreadable(senderTab.url, disableList)) {
+  const pausedSites = normalizeContentOption(
+    "autoDownloadPausedSites",
+    options.autoDownloadPausedSites,
+  );
+  if (
+    matchesAnyPatternOrUnreadable(senderTab.url, disableList) ||
+    matchesAnyPatternOrUnreadable(senderTab.url, pausedSites)
+  ) {
     skip();
     return;
   }

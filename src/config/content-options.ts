@@ -110,6 +110,7 @@ export type ResolvedContentOptions = {
   preferLinks: boolean;
   preferLinksFilterEnabled: boolean;
   preferLinksFilter: string;
+  autoDownloadPausedSites: string;
   perSiteDisableList: string;
   quickSaveEnabled: boolean;
   quickSaveOnly: boolean;
@@ -160,6 +161,7 @@ export const CONTENT_OPTION_DEFAULTS: ResolvedContentOptions = {
   preferLinks: false,
   preferLinksFilterEnabled: false,
   preferLinksFilter: ".*commons.wikimedia.org/wiki/File:.*",
+  autoDownloadPausedSites: "",
   perSiteDisableList: "",
   // Quick save keeps the menu unchanged until explicitly opted into, so the
   // context menu never grows a root save item without the user asking for it.
@@ -263,6 +265,7 @@ const CONTENT_OPTION_NORMALIZERS: ContentOptionNormalizers = {
   preferLinks: booleanOption(CONTENT_OPTION_DEFAULTS.preferLinks),
   preferLinksFilterEnabled: booleanOption(CONTENT_OPTION_DEFAULTS.preferLinksFilterEnabled),
   preferLinksFilter: stringOption(CONTENT_OPTION_DEFAULTS.preferLinksFilter),
+  autoDownloadPausedSites: stringOption(CONTENT_OPTION_DEFAULTS.autoDownloadPausedSites),
   perSiteDisableList: stringOption(CONTENT_OPTION_DEFAULTS.perSiteDisableList),
   quickSaveEnabled: booleanOption(CONTENT_OPTION_DEFAULTS.quickSaveEnabled),
   quickSaveDirectory: stringOption(CONTENT_OPTION_DEFAULTS.quickSaveDirectory),

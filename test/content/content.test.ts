@@ -949,56 +949,59 @@ describe("content.js initialisation", () => {
     pushContentOptions({ autoDownloadEnabled: false });
   });
 
-  test("removing the site from the disable list resumes automatic saves without a reload", async () => {
-    vi.resetModules();
-    document.body.innerHTML = '<img src="https://cdn.test/automatic.png">';
-    global.chrome.runtime.sendMessage = vi.fn((message, callback) =>
-      callback?.(
-        (message as any)?.type === "AUTO_DOWNLOAD_SOURCE"
-          ? { type: "AUTO_DOWNLOAD_SOURCE", body: { status: "started" } }
-          : undefined,
-      ),
-    ) as any;
-    global.chrome.runtime.onMessage.addListener = vi.fn();
-    global.chrome.storage.local.get = vi.fn((_keys, callback) =>
-      callback({
-        autoDownloadEnabled: true,
-        autoDownloadLive: false,
+  test.each(["perSiteDisableList", "autoDownloadPausedSites"])(
+    "removing a site from %s resumes automatic saves without a reload",
+    async (setting) => {
+      vi.resetModules();
+      document.body.innerHTML = '<img src="https://cdn.test/automatic.png">';
+      global.chrome.runtime.sendMessage = vi.fn((message, callback) =>
+        callback?.(
+          (message as any)?.type === "AUTO_DOWNLOAD_SOURCE"
+            ? { type: "AUTO_DOWNLOAD_SOURCE", body: { status: "started" } }
+            : undefined,
+        ),
+      ) as any;
+      global.chrome.runtime.onMessage.addListener = vi.fn();
+      global.chrome.storage.local.get = vi.fn((_keys, callback) =>
+        callback({
+          autoDownloadEnabled: true,
+          autoDownloadLive: false,
+          filenamePatterns:
+            "context: ^auto$\npageurl: ^http://localhost/\nsourceurl: automatic\\.png$\ninto: automatic/",
+          [setting]: "*://localhost/*",
+        }),
+      ) as any;
+      (global.chrome.storage as any).onChanged = { addListener: vi.fn() };
+      await import("../../src/content/content.ts");
+      await Promise.resolve();
+      await Promise.resolve();
+      const autoSends = () =>
+        vi
+          .mocked(global.chrome.runtime.sendMessage)
+          .mock.calls.filter(([message]) => (message as any)?.type === "AUTO_DOWNLOAD_SOURCE");
+      expect(autoSends()).toHaveLength(0);
+
+      // The disabled scan consumed nothing, so the option change remounts
+      // discovery and the already-present image is adopted immediately.
+      pushContentOptions({ [setting]: "" });
+      await vi.waitFor(() => expect(autoSends()).toHaveLength(1));
+
+      // A later disable-list edit that does not touch this page remounts with
+      // the page-owned dedup state: the already-saved image is not re-sent.
+      pushContentOptions({ [setting]: "*://unrelated.example/*" });
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(autoSends()).toHaveLength(1);
+
+      // Editing the rules resets the dedup state (the 4.0 contract: edited
+      // rules apply to media already on the page), so the image is re-sent.
+      pushContentOptions({
         filenamePatterns:
-          "context: ^auto$\npageurl: ^http://localhost/\nsourceurl: automatic\\.png$\ninto: automatic/",
-        perSiteDisableList: "*://localhost/*",
-      }),
-    ) as any;
-    (global.chrome.storage as any).onChanged = { addListener: vi.fn() };
-    await import("../../src/content/content.ts");
-    await Promise.resolve();
-    await Promise.resolve();
-    const autoSends = () =>
-      vi
-        .mocked(global.chrome.runtime.sendMessage)
-        .mock.calls.filter(([message]) => (message as any)?.type === "AUTO_DOWNLOAD_SOURCE");
-    expect(autoSends()).toHaveLength(0);
-
-    // The disabled scan consumed nothing, so the option change remounts
-    // discovery and the already-present image is adopted immediately.
-    pushContentOptions({ perSiteDisableList: "" });
-    await vi.waitFor(() => expect(autoSends()).toHaveLength(1));
-
-    // A later disable-list edit that does not touch this page remounts with
-    // the page-owned dedup state: the already-saved image is not re-sent.
-    pushContentOptions({ perSiteDisableList: "*://unrelated.example/*" });
-    await Promise.resolve();
-    await Promise.resolve();
-    expect(autoSends()).toHaveLength(1);
-
-    // Editing the rules resets the dedup state (the 4.0 contract: edited
-    // rules apply to media already on the page), so the image is re-sent.
-    pushContentOptions({
-      filenamePatterns:
-        "context: ^auto$\npageurl: ^http://localhost/\nsourceurl: automatic\\.png$\ninto: rescan/",
-    });
-    await vi.waitFor(() => expect(autoSends()).toHaveLength(2));
-  });
+          "context: ^auto$\npageurl: ^http://localhost/\nsourceurl: automatic\\.png$\ninto: rescan/",
+      });
+      await vi.waitFor(() => expect(autoSends()).toHaveLength(2));
+    },
+  );
 
   test("mounts click-to-save on a disabled page but ignores the click", async () => {
     const addEventListener = vi.spyOn(window, "addEventListener");

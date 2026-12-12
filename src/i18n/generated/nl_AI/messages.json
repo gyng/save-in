@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Nieuwe download gestart"
+  },
+  "autoPausedSites": {
+    "message": "Automatisch opslaan op deze websites pauzeren"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Voer één overeenkomstpatroon per regel in. Verwijder de regel om te hervatten. Handmatig opslaan blijft mogelijk."
   }
 }

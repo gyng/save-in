@@ -6103,5 +6103,13 @@
   "historyRepeatStarted": {
     "message": "New download started",
     "description": "Status in src/options/history/history-actions.ts after a repeat download starts."
+  },
+  "autoPausedSites": {
+    "message": "Pause automatic saves on these sites",
+    "description": "Label in src/options/options.html for the automation-only site pause list."
+  },
+  "autoPausedSitesHelp": {
+    "message": "Enter one match pattern per line. Remove a line to resume. Manual saves stay available.",
+    "description": "Instruction for the pause list in src/options/options.html. Manual saves remain available."
   }
 }

@@ -59,6 +59,8 @@ export const OptionsManagement: OptionsManagementApi = {
       "Automatically save page sources that match routing rules with context: auto.",
     autoDownloadRules:
       "Legacy automatic-source rule field; valid stored rules migrate into filenamePatterns.",
+    autoDownloadPausedSites:
+      "Newline-separated match patterns where only automatic saves are paused.",
     autoDownloadLive: "Watch for matching sources added after the page initially loads.",
     autoDownloadPrivate: "Allow automatic source saving in private browsing windows.",
     autoDownloadLinks: "Also adopt anchors that link to previewable image, video, or audio files.",

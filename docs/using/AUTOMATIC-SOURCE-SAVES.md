@@ -58,6 +58,15 @@ component without touching its folders. See
 [Integrations](../integrating/INTEGRATIONS.md#config-messages) for the clause's syntax and
 error identifiers.
 
+## Pause automatic saves for one site
+
+Under **Page Sources**, enter a match pattern such as `*://example.com/*`
+in **Pause automatic saves on these sites**. Use one pattern per line.
+Removing a line resumes discovery on open pages without repeating earlier
+saves from this visit. An invalid pattern pauses automation everywhere until
+corrected. Manual saves and the picker still follow their own settings.
+The separate option to disable all page features takes precedence.
+
 ## Matching rules
 
 Automatic discovery supplies the synthetic routing context `AUTO`. The

@@ -2212,6 +2212,26 @@ Explain each rule briefly, check for regex and path mistakes, then provide one f
           </div>
         </fieldset>
 
+        <div class="per-site-disable-field">
+          <label for="autoDownloadPausedSites">__MSG_autoPausedSites__</label>
+          <textarea
+            id="autoDownloadPausedSites"
+            class="full-width"
+            rows="3"
+            spellcheck="false"
+            placeholder="*://example.com/*"
+            aria-describedby="auto-pause-help auto-pause-error"
+            data-syntax-validation-summary="auto-pause-error"
+          ></textarea>
+          <div id="auto-pause-help" class="caption caption-line">__MSG_autoPausedSitesHelp__</div>
+          <div
+            id="auto-pause-error"
+            class="feedback feedback-inline feedback-error"
+            role="status"
+            hidden
+          ></div>
+        </div>
+
         <div class="auto-download-rules">
           <h4>__MSG_autoDownloadRulesHeading__</h4>
           <p class="caption" id="auto-download-routing-help">__MSG_autoDownloadRoutingHelp__</p>

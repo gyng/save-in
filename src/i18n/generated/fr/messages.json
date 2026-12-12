@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Nouveau téléchargement lancé"
+  },
+  "autoPausedSites": {
+    "message": "Suspendre les enregistrements automatiques sur ces sites"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Saisissez un motif de correspondance par ligne. Supprimez la ligne pour reprendre. L’enregistrement manuel reste disponible."
   }
 }

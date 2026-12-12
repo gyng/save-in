@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "已開始新的下載"
+  },
+  "autoPausedSites": {
+    "message": "在下列網站暫停自動儲存"
+  },
+  "autoPausedSitesHelp": {
+    "message": "每行輸入一個符合模式。移除該行即可繼續。仍可手動儲存。"
   }
 }

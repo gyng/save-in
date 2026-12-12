@@ -555,6 +555,7 @@ export const setupSyntaxEditors = (): SyntaxEditorController[] => {
     ["#browserDownloadFilter", "match-patterns"],
     ["#browserDownloadExcludeFilter", "match-patterns"],
     ["#setRefererHeaderFilter", "match-patterns"],
+    ["#autoDownloadPausedSites", "match-patterns"],
     ["#perSiteDisableList", "match-patterns"],
     ["#webhookUrl", "webhook-endpoints"],
   ];

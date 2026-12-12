@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Ny hämtning startad"
+  },
+  "autoPausedSites": {
+    "message": "Pausa automatiskt sparande på dessa webbplatser"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Ange ett matchningsmönster per rad. Ta bort raden för att återuppta. Du kan fortfarande spara manuellt."
   }
 }

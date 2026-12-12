@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Neuer Download gestartet"
+  },
+  "autoPausedSites": {
+    "message": "Automatisches Speichern auf diesen Websites pausieren"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Ein Übereinstimmungsmuster pro Zeile. Zum Fortsetzen die Zeile entfernen. Manuelles Speichern bleibt möglich."
   }
 }

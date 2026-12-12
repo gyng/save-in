@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "Novo download iniciado"
+  },
+  "autoPausedSites": {
+    "message": "Pausar salvamentos automáticos nestes sites"
+  },
+  "autoPausedSitesHelp": {
+    "message": "Insira um padrão de correspondência por linha. Remova a linha para retomar. Ainda é possível salvar manualmente."
   }
 }

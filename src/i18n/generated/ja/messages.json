@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "新しいダウンロードを開始しました"
+  },
+  "autoPausedSites": {
+    "message": "次のサイトで自動保存を一時停止"
+  },
+  "autoPausedSitesHelp": {
+    "message": "一致パターンを 1 行に 1 つ入力します。行を削除すると再開します。手動保存は引き続き利用できます。"
   }
 }

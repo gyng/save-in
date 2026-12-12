@@ -4758,5 +4758,11 @@
   },
   "historyRepeatStarted": {
     "message": "已开始新的下载"
+  },
+  "autoPausedSites": {
+    "message": "在以下网站暂停自动保存"
+  },
+  "autoPausedSitesHelp": {
+    "message": "每行输入一个匹配模式。删除对应行即可恢复。仍可手动保存。"
   }
 }

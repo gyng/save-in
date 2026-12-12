@@ -30,6 +30,11 @@ export const CONTENT_FEATURE_OPTION_DEFINITIONS = [
     default: CONTENT_OPTION_DEFAULTS.autoDownloadRules,
   },
   {
+    name: "autoDownloadPausedSites",
+    type: "VALUE",
+    default: CONTENT_OPTION_DEFAULTS.autoDownloadPausedSites,
+  },
+  {
     name: "autoDownloadLive",
     type: "BOOL",
     default: CONTENT_OPTION_DEFAULTS.autoDownloadLive,

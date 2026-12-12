@@ -853,7 +853,12 @@ const setupAutoDownload = (options: ResolvedAutoDownloadOptions, dedup: AutoDown
     includeDataUrls: options.autoDownloadDataUrls,
     includeScriptMedia: options.autoDownloadScriptMedia,
     scriptMediaVisitStart: pageVisit.start,
-    isPageDisabled: isCurrentPageDisabled,
+    isPageDisabled: () =>
+      isCurrentPageDisabled() ||
+      matchesAnyPatternOrUnreadable(
+        String(window.location),
+        currentOptions.autoDownloadPausedSites,
+      ),
     send,
     onLimitReached: reportLimitReached,
     dedup,
@@ -1035,7 +1040,10 @@ const applyOptions = (next: ContentOptions) => {
       "autoDownloadMaxPerPage",
     ] as const
   ).some((key) => previous[key] !== currentOptions[key]);
-  const autoDownloadOptionsChanged = disableListChanged || autoDownloadConfigChanged;
+  const autoDownloadOptionsChanged =
+    disableListChanged ||
+    autoDownloadConfigChanged ||
+    previous.autoDownloadPausedSites !== currentOptions.autoDownloadPausedSites;
   const sourcePanelOptionsChanged =
     disableListChanged ||
     (
