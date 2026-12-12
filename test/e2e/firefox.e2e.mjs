@@ -283,7 +283,7 @@ const startSourcePanelServer = async () => {
 beforeAll(async () => {
   try {
     session = await firefox.launch();
-    controlRealm = session.bidi.createPersistentRealm(CONTROL_PAGE_PATH);
+    controlRealm = session.controlRealm;
     await recoverControlPage();
     // Native notifications are exercised by one focused test below. Keep the
     // rest of the download-heavy suite from submitting Windows toasts.

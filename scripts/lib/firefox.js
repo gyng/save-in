@@ -227,8 +227,6 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
   let rdp;
   /** @type {InstanceType<typeof FirefoxBidi> | undefined} */
   let bidi;
-  /** @type {{callFunction: (functionDeclaration: string, args?: unknown[], timeoutMs?: number) => Promise<unknown>} | undefined} */
-  let backgroundControlRealm;
   try {
     rdp = await connectWithRetry(port);
     let connectedRdp = rdp;
@@ -347,7 +345,9 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
 
     await openOptionsAndWaitForReady();
     bidi = await FirefoxBidi.connect(bidiPort);
-    backgroundControlRealm = bidi.createPersistentRealm("test/e2e/control.html");
+    // The suite deliberately closes and recovers the control tab. Its recovery
+    // must replace the cached context used for page reloads as well.
+    const backgroundControlRealm = bidi.createPersistentRealm("test/e2e/control.html");
     portLease.release();
     bidiLease.release();
     process.stdout.write(
@@ -416,7 +416,6 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
     };
 
     const reloadBackgroundPage = async () => {
-      if (!backgroundControlRealm) throw new Error("Firefox control realm was not initialized");
       const previousInstance = await waitForBackgroundReady("test/e2e/control.html", null);
       if (!previousInstance) throw new Error("Firefox background instance is unavailable");
       await backgroundControlRealm.callFunction(
@@ -437,7 +436,6 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
 
     /** @param {string} resource */
     const reloadExtensionPage = async (resource) => {
-      if (!backgroundControlRealm) throw new Error("Firefox control realm was not initialized");
       const staleConsole = await connectedRdp.getTabConsoleActor(resource).catch(() => undefined);
       await backgroundControlRealm.callFunction(
         `async function (serializedResource) {
@@ -483,6 +481,7 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
       reloadAddon,
       reloadBackgroundPage,
       bidi,
+      controlRealm: backgroundControlRealm,
       bidiPort,
       profileDir,
       downloadDir,
