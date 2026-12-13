@@ -33,7 +33,7 @@ const decodeSourcePart = (value: string): string => {
 /** Renders the filtered/sorted source list: kind facets, the empty state,
  * and per-row previews, metadata, selection checkbox, and action menu. This
  * is the panel's core view — most other builders exist to feed it state
- * (ctx.allSources, ctx.filter/sort, ctx.selectedSourceUrls) or to react to
+ * (ctx.sourcesByUrl, ctx.filter/sort, ctx.selectedSourceUrls) or to react to
  * what it produces (ctx.visibleSources). Also owns the "locate on page" /
  * hover-preview highlight outline, since only row actions trigger it, and
  * the row cache that keeps unaffected rows stable across re-renders. */
@@ -41,7 +41,6 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   let activeKind: "all" | PageSourceKind = "all";
   let renderedSourceStart = 0;
   let renderedSourceEnd = SOURCE_RENDER_CHUNK_SIZE;
-  let visibleSourceCount = 0;
   let resultViewKey = "";
   // Reconciliation replaces sources whose DOM context changes; byte scoring stays dynamic.
   const relevanceCache = new WeakMap<PageSource, number>();
@@ -88,7 +87,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   // click, the captured record is still the user's visible request: send it
   // rather than drop the save.
   const currentSourceRecord = (captured: PageSource): PageSource =>
-    ctx.allSources.find(({ url }) => url === captured.url) ?? captured;
+    ctx.sourcesByUrl.get(captured.url) ?? captured;
   const deactivateAndRemove = ({ row, deactivate }: CachedRow) => {
     deactivate();
     row.remove();
@@ -145,11 +144,11 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       stream: 0,
       link: 0,
     };
-    ctx.allSources.forEach(({ kind }) => {
+    ctx.sourcesByUrl.forEach(({ kind }) => {
       counts[kind] += 1;
     });
     SOURCE_KINDS.forEach((kindName) => {
-      const count = kindName === "all" ? ctx.allSources.length : counts[kindName];
+      const count = kindName === "all" ? ctx.sourcesByUrl.size : counts[kindName];
       const facet = facetButton(kindName);
       facet.label.data = copy.kinds[kindName];
       facet.count.textContent = String(count);
@@ -165,7 +164,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     empty.className = "empty";
     const emptyMessage = document.createElement("p");
     const normalizedFilter = ctx.filter.value.trim();
-    const message = ctx.allSources.length
+    const message = ctx.sourcesByUrl.size
       ? normalizedFilter
         ? formatSourcePanelCopy(
             copy.noMatchesFilterTemplate,
@@ -176,7 +175,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       : copy.noSources;
     emptyMessage.textContent = message;
     empty.append(emptyMessage);
-    if (ctx.allSources.length) {
+    if (ctx.sourcesByUrl.size) {
       const clearFilters = document.createElement("button");
       clearFilters.type = "button";
       clearFilters.textContent = copy.clearFilters;
@@ -726,9 +725,9 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const totalCount = formatSourcePanelCopy(
       copy.sourceCountTemplate,
       SOURCE_PANEL_COPY_VALUE_SLOT,
-      ctx.allSources.length,
+      ctx.sourcesByUrl.size,
     );
-    ctx.sourceCount.textContent = String(ctx.allSources.length);
+    ctx.sourceCount.textContent = String(ctx.sourcesByUrl.size);
     ctx.sourceCount.title = totalCount;
     ctx.sourceCount.setAttribute("aria-label", totalCount);
   };
@@ -737,20 +736,18 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   // ahead of a stale first row would blur a focused control and restart previews.
   const evictStaleRows = (renderedSources: readonly PageSource[]) => {
     const renderedUrls = new Set(renderedSources.map(({ url }) => url));
-    const presentUrls = new Set(ctx.allSources.map(({ url }) => url));
     ctx.rowCache.forEach((cached, url) => {
       if (!renderedUrls.has(url) && cached.row.parentElement === ctx.list)
         deactivateAndRemove(cached);
-      if (!presentUrls.has(url)) ctx.rowCache.delete(url);
+      if (!ctx.sourcesByUrl.has(url)) ctx.rowCache.delete(url);
     });
   };
 
   const render = () => {
-    const { rowCache, list, copy } = ctx;
-    ctx.resetPreviewObservations();
+    const { list, copy } = ctx;
     const sourceSort = isSourceSort(ctx.sort.value) ? ctx.sort.value : "relevance";
     const sources = sortPageSources(
-      filterPageSources(ctx.allSources, ctx.filter.value, activeKind),
+      filterPageSources(ctx.sourcesByUrl.values(), ctx.filter.value, activeKind),
       sourceSort,
       relevanceCache,
     );
@@ -761,7 +758,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       renderedSourceEnd = SOURCE_RENDER_CHUNK_SIZE;
       list.scrollTop = 0;
     }
-    visibleSourceCount = sources.length;
+    const visibleSourceCount = sources.length;
     if (renderedSourceStart >= visibleSourceCount) {
       renderedSourceStart = Math.max(0, visibleSourceCount - CONNECTED_ROW_LIMIT);
     }
@@ -769,17 +766,11 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       visibleSourceCount,
       Math.max(renderedSourceEnd, renderedSourceStart + SOURCE_RENDER_CHUNK_SIZE),
     );
-    // A row owns previews, menus, selection controls, and several listeners.
-    // Keep batch/filter semantics on the complete list while bounding the DOM
-    // work and retained nodes for a page with thousands of distinct URLs. The
-    // scroll handler moves this window in either direction without changing
-    // the complete selection/copy/filter result below.
-    const renderedSources = sources.slice(renderedSourceStart, renderedSourceEnd);
     ctx.visibleSources = sources;
     ctx.updateSelectionUi();
     renderHeader();
-    evictStaleRows(renderedSources);
     renderFacets();
+    renderWindow();
 
     if (!sources.length) {
       renderEmptyState();
@@ -789,7 +780,17 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     ctx.announce(
       formatSourcePanelCopy(copy.sourceCountTemplate, SOURCE_PANEL_COPY_VALUE_SLOT, sources.length),
     );
+  };
+
+  // Scrolling only moves the bounded window over the committed results.
+  // Leave selection, facets, announcements and pending filter edits alone.
+  const renderWindow = () => {
+    const { rowCache, list, visibleSources: sources } = ctx;
+    ctx.resetPreviewObservations();
+    const renderedSources = sources.slice(renderedSourceStart, renderedSourceEnd);
+    evictStaleRows(renderedSources);
     list.querySelectorAll(".empty").forEach((empty) => empty.remove());
+    if (!sources.length) return;
 
     // Rows are moved into place rather than re-appended, so a row that did not
     // change keeps its DOM identity (and its focus, and its playing preview).
@@ -843,11 +844,12 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const previousScrollTop = ctx.list.scrollTop;
     renderedSourceStart = nextStart;
     renderedSourceEnd = nextEnd;
-    render();
+    renderWindow();
     if (anchorOffset === undefined || !anchorRow?.isConnected) return;
     ctx.list.scrollTop = previousScrollTop + anchorRow.getBoundingClientRect().top - anchorOffset;
   };
   const renderNearListEdge = () => {
+    const visibleSourceCount = ctx.visibleSources.length;
     const nearEnd =
       ctx.list.scrollTop + ctx.list.clientHeight >=
       ctx.list.scrollHeight - SOURCE_RENDER_LOAD_THRESHOLD_PX;

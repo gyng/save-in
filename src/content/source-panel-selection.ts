@@ -54,8 +54,13 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
       SOURCE_PANEL_COPY_VALUE_SLOT,
       count,
     );
-    const visibleUrls = new Set(ctx.visibleSources.map(({ url }) => url));
-    const hiddenCount = [...ctx.selectedSourceUrls].filter((url) => !visibleUrls.has(url)).length;
+    let hiddenCount = 0;
+    if (count && ctx.visibleSources.length < ctx.sourcesByUrl.size) {
+      hiddenCount = count;
+      for (const source of ctx.visibleSources) {
+        if (ctx.selectedSourceUrls.has(source.url)) hiddenCount--;
+      }
+    }
     hiddenSelectedCount.hidden = hiddenCount === 0;
     hiddenSelectedCount.textContent = hiddenCount
       ? formatSourcePanelCopy(
@@ -191,7 +196,10 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
     });
   };
   const saveSelectedSources = async () => {
-    const sources = ctx.allSources.filter(({ url }) => ctx.selectedSourceUrls.has(url));
+    const sources: PageSource[] = [];
+    for (const source of ctx.sourcesByUrl.values()) {
+      if (ctx.selectedSourceUrls.has(source.url)) sources.push(source);
+    }
     if (sources.length === 0 || !(await confirmLargeBatch(sources.length))) return;
     ctx.batchSaving = true;
     updateSelectionUi();
@@ -219,7 +227,7 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
     ctx.batchSaving = false;
     ctx.selectedSourceUrls.clear();
     failed.forEach(({ url }) => {
-      if (ctx.allSources.some((source) => source.url === url)) ctx.selectedSourceUrls.add(url);
+      if (ctx.sourcesByUrl.has(url)) ctx.selectedSourceUrls.add(url);
     });
     saveSelected.textContent = ctx.copy.saveSelected;
     updateSelectionUi();

@@ -98,7 +98,7 @@ export type SourcePanelContext = {
   updateSelectionUi: () => void;
   updateAllSelectionRows: () => void;
 
-  allSources: PageSource[];
+  sourcesByUrl: ReadonlyMap<string, PageSource>;
   refreshSources: () => void;
   configureLiveObservers: () => void;
   resyncResourceTiming: () => void;
@@ -192,7 +192,7 @@ export const createSourcePanelContext = (
   updateSelectionUi: noop,
   updateAllSelectionRows: noop,
 
-  allSources: [],
+  sourcesByUrl: new Map(),
   refreshSources: noop,
   configureLiveObservers: noop,
   resyncResourceTiming: noop,

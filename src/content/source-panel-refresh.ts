@@ -8,9 +8,8 @@ import {
   isPerformanceResourceTiming,
   iterateBackgroundElements,
   mergeResourceTimings,
-  mergePageSourcesByUrl,
+  indexPageSources,
   resourceTimingByUrl,
-  type PageSource,
   type PageSourceCandidate,
 } from "./source-panel-model.ts";
 import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-element-scan.ts";
@@ -27,7 +26,7 @@ const RESOURCE_RENDER_INTERVAL_MS = 100;
 
 /** Source discovery: the initial scan, incremental DOM-mutation
  * reconciliation, background-element scanning, and resource-timing driven
- * byte-size updates. Owns ctx.allSources and the observers that keep it
+ * byte-size updates. Owns ctx.sourcesByUrl and the observers that keep it
  * live. */
 export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
   const { host } = ctx;
@@ -39,7 +38,6 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
   // Opt-in script-loaded media pushed by the background webRequest collector.
   // Push-accumulated (not rebuilt on refresh) and URL-only like resource hints.
   let scriptMediaSources: PageSourceCandidate[] = [];
-  let sourcesByUrl = new Map<string, PageSource>();
   // Stream rows exist only as projections of timingByUrl: full refreshes
   // rebuild resourceHintSources from that map, so letting recency eviction
   // drop a manifest entry would also drop its discovered row and prune its
@@ -62,16 +60,14 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       const timing = timingByUrl.get(source.url);
       if (timing) source.bytes = timing.encodedBodySize || timing.transferSize || undefined;
     });
-    ctx.allSources = mergePageSourcesByUrl(candidates);
-    sourcesByUrl = new Map(ctx.allSources.map((source) => [source.url, source]));
-    const presentUrls = new Set(ctx.allSources.map(({ url }) => url));
+    ctx.sourcesByUrl = indexPageSources(candidates);
     ctx.selectedSourceUrls.forEach((url) => {
-      if (!presentUrls.has(url)) ctx.selectedSourceUrls.delete(url);
+      if (!ctx.sourcesByUrl.has(url)) ctx.selectedSourceUrls.delete(url);
     });
     firstSeen.forEach((_value, url) => {
-      if (!presentUrls.has(url)) firstSeen.delete(url);
+      if (!ctx.sourcesByUrl.has(url)) firstSeen.delete(url);
     });
-    ctx.allSources.forEach((source) => {
+    ctx.sourcesByUrl.forEach((source) => {
       if (!firstSeen.has(source.url)) {
         firstSeen.set(source.url, { at: Date.now(), order: ++detectionSequence });
       }
@@ -358,7 +354,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
           mergeResourceTimings(timingByUrl, observed, pinnedTimingUrl);
           let changed = false;
           observed.forEach((timing) => {
-            const source = sourcesByUrl.get(timing.name);
+            const source = ctx.sourcesByUrl.get(timing.name);
             if (!source) return;
             const bytes = timing?.encodedBodySize || timing?.transferSize || undefined;
             if (source.bytes === bytes) return;

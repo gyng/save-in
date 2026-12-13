@@ -17,7 +17,7 @@ export type PageSource = {
   // source so DOM-aware routing does not depend on traversal order.
   originElements?: Element[] | undefined;
   // Candidate compaction owns this list across incremental reconciliation.
-  // originElements above is derived afresh by mergePageSourcesByUrl, because
+  // originElements above is derived afresh by indexPageSources, because
   // cached row records reuse it and must not resurrect origins removed later.
   collectorOriginElements?: Element[] | undefined;
   bytes?: number | undefined;
@@ -181,50 +181,45 @@ export const candidatesFromSrcset = (input: string): SrcsetCandidate[] => {
 export const urlsFromSrcset = (input: string): string[] =>
   candidatesFromSrcset(input).map(({ url }) => url);
 
-export const mergePageSourcesByUrl = (sources: PageSource[]): PageSource[] => {
-  const merged = new Map<
-    string,
-    { source: PageSource; origins: Element[]; originSet: Set<Element> }
-  >();
-  // Source records are reused by the live collector and captured by cached row
-  // controls. Rebuild their derived origin list on every commit so those
-  // controls keep a live record without retaining removed duplicate elements.
-  sources.forEach((source) => {
-    const sourceOrigins =
+// Preserve first-discovery order and the representative's identity for cached
+// row controls. Only URLs with multiple candidates need an origin lookup set.
+export const indexPageSources = (sources: PageSource[]): Map<string, PageSource> => {
+  const merged = new Map<string, PageSource & { originElements: Element[] }>();
+  const duplicateOrigins = new Map<string, Set<Element>>();
+  for (const source of sources) {
+    const origins =
       source.collectorOriginElements ??
       (source.channel === "resource-hint" ? [] : [source.element]);
     const existing = merged.get(source.url);
     if (!existing) {
-      const origins = source.collectorOriginElements
-        ? source.collectorOriginElements
-        : [...new Set(sourceOrigins)];
-      merged.set(source.url, {
-        source,
-        origins,
-        originSet: new Set(origins),
-      });
-      return;
+      // Rebuild the derived list on each commit so removed origins disappear.
+      merged.set(source.url, Object.assign(source, { originElements: origins }));
+      continue;
     }
-    for (const sourceOrigin of sourceOrigins) {
-      if (existing.originSet.has(sourceOrigin)) continue;
-      if (existing.origins === existing.source.collectorOriginElements) {
-        existing.origins = [...existing.origins];
-      }
-      existing.originSet.add(sourceOrigin);
-      existing.origins.push(sourceOrigin);
+    let seen = duplicateOrigins.get(source.url);
+    if (!seen) {
+      seen = new Set(existing.originElements);
+      duplicateOrigins.set(source.url, seen);
     }
-    if (!existing.source.responsive && source.responsive)
-      existing.source.responsive = source.responsive;
-    else if (existing.source.responsive && source.responsive) {
-      existing.source.responsive.selected ||= source.responsive.selected;
-      existing.source.responsive.descriptor ||= source.responsive.descriptor;
+    for (const origin of origins) {
+      if (seen.has(origin)) continue;
+      if (existing.originElements === existing.collectorOriginElements)
+        existing.originElements = [...existing.originElements];
+      seen.add(origin);
+      existing.originElements.push(origin);
     }
-  });
-  return [...merged.values()].map(({ source, origins }) => {
-    source.originElements = origins;
-    return source;
-  });
+    if (!existing.responsive && source.responsive) existing.responsive = source.responsive;
+    else if (existing.responsive && source.responsive) {
+      existing.responsive.selected ||= source.responsive.selected;
+      existing.responsive.descriptor ||= source.responsive.descriptor;
+    }
+  }
+  return merged;
 };
+
+export const mergePageSourcesByUrl = (sources: PageSource[]): PageSource[] => [
+  ...indexPageSources(sources).values(),
+];
 
 const createPageSourceCandidateAccumulator = (
   deduplicateOrigins = false,
@@ -404,16 +399,18 @@ export const formatSourceBytes = (bytes?: number): string => {
 };
 
 export const filterPageSources = (
-  sources: PageSource[],
+  sources: Iterable<PageSource>,
   query: string,
   kind: "all" | PageSourceKind,
 ): PageSource[] => {
   const normalized = query.trim().toLocaleLowerCase();
-  return sources.filter(
-    (source) =>
-      (kind === "all" || source.kind === kind) &&
-      (!normalized || source.url.toLocaleLowerCase().includes(normalized)),
-  );
+  const filtered: PageSource[] = [];
+  for (const source of sources) {
+    if (kind !== "all" && source.kind !== kind) continue;
+    if (normalized && !source.url.toLocaleLowerCase().includes(normalized)) continue;
+    filtered.push(source);
+  }
+  return filtered;
 };
 
 const SOURCE_SORTS = [
@@ -497,7 +494,7 @@ export const sortPageSources = (
       .toSorted(compareRelevance)
       .map(({ source }) => source);
   }
-  return [...sources].toSorted((a, b) => {
+  return sources.toSorted((a, b) => {
     if (sort === "detected-asc") return compareDetection(a, b);
     if (sort === "size-desc") return (b.bytes || 0) - (a.bytes || 0);
     if (sort === "name-asc") return a.url.localeCompare(b.url);
