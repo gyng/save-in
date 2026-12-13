@@ -127,7 +127,7 @@ export const markSavedNow = (
   if (!indicator) return;
   indicator.textContent = new Date().toLocaleTimeString();
   indicator.classList.remove("saved-confirmed");
-  void indicator.offsetWidth;
+  indicator.getBoundingClientRect();
   indicator.classList.add("saved-confirmed");
   renderSavedChanges(changes, undo);
 };

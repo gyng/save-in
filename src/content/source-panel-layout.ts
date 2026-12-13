@@ -1,3 +1,4 @@
+import { readLastError } from "../platform/runtime-error.ts";
 import { isSourceSort, type SourceSort } from "./source-panel-model.ts";
 import {
   SOURCE_PANEL_LAYOUT_STORAGE_KEY,
@@ -52,7 +53,7 @@ const normalizeSourcePanelLayout = (value: unknown): SourcePanelLayout => {
 export let sourcePanelLayout = { ...DEFAULT_SOURCE_PANEL_LAYOUT };
 try {
   chrome.storage.local.get(SOURCE_PANEL_LAYOUT_STORAGE_KEY, (stored) => {
-    void chrome.runtime.lastError;
+    readLastError(chrome.runtime);
     sourcePanelLayout = normalizeSourcePanelLayout(stored[SOURCE_PANEL_LAYOUT_STORAGE_KEY]);
   });
 } catch {
@@ -63,7 +64,7 @@ export const saveSourcePanelLayout = (layout: SourcePanelLayout) => {
   sourcePanelLayout = { ...layout };
   try {
     chrome.storage.local.set({ [SOURCE_PANEL_LAYOUT_STORAGE_KEY]: sourcePanelLayout }, () => {
-      void chrome.runtime.lastError;
+      readLastError(chrome.runtime);
     });
   } catch {
     // The extension may be reloaded while this content script remains alive.
@@ -77,7 +78,7 @@ export const resetSourcePanelLayoutForTesting = () => {
 export const loadSourceSort = (apply: (sort: SourceSort) => void) => {
   try {
     chrome.storage.local.get(SOURCE_PANEL_SORT_STORAGE_KEY, (stored) => {
-      void chrome.runtime.lastError;
+      readLastError(chrome.runtime);
       const sort = stored[SOURCE_PANEL_SORT_STORAGE_KEY];
       if (isSourceSort(sort)) apply(sort);
     });
@@ -89,7 +90,7 @@ export const loadSourceSort = (apply: (sort: SourceSort) => void) => {
 export const saveSourceSort = (sort: SourceSort) => {
   try {
     chrome.storage.local.set({ [SOURCE_PANEL_SORT_STORAGE_KEY]: sort }, () => {
-      void chrome.runtime.lastError;
+      readLastError(chrome.runtime);
     });
   } catch {
     // The extension may be reloaded while this content script remains alive.

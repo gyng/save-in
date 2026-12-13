@@ -64,7 +64,7 @@ export const setupAboutDialog = (openWelcome: () => boolean = () => showWelcomeD
     if (mascotClicks < 5) return;
     mascotClicks = 0;
     mascot.classList.remove("is-celebrating");
-    void mascot.offsetWidth;
+    mascot.getBoundingClientRect();
     mascot.classList.add("is-celebrating");
   });
 };

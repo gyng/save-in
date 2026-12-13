@@ -1,3 +1,4 @@
+import { readLastError } from "../platform/runtime-error.ts";
 import { webExtensionApi } from "../platform/web-extension-api.ts";
 import {
   isPageBlobUrl,
@@ -51,7 +52,7 @@ export const readPageBlob = (
     };
     const onAbort = () => fail(signal?.reason);
     const onDisconnect = () => {
-      void webExtensionApi.runtime.lastError;
+      readLastError(webExtensionApi.runtime);
       // Chrome reports a frame without a listener as an immediate disconnect;
       // so does a content script left from before an extension update.
       fail(new Error(getMessage("pageBlobReloadPage")));

@@ -1,3 +1,4 @@
+import { readLastError } from "../platform/runtime-error.ts";
 import { AUTOMATIC_SCAN_REQUEST } from "../shared/automatic-preview.ts";
 import { scanAutomaticPreview } from "./automatic-preview.ts";
 import {
@@ -1174,7 +1175,7 @@ try {
   chrome.storage.local.get([...CONTENT_STORAGE_KEYS], (stored) => {
     // Reading lastError suppresses Chrome's unchecked-error log if an update
     // invalidated this long-lived content-script context during the read.
-    void chrome.runtime.lastError;
+    readLastError(chrome.runtime);
     const snapshot = resolveContentOptions(stored);
     const unchangedSnapshot: ContentOptions = {};
     CONTENT_OPTION_KEYS.forEach((key) => {
@@ -1202,7 +1203,7 @@ try {
         chrome.runtime.sendMessage(
           { type: "CREATE_SOURCE_RULE", body: { sourceUrl: url, sourceKind: kind } },
           () => {
-            void chrome.runtime.lastError;
+            readLastError(chrome.runtime);
             resolve();
           },
         );
@@ -1224,7 +1225,7 @@ try {
     return new Promise<SourcePanelCopy>((resolve) => {
       try {
         chrome.runtime.sendMessage({ type: "SOURCE_PANEL_COPY" }, (response) => {
-          void chrome.runtime.lastError;
+          readLastError(chrome.runtime);
           resolve(
             response?.type === "SOURCE_PANEL_COPY" && isSourcePanelCopy(response.body)
               ? response.body

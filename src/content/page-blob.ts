@@ -1,3 +1,4 @@
+import { readLastError } from "../platform/runtime-error.ts";
 import {
   isPageBlobUrl,
   PAGE_BLOB_CHUNK_BYTES,
@@ -35,7 +36,7 @@ export const servePageBlob = (port: chrome.runtime.Port): void => {
     port.onDisconnect.removeListener(onDisconnect);
   };
   const onDisconnect = () => {
-    void chrome.runtime.lastError;
+    readLastError(chrome.runtime);
     cleanup();
   };
   const close = () => {
