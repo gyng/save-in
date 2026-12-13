@@ -526,6 +526,7 @@ describe("Page Sources panel interactions", () => {
   });
 
   test("wraps menu focus and tolerates empty and detached menus", async () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     document.body.innerHTML = `<img src="cat.jpg">`;
     toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
     const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
@@ -534,7 +535,7 @@ describe("Page Sources panel interactions", () => {
     picker.style.direction = "rtl";
     trigger.click();
     await Promise.resolve();
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    vi.advanceTimersToNextFrame();
     const menu = shadow.querySelector<HTMLElement>(".dock-menu")!;
     shadow.querySelector<HTMLElement>(".row-more summary")!.click();
     await Promise.resolve();
@@ -553,7 +554,7 @@ describe("Page Sources panel interactions", () => {
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     picker.remove();
     window.dispatchEvent(new Event("resize"));
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    vi.advanceTimersToNextFrame();
 
     expect(picker.isConnected).toBe(false);
   });
@@ -588,7 +589,8 @@ describe("Page Sources panel interactions", () => {
     expect(document.documentElement.style.getPropertyValue("overflow")).toBe("");
   });
 
-  test("positions shadow-root action menus against viewport collisions", async () => {
+  test("positions shadow-root action menus against viewport collisions", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     document.body.innerHTML = `<img src="cat.jpg">`;
     toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
     const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
@@ -632,7 +634,7 @@ describe("Page Sources panel interactions", () => {
     });
 
     trigger.click();
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    vi.advanceTimersToNextFrame();
 
     expect(menu.style.position).toBe("absolute");
     expect(menu.parentElement).toBe(shadow.querySelector(".panel"));
