@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
+import "./tab-context-controls.cases.ts";
+import "./conflict-action-help.cases.ts";
 import { applyBrowserCapabilityUi } from "../../../src/options/core/browser-capability-ui.ts";
 import { BROWSERS, setCurrentBrowser } from "../../../src/platform/chrome-detector.ts";
 
-beforeEach(() => {
+const render = (host: string) => {
+  setCurrentBrowser(host);
   document.body.innerHTML = `
     <select id="conflictAction">
       <option value="uniquify">Create a unique name</option>
@@ -22,7 +25,8 @@ beforeEach(() => {
       <dt class="chrome-only" id="offscreen-dt">Offscreen</dt>
       <dd class="chrome-only" id="offscreen-dd">Chrome-only download conversion.</dd>
     </dl>`;
-});
+  applyBrowserCapabilityUi();
+};
 
 afterEach(() => {
   setCurrentBrowser(BROWSERS.UNKNOWN);
@@ -36,9 +40,7 @@ const skipOption = () => document.querySelector<HTMLOptionElement>(".conflict-sk
 // Firefox has no native prompt, but Save In emulates it and Skip through the
 // rename Firefox reports for an existing file.
 test("Firefox offers the emulated prompt and Skip conflict actions", () => {
-  setCurrentBrowser(BROWSERS.FIREFOX);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.FIREFOX);
 
   expect(conflictAction().disabled).toBe(false);
   expect(promptOption().hidden).toBe(false);
@@ -50,9 +52,7 @@ test("Firefox offers the emulated prompt and Skip conflict actions", () => {
 // Chrome reports its rename too late to cancel reliably, so it keeps only its
 // native prompt.
 test("Chrome offers the native prompt but not Skip", () => {
-  setCurrentBrowser(BROWSERS.CHROME);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.CHROME);
 
   expect(conflictAction().disabled).toBe(false);
   expect(promptOption().hidden).toBe(false);
@@ -72,9 +72,7 @@ const unavailableNote = () =>
 // (#207, reproduced on a current Firefox), so those formats cannot be offered
 // there at all — unlike the conflict action above, where only one value is out.
 test("Firefox drops the shortcut formats whose extension it refuses, and says why", () => {
-  setCurrentBrowser(BROWSERS.FIREFOX);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.FIREFOX);
 
   for (const option of shortcutOptions()) {
     expect(option.hidden).toBe(true);
@@ -89,9 +87,7 @@ test("Firefox drops the shortcut formats whose extension it refuses, and says wh
 });
 
 test("Chrome offers every shortcut format and no explanation", () => {
-  setCurrentBrowser(BROWSERS.CHROME);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.CHROME);
 
   for (const option of shortcutOptions()) {
     expect(option.hidden).toBe(false);
@@ -106,17 +102,13 @@ const offscreenRows = () => [
 ];
 
 test("Firefox hides the Chrome-only offscreen permission rationale", () => {
-  setCurrentBrowser(BROWSERS.FIREFOX);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.FIREFOX);
 
   for (const row of offscreenRows()) expect(row.hidden).toBe(true);
 });
 
 test("Chrome keeps the offscreen permission rationale visible", () => {
-  setCurrentBrowser(BROWSERS.CHROME);
-
-  applyBrowserCapabilityUi();
+  render(BROWSERS.CHROME);
 
   for (const row of offscreenRows()) expect(row.hidden).toBe(false);
 });

@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import "./reference-descriptions.cases.ts";
 
 import {
   matcherDescription,
   matcherTestValue,
 } from "../../../src/options/core/matcher-descriptions.ts";
 
-beforeEach(() => {
+const render = () => {
   document.body.innerHTML = `
     <input id="route-debugger-filename" value="archive.tar.gz">
     <input id="route-debugger-source-url" value="https://cdn.example.com/files/photo.jpg">
@@ -34,58 +35,63 @@ beforeEach(() => {
       </tr></tbody></table>
     </section>
   `;
-});
+};
 
-test("describes matcher help and falls back for custom matchers", () => {
-  expect(matcherDescription("filename")).toBe("Localized resolved filename help");
-  expect(matcherDescription("custom")).toBe("Translated<referenceRuntimeRuleMatcher>");
-});
+describe("matcher previews", () => {
+  beforeAll(render);
+  test("describes matcher help and falls back for custom matchers", () => {
+    expect(matcherDescription("filename")).toBe("Localized resolved filename help");
+    expect(matcherDescription("custom")).toBe("Translated<referenceRuntimeRuleMatcher>");
+  });
 
-test.each([
-  ["context", "media"],
-  ["gesture", "double-left-click"],
-  ["keys", "ctrl+alt"],
-  ["menuindex", "documents"],
-  ["comment", "work files"],
-  ["linktext", "Download report"],
-  ["linktitle", "Full-size report"],
-  ["linkdownload", "quarterly-report.pdf"],
-  ["alttext", "quarterly-report.pdf"],
-  ["pagetext", "example_author"],
-  ["selectiontext", "Selected copy"],
-  ["referrerurl", "https://news.example.com/reports"],
-  ["referrerdomain", "news.example.com"],
-  ["pageurl", "https://news.example.com/reports"],
-  ["pagedomain", "news.example.com"],
-  ["pagerootdomain", "example.com"],
-  ["pagetitle", "Quarterly report"],
-  ["frameurl", "https://frame.example/embed"],
-  ["css", "DOM context unavailable"],
-  ["sourceurl", "https://cdn.example.com/files/photo.jpg"],
-  ["sourcedomain", "cdn.example.com"],
-  ["sourcerootdomain", "example.com"],
-  ["sourcekind", "image"],
-  ["filename", "archive.tar.gz"],
-  ["finalfilename", "archive.tar.gz"],
-  ["naivefilename", "photo.jpg"],
-  ["fileext", "jpg"],
-  ["urlfileext", "jpg"],
-  ["actualfileext", "gz"],
-  ["mediatype", "image"],
-  ["mime", "image/jpeg"],
-  ["contenttype", "image/jpeg"],
-  ["custom", ""],
-])("shows the current test value for %s", (matcher, expected) => {
-  expect(matcherTestValue(matcher)).toBe(expected);
+  test.each([
+    ["context", "media"],
+    ["gesture", "double-left-click"],
+    ["keys", "ctrl+alt"],
+    ["menuindex", "documents"],
+    ["comment", "work files"],
+    ["linktext", "Download report"],
+    ["linktitle", "Full-size report"],
+    ["linkdownload", "quarterly-report.pdf"],
+    ["alttext", "quarterly-report.pdf"],
+    ["pagetext", "example_author"],
+    ["selectiontext", "Selected copy"],
+    ["referrerurl", "https://news.example.com/reports"],
+    ["referrerdomain", "news.example.com"],
+    ["pageurl", "https://news.example.com/reports"],
+    ["pagedomain", "news.example.com"],
+    ["pagerootdomain", "example.com"],
+    ["pagetitle", "Quarterly report"],
+    ["frameurl", "https://frame.example/embed"],
+    ["css", "DOM context unavailable"],
+    ["sourceurl", "https://cdn.example.com/files/photo.jpg"],
+    ["sourcedomain", "cdn.example.com"],
+    ["sourcerootdomain", "example.com"],
+    ["sourcekind", "image"],
+    ["filename", "archive.tar.gz"],
+    ["finalfilename", "archive.tar.gz"],
+    ["naivefilename", "photo.jpg"],
+    ["fileext", "jpg"],
+    ["urlfileext", "jpg"],
+    ["actualfileext", "gz"],
+    ["mediatype", "image"],
+    ["mime", "image/jpeg"],
+    ["contenttype", "image/jpeg"],
+    ["custom", ""],
+  ])("shows the current test value for %s", (matcher, expected) => {
+    expect(matcherTestValue(matcher)).toBe(expected);
+  });
 });
 
 test("omits derived previews when test URLs are invalid", () => {
+  render();
   document.querySelector<HTMLInputElement>("#route-debugger-source-url")!.value = "not a URL";
   expect(matcherTestValue("sourcedomain")).toBe("");
   expect(matcherTestValue("sourcerootdomain")).toBe("");
 });
 
 test("omits filename and extension previews when their inputs do not provide them", () => {
+  render();
   const source = document.querySelector<HTMLInputElement>("#route-debugger-source-url")!;
   const filename = document.querySelector<HTMLInputElement>("#route-debugger-filename")!;
   source.value = "";
@@ -100,6 +106,7 @@ test("omits filename and extension previews when their inputs do not provide the
 });
 
 test("shows a keys value the binding parser cannot read as typed", () => {
+  render();
   document.querySelector<HTMLInputElement>("#route-debugger-click-keys")!.value = "hyper";
   expect(matcherTestValue("keys")).toBe("hyper");
   document.querySelector<HTMLInputElement>("#route-debugger-click-keys")!.value = "";

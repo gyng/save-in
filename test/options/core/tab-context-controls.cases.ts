@@ -1,7 +1,6 @@
-// @vitest-environment jsdom
 import { updateTabContextControls } from "../../../src/options/core/tab-context-controls.ts";
 
-beforeEach(() => {
+const render = () => {
   document.body.innerHTML = `
     <input
       class="tab-context-required"
@@ -16,9 +15,10 @@ beforeEach(() => {
       id="missing-badge-control"
       data-tab-context-requirement="missing-badge"
     >`;
-});
+};
 
 test("shows and describes unavailable tab-context requirements", () => {
+  render();
   updateTabContextControls(false);
 
   const control = document.querySelector<HTMLInputElement>("#tab-control")!;
@@ -37,6 +37,7 @@ test("shows and describes unavailable tab-context requirements", () => {
 });
 
 test("hides conditional descriptions when tab contexts are supported", () => {
+  render();
   updateTabContextControls(true, document.body);
 
   const control = document.querySelector<HTMLInputElement>("#tab-control")!;

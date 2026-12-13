@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import { referenceDescription } from "../../../src/options/core/reference-descriptions.ts";
 
 describe("reference descriptions", () => {
