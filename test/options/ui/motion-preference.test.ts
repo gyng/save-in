@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import { preferredScrollBehavior } from "../../../src/shared/motion-preference.ts";
 
 test("disables smooth scrolling when reduced motion is requested", () => {

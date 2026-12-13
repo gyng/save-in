@@ -1,4 +1,8 @@
-import { createWebExtensionTestHost, installHostProperty } from "./webextension-host.fixture.ts";
+import {
+  createChromeTestHost,
+  createFirefoxTestHost,
+  installHostProperty,
+} from "./webextension-host.fixture.ts";
 
 // These tests wait on local promises and mocked browser callbacks, not external
 // services. Vitest's 50 ms polling default dominates their actual work.
@@ -9,9 +13,29 @@ vi.waitFor = (callback, options = {}) =>
     typeof options === "number" ? { interval: 1, timeout: options } : { interval: 1, ...options },
   );
 
-const host = createWebExtensionTestHost();
-installHostProperty(globalThis, "browser", host.browser);
-installHostProperty(globalThis, "chrome", host.chrome);
+// Pure suites need neither host. Install a normal writable property on the
+// first read or assignment, so a test replacing a host never builds its mocks.
+const installLazyHost = (name: "browser" | "chrome", create: () => unknown) => {
+  const set = (value: unknown) =>
+    Object.defineProperty(globalThis, name, {
+      value,
+      writable: true,
+      configurable: true,
+      enumerable: true,
+    });
+  Object.defineProperty(globalThis, name, {
+    configurable: true,
+    enumerable: true,
+    get() {
+      const host = create();
+      set(host);
+      return host;
+    },
+    set,
+  });
+};
+installLazyHost("browser", createFirefoxTestHost);
+installLazyHost("chrome", createChromeTestHost);
 installHostProperty(globalThis, "SAVE_IN_CONTENT_E2E", true);
 
 // Node 26 exposes an unavailable Web Storage getter in some WSL hosts. Do not
