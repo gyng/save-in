@@ -134,9 +134,9 @@ describe("browser download routing with page details", () => {
 
 describe("ordinary browser download ownership", () => {
   test("accepts browser-owned downloads and excludes every extension", () => {
-    expect(isOrdinaryBrowserDownload({}, "save-in")).toBe(true);
-    expect(isOrdinaryBrowserDownload({ byExtensionId: "save-in" }, "save-in")).toBe(false);
-    expect(isOrdinaryBrowserDownload({ byExtensionId: "other" }, "save-in")).toBe(false);
+    expect(isOrdinaryBrowserDownload({})).toBe(true);
+    expect(isOrdinaryBrowserDownload({ byExtensionId: "save-in" })).toBe(false);
+    expect(isOrdinaryBrowserDownload({ byExtensionId: "other" })).toBe(false);
   });
 });
 

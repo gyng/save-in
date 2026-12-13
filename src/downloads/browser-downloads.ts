@@ -63,11 +63,7 @@ export const proposedFilename = (filename: string): string =>
 // not this. See the note on the private residual in notification-events.ts.
 export const isOrdinaryBrowserDownload = (
   item: Pick<BrowserDownloadItem, "byExtensionId">,
-  runtimeId?: string,
-): boolean => {
-  void runtimeId;
-  return !item.byExtensionId;
-};
+): boolean => !item.byExtensionId;
 
 // The two filters fail closed in opposite directions because they are read from
 // opposite sides: an unreadable include matches nothing and so tracks nothing,

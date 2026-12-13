@@ -207,7 +207,7 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
     return;
   }
 
-  const ordinaryBrowserDownload = isOrdinaryBrowserDownload(item, webExtensionApi.runtime?.id);
+  const ordinaryBrowserDownload = isOrdinaryBrowserDownload(item);
   const browserDownloadUrl = finalUrl || item.url;
   if (
     !ordinaryBrowserDownload ||

@@ -304,7 +304,7 @@ export const registerFilenameAndObjectUrlListeners = (Download: FilenameDownload
     const initiatedBySaveIn = webExtensionApi.runtime?.id === downloadItem.byExtensionId;
     const initiatedByPage = !downloadItem.byExtensionId && Boolean(pendingQueue);
     if (!initiatedBySaveIn && !initiatedByPage) {
-      if (!isOrdinaryBrowserDownload(downloadItem, webExtensionApi.runtime?.id)) return false;
+      if (!isOrdinaryBrowserDownload(downloadItem)) return false;
       if (downloadItem.incognito) {
         suggest();
         return false;
