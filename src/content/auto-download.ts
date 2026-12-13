@@ -21,11 +21,10 @@ import {
   type ResourceTimingByUrl,
 } from "./source-panel-model.ts";
 import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-element-scan.ts";
-import { parseRulesCollecting } from "../routing/rule-parser.ts";
+import { pageRouting } from "./page-routing.ts";
 import { pageTextSelectorsForPage } from "../routing/page-text.ts";
 import { capturePageText } from "./page-text.ts";
 import type { PageTextCapture } from "../shared/page-text-capture.ts";
-import { isAutomaticRuleClauses } from "../routing/automatic-rule.ts";
 import { normalizeAutoDownloadLimit } from "../config/content-options.ts";
 import { isPageSourceKind, SCRIPT_MEDIA_SOURCE_LIMIT } from "../shared/page-source.ts";
 import {
@@ -143,8 +142,7 @@ const hasMutableAutomaticEvidence = (rule: readonly { name: string }[]): boolean
 export const setupAutoDownloadDiscovery = (
   options: AutoDownloadDiscoveryOptions,
 ): AutoDownloadDiscovery => {
-  const parsed = parseRulesCollecting(options.rules);
-  const automaticRules = parsed.rules.filter(isAutomaticRuleClauses);
+  const { automaticRules } = pageRouting(options.rules);
   const cacheableExclusionRules = new Set<(typeof automaticRules)[number]>();
   let stableRulePrefix = true;
   for (const rule of automaticRules) {

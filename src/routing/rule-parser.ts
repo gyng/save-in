@@ -852,9 +852,7 @@ const parseSemanticRule = (
   return disabled ? false : (valid as RoutingRule);
 };
 
-export const parseRulesCollecting = (
-  raw: string,
-): { rules: RoutingRule[]; errors: RuleError[] } => {
+const parseRuleEntries = (raw: string) => {
   const syntax = parseRoutingRuleAst(raw);
   const errors: RuleError[] = [];
   appendSyntaxErrors(syntax.issues, errors);
@@ -880,7 +878,7 @@ export const parseRulesCollecting = (
       excessCssNode.value.trim(),
       excessCssNode.valueSpan,
     );
-    return { rules: [], errors };
+    return { parsedRules: [], errors };
   }
   const excessPageTextNode = parsedRules.flatMap(({ ast }) =>
     ast.clauses.filter((clause) => clause.name === "pagetext"),
@@ -892,34 +890,46 @@ export const parseRulesCollecting = (
       excessPageTextNode.value.trim(),
       excessPageTextNode.valueSpan,
     );
-    return { rules: [], errors };
+    return { parsedRules: [], errors };
   }
-  const rules = parsedRules.map((entry) => entry.rule);
-  for (let index = 1; index < parsedRules.length; index += 1) {
-    const laterEntry = parsedRules[index] as (typeof parsedRules)[number];
-    const laterRule = laterEntry.rule;
-    const automatic = isAutomaticRuleClauses(laterRule);
-    const blocker = parsedRules.slice(0, index).find(({ rule: earlier }) => {
-      if (isAutomaticRuleClauses(earlier) !== automatic) return false;
-      // Captures can turn a matching destination into an empty or unsafe
-      // path, in which case the matcher continues to the fallback.
-      if (hasDynamicOutputCapture(earlier)) return false;
-      if (automatic && !acceptsInlineSource(earlier) && acceptsInlineSource(laterRule))
-        return false;
-      // A rule that ordinary browser routing may skip leaves an always-eligible
-      // plain twin live in that pipeline. This includes fetch/hash rules and a
-      // captured output that can become a hash token after matching. The
-      // reverse order is genuinely shadowed in every shared pipeline.
-      if (!automatic && !isRenameOnlyEligibleRule(earlier) && isRenameOnlyEligibleRule(laterRule))
-        return false;
-      const earlierMatchers = earlier.filter((clause) => clause.type === RULE_TYPES.MATCHER);
-      const laterMatchers = laterRule.filter((clause) => clause.type === RULE_TYPES.MATCHER);
-      return earlierMatchers.every((earlierClause) =>
+  return { parsedRules, errors };
+};
+
+// Page scripts need the same validation and selector limits, but never
+// display pairwise editor diagnostics.
+export const parseRulesForMatching = (raw: string): RoutingRule[] =>
+  parseRuleEntries(raw).parsedRules.map(({ rule }) => rule);
+
+const shadowCandidate = (rule: RoutingRule, sourceIndex: number) => {
+  const automatic = isAutomaticRuleClauses(rule);
+  return {
+    sourceIndex,
+    automatic,
+    inline: automatic && acceptsInlineSource(rule),
+    renameOnly: !automatic && isRenameOnlyEligibleRule(rule),
+    matchers: rule.filter((clause) => clause.type === RULE_TYPES.MATCHER),
+  };
+};
+
+export const parseRulesCollecting = (
+  raw: string,
+): { rules: RoutingRule[]; errors: RuleError[] } => {
+  const { parsedRules, errors } = parseRuleEntries(raw);
+  const earlierRules: ReturnType<typeof shadowCandidate>[] = [];
+  for (const laterEntry of parsedRules) {
+    const later = shadowCandidate(laterEntry.rule, laterEntry.sourceIndex);
+    const blocker = earlierRules.find((earlier) => {
+      if (earlier.automatic !== later.automatic) return false;
+      // Inline sources and ordinary browser downloads can each bypass
+      // rules that would otherwise consume a later rule's matches.
+      if (later.inline && !earlier.inline) return false;
+      if (later.renameOnly && !earlier.renameOnly) return false;
+      return earlier.matchers.every((earlierClause) =>
         earlierClause.name.toLowerCase() === "filename" &&
         typeof earlierClause.value !== "string" &&
         isPlainMatchAll(earlierClause.value)
           ? true
-          : laterMatchers.some((laterClause) => {
+          : later.matchers.some((laterClause) => {
               if (laterClause.name !== earlierClause.name) return false;
               const a = earlierClause.value;
               const b = laterClause.value;
@@ -928,6 +938,9 @@ export const parseRulesCollecting = (
             }),
       );
     });
+    // A capture can expand to an empty or unsafe destination. It cannot
+    // prove another rule unreachable, even if its matchers are broader.
+    if (!hasDynamicOutputCapture(laterEntry.rule)) earlierRules.push(later);
     if (blocker) {
       appendError(
         errors,
@@ -938,5 +951,5 @@ export const parseRulesCollecting = (
       );
     }
   }
-  return { rules, errors };
+  return { rules: parsedRules.map(({ rule }) => rule), errors };
 };

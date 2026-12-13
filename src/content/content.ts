@@ -38,7 +38,7 @@ import {
 import { matchesAnyPatternOrUnreadable } from "../shared/match-pattern.ts";
 import { trackPageVisit } from "./page-visit.ts";
 import type { AutomaticRoutingCandidate } from "../automation/automatic-routing.ts";
-import { parseRulesCollecting } from "../routing/rule-parser.ts";
+import { pageRouting } from "./page-routing.ts";
 import type { RoutingRule } from "../routing/rule-types.ts";
 import { isDataUrl, isDataUrlWithinCap } from "../shared/data-url.ts";
 import {
@@ -61,11 +61,7 @@ import {
 } from "./click-gesture-model.ts";
 import { parseRegularExpressionList } from "../shared/pattern-list.ts";
 import { configureContentPorts } from "./ports.ts";
-import {
-  cssSelectorsForRules,
-  matchedCssSelectorsByOrigin,
-  sourceOriginElements,
-} from "./css-routing.ts";
+import { matchedCssSelectorsByOrigin, sourceOriginElements } from "./css-routing.ts";
 import { contextLinkMetadataFromEvent } from "./context-link-metadata.ts";
 import { contextImageFromEvent, imageAltText } from "./context-image.ts";
 import { capturePageText } from "./page-text.ts";
@@ -351,8 +347,7 @@ const setupClickToSave = (
     point: GesturePoint,
   ) => void,
 ) => {
-  const routingRules = parseRulesCollecting(options.filenamePatterns ?? "").rules;
-  const cssSelectors = cssSelectorsForRules(routingRules);
+  const { rules: routingRules, hasCssSelectors } = pageRouting(options.filenamePatterns ?? "");
   const preferLinkPatterns = options.preferLinksFilterEnabled
     ? parseRegularExpressionList(options.preferLinksFilter ?? "")
     : null;
@@ -420,7 +415,7 @@ const setupClickToSave = (
           ...(linkMetadata?.download ? { linkDownload: linkMetadata.download } : {}),
           ...altTextInfo([source.element]),
           ...capturedPageTextInfo(routingRules),
-          ...(cssSelectors.length > 0
+          ...(hasCssSelectors
             ? {
                 matchedCssSelectorsByOrigin: matchedCssSelectorsByOrigin(
                   [source.element],
@@ -1098,22 +1093,8 @@ const applyOptions = (next: ContentOptions) => {
   announceSourcePanelReady();
 };
 
-let sourcePanelRoutingCache:
-  | { patterns: string; rules: RoutingRule[]; hasCssSelectors: boolean }
-  | undefined;
-const sourcePanelRouting = () => {
-  const patterns = currentOptions.filenamePatterns;
-  if (sourcePanelRoutingCache?.patterns === patterns) return sourcePanelRoutingCache;
-  const rules = parseRulesCollecting(patterns).rules;
-  sourcePanelRoutingCache = {
-    patterns,
-    rules,
-    hasCssSelectors: cssSelectorsForRules(rules).length > 0,
-  };
-  return sourcePanelRoutingCache;
-};
 const sendDownload = (source: PageSource) => {
-  const { rules, hasCssSelectors } = sourcePanelRouting();
+  const { rules, hasCssSelectors } = pageRouting(currentOptions.filenamePatterns);
   return sendRuntimeDownload({
     url: source.url,
     info: {

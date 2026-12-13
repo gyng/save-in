@@ -2,8 +2,7 @@ import { collectPageSourceCandidates } from "./source-panel-model.ts";
 import { matchedCssSelectorsByOrigin, sourceOriginElements } from "./css-routing.ts";
 import { capturePageText } from "./page-text.ts";
 import { pageTextSelectorsForPage } from "../routing/page-text.ts";
-import { parseRulesCollecting } from "../routing/rule-parser.ts";
-import { isAutomaticRuleClauses } from "../routing/automatic-rule.ts";
+import { pageRouting } from "./page-routing.ts";
 import { PREVIEW_LIMIT, type PreviewScan } from "../shared/automatic-preview.ts";
 import { DATA_URL_COLLECTION_CHARACTER_BUDGET } from "../shared/data-url.ts";
 import type { ResolvedContentOptions } from "../config/content-options.ts";
@@ -16,7 +15,7 @@ export const scanAutomaticPreview = (
   visitStart: number,
 ): PreviewScan => {
   const pageUrl = String(window.location);
-  const rules = parseRulesCollecting(options.filenamePatterns).rules.filter(isAutomaticRuleClauses);
+  const { automaticRules: rules } = pageRouting(options.filenamePatterns);
   const scan: PreviewScan = {
     pageUrl,
     pageTitle: document.title,
