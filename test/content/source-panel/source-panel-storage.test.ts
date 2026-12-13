@@ -13,11 +13,31 @@ const mockCallbackStorageGet = (read: (key: string, callback: StorageCallback) =
   ) => read(key, callback)) as never);
 };
 
+// The layout loads at module initialization. Import after installing storage,
+// then reuse that instance when a case reopens the panel.
+const loadPanel = async () => {
+  const { getSourcePanelHostForTesting, toggleSourcePanel } =
+    await import("../../../src/content/source-panel.ts");
+  return () => {
+    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
+    const host = getSourcePanelHostForTesting()!;
+    const shadow = host.shadowRoot!;
+    const sort = shadow.querySelector<HTMLSelectElement>('select[aria-label="Sort sources"]')!;
+    return { host, shadow, sort };
+  };
+};
+
 describe("Page Sources panel callback storage", () => {
-  afterEach(() => {
-    document.getElementById("save-in-source-panel")?.remove();
-    document.body.innerHTML = "";
-    vi.restoreAllMocks();
+  afterEach(async () => {
+    const { cleanupPanelHost, activePanelHost } =
+      await import("../../../src/content/source-panel-host.ts");
+    if (activePanelHost) {
+      const host = activePanelHost;
+      cleanupPanelHost(host);
+      host.remove();
+    }
+    vi.mocked(chrome.storage.local.get).mockReset();
+    vi.mocked(chrome.storage.local.set).mockReset();
     vi.resetModules();
   });
 
@@ -39,29 +59,29 @@ describe("Page Sources panel callback storage", () => {
           : { [key]: "name-asc" },
       );
     });
+    const stored: Record<string, unknown> = {};
     vi.mocked(chrome.storage.local.set).mockImplementation(((
-      _value: unknown,
+      values: Record<string, unknown>,
       callback: () => void,
-    ) => callback()) as never);
-    const { getSourcePanelHostForTesting, toggleSourcePanel } =
-      await import("../../../src/content/source-panel.ts");
-
-    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
-    const host = getSourcePanelHostForTesting()!;
-    const shadow = host.shadowRoot!;
+    ) => {
+      Object.assign(stored, values);
+      callback();
+    }) as never);
+    const open = await loadPanel();
+    const { host, shadow, sort } = open();
     expect(host.dataset.dock).toBe("floating");
     expect(host.style.getPropertyValue("--source-panel-side-size")).toBe("444px");
     expect(host.style.getPropertyValue("--source-panel-dock-size")).toBe("420px");
     expect(host.style.getPropertyValue("--source-panel-floating-top")).toBe("80px");
-    expect(
-      shadow.querySelector<HTMLSelectElement>('select[aria-label="Sort sources"]')?.value,
-    ).toBe("name-asc");
-
+    expect(sort.value).toBe("name-asc");
     shadow.querySelector<HTMLButtonElement>('[data-placement="bottom"]')!.click();
-    const sort = shadow.querySelector<HTMLSelectElement>('select[aria-label="Sort sources"]')!;
     sort.value = "detected-asc";
     sort.dispatchEvent(new Event("change"));
-    expect(chrome.storage.local.set).toHaveBeenCalledTimes(2);
+    expect(stored[SOURCE_PANEL_LAYOUT_STORAGE_KEY]).toMatchObject({ placement: "bottom" });
+    expect(stored[SOURCE_PANEL_SORT_STORAGE_KEY]).toBe("detected-asc");
+    host.remove();
+    mockCallbackStorageGet((_key, callback) => callback(stored));
+    expect(open().sort.value).toBe("detected-asc");
   });
 
   test.each([null, { placement: "invalid" }])(
@@ -70,47 +90,47 @@ describe("Page Sources panel callback storage", () => {
       mockCallbackStorageGet((key, callback) =>
         callback({ [key]: key === SOURCE_PANEL_LAYOUT_STORAGE_KEY ? storedLayout : "invalid" }),
       );
-      const { getSourcePanelHostForTesting, toggleSourcePanel } =
-        await import("../../../src/content/source-panel.ts");
-
-      toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
-      expect(getSourcePanelHostForTesting()!.dataset.dock).toBe("right");
+      const open = await loadPanel();
+      const { host, sort } = open();
+      expect(host.dataset.dock).toBe("right");
+      expect(sort.value).toBe("relevance");
     },
   );
 
-  test("does not overwrite a sort changed before storage responds", async () => {
-    let sortCallback: StorageCallback | undefined;
+  const delaySortRead = () => {
+    const pending: StorageCallback[] = [];
     mockCallbackStorageGet((key, callback) => {
       if (key === SOURCE_PANEL_LAYOUT_STORAGE_KEY) callback({});
-      else sortCallback = callback;
+      else pending.push(callback);
     });
-    const { getSourcePanelHostForTesting, toggleSourcePanel } =
-      await import("../../../src/content/source-panel.ts");
-    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
-    const sort = getSourcePanelHostForTesting()!.shadowRoot!.querySelector<HTMLSelectElement>(
-      'select[aria-label="Sort sources"]',
-    )!;
+    return () => {
+      const callback = pending.shift();
+      if (!callback) throw new Error("Expected a pending sort read");
+      callback({ [SOURCE_PANEL_SORT_STORAGE_KEY]: "name-asc" });
+    };
+  };
+
+  test("keeps a user edit made before storage responds", async () => {
+    const respond = delaySortRead();
+    const open = await loadPanel();
+    const { sort } = open();
     sort.value = "size-desc";
     sort.dispatchEvent(new Event("change"));
-    sortCallback?.({ [SOURCE_PANEL_SORT_STORAGE_KEY]: "name-asc" });
-
+    respond();
     expect(sort.value).toBe("size-desc");
   });
 
-  test("does not apply a sort after its panel is detached", async () => {
-    let sortCallback: StorageCallback | undefined;
-    mockCallbackStorageGet((key, callback) => {
-      if (key === SOURCE_PANEL_LAYOUT_STORAGE_KEY) callback({});
-      else sortCallback = callback;
-    });
-    const { getSourcePanelHostForTesting, toggleSourcePanel } =
-      await import("../../../src/content/source-panel.ts");
-    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
-    getSourcePanelHostForTesting()!.remove();
-    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false });
-    sortCallback?.({ [SOURCE_PANEL_SORT_STORAGE_KEY]: "name-asc" });
-
-    expect(getSourcePanelHostForTesting()).not.toBeNull();
+  test("applies only the current panel's response after reopening", async () => {
+    const respond = delaySortRead();
+    const open = await loadPanel();
+    const first = open();
+    first.host.remove();
+    const second = open();
+    respond();
+    expect(first.sort.value).toBe("relevance");
+    expect(second.sort.value).toBe("relevance");
+    respond();
+    expect(second.sort.value).toBe("name-asc");
   });
 
   test("contains storage failures from an invalidated extension context", async () => {
@@ -120,20 +140,11 @@ describe("Page Sources panel callback storage", () => {
     vi.mocked(chrome.storage.local.set).mockImplementation(() => {
       throw new Error("invalidated");
     });
-    const { getSourcePanelHostForTesting, toggleSourcePanel } =
-      await import("../../../src/content/source-panel.ts");
-
-    expect(() =>
-      toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false }),
-    ).not.toThrow();
-    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
-    expect(() =>
-      shadow.querySelector<HTMLButtonElement>('[data-placement="left"]')!.click(),
-    ).not.toThrow();
-    expect(() => {
-      const sort = shadow.querySelector<HTMLSelectElement>('select[aria-label="Sort sources"]')!;
-      sort.value = "name-asc";
-      sort.dispatchEvent(new Event("change"));
-    }).not.toThrow();
+    const open = await loadPanel();
+    const { shadow, sort } = open();
+    shadow.querySelector<HTMLButtonElement>('[data-placement="left"]')!.click();
+    sort.value = "name-asc";
+    sort.dispatchEvent(new Event("change"));
+    expect(chrome.storage.local.set).toHaveBeenCalledTimes(2);
   });
 });
