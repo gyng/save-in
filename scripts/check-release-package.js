@@ -226,9 +226,9 @@ for (const contract of [
 }
 const bundleScript = read("scripts/bundle.js");
 check(
-  bundleScript.includes("for (const config of configs)") &&
-    bundleScript.includes("await build(config)") &&
-    !bundleScript.includes("build(configs)"),
+  bundleScript.includes("for (const { output, ...input } of configs)") &&
+    bundleScript.includes("await bundle.write(target)") &&
+    !bundleScript.includes("Promise.all(configs"),
   "bundle targets must be written sequentially",
 );
 contains("scripts/package-runtime.js", "canonicalizeZip");

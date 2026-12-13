@@ -1,5 +1,6 @@
 // @ts-check
 
+const { availableParallelism } = require("node:os");
 const path = require("path");
 const { pathToFileURL } = require("url");
 
@@ -10,7 +11,10 @@ const buildMode = parseBuildMode(process.argv.slice(2));
 
 async function main() {
   process.env.SAVE_IN_BUILD_MODE = buildMode;
-  const [{ build }, configModule] = await Promise.all([
+  // Small single-file bundles spend more time coordinating a large pool
+  // than parsing modules. Respect explicit overrides and constrained hosts.
+  process.env.RAYON_NUM_THREADS ??= String(Math.min(4, availableParallelism()));
+  const [{ rolldown }, configModule] = await Promise.all([
     import("rolldown"),
     import(pathToFileURL(path.join(root, "config", "rolldown.config.mjs")).href),
   ]);
@@ -18,9 +22,16 @@ async function main() {
     ? configModule.default
     : [configModule.default];
 
-  // Rolldown's array build API currently starts every target concurrently.
-  // These targets share an output directory, so write them one at a time.
-  for (const config of configs) await build(config);
+  // Build each input graph once, even when multiple hosts need their own
+  // output. Keep writes to the shared directory sequential.
+  for (const { output, ...input } of configs) {
+    const bundle = await rolldown(input);
+    try {
+      for (const target of Array.isArray(output) ? output : [output]) await bundle.write(target);
+    } finally {
+      await bundle.close();
+    }
+  }
 }
 
 main().catch((error) => {

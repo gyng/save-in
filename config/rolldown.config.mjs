@@ -35,25 +35,16 @@ const e2eControlConfig = e2eBuild
 //     would emit `export` statements (a syntax error when injected).
 
 export default defineConfig([
-  // Firefox event page (has a real window) — loaded via background.scripts
+  // Share one module graph between the event page and service worker.
+  // Keep distinct filenames and source maps for each manifest entry.
   {
     input: backgroundEntry,
-    output: {
-      file: `${bundleDir}/background.js`,
-      format: "esm",
+    output: ["background.js", "background.sw.js"].map((name) => ({
+      file: `${bundleDir}/${name}`,
+      format: /** @type {const} */ ("esm"),
       minify: false,
       sourcemap: true,
-    },
-  },
-  // Chrome service worker: the same worker-safe module graph.
-  {
-    input: backgroundEntry,
-    output: {
-      file: `${bundleDir}/background.sw.js`,
-      format: "esm",
-      minify: false,
-      sourcemap: true,
-    },
+    })),
   },
   {
     input: "src/entries/options.ts",
