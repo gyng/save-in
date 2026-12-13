@@ -584,6 +584,9 @@ const hasOptionalNullableString = (record: Record<string, unknown>, key: string)
 const hasOptionalPageTextCapture = (record: Record<string, unknown>): boolean =>
   typeof record.capturedPageText === "undefined" || isPageTextCapture(record.capturedPageText);
 
+const isOptionalModifiers = (value: unknown): boolean =>
+  value === undefined || (Array.isArray(value) && value.every((item) => typeof item === "string"));
+
 const isDownloadInfo = (value: unknown): boolean => {
   if (!isStringKeyedRecord(value)) {
     return false;
@@ -612,8 +615,7 @@ const isDownloadInfo = (value: unknown): boolean => {
     ["suggestedFilename", "menuIndex", "comment"].every((key) =>
       hasOptionalNullableString(value, key),
     ) &&
-    (typeof value.modifiers === "undefined" ||
-      (Array.isArray(value.modifiers) && value.modifiers.every((item) => typeof item === "string")))
+    isOptionalModifiers(value.modifiers)
   );
 };
 
@@ -632,9 +634,7 @@ const isValidationInfo = (value: unknown): value is ValidationInfo =>
   ["suggestedFilename", "menuIndex", "comment"].every((key) =>
     hasOptionalNullableString(value, key),
   ) &&
-  (typeof value.modifiers === "undefined" ||
-    (Array.isArray(value.modifiers) &&
-      value.modifiers.every((item) => typeof item === "string"))) &&
+  isOptionalModifiers(value.modifiers) &&
   (typeof value.preview === "undefined" || typeof value.preview === "boolean") &&
   (typeof value.contentFetchDisabled === "undefined" ||
     typeof value.contentFetchDisabled === "boolean") &&
@@ -673,9 +673,7 @@ const isWireDownloadInfo = (value: unknown): value is WireDownloadInfo =>
   ["suggestedFilename", "menuIndex", "comment"].every((key) =>
     hasOptionalNullableString(value, key),
   ) &&
-  (typeof value.modifiers === "undefined" ||
-    (Array.isArray(value.modifiers) &&
-      value.modifiers.every((item) => typeof item === "string"))) &&
+  isOptionalModifiers(value.modifiers) &&
   (typeof value.preview === "undefined" || typeof value.preview === "boolean") &&
   (typeof value.contentFetchDisabled === "undefined" ||
     typeof value.contentFetchDisabled === "boolean") &&

@@ -287,7 +287,7 @@ export const isSafeRoutingRegex = (regex: RegExp | string): boolean => {
     if (
       token === "*" ||
       token === "+" ||
-      (token === "?" && source[index - 1] !== "(" && !/[+*?}]/.test(source[index - 1] ?? "")) ||
+      (token === "?" && source[index - 1] !== "(" && !/[+*?}]/.test(source.charAt(index - 1))) ||
       token === "{"
     ) {
       current.hasQuantifier = true;
