@@ -66,13 +66,11 @@ export const createPendingChangesTracker = (ports: PendingChangesPorts) => {
     // in between. The .rule-builder check below cannot cover this — it only
     // reaches fields inside markup that carries that class.
     if (!el.id) return;
-    if (
-      !(
-        el instanceof HTMLInputElement ||
-        el instanceof HTMLTextAreaElement ||
-        el instanceof HTMLSelectElement
-      )
-    ) {
+    if (!(
+      el instanceof HTMLInputElement ||
+      el instanceof HTMLTextAreaElement ||
+      el instanceof HTMLSelectElement
+    )) {
       return;
     }
     // The two big editors save manually via Apply, not autosave

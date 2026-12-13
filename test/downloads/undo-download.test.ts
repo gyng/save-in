@@ -426,9 +426,7 @@ describe("a later save at the same path", () => {
 
   test("searches every download when the file name is only dashes", async () => {
     const dashes = { ...older, filename: "/downloads/--" };
-    vi.mocked(global.browser.downloads.search).mockImplementation((async (query: {
-      id?: number;
-    }) =>
+    vi.mocked(global.browser.downloads.search).mockImplementation((async (query: { id?: number }) =>
       query.id === 3 ? [dashes] : [dashes, { ...newer, filename: "/downloads/--" }]) as never);
 
     await expect(undoBrowserDownload(3, { startTime: older.startTime })).resolves.toEqual({
