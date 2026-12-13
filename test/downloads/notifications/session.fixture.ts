@@ -30,10 +30,7 @@ vi.mock("../../../src/platform/chrome-detector.ts", () => ({
 }));
 
 const retryHolder = vi.hoisted(() => ({
-  retry: vi.fn((downloadId: any) => {
-    void downloadId;
-    return Promise.resolve(false);
-  }),
+  retry: vi.fn<(downloadId: number) => Promise<boolean>>().mockResolvedValue(false),
 }));
 const browserLastUsedHolder = vi.hoisted(() => ({
   update: vi.fn<(path: string) => Promise<boolean>>(() => Promise.resolve(true)),
@@ -141,10 +138,7 @@ const setupGlobals = (sessionStore: Record<string, any>, searchResults: (query: 
   downloadState.records.clear();
   downloadState.hydration = null;
   browserState.current = "CHROME";
-  retryHolder.retry = vi.fn((downloadId: any) => {
-    void downloadId;
-    return Promise.resolve(false);
-  });
+  retryHolder.retry = vi.fn<(downloadId: number) => Promise<boolean>>().mockResolvedValue(false);
   browserLastUsedHolder.update = vi.fn<(path: string) => Promise<boolean>>(() =>
     Promise.resolve(true),
   );

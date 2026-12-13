@@ -201,10 +201,9 @@ describe("automatic fetch fallback gating", () => {
       notifyDuration: 1000,
       promptOnFailure: false,
     });
-    retryHolder.retry = vi.fn((downloadId: any) => {
-      void downloadId;
-      return Promise.resolve(retryResult === true);
-    });
+    retryHolder.retry = vi
+      .fn<(downloadId: number) => Promise<boolean>>()
+      .mockResolvedValue(retryResult === true);
 
     const [createdHandler] = vi.mocked(global.browser.downloads.onCreated.addListener).mock
       .calls[0]!;

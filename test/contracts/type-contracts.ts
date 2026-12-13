@@ -164,8 +164,7 @@ expectTypeOf<E2EMessage<"DOWNLOAD">>().toMatchTypeOf<MessageOf<typeof MESSAGE_TY
 const e2eDownloadResponse = null as unknown as DownloadMessageResponse;
 const productionDownloadResponse: SuccessfulProtocolResponse<typeof MESSAGE_TYPES.DOWNLOAD> =
   e2eDownloadResponse;
-const roundTrippedDownloadResponse: DownloadMessageResponse = productionDownloadResponse;
-void roundTrippedDownloadResponse;
+export const roundTrippedDownloadResponse: DownloadMessageResponse = productionDownloadResponse;
 expectTypeOf<E2ERuntimeResponseFor<E2EMessage<"APPLY_CONFIG">>>().toMatchTypeOf<
   SuccessfulProtocolResponse<typeof MESSAGE_TYPES.APPLY_CONFIG>
 >();
@@ -199,8 +198,7 @@ expectTypeOf<NonNullable<MessageOf<typeof MESSAGE_TYPES.VALIDATE>["body"]>["info
 >();
 // Runtime-only download metadata must not leak into the structured-clone validation protocol.
 // @ts-expect-error content promises are owned by the download pipeline
-const invalidValidationInfo: ValidationInfo = { contentPromise: Promise.resolve(null) };
-void invalidValidationInfo;
+export const invalidValidationInfo: ValidationInfo = { contentPromise: Promise.resolve(null) };
 
 // A bodyless response must provide a typed fallback reader.
 // @ts-expect-error neither arrayBuffer nor blob is available
@@ -219,7 +217,6 @@ const destinationClause: DestinationClause = {
 };
 // Only the parser may promote a structurally valid clause array into a parsed rule.
 // @ts-expect-error unvalidated arrays do not satisfy the RoutingRule brand
-const unvalidatedRoutingRule: RoutingRule = [matcherClause, destinationClause];
-void unvalidatedRoutingRule;
+export const unvalidatedRoutingRule: RoutingRule = [matcherClause, destinationClause];
 expectTypeOf<DownloadPipelineState["scratch"]>().toHaveProperty("historyEntryId");
 expectTypeOf<DownloadPipelineState["scratch"]>().toHaveProperty("pathTemplateRaw");

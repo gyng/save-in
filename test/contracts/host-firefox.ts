@@ -1,6 +1,6 @@
 // These contracts compile under Firefox and the combined source/test project.
 
-const checkFirefoxHost = (host: SaveInWebExtensionApi) => {
+export const checkFirefoxHost = (host: SaveInWebExtensionApi) => {
   void host.commands.update({ name: "save" });
   void browser.commands.update({ name: "save" });
   // @ts-expect-error Firefox browser APIs are promise-only.
@@ -11,4 +11,3 @@ const checkFirefoxHost = (host: SaveInWebExtensionApi) => {
   chrome.tabs.query({}, () => {});
   chrome.downloads.onDeterminingFilename.addListener((_item, suggest) => suggest());
 };
-void checkFirefoxHost;
