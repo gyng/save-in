@@ -10,6 +10,7 @@ import {
   sourcePointAt,
   sourceSpan,
   token,
+  type IndexedSource,
   type SourceFragment,
   type SourceSpan,
 } from "../shared/syntax-parser.ts";
@@ -199,13 +200,13 @@ const clauseKind = (name: string): RoutingClauseNode["clauseKind"] =>
             ? "capture"
             : "matcher";
 
-const lineEnvelope = (source: string, line: SourceLine): RoutingLineEnvelopeCst => ({
+const lineEnvelope = (source: IndexedSource, line: SourceLine): RoutingLineEnvelopeCst => ({
   line: sourceFragment(source, "routing-line", line.start, line.end),
   terminator: sourceFragment(source, "line-terminator", line.end, line.terminatorEnd),
 });
 
 const parseClauseNode = (
-  source: string,
+  source: IndexedSource,
   sourceLine: SourceLine,
 ): { node: RoutingClauseNode | null; issue: RuleSyntaxIssue | null } => {
   const parsed = parseSyntax(clauseParser, source, {
@@ -214,7 +215,7 @@ const parseClauseNode = (
   });
   if (!parsed.ok) {
     const [consumed] = /^\S*/.exec(
-      source.slice(sourceLine.parseStart, sourceLine.parseEnd),
+      source.text.slice(sourceLine.parseStart, sourceLine.parseEnd),
     ) as RegExpExecArray;
     const consumedName = consumed.length;
     // The clause grammar backtracks failed alternatives to the line start;
@@ -226,7 +227,7 @@ const parseClauseNode = (
         code: "bad-clause",
         line: position.line,
         column: position.column,
-        source: source.slice(sourceLine.parseStart, sourceLine.parseEnd),
+        source: source.text.slice(sourceLine.parseStart, sourceLine.parseEnd),
         span: sourceSpan(source, sourceLine.parseStart, sourceLine.parseEnd),
       },
     };
@@ -240,7 +241,7 @@ const parseClauseNode = (
     parsed.value.rawName.span.start.offset + (separator > 0 ? separator : rawName.length);
   const flagsSpan =
     separator > 0 ? sourceSpan(source, nameEnd + 1, parsed.value.rawName.span.end.offset) : null;
-  const raw = source.slice(parsed.span.start.offset, parsed.span.end.offset);
+  const raw = source.text.slice(parsed.span.start.offset, parsed.span.end.offset);
   const value = parsed.value.value.value;
   return {
     node: {
@@ -302,7 +303,7 @@ const parseClauseNode = (
   };
 };
 
-const triviaNode = (source: string, line: SourceLine): RoutingTriviaNode => {
+const triviaNode = (source: IndexedSource, line: SourceLine): RoutingTriviaNode => {
   const comment = line.raw.trimStart().startsWith("//");
   const delimiterStart = comment
     ? line.start + (line.raw.length - line.raw.trimStart().length)
@@ -330,8 +331,9 @@ const triviaNode = (source: string, line: SourceLine): RoutingTriviaNode => {
   };
 };
 
-export const parseRoutingRuleAst = (source: string): ParsedRoutingAst => {
-  const lines = sourceLines(source);
+export const parseRoutingRuleAst = (text: string): ParsedRoutingAst => {
+  const lines = sourceLines(text);
+  const source = { text, lines };
   const astLines: RoutingLineNode[] = lines
     .filter((line) => !line.raw.trim() || line.raw.trimStart().startsWith("//"))
     .map((line) => triviaNode(source, line));
@@ -387,7 +389,7 @@ export const parseRoutingRuleAst = (source: string): ParsedRoutingAst => {
       issues.push(parsed.issue);
       astLines.push({
         kind: "invalid",
-        raw: source.slice(line.parseStart, line.parseEnd),
+        raw: source.text.slice(line.parseStart, line.parseEnd),
         span: sourceSpan(source, line.parseStart, line.parseEnd),
         cst: {
           kind: "routing-invalid-cst",
@@ -415,10 +417,10 @@ export const parseRoutingRuleAst = (source: string): ParsedRoutingAst => {
   return {
     ast: {
       kind: "routing-document",
-      source,
+      source: text,
       lines: astLines,
       rules,
-      span: sourceSpan(source, 0, source.length),
+      span: sourceSpan(source, 0, text.length),
     },
     issues,
   };

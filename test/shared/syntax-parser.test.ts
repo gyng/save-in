@@ -12,12 +12,29 @@ import {
   repeat,
   rest,
   sequence,
+  sourcePointAt,
   sourceSpan,
   token,
   type SyntaxParser,
 } from "../../src/shared/syntax-parser.ts";
 
 describe("syntax parser combinators", () => {
+  test("indexed positions agree at every offset across mixed terminators and UTF-16 pairs", () => {
+    const text = "😀\r\n\nx\ry\u2028z\u2029";
+    const lines = [
+      { start: 0, end: 2 },
+      { start: 4, end: 4 },
+      { start: 5, end: 6 },
+      { start: 7, end: 8 },
+      { start: 9, end: 10 },
+      { start: 11, end: 11 },
+    ];
+    for (let offset = -1; offset <= text.length + 1; offset++) {
+      expect(sourcePointAt({ text, lines }, offset)).toEqual(sourcePointAt(text, offset));
+    }
+    expect(sourcePointAt({ text, lines: [] }, 5)).toEqual(sourcePointAt(text, 5));
+  });
+
   test("builds typed values and source spans from a deterministic grammar", () => {
     const assignment = defineGrammar(
       map(

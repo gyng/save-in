@@ -26,7 +26,17 @@ export type SyntaxDiagnostic = {
   position: SourcePoint;
 };
 
+// Multiline grammars can share the line boundaries they already scanned.
+// Keep the index local to one parse so discarded documents are collectible.
+export type IndexedSource = {
+  text: string;
+  lines: readonly { start: number; end: number }[];
+};
+type Source = string | IndexedSource;
+const textOf = (source: Source) => (typeof source === "string" ? source : source.text);
+
 type ParseState = {
+  input: Source;
   source: string;
   offset: number;
   limit: number;
@@ -54,26 +64,43 @@ type SequenceValues<Parsers extends readonly SyntaxParser<unknown>[]> = {
   [Index in keyof Parsers]: ParserValue<Parsers[Index]>;
 };
 
-export const sourcePointAt = (source: string, offset: number): SourcePoint => {
-  const bounded = Math.max(0, Math.min(offset, source.length));
-  const lines = source.slice(0, bounded).split(/\r\n|[\n\r\u2028\u2029]/);
+export const sourcePointAt = (source: Source, offset: number): SourcePoint => {
+  const bounded = Math.max(0, Math.min(offset, textOf(source).length));
+  if (typeof source !== "string" && source.lines.length) {
+    // Find the first line ending at or after the requested offset. Inside
+    // CRLF, the prefix already includes CR and starts the next line.
+    // sourceLines always includes the final (possibly empty) line. Both
+    // indices stay in the nonempty range throughout the binary search.
+    let low = 0;
+    let high = source.lines.length - 1;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if ((source.lines[middle] as { end: number }).end < bounded) low = middle + 1;
+      else high = middle;
+    }
+    const line = source.lines[low] as { start: number };
+    return { offset: bounded, line: low + 1, column: Math.max(0, bounded - line.start) };
+  }
+  const lines = textOf(source)
+    .slice(0, bounded)
+    .split(/\r\n|[\n\r\u2028\u2029]/);
   const column = lines.reduce((_previous, current) => current, "").length;
   return { offset: bounded, line: lines.length, column };
 };
 
-export const sourceSpan = (source: string, start: number, end: number): SourceSpan => ({
+export const sourceSpan = (source: Source, start: number, end: number): SourceSpan => ({
   start: sourcePointAt(source, start),
   end: sourcePointAt(source, end),
 });
 
 export const sourceFragment = <Kind extends string>(
-  source: string,
+  source: Source,
   kind: Kind,
   start: number,
   end: number,
 ): SourceFragment<Kind> => ({
   kind,
-  raw: source.slice(start, end),
+  raw: textOf(source).slice(start, end),
   span: sourceSpan(source, start, end),
 });
 
@@ -105,7 +132,7 @@ const success = <Value>(
   ok: true,
   value,
   offset,
-  span: sourceSpan(state.source, start, offset),
+  span: sourceSpan(state.input, start, offset),
 });
 
 const failure = (state: ParseState, expected: string, offset = state.offset): ParseFailure => ({
@@ -114,7 +141,7 @@ const failure = (state: ParseState, expected: string, offset = state.offset): Pa
   diagnostic: {
     code: "expected",
     expected,
-    position: sourcePointAt(state.source, offset),
+    position: sourcePointAt(state.input, offset),
   },
 });
 
@@ -237,10 +264,11 @@ export const located = <Value>(parser: SyntaxParser<Value>): SyntaxParser<Locate
 
 export const parseSyntax = <Value>(
   parser: SyntaxParser<Value>,
-  source: string,
+  input: Source,
   options: { offset?: number; limit?: number } = {},
 ): ParseResult<Value> => {
+  const source = textOf(input);
   const offset = options.offset ?? 0;
   const limit = options.limit ?? source.length;
-  return parser({ source, offset, limit });
+  return parser({ input, source, offset, limit });
 };
