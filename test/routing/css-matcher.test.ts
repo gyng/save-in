@@ -8,6 +8,9 @@ test("CSS trace attempts expose individual origins without weakening same-origin
   expect(rule).toBeDefined();
   if (!rule) return;
 
+  expect(evaluateRule(rule, {}).clauses[0]?.attempts).toEqual([
+    { source: "pageElement", value: null, status: "missing" },
+  ]);
   const evaluation = evaluateRule(rule, {
     matchedCssSelectorsByOrigin: [["article img"], ["img:not(.avatar)"]],
   });

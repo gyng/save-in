@@ -4,7 +4,6 @@ import { routingPorts } from "./ports.ts";
 import { normalizeMimeType, toRootDomain } from "./variable.ts";
 import type {
   MatcherAttempt,
-  MatcherEvaluation,
   MatcherFactory,
   MatcherResult,
   RoutingDownloadInfo,
@@ -53,93 +52,68 @@ const logMatch = (match: MatcherResult, regex: RegExp, info: RoutingInfo): void 
 // every value up to that length (ordinary URLs included) matched exactly.
 export const MAX_MATCHED_CHARACTERS = 4_096;
 
-const matchValue = (value: string, regex: RegExp): RegExpMatchArray | null =>
-  new RegExp(regex.source, regex.flags).exec(value.slice(0, MAX_MATCHED_CHARACTERS));
+const matchValue = (value: string, regex: RegExp): RegExpMatchArray | null => {
+  // Only global and sticky expressions use lastIndex. Keep those isolated
+  // even when a caller supplies a RegExp whose cursor is already advanced.
+  const pattern = regex.global || regex.sticky ? new RegExp(regex.source, regex.flags) : regex;
+  return pattern.exec(value.slice(0, MAX_MATCHED_CHARACTERS));
+};
 
 type MatcherCandidate = { source: string; value: string };
-type MatcherEvaluator = NonNullable<RuleMatcher["explain"]>;
+type Attempts = MatcherAttempt[] | undefined;
+type MatcherEvaluator = (
+  attempts: Attempts,
+  info: RoutingInfo,
+  metadata?: Partial<RoutingInfo>,
+) => MatcherResult;
 
-const explainableMatcher = (evaluate: MatcherEvaluator): RuleMatcher => {
-  const explain: MatcherEvaluator = (info, metadata) => evaluate(info ?? {}, metadata);
-  return Object.assign(
-    (info: RoutingInfo, metadata?: Partial<RoutingInfo>) => explain(info, metadata).result,
-    { explain },
-  );
-};
-
-const evaluatedAttempt = (
-  source: string,
-  value: string,
-  regex: RegExp,
-): { result: RegExpMatchArray | null; attempt: MatcherAttempt } => {
-  const result = matchValue(value, regex);
-  return {
-    result,
-    attempt: {
-      source,
-      value,
-      status: result ? "matched" : "not-matched",
-      ...(result
-        ? {
-            matchedText: result[0],
-            captures: result.slice(1).map((capture) => capture ?? null),
-          }
-        : {}),
+// Only the debugger needs per-source attempts and copies of captured groups.
+const explainableMatcher = (evaluate: MatcherEvaluator): RuleMatcher =>
+  Object.assign(
+    (info: RoutingInfo, metadata?: Partial<RoutingInfo>) =>
+      evaluate(undefined, info ?? {}, metadata),
+    {
+      explain(info: RoutingInfo, metadata?: Partial<RoutingInfo>) {
+        const attempts: MatcherAttempt[] = [];
+        return { result: evaluate(attempts, info ?? {}, metadata), attempts };
+      },
     },
-  };
+  );
+
+const missingEvaluation = (attempts: Attempts, source: string, result: false | null = false) => {
+  attempts?.push({ source, value: null, status: "missing" });
+  return result;
 };
 
-const missingEvaluation = (source: string, result: false | null = false): MatcherEvaluation => ({
-  result,
-  attempts: [{ source, value: null, status: "missing" }],
-});
-
-const evaluateCandidates = (
+const evaluateValue = (
+  attempts: Attempts,
   regex: RegExp,
   info: RoutingInfo,
-  candidates: MatcherCandidate[],
-  missingSource: string,
-  missingResult: false | null = false,
-): MatcherEvaluation => {
-  if (candidates.length === 0) return missingEvaluation(missingSource, missingResult);
-  const attempts: MatcherAttempt[] = [];
-  for (const candidate of candidates) {
-    const evaluated = evaluatedAttempt(candidate.source, candidate.value, regex);
-    attempts.push(evaluated.attempt);
-    if (evaluated.result) {
-      logMatch(evaluated.result, regex, info);
-      return { result: evaluated.result, attempts };
-    }
-  }
-  return { result: null, attempts };
-};
-
-const stringCandidate = (
-  info: Partial<RoutingInfo>,
-  propertyName: InfoStringKey,
-): MatcherCandidate | null => {
-  const value = info[propertyName];
-  return typeof value === "string" ? { source: propertyName, value } : null;
+  source: string,
+  value: string,
+): RegExpMatchArray | null => {
+  const result = matchValue(value, regex);
+  if (result) {
+    attempts?.push({
+      source,
+      value,
+      status: "matched",
+      matchedText: result[0],
+      captures: result.slice(1).map((capture) => capture ?? null),
+    });
+    logMatch(result, regex, info);
+  } else attempts?.push({ source, value, status: "not-matched" });
+  return result;
 };
 
 const firstStringCandidate = (
   info: Partial<RoutingInfo>,
   propertyNames: InfoStringKey[],
+  requireNonEmpty = false,
 ): MatcherCandidate | null => {
-  for (const propertyName of propertyNames) {
-    const candidate = stringCandidate(info, propertyName);
-    if (candidate) return candidate;
-  }
-  return null;
-};
-
-const firstNonEmptyStringCandidate = (
-  info: Partial<RoutingInfo>,
-  propertyNames: InfoStringKey[],
-): MatcherCandidate | null => {
-  for (const propertyName of propertyNames) {
-    const candidate = stringCandidate(info, propertyName);
-    if (candidate?.value) return candidate;
+  for (const source of propertyNames) {
+    const value = info[source];
+    if (typeof value === "string" && (!requireNonEmpty || value)) return { source, value };
   }
   return null;
 };
@@ -147,34 +121,31 @@ const firstNonEmptyStringCandidate = (
 const makeInfoMatcherFactory =
   (propertyName: InfoStringKey, alternativePropertyName?: InfoStringKey): MatcherFactory =>
   (regex) =>
-    explainableMatcher((info) =>
-      evaluateCandidates(
-        regex,
-        info,
-        [
-          stringCandidate(info, propertyName),
-          ...(alternativePropertyName ? [stringCandidate(info, alternativePropertyName)] : []),
-        ].filter((candidate): candidate is MatcherCandidate => candidate !== null),
-        propertyName,
-        null,
-      ),
-    );
+    explainableMatcher((attempts, info) => {
+      const primary = info[propertyName];
+      if (typeof primary === "string") {
+        const match = evaluateValue(attempts, regex, info, propertyName, primary);
+        if (match) return match;
+      }
+      if (alternativePropertyName) {
+        const alternative = info[alternativePropertyName];
+        if (typeof alternative === "string")
+          return evaluateValue(attempts, regex, info, alternativePropertyName, alternative);
+      }
+      return typeof primary === "string" ? null : missingEvaluation(attempts, propertyName, null);
+    });
 
 const makeTabMatcherFactory =
   (propertyName: "title"): MatcherFactory =>
   (regex) =>
-    explainableMatcher((info) => {
+    explainableMatcher((attempts, info) => {
       const attachedTab = info.currentTab;
       const tab = Object.hasOwn(info, "currentTab") ? attachedTab : routingPorts.getCurrentTab();
       const value =
         tab != null && typeof tab === "object" ? Reflect.get(tab, propertyName) : undefined;
-      return evaluateCandidates(
-        regex,
-        info,
-        typeof value === "string" ? [{ source: "currentTabTitle", value }] : [],
-        "currentTabTitle",
-        null,
-      );
+      return typeof value === "string"
+        ? evaluateValue(attempts, regex, info, "currentTabTitle", value)
+        : missingEvaluation(attempts, "currentTabTitle", null);
     });
 
 const makeHostnameMatcherFactory =
@@ -184,138 +155,98 @@ const makeHostnameMatcherFactory =
     transform: (hostname: string) => string | undefined = (hostname) => hostname,
   ): MatcherFactory =>
   (regex) =>
-    explainableMatcher((info) => {
+    explainableMatcher((attempts, info) => {
       const candidate = firstStringCandidate(
         info,
         alternativePropertyName ? [propertyName, alternativePropertyName] : [propertyName],
       );
-      if (!candidate) return missingEvaluation(propertyName, null);
+      if (!candidate) return missingEvaluation(attempts, propertyName, null);
       try {
         const hostname = transform(new URL(candidate.value).hostname);
-        if (!hostname) return missingEvaluation(candidate.source, null);
-        return evaluateCandidates(
-          regex,
-          info,
-          [{ source: candidate.source, value: hostname }],
-          candidate.source,
-        );
+        if (!hostname) return missingEvaluation(attempts, candidate.source, null);
+        return evaluateValue(attempts, regex, info, candidate.source, hostname);
       } catch (error) {
         if (routingPorts.isDebug() && !isPrivateInfo(info))
           routingPorts.logDebug("bad page domain in matcher", candidate.value, error);
-        return {
-          result: null,
-          attempts: [{ source: candidate.source, value: candidate.value, status: "invalid" }],
-        };
+        attempts?.push({ source: candidate.source, value: candidate.value, status: "invalid" });
+        return null;
       }
     });
 
 const EMPTY_INFO: Partial<RoutingDownloadInfo> = {};
 
 const mimeMatcher: MatcherFactory = (regex) =>
-  explainableMatcher((info) => {
+  explainableMatcher((attempts, info) => {
     const source = info.mime ? "mime" : "resolvedContentType";
     const mime = normalizeMimeType(info.mime || info.resolvedHead?.contentType);
     return mime
-      ? evaluateCandidates(regex, info, [{ source, value: mime }], source)
-      : missingEvaluation("mime");
+      ? evaluateValue(attempts, regex, info, source, mime)
+      : missingEvaluation(attempts, "mime");
   });
 
 export const matcherFunctions = {
   context: (regex) =>
-    explainableMatcher((info, { context } = EMPTY_INFO) =>
+    explainableMatcher((attempts, info, { context } = EMPTY_INFO) =>
       typeof context === "string"
-        ? evaluateCandidates(
-            regex,
-            info,
-            [{ source: "context", value: context.toLowerCase() }],
-            "context",
-          )
-        : missingEvaluation("context", null),
+        ? evaluateValue(attempts, regex, info, "context", context.toLowerCase())
+        : missingEvaluation(attempts, "context", null),
     ),
-  gesture: (regex) =>
-    explainableMatcher((info) =>
-      typeof info.gesture === "string"
-        ? evaluateCandidates(regex, info, [{ source: "gesture", value: info.gesture }], "gesture")
-        : missingEvaluation("gesture", null),
-    ),
+  gesture: makeInfoMatcherFactory("gesture"),
   // The keys of the click-to-save binding that fired (#15), spelled by
   // clickKeysForCombo. Every save that was not a click-to-save carries none,
   // so a keys: rule never matches a menu, Quick save, automatic or external
   // save.
-  keys: (regex) =>
-    explainableMatcher((info) =>
-      typeof info.clickKeys === "string"
-        ? evaluateCandidates(
-            regex,
-            info,
-            [{ source: "clickKeys", value: info.clickKeys }],
-            "clickKeys",
-          )
-        : missingEvaluation("clickKeys", null),
-    ),
+  keys: makeInfoMatcherFactory("clickKeys"),
   // Browser context-menu saves report mediaType, while content-originated
   // saves report the more precise sourceKind. Treat mediaType as the legacy
   // host-boundary fallback so one rule can describe the same image in both
   // paths.
   sourcekind: (regex) =>
-    explainableMatcher((info) => {
+    explainableMatcher((attempts, info) => {
       const candidate = firstStringCandidate(info, ["sourceKind", "mediaType"]);
       return candidate
-        ? evaluateCandidates(regex, info, [candidate], candidate.source)
-        : missingEvaluation("sourceKind", null);
+        ? evaluateValue(attempts, regex, info, candidate.source, candidate.value)
+        : missingEvaluation(attempts, "sourceKind", null);
     }),
   menuindex: (regex) =>
-    explainableMatcher((info, { menuIndex } = EMPTY_INFO) =>
+    explainableMatcher((attempts, info, { menuIndex } = EMPTY_INFO) =>
       typeof menuIndex === "string"
-        ? evaluateCandidates(regex, info, [{ source: "menuIndex", value: menuIndex }], "menuIndex")
-        : missingEvaluation("menuIndex", null),
+        ? evaluateValue(attempts, regex, info, "menuIndex", menuIndex)
+        : missingEvaluation(attempts, "menuIndex", null),
     ),
   comment: (regex) =>
-    explainableMatcher((info, { comment } = EMPTY_INFO) =>
+    explainableMatcher((attempts, info, { comment } = EMPTY_INFO) =>
       typeof comment === "string"
-        ? evaluateCandidates(regex, info, [{ source: "comment", value: comment }], "comment")
-        : missingEvaluation("comment", null),
+        ? evaluateValue(attempts, regex, info, "comment", comment)
+        : missingEvaluation(attempts, "comment", null),
     ),
   fileext: (regex) =>
-    explainableMatcher((info) => {
-      const candidate = firstNonEmptyStringCandidate(info, [
-        "sourceUrl",
-        "srcUrl",
-        "linkUrl",
-        "pageUrl",
-      ]);
-      if (!candidate) return missingEvaluation("sourceUrl");
+    explainableMatcher((attempts, info) => {
+      const candidate = firstStringCandidate(
+        info,
+        ["sourceUrl", "srcUrl", "linkUrl", "pageUrl"],
+        true,
+      );
+      if (!candidate) return missingEvaluation(attempts, "sourceUrl");
       const suffix = candidate.value.match(EXTENSION_REGEX)?.[1];
       return suffix
-        ? evaluateCandidates(
-            regex,
-            info,
-            [{ source: candidate.source, value: suffix }],
-            candidate.source,
-          )
-        : missingEvaluation(candidate.source);
+        ? evaluateValue(attempts, regex, info, candidate.source, suffix)
+        : missingEvaluation(attempts, candidate.source);
     }),
   urlfileext: (regex) =>
-    explainableMatcher((info) => {
-      const candidate = firstNonEmptyStringCandidate(info, [
-        "url",
-        "sourceUrl",
-        "srcUrl",
-        "linkUrl",
-        "pageUrl",
-      ]);
-      if (!candidate) return missingEvaluation("url");
-      const extension = getFilenameFromUrl(candidate.value).match(EXTENSION_REGEX)?.[1] ?? "";
-      return evaluateCandidates(
-        regex,
+    explainableMatcher((attempts, info) => {
+      const candidate = firstStringCandidate(
         info,
-        [{ source: candidate.source, value: extension }],
-        candidate.source,
+        ["url", "sourceUrl", "srcUrl", "linkUrl", "pageUrl"],
+        true,
       );
+      if (!candidate) return missingEvaluation(attempts, "url");
+      const extension = getFilenameFromUrl(candidate.value).match(EXTENSION_REGEX)?.[1] ?? "";
+      return evaluateValue(attempts, regex, info, candidate.source, extension);
     }),
   actualfileext: (regex) =>
-    explainableMatcher((info) => {
-      const filename = firstNonEmptyStringCandidate(info, ["resolvedFilename", "filename"]);
+    explainableMatcher((attempts, info) => {
+      const filename = firstStringCandidate(info, ["resolvedFilename", "filename"], true);
       const extension = filename?.value.match(EXTENSION_REGEX)?.[1];
       const candidate = extension
         ? { source: filename.source, value: extension }
@@ -323,15 +254,15 @@ export const matcherFunctions = {
           ? { source: "mimeExtension", value: info.mimeExtension }
           : null;
       return candidate
-        ? evaluateCandidates(regex, info, [candidate], candidate.source)
-        : missingEvaluation(filename?.source ?? "filename");
+        ? evaluateValue(attempts, regex, info, candidate.source, candidate.value)
+        : missingEvaluation(attempts, filename?.source ?? "filename");
     }),
   filename: (regex) =>
-    explainableMatcher((info, { filename } = EMPTY_INFO) => {
+    explainableMatcher((attempts, info, { filename } = EMPTY_INFO) => {
       const value = info.filename || filename;
       return typeof value === "string" && value
-        ? evaluateCandidates(regex, info, [{ source: "filename", value }], "filename")
-        : missingEvaluation("filename");
+        ? evaluateValue(attempts, regex, info, "filename", value)
+        : missingEvaluation(attempts, "filename");
     }),
   finalfilename: makeInfoMatcherFactory("resolvedFilename"),
   frameurl: makeInfoMatcherFactory("frameUrl"),
@@ -349,24 +280,17 @@ export const matcherFunctions = {
   mime: mimeMatcher,
   contenttype: mimeMatcher,
   naivefilename: (regex) =>
-    explainableMatcher((info) => {
-      const candidate = firstNonEmptyStringCandidate(info, [
-        "url",
-        "sourceUrl",
-        "srcUrl",
-        "linkUrl",
-        "pageUrl",
-      ]);
-      if (!candidate) return missingEvaluation("url");
+    explainableMatcher((attempts, info) => {
+      const candidate = firstStringCandidate(
+        info,
+        ["url", "sourceUrl", "srcUrl", "linkUrl", "pageUrl"],
+        true,
+      );
+      if (!candidate) return missingEvaluation(attempts, "url");
       const filename = getFilenameFromUrl(candidate.value);
       return filename
-        ? evaluateCandidates(
-            regex,
-            info,
-            [{ source: candidate.source, value: filename }],
-            candidate.source,
-          )
-        : missingEvaluation(candidate.source);
+        ? evaluateValue(attempts, regex, info, candidate.source, filename)
+        : missingEvaluation(attempts, candidate.source);
     }),
   pagedomain: makeHostnameMatcherFactory("pageUrl"),
   pagerootdomain: makeHostnameMatcherFactory("pageUrl", undefined, toRootDomain),

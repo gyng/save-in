@@ -93,44 +93,37 @@ type CaptureMatcherResults = {
 export const evaluateMatcherClause = (
   clause: MatcherClause,
   info: RoutingInfo,
+  explain = true,
 ): EvaluatedMatcherClause => {
   if (typeof clause.matcher !== "function") return { clause, result: false, attempts: [] };
-  const explained = clause.matcher.explain?.(info, info);
+  const explained = explain && clause.matcher.explain?.(info, info);
   if (explained) return { clause, result: explained.result, attempts: explained.attempts };
   return { clause, result: clause.matcher(info, info), attempts: [] };
 };
 
-const evaluateMatcherClauses = (rule: RoutingRule, info: RoutingInfo): EvaluatedMatcherClause[] =>
-  evaluateMatchersWithCssOrigins(
-    rule.filter((clause): clause is MatcherClause => clause.type === RULE_TYPES.MATCHER),
-    info,
-  );
-
 const cssClauseEvaluator = (
   clauses: CssMatcherClause[],
   info: RoutingInfo,
+  explain: boolean,
 ): ((clause: CssMatcherClause) => EvaluatedMatcherClause) => {
-  const groups = info.matchedCssSelectorsByOrigin;
-  if (!groups) {
-    return (clause) => ({
-      clause,
-      result: null,
-      attempts: [{ source: "pageElement", value: null, status: "missing" }],
-    });
-  }
-  const matchingGroup = groups.find((group) => clauses.every(({ value }) => group.includes(value)));
-  return (clause) => ({
-    clause,
-    result: matchingGroup ? /^([\s\S]*)$/.exec(clause.value) : null,
-    attempts: groups.length
-      ? groups.map((group, index) => ({
-          source: `pageElement[${index}]`,
-          value: clause.value,
-          status: group.includes(clause.value) ? "matched" : "not-matched",
-          ...(group.includes(clause.value) ? { matchedText: clause.value, captures: [] } : {}),
-        }))
-      : [{ source: "pageElement", value: null, status: "missing" }],
-  });
+  const groups = info.matchedCssSelectorsByOrigin ?? [];
+  const matched = groups.some((group) => clauses.every(({ value }) => group.includes(value)));
+  return (clause) => {
+    const attempts: MatcherAttempt[] = [];
+    if (explain) {
+      if (!groups.length) attempts.push({ source: "pageElement", value: null, status: "missing" });
+      groups.forEach((group, index) => {
+        const source = `pageElement[${index}]`;
+        const value = clause.value;
+        attempts.push(
+          group.includes(value)
+            ? { source, value, status: "matched", matchedText: value, captures: [] }
+            : { source, value, status: "not-matched" },
+        );
+      });
+    }
+    return { clause, result: matched ? /^([\s\S]*)$/.exec(clause.value) : null, attempts };
+  };
 };
 
 // The text the page reported for one pagetext: selector, if any.
@@ -147,32 +140,48 @@ export const capturedPageTextFor = (
 const evaluatePageTextClause = (
   clause: PageTextMatcherClause,
   info: RoutingInfo,
+  explain: boolean,
 ): EvaluatedMatcherClause => {
   const text = capturedPageTextFor(info, clause.value);
-  return text
-    ? {
-        clause,
-        result: /^([\s\S]*)$/.exec(text),
-        attempts: [
-          { source: "pageText", value: text, status: "matched", matchedText: text, captures: [] },
-        ],
-      }
-    : { clause, result: null, attempts: [{ source: "pageText", value: null, status: "missing" }] };
+  const attempts: MatcherAttempt[] = [];
+  if (explain)
+    attempts.push(
+      text
+        ? { source: "pageText", value: text, status: "matched", matchedText: text, captures: [] }
+        : { source: "pageText", value: null, status: "missing" },
+    );
+  return { clause, result: text ? /^([\s\S]*)$/.exec(text) : null, attempts };
 };
 
-const evaluateMatchersWithCssOrigins = (
-  clauses: MatcherClause[],
+const evaluateMatcherClauses = (
+  rule: RoutingRule,
   info: RoutingInfo,
+  explain: boolean,
 ): EvaluatedMatcherClause[] => {
-  const cssClauses = clauses.filter(isCssMatcherClause);
-  const evaluateCssClause = cssClauseEvaluator(cssClauses, info);
-  return clauses.map((clause) =>
-    isCssMatcherClause(clause)
-      ? evaluateCssClause(clause)
-      : isPageTextMatcherClause(clause)
-        ? evaluatePageTextClause(clause, info)
-        : evaluateMatcherClause(clause, info),
-  );
+  const evaluated: EvaluatedMatcherClause[] = [];
+  let evaluateCss: ReturnType<typeof cssClauseEvaluator> | undefined;
+  for (const clause of rule) {
+    if (clause.type !== RULE_TYPES.MATCHER) continue;
+    let entry: EvaluatedMatcherClause;
+    if (isCssMatcherClause(clause)) {
+      // All CSS clauses must hold on one origin, even when separated by
+      // other conditions. Only collect them when we reach the first one.
+      evaluateCss ??= cssClauseEvaluator(
+        rule.filter(
+          (item): item is CssMatcherClause =>
+            item.type === RULE_TYPES.MATCHER && isCssMatcherClause(item),
+        ),
+        info,
+        explain,
+      );
+      entry = evaluateCss(clause);
+    } else if (isPageTextMatcherClause(clause))
+      entry = evaluatePageTextClause(clause, info, explain);
+    else entry = evaluateMatcherClause(clause, info, explain);
+    evaluated.push(entry);
+    if (!explain && !entry.result) break;
+  }
+  return evaluated;
 };
 
 const capturedPageText = (clauses: EvaluatedMatcherClause[]): string | false => {
@@ -212,7 +221,7 @@ export const getCaptureMatches = (
   rule: RoutingRule,
   info: RoutingInfo,
 ): (string | undefined)[] | null => {
-  const capture = getCaptureMatcherResults(rule, evaluateMatcherClauses(rule, info));
+  const capture = getCaptureMatcherResults(rule, evaluateMatcherClauses(rule, info, true));
   return capture ? captureValues(capture) : null;
 };
 
@@ -221,58 +230,33 @@ const substituteCaptures = (template: string, captured: (string | undefined)[] |
     ? template.replace(/:\$(\d+):/g, (_token, index: string) => captured[Number(index)] ?? "")
     : template;
 
-export const evaluateRule = (rule: RoutingRule, info: RoutingInfo): RuleEvaluation => {
-  const clauses = evaluateMatcherClauses(rule, info);
-  if (clauses.some(({ result }) => !result)) {
-    return {
-      outcome: null,
-      destination: false,
-      fetch: false,
-      rename: false,
-      tabAction: false,
-      pageText: false,
-      clauses,
-    };
-  }
-  if (rule.some((clause) => clause.type === RULE_TYPES.ACTION && clause.name === "exclude")) {
-    return {
-      outcome: "exclude",
-      destination: false,
-      fetch: false,
-      rename: false,
-      tabAction: false,
-      pageText: false,
-      clauses,
-    };
-  }
+const withoutDestination = (
+  clauses: EvaluatedMatcherClause[],
+  outcome: "exclude" | null = null,
+): RuleEvaluation => ({
+  outcome,
+  destination: false,
+  fetch: false,
+  rename: false,
+  tabAction: false,
+  pageText: false,
+  clauses,
+});
+
+const runRule = (rule: RoutingRule, info: RoutingInfo, explain: boolean): RuleEvaluation => {
+  const clauses = evaluateMatcherClauses(rule, info, explain);
+  if (clauses.some(({ result }) => !result)) return withoutDestination(clauses);
+  if (rule.some((clause) => clause.type === RULE_TYPES.ACTION && clause.name === "exclude"))
+    return withoutDestination(clauses, "exclude");
   const destinationClause = rule.find((clause) => clause.type === RULE_TYPES.DESTINATION);
-  if (!destinationClause || typeof destinationClause.value !== "string") {
-    return {
-      outcome: null,
-      destination: false,
-      fetch: false,
-      rename: false,
-      tabAction: false,
-      pageText: false,
-      clauses,
-    };
-  }
+  if (!destinationClause || typeof destinationClause.value !== "string")
+    return withoutDestination(clauses);
   const capture = getCaptureMatcherResults(rule, clauses);
   const captured = capture ? captureValues(capture) : null;
   const fetchClause = findFetchClause(rule);
   const renameClause = findRenameClause(rule);
   const destination = substituteCaptures(destinationClause.value, captured);
-  if (!destination || !isSafeRelativeDestination(destination)) {
-    return {
-      outcome: null,
-      destination: false,
-      fetch: false,
-      rename: false,
-      tabAction: false,
-      pageText: false,
-      clauses,
-    };
-  }
+  if (!destination || !isSafeRelativeDestination(destination)) return withoutDestination(clauses);
   return {
     outcome: "route",
     destination,
@@ -297,8 +281,11 @@ export const evaluateRule = (rule: RoutingRule, info: RoutingInfo): RuleEvaluati
   };
 };
 
+export const evaluateRule = (rule: RoutingRule, info: RoutingInfo): RuleEvaluation =>
+  runRule(rule, info, true);
+
 export const matchRule = (rule: RoutingRule, info: RoutingInfo): string | false =>
-  evaluateRule(rule, info).destination;
+  runRule(rule, info, false).destination;
 
 export const matchRulesDetailed = (
   rules: readonly RoutingRule[],
@@ -312,7 +299,7 @@ export const matchRulesDetailed = (
   // still win on pipelines that exclude some rules.
   for (const rule of rules) {
     if (!isEligible(rule)) continue;
-    const evaluation = evaluateRule(rule, info);
+    const evaluation = runRule(rule, info, false);
     if (evaluation.outcome === "exclude") {
       return {
         outcome: "exclude",

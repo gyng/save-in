@@ -36,7 +36,7 @@ export const pageTextSelectorsForPage = (
     const pageCanMatch = matchers.every(
       (clause) =>
         !PAGE_ADDRESS_MATCHERS.has(clause.name) ||
-        Boolean(evaluateMatcherClause(clause, info).result),
+        Boolean(evaluateMatcherClause(clause, info, false).result),
     );
     if (pageCanMatch) selectors.add(capture.value);
   }

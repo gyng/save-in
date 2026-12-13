@@ -732,7 +732,12 @@ describe("filename rewrite and routing", () => {
 
     test("pagedomain without info", () => {
       const matcher = router.matcherFunctions.pagedomain(new RegExp(".*"));
-      expect(matcher(undefined as unknown as RoutingInfo)).toBe(null);
+      const missing = undefined as unknown as RoutingInfo;
+      expect(matcher(missing)).toBe(null);
+      expect(matcher.explain?.(missing)).toEqual({
+        result: null,
+        attempts: [{ source: "pageUrl", value: null, status: "missing" }],
+      });
     });
 
     test("sourcedomain", () => {
@@ -1228,6 +1233,20 @@ into: captures/:$1:/:$2:`,
 
       expect(rules).toHaveLength(1);
       expect(errors).toEqual([]);
+    });
+
+    test("stops on the first failed condition but explains every condition in a trace", () => {
+      const rules = router.parseRules("pageurl: example\\.org\npagetitle: gallery\ninto: photos/");
+      const title = vi.fn(() => "gallery");
+      const input = {
+        pageUrl: "https://example.com",
+        currentTab: Object.defineProperty({}, "title", { get: title }),
+      };
+      expect(router.matchRules(rules, input)).toBeNull();
+      expect(title).not.toHaveBeenCalled();
+      expect(router.evaluateRule(rules[0]!, input).clauses[1]?.attempts).toMatchObject([
+        { source: "currentTabTitle", status: "matched" },
+      ]);
     });
 
     test("sticky matcher flags are deterministic across evaluations", async () => {
