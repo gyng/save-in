@@ -1,6 +1,7 @@
 {
   "extends": "./browser.json",
   "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/typecheck/chrome.tsbuildinfo",
     "types": ["chrome"]
   },
   "files": ["../../test/contracts/host-chrome.ts"],

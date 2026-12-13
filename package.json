@@ -58,7 +58,7 @@
     "test:memory": "node scripts/profile-memory.js",
     "test:profile": "node scripts/profile-tests.js",
     "test:watch": "vitest --config config/vitest/unit.mjs",
-    "typecheck": "npm run generate:chrome-types && tsc --noEmit -p config/typescript/browser.json && tsc --noEmit -p config/typescript/chrome.json && tsc --noEmit -p config/typescript/worker.json && tsc --noEmit -p config/typescript/tools.json && tsc --noEmit -p config/typescript/dev-tools.json && tsc --noEmit -p config/typescript/e2e.json && tsc --noEmit -p config/typescript/test.json",
+    "typecheck": "npm run generate:chrome-types && tsc -b --builders 2 config/typescript/browser.json config/typescript/chrome.json config/typescript/worker.json config/typescript/tools.json config/typescript/dev-tools.json config/typescript/e2e.json config/typescript/test.json",
     "postinstall": "npm run generate:chrome-types",
     "generate:chrome-types": "node scripts/generate-chrome-types.js",
     "check:host-types": "node scripts/generate-chrome-types.js --check"

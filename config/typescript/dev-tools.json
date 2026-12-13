@@ -1,5 +1,8 @@
 {
   "extends": "./tools.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/typecheck/dev-tools.tsbuildinfo"
+  },
   "include": [
     "../../scripts/dev-chrome.js",
     "../../scripts/dev-firefox.js",

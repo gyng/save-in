@@ -1,6 +1,7 @@
 {
   "extends": "./browser.json",
   "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/typecheck/test.tsbuildinfo",
     "allowJs": true,
     "checkJs": true,
     "types": ["firefox-webext-browser", "save-in-chrome", "node", "vitest/globals"]

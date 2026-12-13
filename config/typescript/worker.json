@@ -1,6 +1,7 @@
 {
   "extends": "./chrome.json",
   "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/typecheck/worker.tsbuildinfo",
     "lib": ["es2023", "webworker"],
     // Upstream Chrome declarations mention a few DOM-only
     // types even for APIs available in workers. App source remains checked.

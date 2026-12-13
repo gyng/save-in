@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../../dist/typecheck/tools.tsbuildinfo",
     "noEmit": true,
     "target": "es2023",
     "module": "nodenext",
