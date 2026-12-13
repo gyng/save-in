@@ -40,6 +40,7 @@ import {
   isAdmittedAutomaticSource,
   normalizeAutomaticSourceUrl,
   matchAutomaticRoutingRule,
+  prepareAutomaticRouting,
   type AutomaticRoutingMatch,
 } from "../../automation/automatic-routing.ts";
 import { finalizeFullPath } from "../../downloads/download-disposition.ts";
@@ -59,7 +60,7 @@ import { expandRenameTransform } from "../../routing/router.ts";
 const project = async (
   tab: PreviewTab,
   url: string,
-  source: PreviewSource,
+  sourceKind: PreviewSource["kind"],
   match: Extract<AutomaticRoutingMatch, { outcome: "route" }>,
 ) => {
   const names = deriveUrlFilenames(url, isDataUrl(url) ? "download" : undefined);
@@ -74,7 +75,7 @@ const project = async (
     url,
     sourceUrl: url,
     selectedUrl: url,
-    sourceKind: source.kind,
+    sourceKind,
     pageText: match.pageText,
     ...(isDataUrl(url) ? { suggestedFilename: "download", mime: parseDataUrlMediaType(url) } : {}),
   };
@@ -135,6 +136,7 @@ const preview = async (tab: PreviewTab, scan: PreviewScan): Promise<AutomaticPre
     Date.now(),
   );
   const rules = Array.isArray(options.filenamePatterns) ? options.filenamePatterns : [];
+  const { select } = prepareAutomaticRouting(rules);
   let planned = 0;
   const describe = async (url: string, group: PreviewSource[]): Promise<PreviewRow> => {
     const row: PreviewRow = {
@@ -142,44 +144,40 @@ const preview = async (tab: PreviewTab, scan: PreviewScan): Promise<AutomaticPre
       reason: group.length ? "unmatched" : "disabled",
     };
     const css = group.flatMap((item) => item.css);
-    // Rule order wins across all eligible origins of the same address.
-    for (const rule of rules) {
-      for (const source of group) {
-        const candidate = {
-          pageUrl: tab.url,
-          currentTab: { title: scan.pageTitle },
-          sourceUrl: url,
-          sourceKind: source.kind,
-          matchedCssSelectorsByOrigin: css,
-          capturedPageText: scan.text,
-        };
-        // Live discovery pre-matches document.title. The browser can invent a
-        // different tab title for untitled pages, then the background checks
-        // all rules again for the single kind the page actually offered.
-        const selected = matchAutomaticRoutingRule([rule], candidate);
-        if (!selected) continue;
-        const match =
-          selected.outcome === "exclude" || scan.pageTitle === tab.title
-            ? selected
-            : matchAutomaticRoutingRule(rules, { ...candidate, currentTab: tab });
-        if (!match) return row;
-        if (match.outcome === "exclude") return { ...row, reason: "excluded" };
-        const result = await project(tab, url, source, match);
-        if (!result) return { ...row, reason: "invalid" };
-        row.path = result.path;
-        if (result.url && saved.has(result.url)) {
-          const id = saved.get(result.url);
-          if (id) row.historyId = id;
-          row.reason = "duplicate";
-        } else if (seen.has(automaticSeenKey(url))) row.reason = "seen";
-        else if (planned >= visitRemaining) row.reason = "visit";
-        else if (planned >= allowance.remaining) row.reason = "budget";
-        else {
-          row.reason = "save";
-          planned++;
-        }
-        return row;
-      }
+    const choice = select(
+      group.map((source) => ({
+        pageUrl: tab.url,
+        currentTab: { title: scan.pageTitle },
+        sourceUrl: url,
+        sourceKind: source.kind,
+        matchedCssSelectorsByOrigin: css,
+        capturedPageText: scan.text,
+      })),
+    );
+    if (!choice) return row;
+    const { candidate, match: selected } = choice;
+    // Live discovery pre-matches document.title. The browser can invent a
+    // different tab title for untitled pages, then the background checks
+    // all rules again for the single kind the page actually offered.
+    const match =
+      selected.outcome === "exclude" || scan.pageTitle === tab.title
+        ? selected
+        : matchAutomaticRoutingRule(rules, { ...candidate, currentTab: tab });
+    if (!match) return row;
+    if (match.outcome === "exclude") return { ...row, reason: "excluded" };
+    const result = await project(tab, url, candidate.sourceKind, match);
+    if (!result) return { ...row, reason: "invalid" };
+    row.path = result.path;
+    if (result.url && saved.has(result.url)) {
+      const id = saved.get(result.url);
+      if (id) row.historyId = id;
+      row.reason = "duplicate";
+    } else if (seen.has(automaticSeenKey(url))) row.reason = "seen";
+    else if (planned >= visitRemaining) row.reason = "visit";
+    else if (planned >= allowance.remaining) row.reason = "budget";
+    else {
+      row.reason = "save";
+      planned++;
     }
     return row;
   };

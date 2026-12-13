@@ -1,5 +1,5 @@
 import { parseRulesForMatching } from "../routing/rule-parser.ts";
-import { isEligibleAutomaticRoutingRule } from "../automation/automatic-routing.ts";
+import { prepareAutomaticRouting } from "../automation/automatic-routing.ts";
 import { cssSelectorsForRules } from "./css-routing.ts";
 
 const compile = (patterns: string) => {
@@ -7,7 +7,7 @@ const compile = (patterns: string) => {
   return {
     patterns,
     rules,
-    automaticRules: rules.filter(isEligibleAutomaticRoutingRule),
+    ...prepareAutomaticRouting(rules),
     hasCssSelectors: cssSelectorsForRules(rules).length > 0,
   };
 };

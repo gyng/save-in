@@ -194,6 +194,34 @@ export const matchAutomaticRoutingRule = (
     isEligibleAutomaticRoutingRuleForCandidate(rule, candidate),
   );
 
+// One scan can compare hundreds of URLs against the same settings. Resolve
+// rule-only eligibility once and build routing info once per source variant.
+export const prepareAutomaticRouting = (rules: readonly RoutingRule[]) => {
+  const automaticRules = rules.filter(isEligibleAutomaticRoutingRule);
+  const inline = new Set(automaticRules.filter(acceptsInlineSource));
+  const acceptsInline = (rule: RoutingRule) => inline.has(rule);
+  const select = (candidates: readonly AutomaticRoutingCandidate[]) => {
+    let winner: { candidate: AutomaticRoutingCandidate; match: AutomaticRoutingMatch } | null =
+      null;
+    let remaining = automaticRules;
+    for (const candidate of candidates) {
+      const match = matchRulesDetailed(
+        remaining,
+        candidateInfo(candidate),
+        isDataUrl(candidate.sourceUrl) ? acceptsInline : undefined,
+      );
+      if (!match) continue;
+      winner = { candidate, match };
+      // An earlier rule for another kind can still win. Ties belong to
+      // the first origin, including when the winning rule excludes it.
+      if (candidates.length === 1 || match.rule === remaining[0]) break;
+      remaining = remaining.slice(0, remaining.indexOf(match.rule));
+    }
+    return winner;
+  };
+  return { automaticRules, select };
+};
+
 export const automaticRoutingRuleIssues = (source: string): AutomaticRuleIssue[] => {
   const parsed = parseRoutingRuleAst(source);
   return [...new Set(parsed.ast.rules.flatMap((rule) => automaticRuleClauseIssues(rule.clauses)))];

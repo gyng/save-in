@@ -5,7 +5,6 @@ import {
 } from "./css-routing.ts";
 import {
   isAdmittedAutomaticSource,
-  matchAutomaticRoutingRule,
   normalizeAutomaticSourceUrl,
   type AutomaticRoutingCandidate,
 } from "../automation/automatic-routing.ts";
@@ -142,7 +141,7 @@ const hasMutableAutomaticEvidence = (rule: readonly { name: string }[]): boolean
 export const setupAutoDownloadDiscovery = (
   options: AutoDownloadDiscoveryOptions,
 ): AutoDownloadDiscovery => {
-  const { automaticRules } = pageRouting(options.rules);
+  const { automaticRules, select } = pageRouting(options.rules);
   const cacheableExclusionRules = new Set<(typeof automaticRules)[number]>();
   let stableRulePrefix = true;
   for (const rule of automaticRules) {
@@ -480,32 +479,22 @@ export const setupAutoDownloadDiscovery = (
         ...(cssAttestation ? { matchedCssSelectorsByOrigin: cssAttestation } : {}),
         ...(capturedPageText.length > 0 ? { capturedPageText } : {}),
       }));
-      let selected: AutomaticRoutingCandidate | undefined;
-      let excludedByRule = false;
-      let cacheExclusion = false;
-      for (const rule of automaticRules) {
-        for (const candidate of candidatesForUrl) {
-          const match = matchAutomaticRoutingRule([rule], candidate);
-          if (!match) continue;
-          if (match.outcome === "exclude") {
-            excludedByRule = true;
-            cacheExclusion = cacheableExclusionRules.has(rule);
-          } else selected = candidate;
-          break;
-        }
-        if (selected || excludedByRule) break;
-      }
-      if (excludedByRule) {
+      const choice = select(candidatesForUrl);
+      if (!choice) continue;
+      if (choice.match.outcome === "exclude") {
         // Keep the first bounded working set instead of replacing one entry
         // on every overflow. FIFO eviction makes a stable page just over the
         // limit miss every entry on every live rescan; refusing overflow keeps
         // memory bounded and limits repeat matching to the uncached tail.
-        if (cacheExclusion && excluded.size < AUTO_EXCLUSION_CACHE_LIMIT) {
+        if (
+          cacheableExclusionRules.has(choice.match.rule) &&
+          excluded.size < AUTO_EXCLUSION_CACHE_LIMIT
+        ) {
           excluded.add(seenKey);
         }
         continue;
       }
-      if (!selected) continue;
+      const selected = choice.candidate;
       if (
         isDataUrl(sourceUrl) &&
         outstandingDataCharacters + sourceUrl.length > AUTO_DATA_CHARACTER_BUDGET

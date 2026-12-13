@@ -5,6 +5,7 @@ import {
   isWholeFileScriptMediaRequest,
   matchAutomaticRoutingRule,
   normalizeAutomaticSourceUrl,
+  prepareAutomaticRouting,
   type AutomaticScanGates,
 } from "../../src/automation/automatic-routing.ts";
 import { parseRulesCollecting } from "../../src/routing/rule-parser.ts";
@@ -35,6 +36,28 @@ into: automatic/:pagedomain:/
     expect(matchAutomaticRoutingRule(parsed.rules, candidate)?.destination).toBe(
       "automatic/:pagedomain:/",
     );
+  });
+
+  test("orders source variants by rule first and keeps inline admission per candidate", () => {
+    const { rules } = parseRulesCollecting(`
+context: ^auto$
+pageurl: gallery
+sourcekind: video
+exclude: true
+
+context: ^auto$
+pageurl: gallery
+sourcekind: image
+into: images/:sourceurl:
+`);
+    const { select } = prepareAutomaticRouting(rules);
+    const video = { ...candidate, sourceKind: "video" as const };
+    expect(select([candidate, video])).toMatchObject({
+      candidate: video,
+      match: { outcome: "exclude" },
+    });
+    expect(select([candidate, { ...candidate }])?.candidate).toBe(candidate);
+    expect(select([{ ...candidate, sourceUrl: "data:image/png;base64,AAAA" }])).toBeNull();
   });
 
   test("lets a guarded exclusion stop a later broad automatic route", () => {
