@@ -84,7 +84,6 @@ for (const config of [
   "config/typescript/chrome.json",
   "config/typescript/worker.json",
   "config/typescript/tools.json",
-  "config/typescript/dev-tools.json",
   "config/typescript/e2e.json",
   "config/typescript/test.json",
 ]) {
@@ -185,9 +184,8 @@ for (const script of fs.globSync("scripts/**/*.js", { cwd: root })) {
   check(read(script).startsWith("// @ts-check"), `${script}: missing // @ts-check`);
 }
 check(
-  readJson("config/typescript/dev-tools.json").extends === "./tools.json" &&
-    readJson("config/typescript/e2e.json").extends === "./tools.json",
-  "dev and E2E tooling configs must extend the strict tooling config",
+  readJson("config/typescript/e2e.json").extends === "./tools.json",
+  "E2E tooling config must extend the strict tooling config",
 );
 check(
   readJson("config/typescript/test.json").include?.includes("../../test/**/*.ts"),
@@ -257,7 +255,6 @@ for (const required of [
   '"CHANGELOG.md"',
   '"config/typescript/worker.json"',
   '"config/typescript/tools.json"',
-  '"config/typescript/dev-tools.json"',
   '"config/typescript/e2e.json"',
   '"config/typescript/test.json"',
   '"config/vitest/fuzz.mjs"',

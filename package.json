@@ -59,7 +59,7 @@
     "test:profile": "node scripts/profile-tests.js",
     "test:watch": "vitest --config config/vitest/unit.mjs",
     "typecheck:watch": "node scripts/generate-chrome-types.js && tsc -p config/typescript/browser.json --watch --tsBuildInfoFile dist/typecheck/browser-watch.tsbuildinfo",
-    "typecheck": "node scripts/generate-chrome-types.js && tsc -b --builders 4 config/typescript/browser.json config/typescript/chrome.json config/typescript/worker.json config/typescript/tools.json config/typescript/dev-tools.json config/typescript/e2e.json config/typescript/test.json",
+    "typecheck": "node scripts/generate-chrome-types.js && tsc -b --builders 4 config/typescript/browser.json config/typescript/chrome.json config/typescript/worker.json config/typescript/tools.json config/typescript/e2e.json config/typescript/test.json",
     "postinstall": "npm run generate:chrome-types",
     "generate:chrome-types": "node scripts/generate-chrome-types.js",
     "check:host-types": "node scripts/generate-chrome-types.js --check"

@@ -138,7 +138,6 @@ async function main() {
       "test/e2e/firefox.e2e.mjs",
       "config/rolldown.config.mjs",
       "config/typescript/chrome.json",
-      "config/typescript/dev-tools.json",
       "config/typescript/e2e.json",
       "config/typescript/test.json",
       "config/typescript/tools.json",
