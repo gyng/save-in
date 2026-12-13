@@ -10,10 +10,6 @@ const localizedOptionsHtml = readFileSync(resolve("src/options/options.html"), "
   (token, key: string) => english[key]?.message ?? token,
 );
 
-export const parseOptionsDocument = (): Document => {
-  return new DOMParser().parseFromString(localizedOptionsHtml, "text/html");
-};
-
 let sharedOptionsDocument: Document | undefined;
 export const getReadOnlyOptionsDocument = (): Document =>
-  (sharedOptionsDocument ??= parseOptionsDocument());
+  (sharedOptionsDocument ??= new DOMParser().parseFromString(localizedOptionsHtml, "text/html"));

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { groupReferenceRows } from "../../../src/options/reference/reference-page.ts";
 import { getReadOnlyOptionsDocument } from "./markup.fixture.ts";
 
 const documentForOptions = getReadOnlyOptionsDocument;
@@ -631,4 +632,42 @@ test("limits route debugger announcements to its result summary", () => {
   const document = documentForOptions();
   const result = document.querySelector("#route-debugger-result");
   expect(result?.hasAttribute("aria-live")).toBe(false);
+});
+
+test("keeps variables and clauses together in the options reference dialog", () => {
+  const document = documentForOptions();
+  expect(document.querySelector("#options-reference-variables[role=tabpanel]")).not.toBeNull();
+  expect(document.querySelector("#options-reference-clauses[role=tabpanel]")).not.toBeNull();
+  expect(document.querySelector(".reference-dialog-filter")?.hasAttribute("data-no-autosave")).toBe(
+    true,
+  );
+});
+
+test("adds semantic group headings to the variables reference", () => {
+  const panel = documentForOptions()
+    .querySelector("#options-reference-variables")!
+    .cloneNode(true) as HTMLElement;
+  groupReferenceRows(panel, "variables");
+  expect(panel.querySelector('th[scope="colgroup"]')).not.toBeNull();
+});
+
+test("keeps webhook consent, field controls, preview, and status connected", () => {
+  const document = documentForOptions();
+  // One endpoint per line, so the field has to accept newlines at all.
+  const endpoint = document.querySelector<HTMLTextAreaElement>("#webhookUrl");
+  expect(endpoint?.type).toBe("textarea");
+  expect(endpoint?.getAttribute("aria-describedby")).toContain("webhook-status");
+  expect(document.querySelector("#webhookEnabled")?.hasAttribute("data-no-autosave")).toBe(true);
+  expect(document.querySelector("#webhookEnabled")?.getAttribute("aria-describedby")).toContain(
+    "webhookEnabledHelp",
+  );
+  expect(document.querySelector("#webhookIncludePageUrl")).not.toBeNull();
+  expect(document.querySelector("#webhookIncludePageTitle")).not.toBeNull();
+  expect(document.querySelector("#webhookIncludeSelectionText")).not.toBeNull();
+  expect(document.querySelector("#webhook-payload-preview")).not.toBeNull();
+  expect(document.querySelector("#webhook-status")?.getAttribute("role")).toBe("status");
+  expect(document.querySelector("#webhook-state-badge")).not.toBeNull();
+  expect(document.querySelector<HTMLAnchorElement>("#webhook-documentation")?.href).toBe(
+    "https://github.com/gyng/save-in/wiki/Webhooks",
+  );
 });

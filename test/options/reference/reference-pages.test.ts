@@ -10,11 +10,8 @@ import {
   syncReferenceVocabulary,
 } from "../../../src/options/reference/reference-page.ts";
 
-const parse = (name: string) =>
-  new DOMParser().parseFromString(
-    readFileSync(resolve("src/options", `${name}.html`), "utf8"),
-    "text/html",
-  );
+const clauseHtml = readFileSync(resolve("src/options/clauselist.html"), "utf8");
+const parseClauses = () => new DOMParser().parseFromString(clauseHtml, "text/html");
 
 const referenceMessage = (key: string, substitutions?: string | number | (string | number)[]) => {
   const value = Array.isArray(substitutions) ? substitutions[0] : substitutions;
@@ -33,15 +30,14 @@ const referenceMessage = (key: string, substitutions?: string | number | (string
 };
 
 describe("clauselist reference surface", () => {
-  const name = "clauselist";
   test("has semantic search and copy-status controls", () => {
-    const document = parse(name);
+    const document = parseClauses();
     expect(document.querySelector<HTMLInputElement>(".reference-search")?.type).toBe("search");
     expect(document.querySelector('[role="status"][aria-live="polite"]')).not.toBeNull();
   });
 
   test("uses table captions, column headers, and row headers", () => {
-    const document = parse(name);
+    const document = parseClauses();
     setupReferencePage(
       document,
       vi.fn(async () => {}),
@@ -344,21 +340,8 @@ describe("reference controller", () => {
   });
 });
 
-test("keeps variables and clauses together in the options reference dialog", () => {
-  const document = parse("options");
-  expect(document.querySelector("#options-reference-variables[role=tabpanel]")).not.toBeNull();
-  expect(document.querySelector("#options-reference-clauses[role=tabpanel]")).not.toBeNull();
-  expect(document.querySelector(".reference-dialog-filter")?.hasAttribute("data-no-autosave")).toBe(
-    true,
-  );
-});
-
-test("adds semantic group headings to both vocabularies", () => {
-  const variables = parse("options");
-  groupReferenceRows(variables.querySelector("#options-reference-variables")!, "variables");
-  expect(variables.querySelector('th[scope="colgroup"]')).not.toBeNull();
-
-  const clauses = parse("clauselist");
+test("adds semantic group headings to the clauses reference", () => {
+  const clauses = parseClauses();
   groupReferenceRows(clauses, "clauses");
   expect(clauses.querySelector('th[scope="colgroup"]')).not.toBeNull();
 });
