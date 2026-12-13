@@ -147,10 +147,15 @@ check(
     ),
   "host projects must check their own API contracts",
 );
+const generateTypes = "node scripts/generate-chrome-types.js";
 check(
-  packageJson.scripts?.postinstall?.includes("generate:chrome-types") &&
-    typecheck.includes("generate:chrome-types") &&
-    packageJson.scripts?.["lint:type-aware"]?.includes("generate:chrome-types") &&
+  packageJson.scripts?.["generate:chrome-types"] === generateTypes &&
+    packageJson.scripts?.postinstall === "npm run generate:chrome-types" &&
+    [
+      typecheck,
+      packageJson.scripts?.["typecheck:watch"],
+      packageJson.scripts?.["lint:type-aware"],
+    ].every((command) => command?.startsWith(`${generateTypes} && `)) &&
     packageJson.scripts?.["lint:staged"]?.includes("check:host-types"),
   "install, typecheck and lint must maintain and validate the Chrome declaration adapter",
 );
