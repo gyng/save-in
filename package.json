@@ -58,6 +58,7 @@
     "test:memory": "node scripts/profile-memory.js",
     "test:profile": "node scripts/profile-tests.js",
     "test:watch": "vitest --config config/vitest/unit.mjs",
+    "typecheck:watch": "npm run generate:chrome-types && tsc -p config/typescript/browser.json --watch --tsBuildInfoFile dist/typecheck/browser-watch.tsbuildinfo",
     "typecheck": "npm run generate:chrome-types && tsc -b --builders 2 config/typescript/browser.json config/typescript/chrome.json config/typescript/worker.json config/typescript/tools.json config/typescript/dev-tools.json config/typescript/e2e.json config/typescript/test.json",
     "postinstall": "npm run generate:chrome-types",
     "generate:chrome-types": "node scripts/generate-chrome-types.js",

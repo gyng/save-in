@@ -303,6 +303,8 @@ browsers before reporting it as confirmed.
   Keep this check green when changing TypeScript, and add type-aware rules only
   after fixing their existing findings so lint does not accumulate a warning
   backlog.
+- `npm run typecheck:watch` keeps the Firefox source project in memory for quick
+  feedback during edits. Run `npm run typecheck` for all hosts, tools, and tests.
 - `npm run typecheck`: check Firefox, Chrome, the DOM-free worker, tooling,
   e2e drivers, and the source/test project.
 - `npm run test:fuzz`: run the replayable property fuzz suite for one second.
