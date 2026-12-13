@@ -166,11 +166,23 @@ const literalAlternatives = (regex: RegExp) => {
   return { start, end, values };
 };
 
-const coversPattern = (a: RegExp, b: RegExp): boolean => {
-  if (isPlainMatchAll(a) || (a.source === b.source && a.flags === b.flags)) return true;
-  if (/[^i]/.test(a.flags + b.flags) || (b.ignoreCase && !a.ignoreCase)) return false;
-  const earlier = literalAlternatives(a);
-  const later = literalAlternatives(b);
+// A matcher participates in many comparisons. Keep the extracted literals
+// local to this parse so editing a rule cannot leave cached patterns behind.
+const shadowPattern = (regex: RegExp) => ({
+  source: regex.source,
+  flags: regex.flags,
+  ignoreCase: regex.ignoreCase,
+  matchAll: isPlainMatchAll(regex),
+  literals: /[^i]/.test(regex.flags) ? null : literalAlternatives(regex),
+});
+
+type ShadowPattern = ReturnType<typeof shadowPattern>;
+
+const coversPattern = (a: ShadowPattern, b: ShadowPattern): boolean => {
+  if (a.matchAll || (a.source === b.source && a.flags === b.flags)) return true;
+  if (b.ignoreCase && !a.ignoreCase) return false;
+  const earlier = a.literals;
+  const later = b.literals;
   if (!earlier || !later || (earlier.start && !later.start) || (earlier.end && !later.end))
     return false;
   const fold = (text: string) => (a.ignoreCase ? text.toLowerCase() : text);
@@ -907,7 +919,12 @@ const shadowCandidate = (rule: RoutingRule, sourceIndex: number) => {
     automatic,
     inline: automatic && acceptsInlineSource(rule),
     renameOnly: !automatic && isRenameOnlyEligibleRule(rule),
-    matchers: rule.filter((clause) => clause.type === RULE_TYPES.MATCHER),
+    matchers: rule
+      .filter((clause) => clause.type === RULE_TYPES.MATCHER)
+      .map(({ name, value }) => ({
+        name,
+        value: typeof value === "string" ? value : shadowPattern(value),
+      })),
   };
 };
 
@@ -927,7 +944,7 @@ export const parseRulesCollecting = (
       return earlier.matchers.every((earlierClause) =>
         earlierClause.name.toLowerCase() === "filename" &&
         typeof earlierClause.value !== "string" &&
-        isPlainMatchAll(earlierClause.value)
+        earlierClause.value.matchAll
           ? true
           : later.matchers.some((laterClause) => {
               if (laterClause.name !== earlierClause.name) return false;
