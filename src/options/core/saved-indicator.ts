@@ -37,7 +37,11 @@ const displayName = (name: string): string => {
     field instanceof HTMLTextAreaElement
       ? field.labels?.item(0)
       : null;
-  const localized = label?.querySelector<HTMLElement>(".opt-title")?.textContent?.trim();
+  // Rows whose label sits beside the control mark the label itself, not a title span.
+  const title = label?.matches("[data-saved-target]")
+    ? label
+    : label?.querySelector<HTMLElement>(".opt-title, [data-saved-target]");
+  const localized = title?.textContent?.trim();
   return (
     localized ||
     name

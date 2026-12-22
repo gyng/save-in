@@ -49,6 +49,18 @@ test("resolves explicit, generated, and fallback saved-check anchors", () => {
   expect(savedIndicatorTarget(document.createElement("input"))).toBeNull();
 });
 
+test("names a described checkbox by its localized label", () => {
+  vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => (callback(0), 1));
+  document.body.innerHTML = `
+    <input type="checkbox" id="quickSaveOnly">
+    <label for="quickSaveOnly" data-saved-target>Nur Schnellspeichern</label>
+    <div class="save-status"><span>Updated</span><span id="lastSavedAt">never</span></div>`;
+  markSavedNow([{ name: "quickSaveOnly", before: false, after: true }]);
+  expect(document.querySelector(".saved-change-popover")?.textContent).toContain(
+    "Nur Schnellspeichern",
+  );
+});
+
 test("shows the saved delta and offers undo", async () => {
   const frames: FrameRequestCallback[] = [];
   vi.spyOn(window, "requestAnimationFrame").mockImplementation(
