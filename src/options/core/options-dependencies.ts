@@ -38,6 +38,7 @@ export const setupOptionDependencies = () => {
     {
       parent: "contentClickToSave",
       children: [
+        "contentClickToSaveUseDefault",
         "contentClickToSaveCombo",
         "contentClickToSaveBindings",
         "clickToSaveModifier",
@@ -100,7 +101,7 @@ export const setupOptionDependencies = () => {
     { parent: "tabEnabled", children: ["closeTabOnSave"] },
     {
       parent: "quickSaveEnabled",
-      children: ["quickSaveDirectory", "quickSaveUseDirectory"],
+      children: ["quickSaveDirectory", "quickSaveUseDirectory", "quickSaveOnly"],
     },
     {
       parent: "setRefererHeader",

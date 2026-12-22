@@ -289,4 +289,23 @@ describe("option dependencies", () => {
 
     expect((document.getElementById("closeTabOnSave") as HTMLInputElement).disabled).toBe(true);
   });
+
+  test("turns off controls that have no effect while their parent is off", () => {
+    document.body.innerHTML = `
+      <input type="checkbox" id="contentClickToSave">
+      <input type="checkbox" id="contentClickToSaveUseDefault">
+      <input type="checkbox" id="quickSaveEnabled">
+      <input type="checkbox" id="quickSaveOnly">`;
+    setupOptionDependencies();
+    for (const [parentId, childId] of [
+      ["contentClickToSave", "contentClickToSaveUseDefault"],
+      ["quickSaveEnabled", "quickSaveOnly"],
+    ] as const) {
+      const parent = document.querySelector<HTMLInputElement>(`#${parentId}`)!;
+      const child = document.querySelector<HTMLInputElement>(`#${childId}`)!;
+      expect(child.disabled).toBe(true);
+      parent.click();
+      expect(child.disabled).toBe(false);
+    }
+  });
 });
