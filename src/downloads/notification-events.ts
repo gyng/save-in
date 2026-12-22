@@ -55,6 +55,7 @@ import {
 } from "./notification-runtime.ts";
 import { resolveFirefoxDownloadContext } from "./auth-context.ts";
 import {
+  mayBeAtRoute,
   nameBeforeCollision,
   searchDownloadStartTime,
   undoDownloadAndMark,
@@ -281,6 +282,13 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
         if (current?.state !== "complete") {
           await historyPort.setStatus(historyEntryId, "FIREFOX_REROUTE_FAILED");
           logPort.add("Firefox browser download reroute failed", String(cancelError));
+          return;
+        }
+        // Asking again may answer with an error page, which "overwrite" would put
+        // over the only good copy. A file already in its place needs nothing more.
+        if (options.conflictAction === "overwrite" && mayBeAtRoute(current.filename, filename)) {
+          bindHistoryDownloadId(historyEntryId, item.id, item.startTime, false);
+          await historyPort.setStatus(historyEntryId, "complete", item.id);
           return;
         }
       }

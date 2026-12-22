@@ -1190,6 +1190,25 @@ describe("download lifecycle notifications", () => {
       expect(status.mock.lastCall).toEqual(expect.arrayContaining(["h-reroute", "complete", 46]));
     });
 
+    test.each([
+      ["native.bin", 0],
+      ["sorted/native.bin", 1],
+    ])("is not overwritten by a second request for %s", async (route, requests) => {
+      const status = await start();
+      const { BrowserDownloadRouting } =
+        await import("../../../src/downloads/browser-downloads.ts");
+      vi.mocked(BrowserDownloadRouting.route).mockResolvedValue(route);
+      options.conflictAction = "overwrite";
+      vi.mocked(global.browser.downloads.cancel).mockRejectedValueOnce(new Error("complete"));
+      vi.mocked(global.browser.downloads.search).mockResolvedValue([
+        { ...item, state: "complete" },
+      ] as never);
+      vi.mocked(global.browser.downloads.download).mockResolvedValueOnce(99);
+      await onCreated(item);
+      expect(global.browser.downloads.download).toHaveBeenCalledTimes(requests);
+      expect(status.mock.calls).toEqual(requests ? [] : [["h-reroute", "complete", 46]]);
+    });
+
     test("is fetched unrouted when Firefox refuses the replacement", async () => {
       const status = await start();
       vi.mocked(global.browser.downloads.download)

@@ -144,10 +144,15 @@ export const findVerifiedDownload = async (
 // browser reports in different case can name one file. Folding only ever
 // treats more paths as the same, which refuses or keeps more, never deletes
 // more. Separators fold too: they cannot be part of a file name on either.
-export const isSameFilePath = (a: string, b: string): boolean => {
-  const fold = (path: string) => path.normalize("NFC").toLowerCase().replaceAll("\\", "/");
-  return fold(a) === fold(b);
-};
+const foldFilePath = (path: string): string =>
+  path.normalize("NFC").toLowerCase().replaceAll("\\", "/");
+export const isSameFilePath = (a: string, b: string): boolean =>
+  foldFilePath(a) === foldFilePath(b);
+
+// Whether a file may already be where a route leads. The downloads folder itself
+// is unknown, so any matching ending counts, which again only keeps more files.
+export const mayBeAtRoute = (path: string, route: string): boolean =>
+  foldFilePath(path).endsWith(`/${foldFilePath(route)}`);
 
 // downloads.search's `filename` is exact, so the lookup asks for every
 // download whose url or filename contains the base name, a case-insensitive

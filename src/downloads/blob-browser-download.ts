@@ -19,6 +19,7 @@ import { downloadPorts } from "./ports.ts";
 import type { ReplacedDownload } from "./download-state.ts";
 import {
   findVerifiedDownload,
+  isSameFilePath,
   nameBeforeCollision,
   searchDownloadStartTime,
   undoBrowserDownload,
@@ -187,10 +188,10 @@ export const removeReplacedDownload = async (
     webExtensionApi.downloads.search({ id: copyId }).catch(() => []),
     findVerifiedDownload(replaced.downloadId, replaced),
   ]);
-  // With "overwrite" both saves can be one file, and paths ignore case on
-  // Windows and macOS. Without proof of two files, keep the browser's.
+  // With "overwrite" both saves can be one file. Without proof of two files,
+  // keep the browser's.
   if (!copy || !original?.filename) return;
-  if (copy.filename.toLowerCase() === original.filename.toLowerCase()) return;
+  if (isSameFilePath(copy.filename, original.filename)) return;
   // An ordinary file was requested again, and a one-time or signed-in link can
   // answer that with an error page. Keep both files unless they agree.
   if (!replaced.url.startsWith("blob:") && copy.fileSize !== original.fileSize) return;
