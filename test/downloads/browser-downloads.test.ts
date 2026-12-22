@@ -1,3 +1,4 @@
+import { historyDebuggerState } from "../../src/options/history/history-model.ts";
 import { Path } from "../../src/routing/path.ts";
 import { matchRules, parseRules } from "../../src/routing/router.ts";
 import { applyVariables } from "../../src/routing/variable.ts";
@@ -6,6 +7,7 @@ import { webExtensionApi } from "../../src/platform/web-extension-api.ts";
 import {
   BROWSER_DOWNLOAD_PAGE_TIMEOUT_MS,
   BrowserDownloadRouting,
+  browserDownloadHistoryInput,
   createBrowserDownloadState,
   findBrowserDownloadPage,
   inferBrowserDownloadPage,
@@ -279,6 +281,55 @@ describe("browser download routing", () => {
         filename: "",
       }).info.filename,
     ).toBe("fallback-name");
+  });
+
+  test("matches a generated file by its site and its page", () => {
+    const { info } = createBrowserDownloadState({
+      url: "blob:https://app.site.test/0b0d",
+      filename: "report.txt",
+      pageUrl: "https://app.site.test/chat",
+    });
+    for (const clause of [
+      "pageurl: /chat$",
+      "pagedomain: ^app\\.site\\.test$",
+      "sourcedomain: ^app\\.site\\.test$",
+      "sourcerootdomain: ^site\\.test$",
+    ]) {
+      expect(matchRules(parseRules(`${clause}\ninto: matched/`), info)).toBe("matched/");
+    }
+  });
+
+  test("a History row replays with the inputs the rules saw", () => {
+    const generated = {
+      url: "blob:https://site.test/0b0d",
+      filename: "/Downloads/report.txt",
+      mime: "text/plain; charset=utf-8",
+      referrer: "https://site.test/from",
+      pageUrl: "https://site.test/chat",
+    };
+    const row = {
+      url: generated.url,
+      finalFullPath: "sorted/renamed.txt",
+      ...browserDownloadHistoryInput(generated),
+    };
+    const { info } = historyDebuggerState(row);
+    const actual = createBrowserDownloadState(generated).info;
+    for (const clause of [
+      "context: ^browser$",
+      "filename: ^report",
+      "mime: ^text/plain$",
+      "pageurl: /chat$",
+      "referrerurl: /from$",
+      "sourcedomain: ^site\\.test$",
+    ]) {
+      const rules = parseRules(`${clause}\ninto: matched/`);
+      expect(matchRules(rules, actual)).toBe("matched/");
+      expect(matchRules(rules, { ...info, now: undefined } as typeof actual)).toBe("matched/");
+    }
+    expect(browserDownloadHistoryInput({ url: "https://site.test/a", filename: "" })).toEqual({
+      info: { context: "browser" },
+      variables: {},
+    });
   });
 
   test("leaves unmatched downloads untouched", async () => {

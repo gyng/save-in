@@ -302,6 +302,13 @@ describe("state service instances", () => {
             19: { webhookDownloadId: 1.5 },
             20: { saveAsPrompted: true, askAboutExistingFile: true },
             21: { askAboutExistingFile: "yes" },
+            22: {
+              replacesDownload: { downloadId: 5, url: "blob:https://a.test/1", startTime: "t" },
+            },
+            23: { replacesDownload: { downloadId: 5, url: "blob:https://a.test/1", extra: 1 } },
+            24: { replacesDownload: { downloadId: "5", url: "blob:https://a.test/1" } },
+            25: { replacesDownload: { downloadId: 5 } },
+            26: { replacesDownload: { downloadId: 5, url: "u", startTime: 4 } },
             nope: { adopted: true },
             8: "not-a-record",
           },
@@ -348,6 +355,11 @@ describe("state service instances", () => {
       [19, {}],
       [20, { saveAsPrompted: true, askAboutExistingFile: true }],
       [21, {}],
+      [22, { replacesDownload: { downloadId: 5, url: "blob:https://a.test/1", startTime: "t" } }],
+      [23, { replacesDownload: { downloadId: 5, url: "blob:https://a.test/1" } }],
+      [24, {}],
+      [25, {}],
+      [26, {}],
     ]);
   });
 

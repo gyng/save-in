@@ -33,11 +33,11 @@ beforeEach(() => {
   });
   URL.createObjectURL = vi.fn(() => "blob:replayed");
   URL.revokeObjectURL = vi.fn();
-  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(
-    function (this: HTMLAnchorElement) {
-      replayed.push({ href: this.href, download: this.download });
-    },
-  );
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    replayed.push({ href: this.href, download: this.download });
+  });
 });
 
 afterEach(() => {

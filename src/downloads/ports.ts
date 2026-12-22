@@ -10,8 +10,11 @@ export type DownloadPorts = {
   };
   history: {
     add(entry: HistoryEntryInput, options?: PrivateWriteOptions): string | null;
-    patch(id: string | null | undefined, fields: Partial<HistoryEntry>): Promise<unknown>;
     patchStrict(id: string | null | undefined, fields: Partial<HistoryEntry>): Promise<unknown>;
+    patch(
+      id: string | null | undefined,
+      fields: Partial<HistoryEntry> | ((entry: HistoryEntry) => Partial<HistoryEntry>),
+    ): Promise<unknown>;
     setDownloadId(
       id: string | null | undefined,
       downloadId: number,

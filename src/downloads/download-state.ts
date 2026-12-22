@@ -16,7 +16,14 @@ export type PendingHistoryMove = {
   filename?: string | undefined;
 };
 
+// The browser's own copy of a generated file, removed once the routed one ends.
+// Persisted so that a background restart between the two cannot strand it.
+export type ReplacedDownload = { downloadId: number; url: string; startTime?: string | undefined };
+
 export type DownloadRecord = {
+  replacesDownload?: ReplacedDownload | undefined;
+  // Chrome's own name for a browser download, before a rule changed it.
+  proposedName?: string | undefined;
   url?: string | undefined;
   pageUrl?: string | undefined;
   filename?: string | undefined;
@@ -126,6 +133,22 @@ const normalizePendingHistoryMove = (value: unknown): PendingHistoryMove | undef
   };
 };
 
+const normalizeReplacedDownload = (value: unknown): ReplacedDownload | undefined => {
+  if (
+    !isObject(value) ||
+    typeof value.downloadId !== "number" ||
+    typeof value.url !== "string" ||
+    (value.startTime !== undefined && typeof value.startTime !== "string")
+  ) {
+    return undefined;
+  }
+  return {
+    downloadId: value.downloadId,
+    url: value.url,
+    ...(value.startTime ? { startTime: value.startTime } : {}),
+  };
+};
+
 function normalizeDownloadRecord(value: Partial<DownloadRecord>): PersistedDownloadRecord;
 function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null;
 function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null {
@@ -139,6 +162,7 @@ function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null
     "historyEntryId",
     "offscreenRequestId",
     "conflictCheck",
+    "proposedName",
   ] as const;
   const booleans = [
     "viaFetch",
@@ -182,6 +206,8 @@ function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null
   if (pendingSourceSidecar) record.pendingSourceSidecar = pendingSourceSidecar;
   const pendingHistoryMove = normalizePendingHistoryMove(value.pendingHistoryMove);
   if (pendingHistoryMove) record.pendingHistoryMove = pendingHistoryMove;
+  const replacesDownload = normalizeReplacedDownload(value.replacesDownload);
+  if (replacesDownload) record.replacesDownload = replacesDownload;
   return record;
 }
 

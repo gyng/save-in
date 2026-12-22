@@ -77,3 +77,11 @@ export function toRootDomain(hostname: string | undefined): string | undefined {
   const publicSuffix = labels.slice(-2).join(".").toLocaleLowerCase();
   return labels.slice(MULTI_LABEL_PUBLIC_SUFFIXES.has(publicSuffix) ? -3 : -2).join(".");
 }
+
+// A blob: URL has no host of its own; its origin names the page that made it.
+// Save In's own blobs name no site: Firefox reports their origin as
+// moz-extension://<id>, which must not become a folder name.
+export const urlHostname = (url: URL): string =>
+  url.protocol === "blob:" && url.origin.startsWith("http")
+    ? new URL(url.origin).hostname
+    : url.hostname;

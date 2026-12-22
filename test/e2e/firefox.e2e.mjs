@@ -853,13 +853,17 @@ test("page-generated blob downloads are routed on Firefox or left to the browser
         : {}),
     });
     // Mint, click, and revoke in one task, as generated-download code does.
-    res.end(`<button id="routed">routed</button><button id="native">native</button><button id="routed-strict">strict</button>
+    res.end(`<button id="routed">routed</button><button id="native">native</button><button id="routed-strict">strict</button><button id="routed-detached">detached</button>
 <script>
   for (const button of document.querySelectorAll("button")) {
     button.addEventListener("click", () => {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob(["bytes for " + button.id], { type: "text/plain" }));
       link.download = "minted-" + button.id + ".txt";
+      if (button.id === "routed-detached") {
+        link.dispatchEvent(new MouseEvent("click"));
+        return;
+      }
       document.body.append(link);
       link.click();
       link.remove();
@@ -891,13 +895,14 @@ test("page-generated blob downloads are routed on Firefox or left to the browser
       browserDownloadFiltersEnabled: true,
       browserDownloadFilter: "blob:http://127.0.0.1/*",
       filenamePatterns:
+        "pageurl: /maker$\nsourcedomain: ^127\\.0\\.0\\.1$\nfilename: ^minted-routed\ninto: e2e/generated/maker/:filename:\n\n" +
         "mime: ^text/plain$\nfilename: ^minted-routed\ninto: e2e/generated/:filename:",
     });
     /** @param {string} pathname */
     const open = async (pathname) => {
       const created = await control.tabs.create({ url: `http://${origin}${pathname}` });
       const tabId = requireValue(created.id, "generated-download tab missing");
-      await control.tabs.wait({ id: tabId });
+      await control.tabs.wait({ id: tabId, urlIncludes: `${origin}${pathname}` });
       await control.tabs.waitContentReady(tabId);
       await control.tabs.update(tabId, { active: true });
     };
@@ -912,11 +917,33 @@ test("page-generated blob downloads are routed on Firefox or left to the browser
       "bytes for routed",
     );
     const observed = await control.history.wait({ context: "browser", status: "complete" });
-    expect(observed.at(-1)).toMatchObject({ status: "complete", info: { context: "browser" } });
+    expect(observed.at(-1)).toMatchObject({
+      status: "complete",
+      info: { context: "browser", pageUrl: `http://${origin}/` },
+      variables: { filename: "minted-routed.txt", mime: "text/plain" },
+    });
+
+    // FileSaver-style: the link is never attached, so only the browser's own
+    // download reveals it. Exactly one copy may remain. The tab opened above
+    // shares the origin, and must not answer for the page that made the file.
+    await open("/maker");
+    await press("routed-detached", `${origin}/maker`);
+    await control.history.wait({
+      finalFullPath: "e2e/generated/maker/minted-routed-detached.txt",
+      status: "complete",
+    });
+    const nativeCopy = path.join(session.downloadDir, "minted-routed-detached.txt");
+    // Removed before History reports the routed copy complete.
+    expect(fs.existsSync(nativeCopy)).toBe(false);
+    const detached = await waitForDownloads("minted-routed-detached");
+    expect(detached).toHaveLength(1);
+    expect(fs.readFileSync(requireValue(detached[0]?.filename, "detached path"), "utf8")).toBe(
+      "bytes for routed-detached",
+    );
 
     // No rule matches, and the page has already revoked its URL: the file must
     // still arrive, exactly once, where Firefox would have put it.
-    await press("native");
+    await press("native", `${origin}/maker`);
     const native = await waitForDownloads("minted-native");
     expect(native).toHaveLength(1);
     expect(native[0]?.filename).not.toContain("generated");

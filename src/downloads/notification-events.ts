@@ -23,7 +23,6 @@ import { getSession, normalizeSessionCounter } from "../shared/session-state.ts"
 import { claimInheritedPendingDownload } from "./notification-recovery.ts";
 import { options, shouldPersistActivity } from "../config/options-data.ts";
 import { deliverDownloadOutcomeWebhook } from "./webhook-delivery.ts";
-import { BROWSER_DOWNLOAD_CONTEXT } from "../shared/constants.ts";
 import {
   BROWSER_LAST_USED_NOTICE_SESSION_KEY,
   PRIVATE_PENDING_DOWNLOADS_SESSION_KEY,
@@ -34,6 +33,7 @@ import {
   WEB_EXTENSION_CAPABILITIES,
 } from "../platform/chrome-detector.ts";
 import {
+  browserDownloadHistoryInput,
   BrowserDownloadRouting,
   isOrdinaryBrowserDownload,
   isReroutableBrowserDownload,
@@ -55,10 +55,17 @@ import {
 } from "./notification-runtime.ts";
 import { resolveFirefoxDownloadContext } from "./auth-context.ts";
 import {
+  nameBeforeCollision,
   searchDownloadStartTime,
   undoDownloadAndMark,
   type ExpectedDownloadIdentity,
 } from "./undo-download.ts";
+import {
+  isGeneratedDownload,
+  keepsBrowserFile,
+  removeReplacedDownload,
+  rerouteGeneratedDownload,
+} from "./blob-browser-download.ts";
 import { abandonPendingHistoryMove, completePendingHistoryMove } from "./history-move.ts";
 import {
   deriveDownloadsRoot,
@@ -105,6 +112,24 @@ const bindHistoryDownloadId = (
           privateContext: true,
         })
       : logPort.add("download event history binding failed", String(error)),
+  );
+};
+
+// Evaluating rules, or asking the page for a generated file, can take longer than
+// a small download, whose only completion event then found no record to update.
+const reconcileObservedDownload = async (downloadId: number): Promise<void> => {
+  const [item] = await webExtensionApi.downloads.search({ id: downloadId }).catch(() => []);
+  const record = await getTrackedDownload(downloadId);
+  if (!record || !item || item.state === "in_progress") return;
+  await handleObservedBrowserDownload(
+    {
+      id: downloadId,
+      state: { current: item.state },
+      // A paused download is also "interrupted", but may still finish.
+      canResume: { current: item.canResume },
+      ...(item.error ? { error: { current: item.error } } : {}),
+    },
+    record,
   );
 };
 
@@ -228,8 +253,9 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
     options.routeBrowserDownloadsFirefox &&
     isReroutableBrowserDownload(item)
   ) {
-    const filename = await BrowserDownloadRouting.route(item);
-    if (filename) {
+    const original = { ...item, filename: await nameBeforeCollision(item) };
+    const filename = await BrowserDownloadRouting.route(original);
+    if (filename && !keepsBrowserFile(filename, original.filename)) {
       const historyEntryId = historyPort.add(
         {
           timestamp: new Date().toISOString(),
@@ -237,11 +263,37 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
           finalFullPath: filename,
           routed: true,
           mechanism: "firefox-replacement",
-          info: { context: BROWSER_DOWNLOAD_CONTEXT },
+          ...browserDownloadHistoryInput(original),
         },
         { privateContext: false },
       );
+      // A small file can finish first, and then there is nothing to cancel.
+      let cancelError: unknown;
+      const cancelled = await webExtensionApi.downloads.cancel(item.id).then(
+        () => true,
+        (error) => {
+          cancelError = error;
+          return false;
+        },
+      );
+      if (!cancelled) {
+        const [current] = await webExtensionApi.downloads.search({ id: item.id }).catch(() => []);
+        if (current?.state !== "complete") {
+          await historyPort.setStatus(historyEntryId, "FIREFOX_REROUTE_FAILED");
+          logPort.add("Firefox browser download reroute failed", String(cancelError));
+          return;
+        }
+      }
       const expected = expectDownload(browserDownloadUrl, {
+        ...(cancelled
+          ? {}
+          : {
+              replacesDownload: {
+                downloadId: item.id,
+                url: item.url,
+                ...(item.startTime ? { startTime: item.startTime } : {}),
+              },
+            }),
         observedBrowserDownload: true,
         adopted: false,
         browserDownloadRouted: true,
@@ -251,8 +303,7 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
         allowOriginalUrlFallback: false,
       });
       try {
-        await webExtensionApi.downloads.cancel(item.id);
-        await webExtensionApi.downloads.erase({ id: item.id }).catch(() => {});
+        if (cancelled) await webExtensionApi.downloads.erase({ id: item.id }).catch(() => {});
         const replacementId = await webExtensionApi.downloads.download({
           url: browserDownloadUrl,
           filename,
@@ -269,10 +320,18 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
         cancelExpectedDownload(expected);
         await historyPort.setStatus(historyEntryId, "FIREFOX_REROUTE_FAILED");
         logPort.add("Firefox browser download reroute failed", String(error));
+        // The user's own download is gone by now, so fetch the file unrouted.
+        if (cancelled) {
+          await webExtensionApi.downloads.download({ url: browserDownloadUrl }).catch(() => {});
+        }
       }
       return;
     }
   }
+
+  const generated =
+    CURRENT_BROWSER === BROWSERS.FIREFOX && !item.incognito && isGeneratedDownload(item.url);
+  if (generated && (await rerouteGeneratedDownload(item))) return;
 
   if (options.trackBrowserDownloads || options.browserDownloadsUpdateLastUsed) {
     const historyEntryId = options.trackBrowserDownloads
@@ -287,7 +346,7 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
             finalFullPath: item.filename,
             routed: false,
             mechanism: "browser-download",
-            info: { context: BROWSER_DOWNLOAD_CONTEXT },
+            ...browserDownloadHistoryInput(item),
           },
           { privateContext: item.incognito === true },
         )
@@ -302,6 +361,7 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
       privateContext: item.incognito === true,
     });
     bindHistoryDownloadId(historyEntryId, item.id, item.startTime, item.incognito === true);
+    if (CURRENT_BROWSER === BROWSERS.FIREFOX) await reconcileObservedDownload(item.id);
   }
 };
 
@@ -488,6 +548,9 @@ const handleObservedBrowserDownload = async (
   const complete = downloadDelta.state?.current === "complete";
   const failed = isDownloadFailure(downloadDelta, WEB_EXTENSION_CAPABILITIES.downloadDeltaFilename);
   if (!complete && !failed) return;
+  if (complete && record.replacesDownload) {
+    await removeReplacedDownload(downloadDelta.id, record.replacesDownload);
+  }
 
   let fileSize: number | undefined;
   if (complete && record.historyEntryId) {
@@ -510,7 +573,11 @@ const handleObservedBrowserDownload = async (
   // instead, and this delta is the first point where it has certainly landed —
   // the Firefox path already knows its answer when it writes the row.
   if (record.browserDownloadRouted === true && record.historyEntryId) {
-    await historyPort.patch(record.historyEntryId, { routed: true });
+    const { proposedName } = record;
+    await historyPort.patch(record.historyEntryId, (entry) => ({
+      routed: true,
+      ...(proposedName ? { variables: { ...entry.variables, filename: proposedName } } : {}),
+    }));
   }
   if (record.historyEntryId) {
     await historyPort.setStatus(

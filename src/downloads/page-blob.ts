@@ -10,7 +10,7 @@ import {
 import { getMessage } from "../platform/localization.ts";
 import { Sha256 } from "../shared/sha256.ts";
 import type { ContentFetchResult } from "../shared/content-fetch-types.ts";
-import { mimeToExtension } from "../routing/variable.ts";
+import { mimeToExtension, normalizeMimeType } from "../routing/variable.ts";
 import { OffscreenClient } from "../platform/offscreen-client.ts";
 import { makeUrlFromBlob } from "./content-fetch.ts";
 import type { DownloadPipelineState } from "./download-types.ts";
@@ -180,7 +180,9 @@ export const preparePageBlob = (state: DownloadPipelineState): Promise<void> | u
   const target = { tabId, frameId, url };
   // Routing needs only the type. The bytes are requested again, from the same
   // immutable blob, once a matched save or a :sha256: template needs them.
-  return readPageBlob(target, info.abortSignal).then(({ mime }) => {
+  return readPageBlob(target, info.abortSignal).then(({ mime: type }) => {
+    // Recorded media names its codecs too, as in "video/webm;codecs=vp9".
+    const mime = normalizeMimeType(type);
     info.loadContent = (_requestId, hash) => loadPageBlob(target, hash, info.abortSignal);
     info.resolvedHead = { contentType: mime, finalUrl: url };
     info.mime = mime;

@@ -8,7 +8,7 @@ import { getExtensionFetchCredentials } from "../config/fetch-credentials.ts";
 import { fetchProtected, type RefererProtection } from "../shared/protected-fetch.ts";
 import { fetchFollowingRedirects } from "../shared/redirect-fetch.ts";
 import type { HeadMetadata } from "../shared/lazy-download-metadata.ts";
-import { toRootDomain } from "../shared/domain.ts";
+import { toRootDomain, urlHostname } from "../shared/domain.ts";
 
 export { toRootDomain } from "../shared/domain.ts";
 
@@ -425,13 +425,13 @@ export const transformers: TransformerRegistry = {
     [SPECIAL_DIRS.ACTUAL_FILE_EXTENSION]:
       opts => stringSegment(getFileExtension(opts.filename ?? "")),
     [SPECIAL_DIRS.SOURCE_DOMAIN]:
-      opts => stringSegment(withUrl(opts.url ?? "", url => url.hostname)),
+      opts => stringSegment(withUrl(opts.url ?? "", url => urlHostname(url))),
     [SPECIAL_DIRS.PAGE_DOMAIN]:
-      opts => stringSegment(withUrl(opts.pageUrl ?? "", url => url.hostname)),
+      opts => stringSegment(withUrl(opts.pageUrl ?? "", url => urlHostname(url))),
     [SPECIAL_DIRS.SOURCE_ROOT_DOMAIN]:
-      opts => stringSegment(withUrl(opts.url ?? "", url => toRootDomain(url.hostname))),
+      opts => stringSegment(withUrl(opts.url ?? "", url => toRootDomain(urlHostname(url)))),
     [SPECIAL_DIRS.PAGE_ROOT_DOMAIN]:
-      opts => stringSegment(withUrl(opts.pageUrl ?? "", url => toRootDomain(url.hostname))),
+      opts => stringSegment(withUrl(opts.pageUrl ?? "", url => toRootDomain(urlHostname(url)))),
     [SPECIAL_DIRS.PAGE_URL]:
       opts => stringSegment(opts.pageUrl),
     [SPECIAL_DIRS.SOURCE_URL]:
@@ -475,7 +475,7 @@ export const transformers: TransformerRegistry = {
     [SPECIAL_DIRS.SOURCE_PATH]:
       opts => stringSegment(withUrl(opts.url ?? "", url => url.pathname.replace(/^\//, ""))),
     [SPECIAL_DIRS.TLD]:
-      opts => stringSegment(withUrl(opts.url ?? "", url => toTld(url.hostname))),
+      opts => stringSegment(withUrl(opts.url ?? "", url => toTld(urlHostname(url)))),
     [SPECIAL_DIRS.LINK_TEXT]:
       opts => stringSegment(opts.linkText),
     [SPECIAL_DIRS.LINK_TITLE]:

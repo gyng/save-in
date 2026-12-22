@@ -56,6 +56,7 @@ test("saves a routed blob and owns its object URL until the download ends", asyn
     filename: "report.txt",
     mime: "text/plain",
     referrer: tab.url,
+    pageUrl: tab.url,
   });
   expect(browser.downloads.download).toHaveBeenCalledWith({
     url: "blob:moz-extension://save-in/1",
@@ -63,6 +64,17 @@ test("saves a routed blob and owns its object URL until the download ends", asyn
     conflictAction: "uniquify",
   });
   expect(downloadRuntime.ownedObjectUrls.get(7)).toBe("blob:moz-extension://save-in/1");
+});
+
+test("names an unnamed file from its URL and type", async () => {
+  await save({ filename: "" });
+  expect(BrowserDownloadRouting.route).toHaveBeenLastCalledWith(
+    expect.objectContaining({ filename: "0b0d4c1e.txt" }),
+  );
+  await save({ filename: "", blob: new Blob(["x"]) });
+  expect(BrowserDownloadRouting.route).toHaveBeenLastCalledWith(
+    expect.objectContaining({ filename: "0b0d4c1e" }),
+  );
 });
 
 test("stops expecting a download the browser never announced", async () => {

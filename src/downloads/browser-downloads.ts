@@ -4,6 +4,7 @@ import { BROWSER_DOWNLOAD_CONTEXT } from "../shared/constants.ts";
 import { matchesAnyPattern, matchesAnyPatternOrUnreadable } from "../shared/match-pattern.ts";
 import { options } from "../config/options-data.ts";
 import { webExtensionApi } from "../platform/web-extension-api.ts";
+import type { HistoryEntryInput } from "../shared/history-types.ts";
 import type { DownloadPipelineState } from "./download-types.ts";
 import { releaseUnusedContent } from "./download-pipeline-state.ts";
 
@@ -13,6 +14,9 @@ export type BrowserDownloadItem = {
   finalUrl?: string | undefined;
   mime?: string | undefined;
   referrer?: string | undefined;
+  // Known only for generated files; the browser never says which page started
+  // an ordinary download.
+  pageUrl?: string | undefined;
   byExtensionId?: string | undefined;
   incognito?: boolean | undefined;
 };
@@ -145,6 +149,28 @@ export const findBrowserDownloadPage = async (
   }
 };
 
+// What the rules saw, so replaying a History row in the debugger agrees with
+// what happened. The final path cannot stand in for it: a rule may have renamed
+// the file, and it never carries the type or page.
+export const browserDownloadHistoryInput = (
+  item: BrowserDownloadItem,
+): Required<Pick<HistoryEntryInput, "info" | "variables">> => {
+  const mime = normalizeMimeType(item.mime);
+  return {
+    info: {
+      context: BROWSER_DOWNLOAD_CONTEXT,
+      ...(item.pageUrl ? { pageUrl: item.pageUrl } : {}),
+    },
+    variables: {
+      // Chrome has not chosen a name yet when it announces a download.
+      ...(item.filename ? { filename: proposedFilename(item.filename) } : {}),
+      ...(mime ? { mime } : {}),
+      ...(item.referrer ? { referrerurl: item.referrer } : {}),
+      ...(item.pageUrl ? { pageurl: item.pageUrl } : {}),
+    },
+  };
+};
+
 export const createBrowserDownloadState = (
   item: BrowserDownloadItem,
   page: BrowserDownloadPage | null = null,
@@ -152,6 +178,7 @@ export const createBrowserDownloadState = (
   const filename = proposedFilename(item.filename || item.url);
   const sourceUrl = item.finalUrl || item.url;
   const mime = normalizeMimeType(item.mime);
+  const pageUrl = item.pageUrl ?? page?.url;
   return {
     path: new Path("."),
     scratch: {},
@@ -159,11 +186,11 @@ export const createBrowserDownloadState = (
       // A synthetic tab carries only what the page matchers read: with no id,
       // no tab action can reach the inferred tab.
       currentTab: page ? { title: page.title, url: page.url, incognito: false } : null,
-      ...(page ? { pageUrl: page.url } : {}),
       url: sourceUrl,
       sourceUrl,
       ...(mime ? { mime } : {}),
       ...(item.referrer ? { referrerUrl: item.referrer } : {}),
+      ...(pageUrl ? { pageUrl } : {}),
       filename,
       resolvedFilename: filename,
       naiveFilename: filename,
@@ -182,9 +209,10 @@ export const routeBrowserDownload = async (
   // Opt-in: no page matcher could match a browser download before this, so a
   // default-on inference would silently move files for any profile with a
   // page rule above its browser-download rule.
-  const page = options.browserDownloadPageDetails
-    ? await findBrowserDownloadPage(item, () => webExtensionApi.tabs.query({}))
-    : null;
+  const page =
+    options.browserDownloadPageDetails && !item.pageUrl
+      ? await findBrowserDownloadPage(item, () => webExtensionApi.tabs.query({}))
+      : null;
   const state = createBrowserDownloadState(item, page);
   try {
     const route = Download.getRoutingMatches(state);

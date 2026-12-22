@@ -338,7 +338,10 @@ export const registerFilenameAndObjectUrlListeners = (Download: FilenameDownload
             sessionWriteState,
             extensionSessionStorage,
             downloadItem.id,
-            { browserDownloadRouted: true },
+            {
+              browserDownloadRouted: true,
+              proposedName: proposedFilename(downloadItem.filename),
+            },
           );
         }
       })().catch((error) => {

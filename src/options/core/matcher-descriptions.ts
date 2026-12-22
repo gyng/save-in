@@ -1,5 +1,5 @@
 import { EXTENSION_REGEX, getFilenameFromUrl } from "../../routing/filename.ts";
-import { toRootDomain } from "../../shared/domain.ts";
+import { toRootDomain, urlHostname } from "../../shared/domain.ts";
 import { referenceDescription } from "./reference-descriptions.ts";
 import { normalizeClickKeys } from "../../shared/click-gesture.ts";
 
@@ -12,7 +12,7 @@ const testFieldValue = (root: ParentNode, id: string): string =>
 const hostname = (value: string, rootDomain = false): string => {
   if (!value) return "";
   try {
-    const valueHostname = new URL(value).hostname;
+    const valueHostname = urlHostname(new URL(value));
     return rootDomain ? toRootDomain(valueHostname) : valueHostname;
   } catch {
     return "";

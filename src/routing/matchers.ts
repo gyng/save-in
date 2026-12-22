@@ -1,6 +1,7 @@
 import { EXTENSION_REGEX, getFilenameFromUrl } from "./filename.ts";
 import { isDataUrl, truncateDataUrlForDisplay } from "../shared/data-url.ts";
 import { routingPorts } from "./ports.ts";
+import { urlHostname } from "../shared/domain.ts";
 import { normalizeMimeType, toRootDomain } from "./variable.ts";
 import type {
   MatcherAttempt,
@@ -162,7 +163,7 @@ const makeHostnameMatcherFactory =
       );
       if (!candidate) return missingEvaluation(attempts, propertyName, null);
       try {
-        const hostname = transform(new URL(candidate.value).hostname);
+        const hostname = transform(urlHostname(new URL(candidate.value)));
         if (!hostname) return missingEvaluation(attempts, candidate.source, null);
         return evaluateValue(attempts, regex, info, candidate.source, hostname);
       } catch (error) {

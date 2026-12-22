@@ -1320,7 +1320,7 @@ test("ordinary browser downloads can be routed and tracked without adoption", as
       routeBrowserDownloads: true,
       browserDownloadFilter: "*://127.0.0.1/*",
       filenamePatterns:
-        "mime: ^application/octet-stream$\nreferrerdomain: ^127\\.0\\.0\\.1$\ninto: browser-routed/:filename:",
+        "mime: ^application/octet-stream$\nreferrerdomain: ^127\\.0\\.0\\.1$\ninto: browser-routed/renamed-:filename:",
     });
     await cdp.openTab(PORT, pageUrl);
     await poll(
@@ -1330,13 +1330,19 @@ test("ordinary browser downloads can be routed and tracked without adoption", as
     );
     await cdp.evalInTarget(PORT, target, "document.querySelector('#native').click(); true");
 
-    const rows = await waitForDownloads("browser-routed.*native\\.bin");
+    const rows = await waitForDownloads("browser-routed.*renamed-native\\.bin");
     expect(rows.some((row) => row.state === "complete")).toBe(true);
     const observed = await control.history.wait({ context: "browser", status: "complete" });
     expect(observed.at(-1)).toMatchObject({
       status: "complete",
       finalFullPath: expect.stringContaining("browser-routed"),
       info: { context: "browser" },
+      // The inputs before the rename, which the debugger replays.
+      variables: {
+        filename: "native.bin",
+        mime: "application/octet-stream",
+        referrerurl: pageUrl,
+      },
     });
   } finally {
     await control.options.set({

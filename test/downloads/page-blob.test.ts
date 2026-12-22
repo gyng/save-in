@@ -303,6 +303,16 @@ describe("page-owned blob transfer", () => {
     expect(state.scratch.syntheticSuggestedFilename).toBe(true);
   });
 
+  test("names recorded media whose type carries its codecs", async () => {
+    stubPageBlob("x", "video/webm;codecs=vp9");
+    const state = makeBlobState();
+
+    await preparePageBlob(state);
+
+    expect(state.info.suggestedFilename).toBe("image-id.webm");
+    expect(state.info.mime).toBe("video/webm");
+  });
+
   test("keeps a page-supplied name and names nothing for an unknown type", async () => {
     stubPageBlob("x", "application/x-unknown");
     const named = makeBlobState();

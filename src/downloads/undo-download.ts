@@ -25,6 +25,22 @@ const withoutUniquifySuffix = (name: string): string =>
     ? name.replace(/(?<! )\(\d+\)(?=(?:\.[^.]*)?$)/, "")
     : name.replace(/ \(\d+\)(?=(?:\.[^.]*)?$)/, "");
 
+// Firefox has already avoided a name collision by the time it announces a
+// download, so a rerouted copy would inherit a "(1)" meant for another folder.
+// The suffix may equally be the file's real name: drop it only when a file that
+// explains it is on record.
+export const nameBeforeCollision = async (item: {
+  id: number;
+  filename: string;
+}): Promise<string> => {
+  const plain = withoutUniquifySuffix(item.filename);
+  if (plain === item.filename) return item.filename;
+  const others = await webExtensionApi.downloads.search({ filename: plain }).catch(() => []);
+  return others.some(({ id, exists }) => id !== item.id && exists !== false)
+    ? plain
+    : item.filename;
+};
+
 // A stored path ending in a separator names a directory, not a file; taking
 // its last real segment would make "a/foo/" match any file named "foo", so
 // such paths compare whole.
@@ -111,6 +127,7 @@ export const findVerifiedDownload = async (
   exists?: boolean | undefined;
   startTime?: string | undefined;
   filename?: string | undefined;
+  fileSize?: number | undefined;
 } | null> => {
   let item;
   try {
