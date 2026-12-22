@@ -49,8 +49,8 @@ is no account and no first-party server.
   activity stores. Local only; nothing is synced or transmitted.
 - `notifications` — optional completion/failure notifications for saves.
 - `offscreen` (Chrome only) — lends the service worker a DOM so a fetched
-  download can become a blob object URL, to hash bytes, and to run the on-device
-  Prompt API. Not used on Firefox, whose event page already has a DOM.
+  download can become a blob object URL, and to hash bytes. Not used on Firefox,
+  whose event page already has a DOM.
 - `host_permissions: <all_urls>` and the `<all_urls>` content script — the user
   can right-click media on any site, and the content script provides
   click-to-save and Page Sources discovery. It reads the page's own DOM to list

@@ -78,7 +78,8 @@ export const OptionsManagement: OptionsManagementApi = {
     sourcePanelBackgrounds: "Include URLs found in computed CSS background images.",
     sourcePanelLive: "Refresh the source list when page DOM media changes.",
     sourcePanelPreviews: "Load image and video thumbnails in the source list.",
-    sourcePanelResourceHints: "Best-effort discovery of HLS and DASH manifests in resource timing.",
+    sourcePanelResourceHints:
+      "Best-effort discovery of script-loaded video, audio, and HLS/DASH playlists in resource timing.",
     sourcePanelLinks: "Include safe page links, classifying linked media and PDF documents.",
     sourcePanelScriptMedia:
       "Opt-in: observe network requests (optional webRequest permission) to detect script-loaded media such as HLS/DASH streams.",

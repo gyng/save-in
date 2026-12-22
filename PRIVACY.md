@@ -1,6 +1,6 @@
 # Save In Privacy Policy
 
-Last updated: July 25, 2026
+Last updated: December 23, 2026
 
 ## What information does Save In collect?
 
