@@ -117,6 +117,7 @@ const runWorker = async (scenario) => {
     Object.assign(globalThis, {
       document: warmDom.window.document,
       Element: warmDom.window.Element,
+      NodeFilter: warmDom.window.NodeFilter,
     });
     collectPageSourceCandidates(
       warmDom.window.document,
@@ -129,7 +130,11 @@ const runWorker = async (scenario) => {
     const dom = new JSDOM(markup, { url: "https://page.test/" });
     markup = "";
     const document = dom.window.document;
-    Object.assign(globalThis, { document, Element: dom.window.Element });
+    Object.assign(globalThis, {
+      document,
+      Element: dom.window.Element,
+      NodeFilter: dom.window.NodeFilter,
+    });
     const elements = [...document.querySelectorAll("img")];
     collectGarbage();
     const baselineHeapBytes = process.memoryUsage().heapUsed;
