@@ -288,6 +288,7 @@ export const onDownloadCreated = async (item: HostDownloadItem) => {
         // over the only good copy. A file already in its place needs nothing more.
         if (options.conflictAction === "overwrite" && mayBeAtRoute(current.filename, filename)) {
           bindHistoryDownloadId(historyEntryId, item.id, item.startTime, false);
+          await historyPort.patch(historyEntryId, { finalFullPath: current.filename });
           await historyPort.setStatus(historyEntryId, "complete", item.id);
           return;
         }

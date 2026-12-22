@@ -1198,6 +1198,8 @@ describe("download lifecycle notifications", () => {
       const { BrowserDownloadRouting } =
         await import("../../../src/downloads/browser-downloads.ts");
       vi.mocked(BrowserDownloadRouting.route).mockResolvedValue(route);
+      const history = await import("../../../src/background/history.ts");
+      const patch = vi.spyOn(history, "patchHistoryEntry").mockResolvedValue(undefined);
       options.conflictAction = "overwrite";
       vi.mocked(global.browser.downloads.cancel).mockRejectedValueOnce(new Error("complete"));
       vi.mocked(global.browser.downloads.search).mockResolvedValue([
@@ -1207,6 +1209,9 @@ describe("download lifecycle notifications", () => {
       await onCreated(item);
       expect(global.browser.downloads.download).toHaveBeenCalledTimes(requests);
       expect(status.mock.calls).toEqual(requests ? [] : [["h-reroute", "complete", 46]]);
+      expect(patch.mock.calls).toEqual(
+        requests ? [] : [["h-reroute", { finalFullPath: item.filename }]],
+      );
     });
 
     test("is fetched unrouted when Firefox refuses the replacement", async () => {
