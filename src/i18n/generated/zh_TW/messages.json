@@ -365,7 +365,7 @@
     "message": "顯示圖片與影片預覽"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "盡可能尋找串流影片播放清單（HLS/DASH）"
+    "message": "盡可能尋找由指令碼載入的影片和音訊，包括播放清單（HLS/DASH）"
   },
   "o_cSourcePanelLinks": {
     "message": "包含連結、連結指向的媒體與 PDF 文件"

@@ -16,6 +16,7 @@ import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-elem
 import { SCRIPT_MEDIA_SOURCE_LIMIT, type PageSourceKind } from "../shared/page-source.ts";
 import { PANEL_HOST_ID, cleanupPanelHost, panelOpenChanges } from "./source-panel-host.ts";
 import { createBlobMediaProbe } from "./blob-media-probe.ts";
+import { LAZY_MEDIA_ATTRIBUTES, isFetchedMedia } from "./declared-media.ts";
 import { composedContains, openShadowRoots, shadowHostOf } from "./open-shadow-roots.ts";
 import type { SourcePanelContext } from "./source-panel-context.ts";
 
@@ -387,10 +388,10 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
           });
           const resourceHintsChanged =
             ctx.panelOptions.resourceHints !== false &&
-            observed.some(({ name }) => /\.(?:m3u8|mpd)(?:$|[?#])/i.test(name));
+            observed.some(({ name }) => isFetchedMedia(name));
           // Visible byte labels were patched above, and future rows read the
           // updated source object. Only size sorting or a newly discovered
-          // manifest needs whole-list work; coalesce that work to at most 10 Hz.
+          // media file needs whole-list work; coalesce that work to at most 10 Hz.
           if (resourceHintsChanged || (changed && ctx.sort.value === "size-desc")) {
             scheduleResourceRefresh(resourceHintsChanged);
           }
@@ -425,7 +426,19 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       // cached relevance scores read them through closest() and are refreshed
       // only when reconciliation replaces the source record.
       ...(ctx.panelOptions.includeBackgrounds === false
-        ? { attributeFilter: ["src", "srcset", "style", "href", "hidden", "aria-hidden", "role"] }
+        ? {
+            attributeFilter: [
+              "src",
+              "srcset",
+              "style",
+              "href",
+              "content",
+              "hidden",
+              "aria-hidden",
+              "role",
+              ...LAZY_MEDIA_ATTRIBUTES,
+            ],
+          }
         : {}),
     });
 

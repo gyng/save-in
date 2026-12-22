@@ -365,7 +365,7 @@
     "message": "画像と動画のプレビューを表示する"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "ストリーミング動画のプレイリストを可能な範囲で検出する (HLS/DASH)"
+    "message": "スクリプトが読み込む動画と音声、プレイリストを可能な範囲で検出する (HLS/DASH)"
   },
   "o_cSourcePanelLinks": {
     "message": "リンク、リンクされたメディア、PDF ドキュメントを含める"

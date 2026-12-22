@@ -365,7 +365,7 @@
     "message": "이미지 및 동영상 미리보기 표시"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "가능한 범위에서 스트리밍 동영상 재생목록 찾기(HLS/DASH)"
+    "message": "가능한 범위에서 스크립트가 불러오는 동영상과 오디오, 재생목록 찾기(HLS/DASH)"
   },
   "o_cSourcePanelLinks": {
     "message": "링크, 연결된 미디어, PDF 문서 포함"

@@ -361,6 +361,7 @@ export const setupAutoDownloadDiscovery = (
     const preserveDuplicateOrigins = cssSelectors.length > 0;
     const collectorOptions = {
       includeBackgrounds: false,
+      includeDeclared: false,
       resourceHints: false,
       // Documents/streams are anchor-classified, so their option turns on
       // anchor collection by itself — it does not require includeLinks.

@@ -790,7 +790,7 @@
     "message": "Bild- und Videovorschauen anzeigen"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Nach Wiedergabelisten für Streamingvideos suchen (HLS/DASH; soweit möglich)"
+    "message": "Nach per Skript geladenen Videos und Audiodateien suchen, auch Wiedergabelisten (HLS/DASH; soweit möglich)"
   },
   "o_cSourcePanelLinks": {
     "message": "Links, verknüpfte Medien und PDF-Dokumente einbeziehen"

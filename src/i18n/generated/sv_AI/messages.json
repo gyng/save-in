@@ -790,7 +790,7 @@
     "message": "Visa förhandsvisningar av bilder och videor"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Sök efter spellistor för strömmande video när det är möjligt (HLS/DASH)"
+    "message": "Sök efter video och ljud som läses in av skript, inklusive spellistor, när det är möjligt (HLS/DASH)"
   },
   "o_cSourcePanelLinks": {
     "message": "Inkludera länkar, länkade media och PDF-dokument"

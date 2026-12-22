@@ -802,7 +802,7 @@
     "message": "Afficher des aperçus d’images et de vidéos"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Rechercher les listes de lecture vidéo en streaming (HLS/DASH, dans la mesure du possible)"
+    "message": "Rechercher les vidéos et sons chargés par des scripts, y compris les listes de lecture (HLS/DASH, dans la mesure du possible)"
   },
   "o_cSourcePanelLinks": {
     "message": "Inclure des liens, des médias liés et des documents PDF"

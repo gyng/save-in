@@ -735,7 +735,7 @@
     "description": "Option control label or related help text. Used in src/options/options.html."
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Look for streaming-video playlists (HLS/DASH; best effort)",
+    "message": "Look for video and audio that scripts load, including playlists (HLS/DASH; best effort)",
     "description": "Option control label or related help text. Used in src/options/options.html."
   },
   "o_cSourcePanelLinks": {

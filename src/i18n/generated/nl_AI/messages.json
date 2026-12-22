@@ -790,7 +790,7 @@
     "message": "Voorvertoningen van afbeeldingen en video's tonen"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Zoeken naar afspeellijsten voor streamingvideo indien mogelijk (HLS/DASH)"
+    "message": "Zoeken naar video en audio die door scripts worden geladen, inclusief afspeellijsten, indien mogelijk (HLS/DASH)"
   },
   "o_cSourcePanelLinks": {
     "message": "Links, gekoppelde media en PDF-documenten opnemen"

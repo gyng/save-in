@@ -353,7 +353,7 @@
     "message": "Mostra anteprime di immagini e video"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Cerca playlist di streaming (HLS/DASH; rilevamento non garantito)"
+    "message": "Cerca video e audio caricati da script, incluse le playlist (HLS/DASH; rilevamento non garantito)"
   },
   "o_cSourcePanelLinks": {
     "message": "Includi collegamenti, contenuti multimediali collegati e documenti PDF"

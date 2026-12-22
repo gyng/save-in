@@ -365,7 +365,7 @@
     "message": "显示图片和视频预览"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "尽可能查找流媒体视频播放列表（HLS/DASH）"
+    "message": "尽可能查找由脚本加载的视频和音频，包括播放列表（HLS/DASH）"
   },
   "o_cSourcePanelLinks": {
     "message": "包括链接、链接指向的媒体和 PDF 文档"

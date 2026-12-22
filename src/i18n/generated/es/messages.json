@@ -790,7 +790,7 @@
     "message": "Mostrar vistas previas de imágenes y vídeos"
   },
   "o_cSourcePanelResourceHints": {
-    "message": "Buscar listas de reproducción de vídeo en streaming cuando sea posible (HLS/DASH)"
+    "message": "Buscar vídeo y audio cargados mediante scripts, incluidas las listas de reproducción, cuando sea posible (HLS/DASH)"
   },
   "o_cSourcePanelLinks": {
     "message": "Incluir enlaces, contenido multimedia enlazado y documentos PDF"

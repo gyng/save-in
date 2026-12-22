@@ -2,6 +2,15 @@ import type { UiTheme } from "../config/content-options.ts";
 import type { SourcePanelCopy } from "../shared/source-panel-copy.ts";
 import type { PageSourceChannel, PageSourceKind } from "../shared/page-source.ts";
 import type { BlobMediaState } from "./blob-media-probe.ts";
+import {
+  LAZY_MEDIA_SELECTOR,
+  MEDIA_METADATA_SELECTOR,
+  fetchedMedia,
+  isPlayablePath,
+  lazyMediaOf,
+  metadataMediaOf,
+  sourceKindOfPath,
+} from "./declared-media.ts";
 import { composedClosest, openShadowRootOf, openShadowRoots } from "./open-shadow-roots.ts";
 import { isStringMember } from "../shared/util.ts";
 import {
@@ -49,6 +58,9 @@ export type SourcePanelOptions = {
   previews?: boolean;
   resourceHints?: boolean;
   includeLinks?: boolean;
+  // Media named by lazy-loading attributes and share metadata. The page has not
+  // shown it, so automatic saves leave it out.
+  includeDeclared?: boolean;
   copy?: SourcePanelCopy;
   locale?: string;
   theme?: UiTheme;
@@ -652,23 +664,21 @@ export const collectResourceHintSources = (
   timingByUrl: ResourceTimingByUrl,
   element: Element = document.body,
 ): PageSourceCandidate[] =>
-  [...timingByUrl.values()]
-    .filter(({ name }) => isResourceHintManifestUrl(name))
-    .flatMap((entry) => {
-      const url = absoluteUrl(entry.name);
-      return url
-        ? [
-            {
-              url,
-              kind: "stream" as const,
-              element,
-              collectorOriginElements: [],
-              bytes: resourceBytes(entry.encodedBodySize, entry.transferSize),
-              channel: "resource-hint" as const,
-            },
-          ]
-        : [];
-    });
+  fetchedMedia(timingByUrl.values()).flatMap(({ entry, kind }) => {
+    const url = absoluteUrl(entry.name);
+    return url
+      ? [
+          {
+            url,
+            kind,
+            element,
+            collectorOriginElements: [],
+            bytes: resourceBytes(entry.encodedBodySize, entry.transferSize),
+            channel: "resource-hint" as const,
+          },
+        ]
+      : [];
+  });
 
 const queryIncludingRoot = <ElementType extends Element>(
   root: ParentNode,
@@ -829,26 +839,23 @@ export const collectPageSourceCandidates = (
       );
     });
   });
+  if (options.includeDeclared !== false) {
+    queryIncludingRoot<Element>(root, LAZY_MEDIA_SELECTOR, shadowRoots).forEach((element) => {
+      const owner = (element.matches("source") && element.closest("video, audio")) || element;
+      lazyMediaOf(element).forEach(({ url, kind, playable }) => add(url, kind, owner, playable));
+    });
+    queryIncludingRoot<Element>(root, MEDIA_METADATA_SELECTOR, shadowRoots).forEach((element) =>
+      metadataMediaOf(element).forEach(({ url, kind, playable }) =>
+        add(url, kind, element, playable),
+      ),
+    );
+  }
   if (options.includeLinks !== false) {
     queryIncludingRoot<HTMLAnchorElement>(root, "a[href]", shadowRoots).forEach((element) => {
       const href = absoluteUrl(element.getAttribute("href") || element.href);
       if (!href) return;
-      const path = new URL(href).pathname.toLocaleLowerCase();
-      const kind: PageSourceKind = /\.(?:png|jpe?g|gif|webp|svg|avif)$/.test(path)
-        ? "image"
-        : /\.(?:mp4|m4v|webm|ogv|mov|mkv|avi|mpe?g|3gp|wmv|flv)$/.test(path)
-          ? "video"
-          : /\.(?:mp3|ogg|oga|opus|wav|m4a|aac|weba|wma|flac)$/.test(path)
-            ? "audio"
-            : /\.(?:m3u8|mpd)$/.test(path)
-              ? "stream"
-              : path.endsWith(".pdf")
-                ? "document"
-                : "link";
-      // Media the browser cannot play still counts as media, but gets a plain
-      // icon, and stays out of automatic saves, which take previewable media only.
-      const playable = !/\.(?:avi|mpe?g|wmv|flv|wma)$/.test(path);
-      add(href, kind, element, playable, undefined, "anchor");
+      const path = new URL(href).pathname;
+      add(href, sourceKindOfPath(path), element, isPlayablePath(path), undefined, "anchor");
     });
   }
   if (options.includeBackgrounds !== false) {

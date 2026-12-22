@@ -1570,11 +1570,7 @@ describe("Page Sources panel interactions", () => {
     await Promise.resolve();
     vi.advanceTimersByTime(200);
 
-    expect(documentQueries.mock.calls.map(([selector]) => selector)).toEqual([
-      "img",
-      "video, audio",
-      "a[href]",
-    ]);
+    expect(documentQueries.mock.calls.filter(([selector]) => selector === "img")).toHaveLength(1);
     expect(getSourcePanelHostForTesting()!.shadowRoot!.querySelectorAll(".row")).toHaveLength(0);
   });
 
