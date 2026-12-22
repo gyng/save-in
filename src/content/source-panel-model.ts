@@ -669,8 +669,9 @@ export const resourceTimingByUrl = (
 export const collectResourceHintSources = (
   timingByUrl: ResourceTimingByUrl,
   element: Element = document.body,
+  streamFolders?: Set<string>,
 ): PageSourceCandidate[] =>
-  fetchedMedia(timingByUrl.values()).flatMap(({ entry, kind }) => {
+  fetchedMedia(timingByUrl.values(), streamFolders).flatMap(({ entry, kind }) => {
     const url = absoluteUrl(entry.name);
     return url
       ? [

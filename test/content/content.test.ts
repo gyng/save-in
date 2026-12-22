@@ -1994,7 +1994,8 @@ describe("content.js initialisation", () => {
 
   test("scans on demand while automation is off and refuses a disabled page", async () => {
     await importContentWithOptions({ autoDownloadEnabled: false });
-    document.body.innerHTML = '<a href="/page">link</a><img src="/photo.png">';
+    document.body.innerHTML =
+      '<a href="/page">link</a><img src="/photo.png"><video data-src="/unshown.mp4"></video>';
     const listener = vi.mocked(chrome.runtime.onMessage.addListener).mock.calls[0]?.[0];
     const respond = vi.fn();
     listener?.({ type: "SAVE_IN_AUTOMATIC_SCAN" }, {}, respond);

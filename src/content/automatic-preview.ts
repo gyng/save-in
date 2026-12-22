@@ -29,6 +29,7 @@ export const scanAutomaticPreview = (
   for (const source of collectPageSourceCandidates(document, {
     includeLinks: true,
     includeBackgrounds: options.autoDownloadBackgrounds,
+    includeDeclared: false,
     resourceHints: options.autoDownloadManifests,
   })) {
     if (source.previewable === false || source.kind === "link") continue;

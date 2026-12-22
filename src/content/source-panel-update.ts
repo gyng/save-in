@@ -68,8 +68,10 @@ export const buildPanelUpdate = (
       ctx.rowCache.clear();
     }
     if (copyChanged) applyStaticCopy(ctx);
-    const liveEnabled = previousOptions.live === false && ctx.panelOptions.live !== false;
-    if (discoveryChanged || liveEnabled) {
+    // Turning live updates off also has to reach the embedded frames, which stop
+    // following changes when asked once more.
+    const liveChanged = (previousOptions.live === false) !== (ctx.panelOptions.live === false);
+    if (discoveryChanged || liveChanged) {
       ctx.refreshSources();
       return;
     }

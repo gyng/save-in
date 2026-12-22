@@ -91,6 +91,22 @@ test("fetched files are media, a stream's pieces are not", () => {
   ]);
 });
 
+test("a stream's last remaining pieces do not become files", () => {
+  const streamFolders = new Set<string>();
+  const pieces = (folder: string, count: number) =>
+    Array.from({ length: count }, (_value, index) => ({
+      name: `https://cdn.test/${folder}/${index}.mp4`,
+    }));
+  expect(fetchedMedia(pieces("a", 13), streamFolders)).toEqual([]);
+  expect(fetchedMedia(pieces("a", 3), streamFolders)).toEqual([]);
+  expect(fetchedMedia(pieces("b", 3), streamFolders)).toHaveLength(3);
+
+  for (let index = 0; index < 256; index += 1) {
+    fetchedMedia(pieces(`more-${index}`, 13), streamFolders);
+  }
+  expect(streamFolders.size).toBeLessThanOrEqual(256);
+});
+
 test("the collector lists declared media unless its caller only takes shown media", () => {
   document.body.innerHTML = `
     <meta property="og:video" content="/og.mp4">

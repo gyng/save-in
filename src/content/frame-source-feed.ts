@@ -73,6 +73,12 @@ export const createFrameSourceFeed = (
 
   const unsubscribe = transport.subscribe((report) => {
     if (report.token !== token || !requested) return;
+    if (report.sources.length === 0) {
+      // Frames that only hold other frames answer too, and must not use up the limit.
+      if (reports.delete(report.frameId)) publish();
+      if (report.embeds) scheduleRequest();
+      return;
+    }
     if (!reports.has(report.frameId) && reports.size >= FRAME_LIMIT) return;
     const element = frameElementFor(report.frameUrl);
     reports.set(report.frameId, {

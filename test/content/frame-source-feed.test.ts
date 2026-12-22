@@ -85,6 +85,17 @@ test("ignores answers it did not ask for and bounds how many frames count", () =
   expect(onChange.mock.lastCall![0]).toHaveLength(40);
 });
 
+test("frames without media leave room for those with it", () => {
+  frame("https://a.test/");
+  feed.refresh(LIVE);
+  for (let id = 1; id <= 60; id += 1) report(id, "https://a.test/", { sources: [] });
+  expect(onChange).not.toHaveBeenCalled();
+  report(61, "https://a.test/");
+  expect(onChange.mock.lastCall![0]).toHaveLength(1);
+  report(61, "https://a.test/", { sources: [] });
+  expect(onChange.mock.lastCall![0]).toEqual([]);
+});
+
 test("asks again when a frame loads, and drops frames that no longer answer", () => {
   const first = frame("https://a.test/");
   frame("https://b.test/");

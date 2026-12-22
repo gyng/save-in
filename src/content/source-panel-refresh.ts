@@ -39,6 +39,9 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
   let sourceCandidates: PageSourceCandidate[] = [];
   let backgroundCandidates: PageSourceCandidate[] = [];
   let resourceHintSources: PageSourceCandidate[] = [];
+  // Outlives the timings: once most of a stream's pieces are evicted, the few
+  // left would pass for whole files.
+  const streamFolders = new Set<string>();
   // Opt-in script-loaded media pushed by the background webRequest collector.
   // Push-accumulated (not rebuilt on refresh) and URL-only like resource hints.
   let scriptMediaSources: PageSourceCandidate[] = [];
@@ -58,8 +61,10 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       sourceCandidates,
       backgroundCandidates,
       resourceHintSources,
-      scriptMediaSources,
+      // First of the two: script detection also sees inside frames, but cannot say
+      // so, and media from a frame must not be previewed in this page.
       frameSources,
+      scriptMediaSources,
     ].flat();
     // A candidate that becomes the representative only after its duplicate is
     // removed still needs metadata observed since it was first collected.
@@ -157,7 +162,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     resourceHintSources =
       ctx.panelOptions.resourceHints === false
         ? []
-        : collectResourceHintSources(timingByUrl, document.body);
+        : collectResourceHintSources(timingByUrl, document.body, streamFolders);
     scheduleBackgroundRefresh(payloadBudget);
     frameFeed?.refresh({
       live: ctx.panelOptions.live !== false,
@@ -348,7 +353,11 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         );
       const shadowHost = shadowHostOf(mutation.target);
       if (shadowHost && (affectsStylesheet || affectsBase)) {
-        // Styles in a shadow root reach no further than its host.
+        // Styles in a shadow root reach no further than its host, but removed
+        // elements are no longer under it.
+        mutation.removedNodes.forEach((node) => {
+          if (node instanceof Element) queueRemovedRoot(node);
+        });
         queueRoot(shadowHost);
         return;
       }
@@ -384,7 +393,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       resourceRefreshTimer = 0;
       if (resourceHintsRefreshPending) {
         resourceHintsRefreshPending = false;
-        resourceHintSources = collectResourceHintSources(timingByUrl, document.body);
+        resourceHintSources = collectResourceHintSources(timingByUrl, document.body, streamFolders);
         commitSources();
       } else {
         ctx.render();

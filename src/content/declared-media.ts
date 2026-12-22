@@ -123,22 +123,26 @@ export const isFetchedMedia = (url: string): boolean => fetchedMediaKind(url) !=
 // Players that fetch a video in numbered pieces fill one folder with them. No
 // piece plays alone, so a busy folder is a stream and not a collection.
 const FETCHED_FOLDER_LIMIT = 12;
+const STREAM_FOLDER_LIMIT = 256;
 
 export const fetchedMedia = <Entry extends { name: string }>(
   entries: Iterable<Entry>,
+  // Folders already known to hold pieces; a caller that keeps it remembers them.
+  streamFolders = new Set<string>(),
 ): Array<{ entry: Entry; kind: TimedMediaKind }> => {
-  const found: Array<{ entry: Entry; kind: TimedMediaKind; folder: { files: number } }> = [];
-  const folders = new Map<string, { files: number }>();
+  const found: Array<{ entry: Entry; kind: TimedMediaKind; folder: string }> = [];
+  const files = new Map<string, number>();
   for (const entry of entries) {
     const kind = fetchedMediaKind(entry.name);
     if (!kind) continue;
-    const path = entry.name.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
-    const folder = folders.get(path) ?? { files: 0 };
-    folders.set(path, folder);
-    if (kind !== "stream") folder.files += 1;
+    const folder = entry.name.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+    if (kind !== "stream") files.set(folder, (files.get(folder) ?? 0) + 1);
     found.push({ entry, kind, folder });
   }
-  return found.filter(
-    ({ kind, folder }) => kind === "stream" || folder.files <= FETCHED_FOLDER_LIMIT,
-  );
+  files.forEach((count, folder) => {
+    if (count <= FETCHED_FOLDER_LIMIT) return;
+    if (streamFolders.size >= STREAM_FOLDER_LIMIT) streamFolders.clear();
+    streamFolders.add(folder);
+  });
+  return found.filter(({ kind, folder }) => kind === "stream" || !streamFolders.has(folder));
 };

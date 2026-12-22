@@ -115,7 +115,7 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
   };
   const paintSelection = (input: HTMLInputElement) => {
     const url = input.dataset.sourceUrl;
-    if (!selectionPaint || !url || selectionPaint.visited.has(url)) return;
+    if (!selectionPaint || !url || input.disabled || selectionPaint.visited.has(url)) return;
     selectionPaint.visited.add(url);
     if (selectionPaint.selected) ctx.selectedSourceUrls.add(url);
     else ctx.selectedSourceUrls.delete(url);

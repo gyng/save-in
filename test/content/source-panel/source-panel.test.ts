@@ -18,6 +18,7 @@ import {
 import { cleanupPanelHost } from "../../../src/content/source-panel-host.ts";
 import { SOURCE_PANEL_RESOURCE_TIMING_LIMIT } from "../../../src/content/source-panel-model.ts";
 import { SCRIPT_MEDIA_SOURCE_LIMIT } from "../../../src/shared/page-source.ts";
+import type { FrameSourcesReport } from "../../../src/shared/frame-sources.ts";
 import { createSourcePanelCopy } from "../../../src/shared/source-panel-copy.ts";
 import { SOURCE_PANEL_LAYOUT_STORAGE_KEY } from "../../../src/shared/storage-keys.ts";
 
@@ -3059,7 +3060,15 @@ describe("Page Sources panel interactions", () => {
     expect(row().querySelector(".source-link")?.hasAttribute("href")).toBe(false);
     expect(row().querySelector<HTMLInputElement>("input")!.disabled).toBe(true);
     row().dispatchEvent(new MouseEvent("click", { bubbles: true, button: 0, altKey: true }));
-    button("Select filtered").click();
+
+    let hit: Element = shadow.querySelector('.row[data-kind="image"] input')!;
+    Object.defineProperty(shadow, "elementFromPoint", { configurable: true, value: () => hit });
+    const drag = (type: string) => new PointerEvent(type, { bubbles: true, pointerId: 7 });
+    hit.dispatchEvent(drag("pointerdown"));
+    hit = row();
+    document.dispatchEvent(drag("pointermove"));
+    document.dispatchEvent(drag("pointerup"));
+    expect(row().querySelector<HTMLInputElement>("input")!.checked).toBe(false);
     button("Save selected").click();
     await vi.waitFor(() => expect(sendDownload).toHaveBeenCalledTimes(1));
     expect(sendDownload.mock.calls[0]![0].url).toContain("cat.jpg");
@@ -3094,9 +3103,48 @@ describe("Page Sources panel interactions", () => {
     await vi.advanceTimersByTimeAsync(250);
     expect(names().toSorted()).toEqual(["nested.png", "next.mp4"]);
 
+    shadow.innerHTML = `<div><style></style><video src="/rebuilt.mp4"></video></div>`;
+    await vi.advanceTimersByTimeAsync(250);
+    expect(names()).toEqual(["rebuilt.mp4"]);
+
     player.remove();
     await vi.advanceTimersByTimeAsync(250);
     expect(names()).toEqual([]);
+  });
+
+  test("keeps media from frames marked as theirs, and stops following them on request", () => {
+    document.body.innerHTML = `<iframe src="https://player.test/"></iframe>`;
+    const url = "https://cdn.test/film.mp4";
+    let deliver: (report: FrameSourcesReport) => void = () => {};
+    const request = vi.fn();
+    const frameSources = {
+      request,
+      subscribe: (listener: typeof deliver) => {
+        deliver = listener;
+        return () => {};
+      },
+    };
+    const sendDownload = vi.fn();
+    toggleSourcePanel(sendDownload, { includeBackgrounds: false, live: true, frameSources });
+    mergeScriptMediaSources([{ url, kind: "video" }]);
+    deliver({
+      frameId: 3,
+      frameUrl: "https://player.test/",
+      token: request.mock.lastCall![0].token,
+      embeds: false,
+      sources: [{ url, kind: "video" }],
+    });
+    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+    expect(shadow.querySelector(".row video")).toBeNull();
+    shadow.querySelector<HTMLButtonElement>(".primary-action")!.click();
+    expect(sendDownload.mock.lastCall![0]).toMatchObject({ url, frameId: 3 });
+
+    replaceSourcePanel(sendDownload, {
+      includeBackgrounds: false,
+      live: false,
+      frameSources,
+    });
+    expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ live: false }));
   });
 
   test("a playlist copies its address first and keeps saving it in the menu", () => {
