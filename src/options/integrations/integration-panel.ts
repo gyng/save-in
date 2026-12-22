@@ -102,7 +102,7 @@ const setupApprovedExtensions = () => {
   const render = () => {
     const ids = allowedExtensionIds(textarea.value);
     list.textContent = "";
-    ids.forEach((id) => {
+    ids.forEach((id, index) => {
       const row = document.createElement("div");
       row.className = "external-approved-row";
       row.dataset.approvedSenderId = id;
@@ -127,6 +127,8 @@ const setupApprovedExtensions = () => {
           status.textContent =
             getMessage("externalApprovalRemoved", id) || `${id} is no longer approved.`;
         }
+        const remaining = list.querySelectorAll<HTMLElement>(".external-approved-remove");
+        (remaining[Math.min(index, remaining.length - 1)] ?? draft).focus();
       });
 
       row.append(code, remove);

@@ -982,6 +982,7 @@ describe("reset options", () => {
     await Promise.resolve();
     expect(browser.storage.local.clear).not.toHaveBeenCalled();
     expect(document.querySelector(".reset-settings-dialog")).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe("reset"));
 
     Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
     document.querySelector<HTMLButtonElement>("#reset")!.click();

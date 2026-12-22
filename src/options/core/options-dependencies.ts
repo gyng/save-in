@@ -84,7 +84,6 @@ export const setupOptionDependencies = () => {
         "sourcePanelShortcutModifier",
         "sourcePanelShortcutModifier2",
         "sourcePanelShortcutKey",
-        "sourcePanelShortcutApply",
         "sourcePanelShortcutReset",
       ],
     },

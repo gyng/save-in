@@ -108,13 +108,14 @@ export const setupSourceShortcut = () => {
     input.value = key;
     syncPlatformModifiers();
   };
+  const panelEnabled = document.querySelector<HTMLInputElement>("#sourcePanelEnabled");
   const validate = () => {
     const shortcut = shortcutValue();
     const error = validateSourceShortcut(shortcut, (key, fallback) => getMessage(key) || fallback);
     const changed = shortcut !== savedShortcut;
     if (error && changed) input.setAttribute("aria-invalid", "true");
     else input.removeAttribute("aria-invalid");
-    apply.disabled = Boolean(error) || !changed;
+    apply.disabled = Boolean(error) || !changed || panelEnabled?.checked === false;
     if (error && changed) announce(error, true);
     else if (changed) announce(getMessage("o_lShortcutReady") || "Ready to apply.");
     else announce("");
@@ -127,6 +128,11 @@ export const setupSourceShortcut = () => {
       validate();
       return savedShortcut;
     });
+
+  // Apply also depends on there being a change, so the shared dependency list
+  // cannot own it: switching the panel back on would enable it for nothing.
+  panelEnabled?.addEventListener("change", validate);
+  document.addEventListener("options-restored", validate);
 
   apply.addEventListener("click", () => {
     const shortcut = shortcutValue();

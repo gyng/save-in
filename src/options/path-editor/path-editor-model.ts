@@ -48,6 +48,36 @@ const pathSubtreeEnd = (nodes: readonly DirectoryLineNode[], start: number): num
   return end;
 };
 
+const reorderUpStart = (
+  nodes: readonly DirectoryLineNode[],
+  sourceDepth: number,
+  destination: number,
+): number => {
+  let start = destination;
+  while (start > 0) {
+    const target = nodes[start] as DirectoryLineNode;
+    if (target.depth <= sourceDepth) break;
+    start -= 1;
+  }
+  return start;
+};
+
+// Where reorderPathNode puts the moved row. Whole subtrees trade places, so this
+// is often not the requested neighbour's index.
+export const reorderedPathNodeIndex = (
+  nodes: readonly DirectoryLineNode[],
+  from: number,
+  destination: number,
+): number => {
+  const moved = nodes[from];
+  if (from === destination || !moved || destination < 0 || destination >= nodes.length) return from;
+  if (destination < from) return reorderUpStart(nodes, moved.depth, destination);
+  const sourceEnd = pathSubtreeEnd(nodes, from);
+  const targetStart = Math.max(destination, sourceEnd);
+  if (targetStart >= nodes.length) return from;
+  return from + pathSubtreeEnd(nodes, targetStart) - sourceEnd;
+};
+
 export const reorderPathNode = (
   nodes: readonly DirectoryLineNode[],
   from: number,
@@ -73,13 +103,7 @@ export const reorderPathNode = (
     ]);
   }
 
-  const sourceDepth = moved.depth;
-  let targetStart = destination;
-  while (targetStart > 0) {
-    const target = nodes[targetStart] as DirectoryLineNode;
-    if (target.depth <= sourceDepth) break;
-    targetStart -= 1;
-  }
+  const targetStart = reorderUpStart(nodes, moved.depth, destination);
   return normalizePathHierarchy([
     ...nodes.slice(0, targetStart),
     ...source,

@@ -279,6 +279,7 @@ test("localizes approved extension counts, actions, and announcements", async ()
   expect(firstRemove.getAttribute("aria-label")).toBe("Zulassung für alpha-extension entfernen");
   firstRemove.click();
   expect(document.querySelector("#external-approved-count")?.textContent).toBe("Keine zugelassen");
+  expect(document.activeElement?.id).toBe("external-extension-id-draft");
   expect(document.querySelector("#external-approved-status")?.textContent).toBe(
     "alpha-extension ist nicht mehr zugelassen.",
   );

@@ -36,6 +36,7 @@ import {
   pathNodesToLines,
   serializeDirectoryLine,
   reorderPathNode,
+  reorderedPathNodeIndex,
   setPathAccessKey,
   setPathDialog,
   setPathAlias,
@@ -65,6 +66,7 @@ type RowControl = {
   disabled: boolean;
   run: () => void;
   danger?: boolean;
+  destination?: number;
   pressed?: boolean;
 };
 
@@ -393,10 +395,11 @@ const PathEditorHelpers = {
       const destination = event.key === "ArrowUp" ? index - 1 : index + 1;
       if (destination < 0 || destination >= nodes.length) return;
       event.preventDefault();
+      const next = reorderedPathNodeIndex(nodes, index, destination);
       nodes = reorderPathNode(nodes, index, destination);
       commit();
       rebuild();
-      container.querySelectorAll<HTMLElement>(".path-editor-handle")[destination]?.focus();
+      container.querySelectorAll<HTMLElement>(".path-editor-handle")[next]?.focus();
     };
 
     // Drag to reorder: only the handle starts a drag (a draggable row
@@ -467,6 +470,7 @@ const PathEditorHelpers = {
         nodes[index] = PathEditorHelpers.setEnabled(current, enabled.checked);
         commit();
         rebuild();
+        focusInRow(index, ".visual-editor-enabled input");
       });
       enabledControl.append(enabled);
       return enabledControl;
@@ -648,6 +652,12 @@ const PathEditorHelpers = {
       return accessKeyControl;
     };
 
+    // A repaint drops focus to the page; put it back on the row acted on.
+    const focusInRow = (index: number, selector: string): void => {
+      const row = container.querySelectorAll<HTMLElement>(".path-editor-row")[index];
+      row?.querySelector<HTMLElement>(selector)?.focus();
+    };
+
     // Every action reachable from the row's "more" menu. Each one only edits
     // nodes; the menu wiring commits and re-renders once, for all of them.
     const rowActionControls = (
@@ -706,6 +716,7 @@ const PathEditorHelpers = {
           run: () => {
             nodes = reorderPathNode(nodes, index, index - 1);
           },
+          destination: index - 1,
         },
         {
           action: "move down",
@@ -715,6 +726,7 @@ const PathEditorHelpers = {
           run: () => {
             nodes = reorderPathNode(nodes, index, index + 1);
           },
+          destination: index + 1,
         },
         {
           action: "delete",
@@ -731,7 +743,11 @@ const PathEditorHelpers = {
       ];
     };
 
-    const buildMoreMenu = (controls: RowControl[], rowName: string): HTMLDetailsElement => {
+    const buildMoreMenu = (
+      controls: RowControl[],
+      index: number,
+      rowName: string,
+    ): HTMLDetailsElement => {
       const more = document.createElement("details");
       more.className = "path-editor-more details-popup";
       const moreTrigger = document.createElement("summary");
@@ -762,9 +778,12 @@ const PathEditorHelpers = {
         }
         button.classList.toggle("danger-button", control.danger === true);
         button.addEventListener("click", () => {
+          const next = reorderedPathNodeIndex(nodes, index, control.destination ?? index);
           control.run();
           commit();
           rebuild();
+          if (nodes.length === 0) undo.focus();
+          else focusInRow(Math.min(next, nodes.length - 1), ".path-editor-more-trigger");
         });
         moreMenu.appendChild(button);
       });
@@ -810,7 +829,7 @@ const PathEditorHelpers = {
         actions.append(aliasToggle, buildAccessKeyControl(node, index, rowName, pass));
       }
 
-      actions.append(buildMoreMenu(rowActionControls(node, index, rowName), rowName));
+      actions.append(buildMoreMenu(rowActionControls(node, index, rowName), index, rowName));
       rowEl.append(actions);
       return rowEl;
     };

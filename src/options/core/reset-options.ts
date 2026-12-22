@@ -79,6 +79,7 @@ export const setupResetOptions = ({
     const confirmed = await showRestoreDefaultsDialog(localize);
     if (!confirmed) {
       button.disabled = false;
+      button.focus();
       return;
     }
     renderResetStatus("", false);
@@ -120,6 +121,7 @@ export const setupResetOptions = ({
       );
     } finally {
       button.disabled = false;
+      button.focus();
     }
   });
 };

@@ -847,6 +847,70 @@ describe("routing visual editor", () => {
     expect(textarea.value).toBe("filename/i: \\.jpg$\ninto: images/:filename:");
   });
 
+  test("renaming a rule keeps the pressed controls and moves later line numbers", () => {
+    const textarea = element<HTMLTextAreaElement>("#filenamePatterns");
+    textarea.value =
+      "filename: a\ninto: a/\n\nfilename: b\ninto: b/\n\nfilename: [\nbroken\ninto: c/";
+    setupRuleVisualEditor({ matchers: ["filename"] });
+    const pressed = element<HTMLElement>('[data-rule-index="0"] .rule-editor-actions-trigger');
+    const secondRow = element<HTMLElement>('[data-rule-index="1"] .rule-clause-row');
+    expect(secondRow.dataset.line).toBe("4");
+
+    const name = element<HTMLInputElement>('[data-rule-index="0"] .rule-editor-name');
+    name.value = "  First  ";
+    name.dispatchEvent(new Event("change"));
+
+    expect(textarea.value.startsWith("// First\nfilename: a")).toBe(true);
+    expect(name.value).toBe("First");
+    expect(pressed.isConnected).toBe(true);
+    expect(secondRow.dataset.line).toBe("5");
+    expect(element(".rule-editor-unsupported").textContent).toContain("near line 9");
+    // Nothing moves when only the wording changes.
+    const unsupported = element(".rule-editor-unsupported");
+    name.value = "Renamed";
+    name.dispatchEvent(new Event("change"));
+    expect(unsupported.isConnected).toBe(true);
+  });
+
+  test("renaming a rule tolerates text that changed without a repaint", () => {
+    const textarea = element<HTMLTextAreaElement>("#filenamePatterns");
+    textarea.value = "filename: a\nsourceurl: x\ninto: a/";
+    setupRuleVisualEditor({ matchers: ["filename", "sourceurl"] });
+    textarea.value = "filename: a\ninto: a/\n\nfilename: b\ninto: b/";
+    const name = element<HTMLInputElement>(".rule-editor-name");
+    name.value = "First";
+    name.dispatchEvent(new Event("change"));
+
+    expect(textarea.value).toBe("// First\nfilename: a\ninto: a/\n\nfilename: b\ninto: b/");
+    expect(document.querySelectorAll(".rule-editor-card")).toHaveLength(1);
+  });
+
+  test("rule actions keep focus on the rule they acted on", () => {
+    element<HTMLTextAreaElement>("#filenamePatterns").value =
+      "filename: a\ninto: a/\n\nfilename: b\ninto: b/";
+    setupRuleVisualEditor({ matchers: ["filename"] });
+    const act = (rule: number, action: string) =>
+      element<HTMLElement>(`[data-rule-index="${rule}"] [data-rule-action="${action}"]`).click();
+    const focused = () =>
+      document.activeElement?.closest<HTMLElement>(".rule-editor-card")?.dataset.ruleIndex;
+
+    act(0, "down");
+    expect(focused()).toBe("1");
+    act(1, "up");
+    expect(focused()).toBe("0");
+    act(0, "duplicate");
+    expect(focused()).toBe("1");
+    element<HTMLInputElement>('[data-rule-index="2"] .rule-editor-enabled').click();
+    expect(document.activeElement?.className).toBe("rule-editor-enabled");
+    element<HTMLElement>('[data-rule-index="0"] .rule-editor-add-condition').click();
+    expect(document.activeElement?.className).toBe("rule-editor-add-condition");
+    act(2, "delete");
+    expect(focused()).toBe("1");
+    act(1, "delete");
+    act(0, "delete");
+    expect(document.activeElement?.id).toBe("rule-editor-add");
+  });
+
   test("renders an empty localized editor without optional actions", () => {
     element<HTMLTextAreaElement>("#filenamePatterns").value = "";
     element("#rule-editor-add").remove();

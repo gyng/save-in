@@ -24,6 +24,27 @@ describe("Page Sources shortcut control", () => {
 
   afterEach(() => vi.restoreAllMocks());
 
+  test("offers Apply only for a changed shortcut while the panel is on", async () => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<input type="checkbox" id="sourcePanelEnabled" checked>',
+    );
+    setupSourceShortcut();
+    const key = document.querySelector<HTMLInputElement>("#sourcePanelShortcutKey")!;
+    const apply = document.querySelector<HTMLButtonElement>("#sourcePanelShortcutApply")!;
+    const enabled = document.querySelector<HTMLInputElement>("#sourcePanelEnabled")!;
+    await vi.waitFor(() => expect(key.value).toBe("Y"));
+
+    enabled.click();
+    enabled.click();
+    expect(apply.disabled).toBe(true);
+    key.value = "S";
+    key.dispatchEvent(new InputEvent("input"));
+    expect(apply.disabled).toBe(false);
+    enabled.click();
+    expect(apply.disabled).toBe(true);
+  });
+
   test("loads and updates the browser-owned shortcut", async () => {
     setupSourceShortcut();
     await vi.waitFor(() =>

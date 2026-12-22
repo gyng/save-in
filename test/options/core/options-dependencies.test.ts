@@ -94,9 +94,6 @@ describe("option dependencies", () => {
     expect(
       (document.querySelector("#sourcePanelShortcutModifier") as HTMLSelectElement).disabled,
     ).toBe(true);
-    expect(
-      (document.querySelector("#sourcePanelShortcutApply") as HTMLButtonElement).disabled,
-    ).toBe(true);
   });
 
   test("enables the folder picker gesture by its own switch, not click-to-save's", () => {

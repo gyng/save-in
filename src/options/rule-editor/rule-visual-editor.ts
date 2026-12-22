@@ -295,6 +295,8 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     }
   };
 
+  let renderedRules: VisualRoutingRule[] = [];
+
   const commit = (source: string, rerender = true): void => {
     if (source === textarea.value) return;
     textarea.value = source;
@@ -302,6 +304,37 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     textarea.dispatchEvent(new InputEvent("input", { bubbles: true }));
     committing = false;
     if (rerender) render();
+  };
+
+  // Every structural edit repaints the cards, which drops focus to the page.
+  // Put it back on the matching control of the rule that was acted on.
+  const focusInRule = (ruleIndex: number, selector: string): void => {
+    cards
+      .querySelector<HTMLElement>(`.rule-editor-card[data-rule-index="${ruleIndex}"] ${selector}`)
+      ?.focus();
+  };
+
+  // Clicking away from a renamed rule commits the name between mousedown and
+  // mouseup. Repainting there would replace the pressed control and swallow the
+  // click, so update what a new or removed name line moved, in place.
+  const commitRuleName = (ruleIndex: number, value: string): void => {
+    commit(setRoutingRuleName(textarea.value, ruleIndex, value), false);
+    parseVisualRoutingRules(textarea.value).rules.forEach((next) => {
+      const rule = renderedRules[next.index];
+      const card = cards.querySelector<HTMLElement>(`[data-rule-index="${next.index}"]`);
+      if (!rule || !card) return;
+      const moved = rule.line !== next.line;
+      Object.assign(rule, { line: next.line, comment: next.comment, issues: next.issues });
+      card.dataset.line = String(next.line);
+      card.querySelectorAll<HTMLElement>(".rule-clause-row").forEach((row, index) => {
+        const line = next.clauses[index]?.line;
+        if (line !== undefined) row.dataset.line = String(line);
+      });
+      // These cards print their line number.
+      if (moved && !next.editable) {
+        card.replaceWith(createRuleCard(rule, renderedRules.length, reachabilityOptions()));
+      }
+    });
   };
 
   const selectTextSource = (line: number): void => {
@@ -585,9 +618,10 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
               conditionNumber,
             ),
       );
-      remove.addEventListener("click", () =>
-        commit(deleteRoutingClause(textarea.value, rule.index, clause.index)),
-      );
+      remove.addEventListener("click", () => {
+        commit(deleteRoutingClause(textarea.value, rule.index, clause.index));
+        focusInRule(rule.index, ".rule-editor-add-condition");
+      });
       row.append(remove);
     }
     activateRowOnClick(row);
@@ -669,7 +703,8 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     name.setAttribute("aria-labelledby", `${title.id} ${nameLabel.id}`);
     name.addEventListener("change", () => {
       if (name.value === rule.comment) return;
-      commit(setRoutingRuleName(textarea.value, rule.index, name.value));
+      commitRuleName(rule.index, name.value);
+      name.value = rule.comment;
     });
     name.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
@@ -702,9 +737,10 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
         rule.index + 1,
       ),
     );
-    enabled.addEventListener("change", () =>
-      commit(setRoutingRuleEnabled(textarea.value, rule.index, enabled.checked)),
-    );
+    enabled.addEventListener("change", () => {
+      commit(setRoutingRuleEnabled(textarea.value, rule.index, enabled.checked));
+      focusInRule(rule.index, ".rule-editor-enabled");
+    });
     enabledLabel.append(enabled);
     const actions = document.createElement("details");
     actions.className = "visual-editor-row-actions rule-editor-card-actions details-popup";
@@ -730,6 +766,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     up.addEventListener("click", () => {
       commit(moveRoutingRule(textarea.value, rule.index, rule.index - 1));
       closeActions();
+      focusInRule(rule.index - 1, ".rule-editor-actions-trigger");
     });
     const down = button(
       localize("routeVisualMoveDown", "Move rule down"),
@@ -740,6 +777,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     down.addEventListener("click", () => {
       commit(moveRoutingRule(textarea.value, rule.index, rule.index + 1));
       closeActions();
+      focusInRule(rule.index + 1, ".rule-editor-actions-trigger");
     });
     const duplicate = button(
       localize("routeVisualDuplicate", "Duplicate rule"),
@@ -750,6 +788,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     duplicate.addEventListener("click", () => {
       commit(duplicateRoutingRule(textarea.value, rule.index));
       closeActions();
+      focusInRule(rule.index + 1, ".rule-editor-actions-trigger");
     });
     const remove = button(
       localize("routeVisualDelete", "Delete rule"),
@@ -761,6 +800,11 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     remove.addEventListener("click", () => {
       commit(deleteRoutingRule(textarea.value, rule.index));
       closeActions();
+      if (total > 1) {
+        focusInRule(Math.min(rule.index, total - 2), ".rule-editor-actions-trigger");
+      } else {
+        addRule?.focus();
+      }
     });
     const automatic = isAutomaticRuleClauses(rule.clauses);
     const exclusion = rule.clauses.some(
@@ -849,14 +893,15 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     addCondition.type = "button";
     addCondition.className = "rule-editor-add-condition";
     addCondition.textContent = `+ ${localize("routeVisualAddCondition", "Add condition")}`;
-    addCondition.addEventListener("click", () =>
+    addCondition.addEventListener("click", () => {
       commit(
         addRoutingClause(textarea.value, rule.index, {
           name: matchers[0] ?? "filename",
           value: ".*",
         }),
-      ),
-    );
+      );
+      focusInRule(rule.index, ".rule-editor-add-condition");
+    });
     body.append(addCondition);
     rule.clauses
       .slice(conditionEnd)
@@ -869,6 +914,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
 
   const render = (): void => {
     const documentModel = parseVisualRoutingRules(textarea.value);
+    renderedRules = documentModel.rules;
     editorControlCleanups.forEach((cleanup) => cleanup());
     editorControlCleanups = [];
     matcherSuggestions = [

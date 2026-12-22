@@ -72,6 +72,10 @@ const buildHead = (columns: HistoryDisplayColumn[]): HTMLTableSectionElement => 
             }
             historyState.page = 0;
             renderHistoryTable();
+            // The repaint replaced the pressed heading; keep keyboard users on it.
+            document
+              .querySelector<HTMLElement>(`#history-list th[data-column="${sortKey}"] button`)
+              ?.focus();
           }
         : null;
     head.append(sortHeading(column, onSort));
@@ -96,6 +100,16 @@ const emptyRow = (total: number): HTMLTableRowElement => {
   return row;
 };
 
+// Turning a page rebuilds the pager. Stay on the same direction, or move to the
+// other button once this one runs out of pages.
+const turnHistoryPage = (step: -1 | 1): void => {
+  historyState.page += step;
+  renderHistoryTable();
+  const [newer, older] = document.querySelectorAll<HTMLButtonElement>(".history-pager button");
+  const [same, other] = step < 0 ? [newer, older] : [older, newer];
+  (same?.disabled ? other : same)?.focus();
+};
+
 const buildPager = (pageCount: number): HTMLDivElement => {
   const pager = document.createElement("div");
   pager.className = "history-pager";
@@ -104,10 +118,7 @@ const buildPager = (pageCount: number): HTMLDivElement => {
   prev.type = "button";
   prev.textContent = historyMessage("historyNewer", "‹ Newer");
   prev.disabled = historyState.page === 0;
-  prev.addEventListener("click", () => {
-    historyState.page -= 1;
-    renderHistoryTable();
-  });
+  prev.addEventListener("click", () => turnHistoryPage(-1));
 
   const label = document.createElement("span");
   label.className = "caption history-pager-label";
@@ -121,10 +132,7 @@ const buildPager = (pageCount: number): HTMLDivElement => {
   next.type = "button";
   next.textContent = historyMessage("historyOlder", "Older ›");
   next.disabled = historyState.page >= pageCount - 1;
-  next.addEventListener("click", () => {
-    historyState.page += 1;
-    renderHistoryTable();
-  });
+  next.addEventListener("click", () => turnHistoryPage(1));
 
   pager.append(prev, label, next);
   return pager;

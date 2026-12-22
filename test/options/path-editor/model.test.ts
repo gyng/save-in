@@ -10,6 +10,7 @@ import {
   parseDirectoryLine,
   pathLinesToNodes,
   reorderPathNode,
+  reorderedPathNodeIndex,
   serializeDirectoryLine,
   setPathAlias,
   setPathAccessKey,
@@ -148,6 +149,22 @@ describe("path editor model", () => {
       expect(edit(text, (nodes) => dropPathNode(nodes, from, target, placement))).toBe(expected);
     },
   );
+
+  test.each([
+    ["a\nb\nc", 0, 1, 1],
+    ["a\nb\nc", 2, 1, 1],
+    ["a\nb\n>c", 0, 1, 2],
+    ["a\n>b\nc", 2, 1, 0],
+    ["parent\n>child", 0, 1, 0],
+    ["a\nb", 0, -1, 0],
+    ["a\nb", 1, 1, 1],
+  ])("finds where %j row %i lands when moved to %i", (text, from, destination, expected) => {
+    const nodes = pathLinesToNodes(text);
+    const index = reorderedPathNodeIndex(nodes, from, destination);
+
+    expect(index).toBe(expected);
+    expect(reorderPathNode(nodes, from, destination)[index]!.path).toEqual(nodes[from]!.path);
+  });
 
   test("treats invalid and same-row moves as no-ops", () => {
     expect(edit("a\nb\nc", (nodes) => dropPathNode(nodes, 1, 1, "inside"))).toBe("a\nb\nc");

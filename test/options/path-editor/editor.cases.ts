@@ -522,6 +522,26 @@ describe("visual editor", () => {
     expect(textarea().value).toBe("a\n>b // (alias: B)\n---");
   });
 
+  test("row actions keep focus on the row they acted on", () => {
+    const focusedRow = () => [...rows()].findIndex((row) => row.contains(document.activeElement));
+    // "a" carries its nested "b" along, so it lands past the neighbour's index.
+    controls(0, "move down").click();
+    expect(focusedRow()).toBe(1);
+    expect(document.activeElement?.classList).toContain("path-editor-more-trigger");
+    controls(1, "move up").click();
+    expect(focusedRow()).toBe(0);
+
+    const enabled = rows()[1]!.querySelector<HTMLInputElement>(".visual-editor-enabled input")!;
+    enabled.click();
+    expect(focusedRow()).toBe(1);
+
+    controls(2, "delete").click();
+    expect(focusedRow()).toBe(1);
+    controls(1, "delete").click();
+    controls(0, "delete").click();
+    expect(document.activeElement).toBe(element(".path-editor-undo"));
+  });
+
   test("contains stale row controls and same-row drops after a rebuild", () => {
     const staleHandle = rows()[2]!.querySelector<HTMLElement>(".path-editor-handle")!;
     const staleEnabled = rows()[2]!.querySelector<HTMLInputElement>(".path-editor-enabled")!;

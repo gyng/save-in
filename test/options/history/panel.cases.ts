@@ -1027,11 +1027,27 @@ describe("history filter controls", () => {
     )!;
     older.click();
     expect(document.querySelector(".history-pager-label")?.textContent).toBe("Page 2 of 2");
+    // No older page is left, so focus moves to the one control that still works.
+    expect(document.activeElement?.textContent).toContain("Newer");
     const newer = [...document.querySelectorAll<HTMLButtonElement>(".history-pager button")].find(
       (button) => button.textContent?.includes("Newer"),
     )!;
     newer.click();
     expect(document.querySelector(".history-pager-label")?.textContent).toBe("Page 1 of 2");
+  });
+
+  test("keeps focus on the pager direction while more pages remain", async () => {
+    document.body.innerHTML = markup();
+    historyPanel.setupHistoryPanel();
+    historyRuntime.entries = Array.from({ length: 101 }, (_, index) => ({
+      id: `h-${index}`,
+      finalFullPath: `${index}.txt`,
+    }));
+    await historyPanel.renderHistory();
+
+    document.querySelectorAll<HTMLButtonElement>(".history-pager button")[1]!.click();
+    expect(document.querySelector(".history-pager-label")?.textContent).toBe("Page 2 of 3");
+    expect(document.activeElement?.textContent).toContain("Older");
   });
 
   test("renders without the index column or column option controls", async () => {
