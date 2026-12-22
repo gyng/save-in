@@ -1,9 +1,9 @@
 {
   "o_cBrowserDownloadsUpdateLastUsed": {
-    "message": "브라우저의 다른 이름으로 저장 하위 폴더를 마지막 사용 위치로 사용"
+    "message": "브라우저의 “다른 이름으로 저장” 하위 폴더를 마지막 사용 위치로 사용"
   },
   "o_cBrowserDownloadsUpdateLastUsedHelp": {
-    "message": "이 브라우저 세션에서 다른 이름으로 저장 대화상자 없이 Save In으로 한 번 저장한 후 다운로드 폴더 안의 하위 폴더에서 작동합니다. 다운로드 폴더에 직접 저장된 브라우저 다운로드는 마지막 사용 위치를 변경하지 않습니다. 브라우저 다운로드를 Save In 기록에 추가하지 않아도 됩니다."
+    "message": "이 브라우저 세션에서 “다른 이름으로 저장” 대화상자 없이 Save In으로 한 번 저장한 후 다운로드 폴더 안의 하위 폴더에서 작동합니다. 다운로드 폴더에 직접 저장된 브라우저 다운로드는 마지막 사용 위치를 변경하지 않습니다. 브라우저 다운로드를 Save In 기록에 추가하지 않아도 됩니다."
   },
   "historyRetentionLimit": {
     "message": "완료된 항목 보관"
@@ -33,7 +33,7 @@
     "message": "해당 폴더는 Save In에서 안전하게 다시 사용할 수 없는 경로를 사용합니다."
   },
   "browserLastUsedNeedsSave": {
-    "message": "다운로드 폴더를 확인할 수 있도록 먼저 다른 이름으로 저장 대화상자 없이 Save In으로 파일 하나를 저장하세요."
+    "message": "다운로드 폴더를 확인할 수 있도록 먼저 “다른 이름으로 저장” 대화상자 없이 Save In으로 파일 하나를 저장하세요."
   },
   "ruleTemplatePdfsByContentTypeName": {
     "message": "콘텐츠 유형별 PDF"
@@ -48,7 +48,7 @@
     "message": "페이지 URL의 한 섹션과 관련된 다운로드를 전용 폴더로 보냅니다"
   },
   "html_matchesTheMimeContentType": {
-    "message": "확인된 MIME Content-Type과 일치시킵니다. Save In이 서버 헤더를 요청할 수 있습니다."
+    "message": "확인된 MIME Content-Type과 일치합니다. Save In이 서버 헤더를 요청할 수 있습니다."
   },
   "html_referrerDomainMatcherDescription": {
     "message": "리퍼러 호스트 이름과 일치하며, 없으면 페이지 호스트 이름을 사용합니다."
@@ -57,13 +57,13 @@
     "message": "리퍼러 URL과 일치하며, 없으면 페이지 URL을 사용합니다."
   },
   "html_matchesTheRootHostname": {
-    "message": "하위 도메인을 제외한 호스트 이름과 일치시킵니다."
+    "message": "하위 도메인을 제외한 호스트 이름과 일치합니다."
   },
   "extensionName": {
     "message": "Save In"
   },
   "extensionDescription": {
-    "message": "이미지, 비디오, 오디오, 링크, 선택한 텍스트 및 페이지를 기본 다운로드 폴더 내의 폴더에 저장합니다."
+    "message": "이미지, 동영상, 오디오, 링크, 선택한 텍스트 및 페이지를 기본 다운로드 폴더 내의 폴더에 저장합니다."
   },
   "manifestActionListPageSources": {
     "message": "페이지 소스 목록 표시"
@@ -96,7 +96,7 @@
     "message": "Save In…"
   },
   "contextMenuLastUsed": {
-    "message": "마지막으로 사용됨"
+    "message": "마지막 사용 위치"
   },
   "contextMenuContextMedia": {
     "message": "미디어"
@@ -120,7 +120,7 @@
     "message": "비공개 브라우징 항목을 저장했습니다."
   },
   "notificationFailureTitle": {
-    "message": "$FILENAME$을(를) 저장하지 못했습니다.",
+    "message": "$FILENAME$ 파일을 저장하지 못했습니다.",
     "placeholders": {
       "filename": {
         "content": "$1",
@@ -144,7 +144,7 @@
     "message": "페이지에서 이 파일을 복사하지 못했습니다."
   },
   "notificationUndoSave": {
-    "message": "저장 취소"
+    "message": "저장 되돌리기"
   },
   "notificationRuleMatchedTitle": {
     "message": "Save In: 규칙이 일치함"
@@ -153,7 +153,7 @@
     "message": "비공개 브라우징 항목이 라우팅 규칙과 일치했습니다."
   },
   "notificationRuleMatchFailedExclusiveTitle": {
-    "message": "Save In: 다운로드 경로를 지정하거나 이름을 바꾸지 못했습니다."
+    "message": "Save In: 다운로드를 라우팅하거나 이름을 바꾸지 못함"
   },
   "notificationRuleMatchFailedExclusiveMessage": {
     "message": "$URL$에 대해 일치하는 규칙을 찾을 수 없습니다.",
@@ -177,7 +177,7 @@
     "message": "capture:는 이 이름의 첫 번째 조건을 사용합니다"
   },
   "ruleMissingCapture": {
-    "message": "캡처 변수를 사용하려면 캡처 절을 추가하세요."
+    "message": "캡처 참조에 해당하는 캡처 그룹이 없습니다"
   },
   "ruleMultipleCapture": {
     "message": "규칙에는 하나의 캡처 절만 포함될 수 있습니다."
@@ -192,13 +192,13 @@
     "message": "규칙에는 into: 절이 하나만 포함될 수 있습니다."
   },
   "ruleUnknownMatcher": {
-    "message": "매처 이름이 지원되지 않습니다"
+    "message": "지원되지 않는 매처 이름입니다"
   },
   "ruleUnknownDestinationVariable": {
-    "message": "경로 변수가 지원되지 않습니다"
+    "message": "지원되지 않는 경로 변수입니다"
   },
   "ruleInvalidRegex": {
-    "message": "패턴 또는 플래그가 올바른 정규 표현식이 아닙니다"
+    "message": "패턴 또는 플래그가 올바른 정규식이 아닙니다"
   },
   "ruleShadowed": {
     "message": "이 규칙에 해당하는 모든 다운로드가 이미 규칙 $P1$과 일치합니다",
@@ -218,10 +218,10 @@
     "message": "경로는 .. 또는 /로 시작할 수 없습니다."
   },
   "tabstripMenuSelectedTab": {
-    "message": "선택한 탭 저장"
+    "message": "이 탭 저장"
   },
   "tabstripMenuMultipleSelectedTab": {
-    "message": "선택한 탭 저장"
+    "message": "선택한 모든 탭 저장"
   },
   "tabstripMenuSaveChildrenTabs": {
     "message": "이 탭에서 열린 탭 저장"
@@ -248,7 +248,7 @@
     "message": "저장 동작"
   },
   "o_sSaveDialog": {
-    "message": "저장 대화 상자"
+    "message": "저장 대화상자"
   },
   "o_sExistingFiles": {
     "message": "기존 파일"
@@ -257,7 +257,7 @@
     "message": "컨텍스트 메뉴에 어떤 Save In 작업을 표시할지 선택하세요."
   },
   "o_lAlsoAskWhen": {
-    "message": "또한 다음과 같은 경우 어디에 저장할지 물어보세요."
+    "message": "다음과 같은 경우에도 저장 위치 묻기:"
   },
   "o_sDynamicDownloads": {
     "message": "라우팅 규칙"
@@ -272,19 +272,19 @@
     "message": "브라우저 다운로드를 Save In 기록에 추가"
   },
   "o_cTrackBrowserDownloadsHelp": {
-    "message": "소유권을 갖지 않고 Save In 기록에 일치하는 다운로드를 기록합니다. 재시도되지 않으며 Save In 프롬프트나 알림이 트리거되지 않습니다."
+    "message": "일치하는 다운로드를 직접 관리하지 않고 Save In 기록에만 남깁니다. 다시 시도하지 않으며 Save In 프롬프트나 알림도 표시하지 않습니다."
   },
   "o_cRouteBrowserDownloads": {
     "message": "라우팅 규칙으로 브라우저 다운로드 라우팅"
   },
   "o_cRouteBrowserDownloadsHelp": {
-    "message": "지원되는 경우 일치 규칙은 브라우저 다운로드의 이름을 바꾸거나 하위 폴더에 배치할 수 있습니다. 라우팅 규칙 › + 규칙 추가에서 추가하세요. 일치하지 않는 다운로드는 변경되지 않습니다."
+    "message": "지원되는 경우 일치하는 규칙으로 브라우저 다운로드의 이름을 바꾸거나 하위 폴더에 저장할 수 있습니다. 라우팅 규칙 › + 규칙 추가에서 추가하세요. 일치하지 않는 다운로드는 변경되지 않습니다."
   },
   "o_cRouteBrowserDownloadsFirefox": {
     "message": "일치하는 브라우저 다운로드 다시 라우팅"
   },
   "o_cRouteBrowserDownloadsFirefoxHelp": {
-    "message": "Firefox에는 기본 파일명 라우팅 기능이 없으므로 Save In은 일치하는 다운로드를 취소하고 대체 다운로드를 시작합니다. POST 요청, 만료되는 URL, 사용자 지정 헤더 또는 인증이 필요한 다운로드에서는 실패할 수 있습니다."
+    "message": "Firefox에는 기본 파일 이름 라우팅 기능이 없으므로 Save In은 일치하는 다운로드를 취소하고 대체 다운로드를 시작합니다. POST 요청, 만료되는 URL, 사용자 지정 헤더 또는 인증이 필요한 다운로드에서는 실패할 수 있습니다."
   },
   "o_cBrowserDownloadPageDetails": {
     "message": "열린 탭의 페이지 정보 사용"
@@ -341,7 +341,7 @@
     "message": "페이지 소스 찾아보기"
   },
   "o_lPageSourcesHelp": {
-    "message": "현재 페이지에 있는 이미지, 비디오, 오디오, 문서 및 다운로드 가능한 링크를 찾아보세요. 저장된 항목은 일반적인 라우팅 및 이름 변경 규칙을 사용합니다."
+    "message": "현재 페이지에 있는 이미지, 동영상, 오디오, 문서 및 다운로드 가능한 링크를 찾아보세요. 저장된 항목은 일반적인 라우팅 및 이름 바꾸기 규칙을 사용합니다."
   },
   "o_lPageSourcesNetworkLimit": {
     "message": "일부 동영상 플레이어는 임시 URL을 사용하거나 스크립트로 미디어를 불러오므로 Save In이 모든 동영상을 감지하지 못할 수 있습니다. 스트리밍 동영상 재생목록(HLS/DASH)을 찾는 경우도 있지만 여기에는 개별 동영상 세그먼트만 나열됩니다. 재생목록을 저장해도 전체 동영상은 저장되지 않습니다."
@@ -356,7 +356,7 @@
     "message": "페이지 미디어가 변경되면 새로 고침"
   },
   "o_cSourcePanelPreviews": {
-    "message": "이미지 및 비디오 미리보기 표시"
+    "message": "이미지 및 동영상 미리보기 표시"
   },
   "o_cSourcePanelResourceHints": {
     "message": "가능한 범위에서 스트리밍 동영상 재생목록 찾기(HLS/DASH)"
@@ -377,10 +377,10 @@
     "message": "키보드 단축키"
   },
   "o_lSourcePanelShortcutHelp": {
-    "message": "브라우저 단축키 구문(예: Ctrl+Shift+Y 또는 Command+Shift+Y)을 사용합니다. 브라우저는 예약된 단축키를 거부합니다."
+    "message": "보조 키 한두 개와 일반 키 하나를 선택하세요. 일부 브라우저 단축키는 예약되어 있거나 이미 사용 중입니다."
   },
   "o_lHistoryFilter": {
-    "message": "파일, 폴더, 유형 또는 소스별로 필터링"
+    "message": "파일, 폴더, 유형 또는 출처별로 필터링"
   },
   "o_lHistoryFacets": {
     "message": "기록 필터"
@@ -395,7 +395,7 @@
     "message": "유형"
   },
   "o_lHistoryAllSources": {
-    "message": "모든 소스"
+    "message": "모든 출처"
   },
   "o_lHistoryAllStatuses": {
     "message": "모든 상태"
@@ -419,7 +419,7 @@
     "message": "시작 날짜"
   },
   "o_lHistoryAnyTime": {
-    "message": "언제든지"
+    "message": "전체 기간"
   },
   "o_lHistoryToday": {
     "message": "오늘"
@@ -458,7 +458,7 @@
     "message": "실시간 변수 목록"
   },
   "o_sVisualEditor": {
-    "message": "비주얼 편집기"
+    "message": "시각적 편집기"
   },
   "o_bAddDirectory": {
     "message": "폴더"
@@ -557,16 +557,16 @@
     "message": "탭, 탭 그룹 또는 왼쪽이나 오른쪽의 탭을 저장합니다."
   },
   "o_cOpenDialog": {
-    "message": "어디에 저장할지 항상 물어보세요"
+    "message": "저장 위치 항상 묻기"
   },
   "o_cOpenDialogNoExt": {
-    "message": "파일 이름에는 확장자가 없습니다."
+    "message": "파일 이름에 확장자가 없는 경우"
   },
   "o_cOpenDialogShift": {
-    "message": "메뉴 항목을 선택하는 동안 Shift를 누르고 있습니다."
+    "message": "Shift 키를 누른 채 메뉴 항목을 선택한 경우"
   },
   "o_cOpenDialogOnFailure": {
-    "message": "다운로드 실패"
+    "message": "다운로드에 실패한 경우"
   },
   "o_cDupeUniquify": {
     "message": "고유한 이름 만들기"
@@ -575,7 +575,7 @@
     "message": "덮어쓰기"
   },
   "o_cDupePrompt": {
-    "message": "매번 물어보세요"
+    "message": "매번 묻기"
   },
   "o_cDupeSkip": {
     "message": "건너뛰기"
@@ -638,19 +638,19 @@
     "message": "Save In 컨텍스트 메뉴 항목"
   },
   "o_cKeyboardShortcutSubmenu": {
-    "message": "마지막으로 사용한 컨텍스트 하위 메뉴 항목"
+    "message": "“마지막 사용 위치” 하위 메뉴 항목"
   },
   "o_cKeyboardShortcutNumbers": {
     "message": "컨텍스트 하위 메뉴 항목에 숫자 키 단축키 추가"
   },
   "o_cKeyboardShortcutClickToSave": {
-    "message": "클릭하여 저장 활성화"
+    "message": "“클릭하여 저장” 활성화"
   },
   "o_cKeyboardShortcutClickToHelp": {
     "message": "기본적으로 Alt를 누른 상태에서 이미지나 미디어 항목을 클릭하면 마지막으로 사용한 폴더나 기본 다운로드 폴더에 저장됩니다. Save In은 페이지에 클릭 리스너를 추가합니다. 일부 변수는 사용할 수 없습니다."
   },
   "o_cHostPermissionMissing": {
-    "message": "Save In은 페이지 콘텐츠에 액세스할 수 없습니다. 클릭하여 저장을 사용하려면 모든 사이트에 대한 액세스 권한을 부여하세요."
+    "message": "Save In은 페이지 콘텐츠에 액세스할 수 없습니다. “클릭하여 저장”을 사용하려면 모든 사이트에 대한 액세스 권한을 부여하세요."
   },
   "o_cHostPermissionGrant": {
     "message": "액세스 권한 부여"
@@ -695,7 +695,7 @@
     "message": "파일 이름에 확장자가 없으면 확장자 추가"
   },
   "o_cAppendMimeExtensionHelp": {
-    "message": "확장자가 없는 URL의 경우 서버의 Content-Type에서 파생됩니다. 이는 필요한 경우에만 약간의 지연을 추가합니다."
+    "message": "URL에 확장자가 없으면 서버의 Content-Type을 바탕으로 확장자를 정합니다. 필요한 경우에만 약간의 지연이 발생합니다."
   },
   "o_cFallbackFetch": {
     "message": "실패한 다운로드를 Save In을 통해 다시 시도"
@@ -734,7 +734,7 @@
     "message": "설정 내보내기"
   },
   "o_cDebugMode": {
-    "message": "자세한 개발자 로깅 활성화"
+    "message": "상세 개발자 로깅 활성화"
   },
   "o_cLastSavedAt": {
     "message": "마지막 업데이트: "
@@ -743,7 +743,7 @@
     "message": "없음"
   },
   "optionsUnsavedChanges": {
-    "message": "저장하지 않은 변경 사항을 버리거나 계속 편집하시겠습니까?"
+    "message": "저장하지 않은 변경 사항을 버릴까요, 아니면 계속 편집할까요?"
   },
   "optionsEditorUnsaved": {
     "message": "저장하지 않은 변경 사항"
@@ -758,13 +758,13 @@
     "message": "저장됨"
   },
   "o_lSaveFailed": {
-    "message": "변경사항을 저장할 수 없습니다."
+    "message": "변경 사항을 저장할 수 없습니다."
   },
   "o_lValidationUnavailable": {
     "message": "일시적으로 유효성 검사를 사용할 수 없습니다. "
   },
   "o_bRetryValidation": {
-    "message": "검증 재시도"
+    "message": "유효성 검사 다시 시도"
   },
   "o_lAutosaveFailed": {
     "message": "이 설정을 저장할 수 없습니다. "
@@ -797,7 +797,7 @@
     "message": "내장된 미디어 대신 링크 대상이 다운로드되면 알림"
   },
   "o_cCloseTabOnSave": {
-    "message": "저장한 후 각 탭을 닫으세요."
+    "message": "저장한 후 각 탭 닫기"
   },
   "o_lClickToSaveButton": {
     "message": "클릭 제스처"
@@ -830,25 +830,25 @@
     "message": "Save In 소개"
   },
   "html_absolutePathsAndHiddenPathSegmentsSuchAs": {
-    "message": ", 절대 경로 및 숨겨진 경로 세그먼트(예:"
+    "message": ")가 포함된 경로, 절대 경로, 숨겨진 경로 세그먼트(예:"
   },
   "html_add": {
     "message": ". 주석을 추가하려면 줄 끝에"
   },
   "html_addACommentThatIsNotDisplayed": {
-    "message": "표시되지 않는 댓글을 추가하세요."
+    "message": "표시되지 않는 주석 추가"
   },
   "html_addDestinations": {
     "message": "저장 위치 추가"
   },
   "html_addsOneNestingLevel": {
-    "message": "하나의 중첩 수준을 추가합니다."
+    "message": "하나마다 한 단계씩 중첩됩니다."
   },
   "html_areNotSupported": {
-    "message": "지원되지 않습니다."
+    "message": ")는 지원되지 않습니다."
   },
   "html_askAnAiAgentToDraftADownloadsMenu": {
-    "message": "AI 에이전트에게 폴더 메뉴 초안 작성을 요청하세요."
+    "message": "AI 에이전트에게 폴더 메뉴 초안 작성 요청하기"
   },
   "html_assignAnAccessKey": {
     "message": "액세스 키 할당"
@@ -857,13 +857,13 @@
     "message": "를 붙입니다. 중첩된 하위 메뉴를 만들려면 줄 앞에"
   },
   "html_browsersOnlyLetExtensionsSaveInsideTheDefault": {
-    "message": "브라우저에서는 확장 프로그램이 다음 폴더 안에만 저장할 수 있습니다:"
+    "message": "브라우저에서는 확장 프로그램이 다음 기본 폴더 안에만 저장할 수 있습니다:"
   },
   "html_buildTheDestinationsAndSubmenusShownInSaveIn": {
     "message": "Save In의 컨텍스트 메뉴에 표시할 폴더와 하위 메뉴를 선택하세요."
   },
   "html_butShowsCatPictures": {
-    "message": ", “고양이 사진”이 표시됩니다."
+    "message": "이고, 표시 이름은 “Cat pictures”입니다."
   },
   "html_changeADisplayedName": {
     "message": "표시 이름 변경"
@@ -872,7 +872,7 @@
     "message": "표시되는 이름 변경"
   },
   "html_copyThisPromptThenReplaceTheExampleDestinations": {
-    "message": "이 프롬프트를 복사한 다음 예제 대상을 바꿉니다."
+    "message": "이 프롬프트를 복사한 다음 예시 저장 위치를 바꾸세요."
   },
   "html_createASubmenu": {
     "message": "하위 메뉴 만들기"
@@ -884,7 +884,7 @@
     "message": "기본 다운로드 폴더"
   },
   "html_directoryEditorMode": {
-    "message": "폴더 편집 모드"
+    "message": "폴더 편집기 모드"
   },
   "html_discussions": {
     "message": "토론"
@@ -893,10 +893,10 @@
     "message": "다운로드 폴더"
   },
   "html_each": {
-    "message": "각각"
+    "message": "줄 앞의"
   },
   "html_eachLineAddsADestinationRelativeToYourBrowser": {
-    "message": "각 줄에 저장 위치를 추가합니다. 경로는 브라우저의"
+    "message": "각 줄이 저장 위치 하나가 됩니다. 기준 위치는 브라우저의"
   },
   "html_forExample": {
     "message": "예를 들어,"
@@ -905,13 +905,13 @@
     "message": "저장 위치를 만드는 방법"
   },
   "html_insertionReferences": {
-    "message": "삽입 참고자료"
+    "message": "삽입용 참조"
   },
   "html_issues": {
-    "message": "문제"
+    "message": "이슈"
   },
   "html_itself": {
-    "message": "그 자체"
+    "message": "자체"
   },
   "html_moreMenuSyntax": {
     "message": "추가 메뉴 구문"
@@ -923,7 +923,7 @@
     "message": "기본 다운로드 폴더 열기"
   },
   "html_pathsContaining": {
-    "message": "다음을 포함하는 경로"
+    "message": "상위 폴더 표기("
   },
   "html_perLevel": {
     "message": "를 하나씩 더 붙입니다."
@@ -932,13 +932,13 @@
     "message": "Save In 위키"
   },
   "html_savesTo": {
-    "message": "다음에 저장"
+    "message": "저장 위치는"
   },
   "html_savingOutsideTheDownloadsFolder": {
     "message": "다운로드 폴더 외부에 저장"
   },
   "html_separateGroups": {
-    "message": "별도의 그룹"
+    "message": "그룹 구분하기"
   },
   "html_settingsSaveIn": {
     "message": "설정 — Save In"
@@ -947,7 +947,7 @@
     "message": "템플릿"
   },
   "html_the": {
-    "message": "는"
+    "message": "브라우저의"
   },
   "html_toCreateNestedSubmenusUsingOne": {
     "message": "를 붙이고, 단계가 깊어질 때마다"
@@ -968,10 +968,10 @@
     "message": "example.com 및 하위 도메인의 HTTPS 다운로드와 일치합니다."
   },
   "html_andLaterGroupsIn": {
-    "message": "및 이후 그룹"
+    "message": ". 이후 그룹도 같습니다. 사용할 절:"
   },
   "html_askAnAiAgentToDraftRoutingRules": {
-    "message": "AI 에이전트에게 라우팅 규칙 초안을 요청하세요."
+    "message": "AI 에이전트에게 라우팅 규칙 초안 작성 요청하기"
   },
   "html_automaticallyMoveOrRenameDownloadsWhenTheirFilenameSource": {
     "message": "파일 이름, 소스, 페이지 또는 컨텍스트가 일치하면 다운로드를 자동으로 이동하거나 이름을 바꿉니다."
@@ -983,7 +983,7 @@
     "message": "브라우저 다운로드 열기"
   },
   "html_becomes": {
-    "message": "된다"
+    "message": "→"
   },
   "html_clauseAndVariableReference": {
     "message": "절 및 변수 참조"
@@ -992,7 +992,7 @@
     "message": "이 프롬프트를 에이전트에 복사하거나 외부 통합에서 WebMCP를 사용하세요."
   },
   "html_destination": {
-    "message": "저장 위치."
+    "message": "저장 위치가 있어야 합니다."
   },
   "html_destinationsAreRelativeToTheDownloadsMenuDestinationYou": {
     "message": "저장 위치는 메뉴에서 선택한 폴더를 기준으로 하지만, 클릭하여 저장하거나 자동 저장할 때는 다운로드 폴더에서 시작합니다. 클릭하여 저장할 때 comment: 또는 menuindex:로 일치한 규칙은 메뉴에서 마지막으로 선택한 폴더 안에 저장됩니다. 매처 값에는 정규식을 사용합니다. 자세한 내용은"
@@ -1010,7 +1010,7 @@
     "message": "저장 규칙은 다음으로 끝납니다."
   },
   "html_filterClauses": {
-    "message": "필터 절"
+    "message": "절 필터링"
   },
   "html_filterRoutingTemplates": {
     "message": "라우팅 템플릿 필터링"
@@ -1034,13 +1034,13 @@
     "message": "일치하는 파일 이동 및 이름 바꾸기"
   },
   "html_moveMatchingFilesAndKeepTheirNames": {
-    "message": "일치하는 파일을 이동하고 이름을 유지하세요."
+    "message": "일치하는 파일을 이동하고 이름 유지하기"
   },
   "html_optional": {
-    "message": "선택사항"
+    "message": "선택 사항"
   },
   "html_parenthesesCapturePartsOfAMatcherSelectTheMatcher": {
-    "message": "괄호는 매처의 일부를 캡처합니다. 다음을 사용하여 매처를 선택하세요."
+    "message": "괄호는 매처의 일부를 캡처합니다. 대상 매처를 선택하는 절은"
   },
   "html_regularExpressionGuide": {
     "message": "정규식 가이드"
@@ -1049,7 +1049,7 @@
     "message": "규칙을 빈 줄로 구분하세요."
   },
   "html_thenUse": {
-    "message": ", 그런 다음 사용"
+    "message": "입니다. 캡처한 값은 다음 변수로 참조합니다:"
   },
   "html_toIncludeEveryPathThisIsNotARegular": {
     "message": "모든 경로에 일치합니다. 쿼리 매개변수와 명시적 포트는 일치시킬 수 없습니다."
@@ -1076,7 +1076,7 @@
     "message": "트리거"
   },
   "html_clickToSaveShortcutCombination": {
-    "message": "클릭 저장 단축키 조합"
+    "message": "“클릭하여 저장” 단축키 조합"
   },
   "html_columns": {
     "message": "열"
@@ -1133,7 +1133,7 @@
     "message": "더보기"
   },
   "html_mouseOnlyLeftClickWillReplaceNormalClicksOn": {
-    "message": "이 기능을 사용하는 동안 보조 키 없이 왼쪽 클릭하면 저장 가능한 미디어와 링크의 일반 클릭 동작이 바뀝니다."
+    "message": "이 기능을 사용하는 동안에는 저장 가능한 미디어와 링크를 보조 키 없이 왼쪽 클릭하면 원래 클릭 동작 대신 저장됩니다."
   },
   "html_ms": {
     "message": "초"
@@ -1175,10 +1175,10 @@
     "message": "탭"
   },
   "html_video": {
-    "message": "비디오"
+    "message": "동영상"
   },
   "html_video24Mb2": {
-    "message": "비디오 · 2.4 MB · #2"
+    "message": "동영상 · 2.4 MB · #2"
   },
   "html_advancedEditIdsAsText": {
     "message": "고급: ID를 텍스트로 편집"
@@ -1208,7 +1208,7 @@
     "message": "현재"
   },
   "html_currentValueOfThe": {
-    "message": "변수"
+    "message": "다음 변수의 현재 값:"
   },
   "html_delete": {
     "message": "삭제"
@@ -1223,7 +1223,7 @@
     "message": "확장 프로그램 ID"
   },
   "html_externalDownloadAccess": {
-    "message": "외부 다운로드 접근 권한"
+    "message": "외부 다운로드 권한"
   },
   "html_externalIntegrations": {
     "message": "외부 통합"
@@ -1232,7 +1232,7 @@
     "message": "통합 가이드"
   },
   "html_letTrustedExtensionsSendUrlsThroughSaveInS": {
-    "message": "신뢰할 수 있는 확장 프로그램이 Save In의 라우팅 및 이름 변경 규칙을 통해 URL을 보내도록 허용합니다."
+    "message": "신뢰할 수 있는 확장 프로그램이 Save In의 라우팅 및 이름 바꾸기 규칙을 통해 URL을 보내도록 허용합니다."
   },
   "html_mdnMatchPatterns": {
     "message": "MDN: 일치 패턴"
@@ -1325,13 +1325,13 @@
     "message": "지원 환경"
   },
   "html_askTheCommunity": {
-    "message": "커뮤니티에 물어보세요"
+    "message": "커뮤니티에 질문하기"
   },
   "html_aVeryDiligentOrganizer": {
-    "message": "매우 부지런한 조직자"
+    "message": "매우 부지런한 정리 담당"
   },
   "html_aWatercolorLuckyCatCarefullyOrganizingDocumentsPhotographsFilm": {
-    "message": "서류, 사진, 필름, 책을 꼼꼼히 정리한 수채화 행운의 고양이"
+    "message": "서류, 사진, 필름, 책을 꼼꼼히 정리하는 복고양이 수채화"
   },
   "html_buildInformation": {
     "message": "빌드 정보"
@@ -1367,7 +1367,7 @@
     "message": "Save In은"
   },
   "html_keepsSettingsRoutingRulesLocalHistoryAndRestartSafe": {
-    "message": "설정, 라우팅 규칙, 로컬 기록 및 다시 시작해도 안전한 상태를 유지합니다."
+    "message": "설정, 라우팅 규칙, 로컬 기록 및 다시 시작해도 유지되는 상태를 저장합니다."
   },
   "html_letsChromeConvertFetchedFileDataIntoTemporaryDownload": {
     "message": "Chrome이 가져온 파일 데이터를 임시 다운로드 URL로 변환할 수 있습니다."
@@ -1379,7 +1379,7 @@
     "message": "변수 로드 중…"
   },
   "html_luckyOrganizingCat": {
-    "message": "행운의 정리 고양이"
+    "message": "정리하는 복고양이"
   },
   "html_messageFirstOrASmallRelayExtensionMustDo": {
     "message": " 메시지를 보내거나 소규모 중계 확장 프로그램이 대신 보내야 합니다. Video DownloadHelper는 Save In에서 직접 호출할 수 있는 안정적인 통합 API를 제공하지 않습니다."
@@ -1388,10 +1388,10 @@
     "message": "오프스크린"
   },
   "html_privacyPolicy": {
-    "message": "개인 정보 보호 정책"
+    "message": "개인정보 처리방침"
   },
   "html_references": {
-    "message": "참고자료"
+    "message": "참조"
   },
   "html_referenceType": {
     "message": "참조 유형"
@@ -1406,19 +1406,19 @@
     "message": "Save In은 Video DownloadHelper 등 다른 확장 프로그램이 이미 시작한 다운로드를 넘겨받지 않습니다. 다운로드를 시작하는 확장 프로그램은 먼저 Save In에"
   },
   "html_saveInHasNoAnalyticsAdvertisingDeveloperOperatedServer": {
-    "message": "Save In에는 분석, 광고, 개발자 운영 서버 또는 원격 실행 코드가 없습니다. 설정 및 기록은 브라우저 관리 확장 저장소에 유지됩니다."
+    "message": "Save In에는 분석, 광고, 개발자 운영 서버 또는 원격 실행 코드가 없습니다. 설정 및 기록은 브라우저가 관리하는 확장 프로그램 저장소에 유지됩니다."
   },
   "html_saveInIsALocalFirstDownloadsHelperFor": {
-    "message": "Save In은 로컬 처리를 우선하는 다운로드 도우미입니다. 컨텍스트 메뉴 폴더, 라우팅 규칙, 이름 변경, 페이지 소스, 다운로드 기록을 사용해 파일을 정리합니다."
+    "message": "Save In은 로컬 처리를 우선하는 다운로드 도우미입니다. 컨텍스트 메뉴 폴더, 라우팅 규칙, 이름 바꾸기, 페이지 소스, 다운로드 기록을 사용해 파일을 정리합니다."
   },
   "html_whichOnlySomeBrowsersProvideItRegisters": {
-    "message": "을(를) 사용하며, 일부 브라우저에서만 제공됩니다. 이 옵션 페이지가 열려 있는 동안 AI 에이전트가 호출할 수 있는 도구를 등록하여 설정 변경, 폴더 메뉴 구성, 라우팅 규칙 작성을 지원합니다."
+    "message": "를 사용하며, 일부 브라우저에서만 제공됩니다. 이 옵션 페이지가 열려 있는 동안 AI 에이전트가 호출할 수 있는 도구를 등록하여 설정 변경, 폴더 메뉴 구성, 라우팅 규칙 작성을 지원합니다."
   },
   "o_cWebmcpEnabled": {
     "message": "AI 에이전트가 Save In 설정을 읽고 변경하도록 허용"
   },
   "o_cWebmcpEnabledHelp": {
-    "message": "도구에는 다운로드 시작과 웹훅 전송 대상을 포함한 모든 설정 변경이 포함됩니다."
+    "message": "도구에는 다운로드 시작과 웹후크 전송 대상을 포함한 모든 설정 변경이 포함됩니다."
   },
   "webMcpStatusOff": {
     "message": "꺼짐"
@@ -1433,7 +1433,7 @@
     "message": "저장소"
   },
   "html_theSessionLogBelowAlwaysKeepsASmallLocal": {
-    "message": "최근 실패는 브라우저 세션이 끝날 때까지 이 기기에 보관됩니다. 상세 로깅을 사용하면 라우팅 및 다운로드 세부 정보도 브라우저 개발자 콘솔에 기록되며, 사용자가 끌 때까지 활성 상태로 유지됩니다. ‘비공개 브라우징 활동 기억’을 사용하지 않는 한 비공개 활동은 제외됩니다."
+    "message": "최근 실패는 브라우저 세션이 끝날 때까지 이 기기에 보관됩니다. 상세 로깅을 사용하면 라우팅 및 다운로드 세부 정보도 브라우저 개발자 콘솔에 기록되며, 사용자가 끌 때까지 활성 상태로 유지됩니다. “비공개 브라우징 활동 기억”을 사용하지 않는 한 비공개 활동은 제외됩니다."
   },
   "html_toConnectOpenThisPageInABrowserThat": {
     "message": "연결하려면 WebMCP를 지원하는 브라우저에서 이 페이지를 열어 둔 다음, 브라우저 내 에이전트가 이 탭을 사용하도록 지정하세요. 자연어로 요청할 수 있습니다. 예: “다운로드를 웹사이트와 날짜별 폴더로 정리하고, 각 파일에 번호를 매긴 뒤, 실패할 때만 알려 줘.”"
@@ -1445,13 +1445,13 @@
     "message": "버전"
   },
   "html_websiteAccess": {
-    "message": "웹사이트 접속"
+    "message": "웹사이트 액세스 권한"
   },
   "html_whyThesePermissionsAreNeeded": {
     "message": "이러한 권한이 필요한 이유"
   },
   "html_alsoWorks": {
-    "message": "또한 작동합니다)"
+    "message": "도 사용할 수 있음)"
   },
   "html_amOrPmLocalTime": {
     "message": "오전 또는 오후(현지 시간)"
@@ -1472,22 +1472,22 @@
     "message": "현재 요일(영어)"
   },
   "html_currentHour24Hour": {
-    "message": "현재 시간(24시간)"
+    "message": "현재 시(24시간제)"
   },
   "html_currentMinute": {
     "message": "현재 분"
   },
   "html_currentMonth": {
-    "message": "이번 달"
+    "message": "현재 월"
   },
   "html_currentMonthNameEnglish": {
-    "message": "이번 달 이름(영문)"
+    "message": "현재 월 이름(영어)"
   },
   "html_currentSecond": {
     "message": "현재 초"
   },
   "html_currentYear": {
-    "message": "올해"
+    "message": "현재 연도"
   },
   "html_iso8601WeekYear": {
     "message": "ISO 8601 주 번호 연도"
@@ -1505,19 +1505,19 @@
     "message": "소스 호스트 이름의 마지막 라벨"
   },
   "html_pageHostnameWithoutSubdomains": {
-    "message": "하위 도메인이 없는 페이지 호스트 이름"
+    "message": "하위 도메인을 제외한 페이지 호스트 이름"
   },
   "html_pageTitleLowercasedAndDashed": {
     "message": "페이지 제목(소문자, 하이픈으로 연결)"
   },
   "html_pageTitleLowercasedWithUnderscores": {
-    "message": "페이지 제목(밑줄 포함 소문자)"
+    "message": "페이지 제목(소문자, 밑줄로 연결)"
   },
   "html_pathPartOfTheSourceUrlSeparatorsAreSanitized": {
     "message": "소스 URL의 경로 부분(구분자는 안전하게 처리됨)"
   },
   "html_sourceHostnameWithoutSubdomains": {
-    "message": "하위 도메인이 없는 소스 호스트 이름"
+    "message": "하위 도메인을 제외한 소스 호스트 이름"
   },
   "html_standard": {
     "message": "표준"
@@ -1529,7 +1529,7 @@
     "message": "페이지에서 현재 선택된 텍스트"
   },
   "html_theNaiveFilenameUrlBasedUseTheRoutingFeature": {
-    "message": "URL에서 파생된 파일 이름입니다. 이것이 정확하지 않은 경우 라우팅 규칙을 사용하십시오."
+    "message": "URL에서 파생된 파일 이름입니다. 정확하지 않으면 라우팅 규칙을 사용하세요."
   },
   "html_titleOfThePage": {
     "message": "페이지 제목"
@@ -1550,7 +1550,7 @@
     "message": "실제 확인된 파일 이름 확장자. 별칭:"
   },
   "html_aRandomV4UuidUniquePerUse": {
-    "message": "사용 시 고유한 임의의 v4 UUID"
+    "message": "사용할 때마다 새로 생성되는 무작위 v4 UUID"
   },
   "html_autoIncrementingNumberThatAdvancesOncePerSavedDownload": {
     "message": "다운로드를 저장할 때마다 증가하고 다시 시작해도 지속되는 숫자입니다. 다운로드 카운터에서 확인하거나 재설정하세요."
@@ -1559,19 +1559,19 @@
     "message": " 사용할 수 없는 경우 비어 있습니다."
   },
   "html_captureGroupWhere": {
-    "message": "그룹에서 캡처한 텍스트"
+    "message": "다음 그룹에서 캡처한 텍스트:"
   },
   "html_charactersForDeeperNesting": {
     "message": "문자를 더 추가하면 더 깊게 중첩됩니다."
   },
   "html_createsASeparatorInTheContextMenu": {
-    "message": "컨텍스트 메뉴에 구분 기호를 만듭니다."
+    "message": "컨텍스트 메뉴에 구분선을 만듭니다."
   },
   "html_createsASubmenuItemAddMore": {
     "message": "하위 메뉴 항목을 만듭니다."
   },
   "html_fileExtensionDerivedFromThe": {
-    "message": "다음에서 파생된 파일 확장자"
+    "message": "다음에서 파생된 파일 확장자:"
   },
   "html_first12LowercaseHexCharactersOfTheDownloadedFile": {
     "message": "다운로드한 파일의 SHA-256에서 처음 12자의 소문자 16진수입니다. 이 값을 준비하면 저장하기 전에 파일을 가져와 해시하므로 미리보기에서는 값이 비어 있으며, 사용할 수 없는 경우에도 비어 있습니다. 해싱에 실패해도 다운로드는 계속됩니다. 기록에서 오래 걸리는 준비 작업을 취소할 수 있습니다."
@@ -1580,7 +1580,7 @@
     "message": "64자의 소문자 SHA-256 전체 값입니다."
   },
   "html_fullActualFilenameAfterContentDisposition": {
-    "message": "Content-Disposition를 포함한 확인된 파일 이름"
+    "message": "Content-Disposition을 포함한 확인된 파일 이름"
   },
   "html_handyForExtensionlessOrQuerySuffixedUrls": {
     "message": ". 확장자가 없거나 쿼리 접미사가 있는 URL에 유용합니다."
@@ -1604,7 +1604,7 @@
     "message": "서버의"
   },
   "html_theUrlAfterFollowingRedirectsViaTheSameHead": {
-    "message": "리디렉션을 따른 후의 URL입니다. 다음과 동일한 요청을 사용합니다."
+    "message": "리디렉션 후의 URL입니다. 다음과 동일한 요청을 사용합니다:"
   },
   "html_urlDerivedExtensionAlias": {
     "message": "URL에서 파생된 확장자. 별칭:"
@@ -1622,7 +1622,7 @@
     "message": "템플릿은 맞춤 설정할 수 있는 미리 만들어진 규칙을 제공합니다. Save In은 첫 번째 일치 항목을 사용하므로 일반 템플릿을 특정 템플릿 뒤에 배치하세요."
   },
   "html_forCaseInsensitiveMatching": {
-    "message": "대소문자를 구분하지 않는 일치를 위해."
+    "message": "을 사용하면 대소문자를 구분하지 않습니다."
   },
   "html_matcherClausesUse": {
     "message": "매처 절에는"
@@ -1631,7 +1631,7 @@
     "message": "매처"
   },
   "html_matchesTheCommentOfTheClickedMenuItem": {
-    "message": "선택한 메뉴 항목의 설명과 일치합니다."
+    "message": "선택한 메뉴 항목의 주석과 일치합니다."
   },
   "html_matchesTheCurrentPageTitle": {
     "message": "현재 페이지 제목과 일치합니다."
@@ -1655,7 +1655,7 @@
     "message": "미디어 유형과 일치합니다:"
   },
   "html_matchesTheMenuIndexOfTheClickedMenuItem": {
-    "message": "선택한 메뉴 항목의 색인(1, 2, 3…)과 일치합니다."
+    "message": "선택한 메뉴 항목의 인덱스(1, 2, 3…)와 일치합니다."
   },
   "html_directoryMatcherDescription": {
     "message": "Save In 메뉴에서 고른 폴더와 일치합니다. 폴더를 고르지 않는 저장에서는 비어 있습니다."
@@ -1667,7 +1667,7 @@
     "message": "페이지 호스트 이름과 일치합니다."
   },
   "html_actualFileExtensionMatcherDescription": {
-    "message": "파일 이름 또는 MIME 형식에서 확인된 확장자와 일치합니다."
+    "message": "파일 이름 또는 MIME 유형에서 확인된 확장자와 일치합니다."
   },
   "html_matchesTheSelectionText": {
     "message": "선택한 텍스트와 일치합니다."
@@ -1691,7 +1691,7 @@
     "message": "출력 및 캡처"
   },
   "html_regularExpression": {
-    "message": "정규 표현식"
+    "message": "정규식"
   },
   "html_renamingTheFileKeepsItsOwnNameEG": {
     "message": "바꾸지 않으므로 현재 이름이 유지됩니다(예:"
@@ -1703,7 +1703,7 @@
     "message": "다운로드를 지정한 경로로 이동하거나 지정한 패턴으로 이름을 바꿉니다. 폴더로 이동하려면 패턴 끝에"
   },
   "html_selectsTheMatcherForRegexCaptureGroupVariables": {
-    "message": "사용할 정규 표현식 캡처 그룹이 있는 매처를 선택합니다:"
+    "message": "다음 변수로 사용할 정규식 캡처 그룹이 있는 매처를 선택합니다:"
   },
   "html_splitMultipleCaptureTargetsWithA": {
     "message": ". 여러 캡처 대상의 구분 문자는"
@@ -1715,7 +1715,7 @@
     "message": "을 사용합니다. 매처 이름 뒤에 JavaScript 플래그를 추가하세요. 예:"
   },
   "html_toRouteIntoAFolder": {
-    "message": "를 붙이면 폴더로 이동합니다."
+    "message": "를 붙입니다."
   },
   "sourcePanelDockFloating": {
     "message": "플로팅"
@@ -1793,7 +1793,7 @@
     "message": "Save In 다운로드를 웹후크로 보고"
   },
   "html_webhookAlwaysIncludes": {
-    "message": "모든 요청에는 리소스 URL, 어떤 이벤트인지, 다운로드 ID, ISO 8601 타임스탬프가 포함됩니다."
+    "message": "모든 요청에는 리소스 URL, 이벤트 종류, 다운로드 ID, ISO 8601 타임스탬프가 포함됩니다."
   },
   "html_webhookAdditionalData": {
     "message": "추가 데이터"
@@ -1871,7 +1871,7 @@
     "message": "메뉴 인덱스"
   },
   "routeDebuggerMenuComment": {
-    "message": "메뉴 설명"
+    "message": "메뉴 주석"
   },
   "routeDebuggerRuntimeData": {
     "message": "런타임 값"
@@ -1972,7 +1972,7 @@
     "message": "파일 이름은"
   },
   "o_lShortcutEnterOrReset": {
-    "message": "단축키를 입력하거나 재설정을 사용하세요."
+    "message": "단축키를 입력하거나 “기본값 복원”을 선택하세요."
   },
   "o_lShortcutFormat": {
     "message": "Ctrl+Shift+G와 같은 형식을 사용하세요."
@@ -2008,10 +2008,10 @@
     "message": "단축키가 업데이트되었습니다."
   },
   "o_lShortcutResetUnsupported": {
-    "message": "이 브라우저에서는 여기서 단축키를 재설정할 수 없습니다."
+    "message": "이 브라우저에서는 여기서 단축키를 기본값으로 복원할 수 없습니다."
   },
   "o_lShortcutReset": {
-    "message": "단축키가 재설정되었습니다."
+    "message": "단축키를 기본값으로 복원했습니다."
   },
   "o_lShortcutLegacyValue": {
     "message": "이전 형식 값: $VALUE$",
@@ -2023,13 +2023,13 @@
     }
   },
   "o_lAccessKeyInvalid": {
-    "message": "하나의 문자나 숫자를 사용하세요. 기존에 저장된 값은 변경될 때까지 계속 지원됩니다."
+    "message": "영문자나 숫자 하나를 사용하세요. 기존에 저장된 값은 변경될 때까지 계속 지원됩니다."
   },
   "o_lShortcutFormatAnyBrowser": {
     "message": "모든 브라우저에서 작동"
   },
   "o_lShortcutFormatLegacyInternet": {
-    "message": "기존 인터넷 바로가기"
+    "message": "이전 형식 인터넷 바로가기"
   },
   "o_lShortcutFormatMac": {
     "message": "macOS 네이티브 바로가기"
@@ -2050,7 +2050,7 @@
     "message": "사이트 및 URL"
   },
   "ruleTemplateCategorySaveContext": {
-    "message": "저장 출처"
+    "message": "저장 시작 방식"
   },
   "ruleTemplateImagesPerSiteName": {
     "message": "사이트별 폴더에 이미지 저장"
@@ -2059,10 +2059,10 @@
     "message": "저장한 이미지를 페이지 호스트 이름별로 정리합니다"
   },
   "ruleTemplateVideosPerSiteName": {
-    "message": "사이트별 폴더에 비디오 저장"
+    "message": "사이트별 폴더에 동영상 저장"
   },
   "ruleTemplateVideosPerSiteDescription": {
-    "message": "저장한 비디오를 페이지 호스트 이름별로 정리합니다"
+    "message": "저장한 동영상을 페이지 호스트 이름별로 정리합니다"
   },
   "ruleTemplateAudioPerSiteName": {
     "message": "사이트별 폴더에 오디오 저장"
@@ -2074,7 +2074,7 @@
     "message": "월별 스크린샷"
   },
   "ruleTemplateScreenshotsByMonthDescription": {
-    "message": "스크린샷과 화면 캡처 파일명을 날짜별 폴더에 저장합니다"
+    "message": "스크린샷과 화면 캡처 파일을 날짜별 폴더에 저장합니다"
   },
   "ruleTemplatePdfsName": {
     "message": "PDF를 문서 폴더에 저장"
@@ -2122,7 +2122,7 @@
     "message": "모든 다운로드에 날짜 표시"
   },
   "ruleTemplateDateStampDescription": {
-    "message": "저장할 파일명 앞에 저장 날짜를 붙입니다"
+    "message": "저장할 파일 이름 앞에 저장 날짜를 붙입니다"
   },
   "ruleTemplateDailyInboxName": {
     "message": "일일 보관함"
@@ -2134,7 +2134,7 @@
     "message": "월별 다운로드"
   },
   "ruleTemplateDownloadsByMonthDescription": {
-    "message": "저장할 파일명을 유지하면서 연도 및 월별 폴더를 만듭니다"
+    "message": "저장할 파일 이름을 유지하면서 연도 및 월별 폴더를 만듭니다"
   },
   "ruleTemplateWeeklyInboxName": {
     "message": "주간 보관함"
@@ -2146,7 +2146,7 @@
     "message": "일련번호 아카이브"
   },
   "ruleTemplateSequentialArchiveDescription": {
-    "message": "Save In의 영구 다운로드 카운터를 파일명 앞에 붙입니다"
+    "message": "Save In의 영구 다운로드 카운터를 파일 이름 앞에 붙입니다"
   },
   "ruleTemplateOneSiteName": {
     "message": "사이트 하나당 폴더 하나"
@@ -2170,13 +2170,13 @@
     "message": "페이지 제목 접두사"
   },
   "ruleTemplatePageTitlePrefixDescription": {
-    "message": "파일 시스템에 안전한 페이지 제목을 저장할 파일명 앞에 붙입니다"
+    "message": "파일 시스템에 안전한 페이지 제목을 저장할 파일 이름 앞에 붙입니다"
   },
   "ruleTemplateCaptureUrlName": {
     "message": "URL 일부 캡처"
   },
   "ruleTemplateCaptureUrlDescription": {
-    "message": "정규식 캡처 그룹을 저장할 파일명에 사용합니다"
+    "message": "정규식 캡처 그룹을 저장할 파일 이름에 사용합니다"
   },
   "ruleTemplateBrowserInboxName": {
     "message": "브라우저 다운로드 보관함"
@@ -2315,10 +2315,10 @@
     "message": "취소 중…"
   },
   "historyUndoSave": {
-    "message": "저장 취소"
+    "message": "저장 되돌리기"
   },
   "historyUndoSaveNamed": {
-    "message": "$FILE$ 저장 취소",
+    "message": "$FILE$ 저장 되돌리기",
     "placeholders": {
       "file": {
         "content": "$1",
@@ -2327,7 +2327,7 @@
     }
   },
   "historyUndoDone": {
-    "message": "저장이 취소되었습니다. 파일이 삭제되었습니다."
+    "message": "저장을 되돌렸습니다. 파일이 삭제되었습니다."
   },
   "historyDebugSave": {
     "message": "이 저장 디버그"
@@ -2342,10 +2342,10 @@
     }
   },
   "historyUndoFileMissing": {
-    "message": "저장이 취소되었습니다. 파일은 이미 이동되었거나 삭제되어 있었습니다."
+    "message": "저장을 되돌렸습니다. 파일은 이미 이동되었거나 삭제되어 있었습니다."
   },
   "historyUndoFailed": {
-    "message": "이 저장을 취소하지 못했습니다."
+    "message": "이 저장을 되돌리지 못했습니다."
   },
   "historyMoveSave": {
     "message": "저장 이동(선택한 폴더로 파일을 다시 다운로드)"
@@ -2366,7 +2366,7 @@
     "message": "이동"
   },
   "historyMoveDownloadsRoot": {
-    "message": "다운로드"
+    "message": "다운로드 폴더"
   },
   "historyMoveDone": {
     "message": "저장을 이동했습니다. 파일이 새 폴더로 다운로드되었습니다."
@@ -2505,10 +2505,10 @@
     "message": "변수"
   },
   "o_lSourcePanelShortcutResetHelp": {
-    "message": "재설정하면 브라우저의 권장 기본값으로 돌아갑니다."
+    "message": "“기본값 복원”을 선택하면 브라우저가 제안하는 단축키를 사용합니다."
   },
   "o_lShortcutFormatLinux": {
-    "message": "Linux 데스크탑 바로가기"
+    "message": "Linux 데스크톱 바로가기"
   },
   "html_closePrivacyPolicy": {
     "message": "개인정보 처리방침 닫기"
@@ -2538,7 +2538,7 @@
     "message": "클래식 테마"
   },
   "o_lUiThemeGroupSaveIn": {
-    "message": "맞춤형"
+    "message": "오리지널"
   },
   "o_lUiThemeGroupPremium": {
     "message": "프리미엄"
@@ -2725,7 +2725,7 @@
     "message": "최신순"
   },
   "sourcePanelSortRelevance": {
-    "message": "관련성"
+    "message": "관련도순"
   },
   "sourcePanelSortOldest": {
     "message": "오래된순"
@@ -2884,7 +2884,7 @@
     "message": "확장된 경로"
   },
   "routeDebuggerPathBase": {
-    "message": "메뉴에서 저장하면 선택한 폴더가 이 경로 앞에 붙습니다. 클릭하여 저장 및 자동 저장은 다운로드 폴더에서 시작합니다."
+    "message": "메뉴에서 저장하면 선택한 폴더가 이 경로 앞에 붙습니다. “클릭하여 저장”과 자동 저장은 다운로드 폴더에서 시작합니다."
   },
   "routeDebuggerFinalPath": {
     "message": "최종 경로"
@@ -3054,7 +3054,7 @@
     }
   },
   "routeVisualDestinationAccessible": {
-    "message": "규칙 $RULE$ 대상",
+    "message": "규칙 $RULE$ 저장 위치",
     "placeholders": {
       "rule": {
         "content": "$1",
@@ -3105,10 +3105,10 @@
     "message": "이 저장 위치와 하위 항목을 메뉴에서 숨깁니다"
   },
   "html_keepsARuleWithoutRunningIt": {
-    "message": "규칙을 실행하지 않고 유지합니다"
+    "message": "를 지정하면 규칙을 실행하지 않고 남겨 둡니다"
   },
   "autoDownloadHeading": {
-    "message": "소스 자동 저장"
+    "message": "페이지 소스 자동 저장"
   },
   "autoDownloadHelp": {
     "message": "활성화된 규칙이 페이지와 소스 모두에 일치할 때만 새로 발견한 페이지 소스를 저장합니다."
@@ -3231,10 +3231,10 @@
     "message": "pageurl:, pagedomain: 또는 pagerootdomain: 조건을 추가하세요"
   },
   "ruleAutomaticMissingSource": {
-    "message": "소스 주소, 도메인, 종류 또는 확장자 조건을 추가하세요"
+    "message": "소스 주소, 도메인, 종류, 확장자 또는 페이지 요소 조건을 추가하세요"
   },
   "ruleReachabilityAutomaticOff": {
-    "message": "자동 저장이 꺼져 있어 이 규칙은 “$OPTION$”을 켤 때까지 대기합니다.",
+    "message": "자동 저장이 꺼져 있어 이 규칙은 “$OPTION$” 옵션을 켤 때까지 동작하지 않습니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3243,7 +3243,7 @@
     }
   },
   "ruleReachabilityChannelOff": {
-    "message": "현재 설정으로는 이 규칙과 일치하는 소스가 발견되지 않습니다. “$OPTION$”을 켜면 공급됩니다.",
+    "message": "현재 설정으로는 이 규칙과 일치하는 소스가 발견되지 않습니다. “$OPTION$” 옵션을 켜면 발견할 수 있습니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3252,7 +3252,7 @@
     }
   },
   "ruleReachabilityChannelOffEither": {
-    "message": "현재 설정으로는 이 규칙과 일치하는 소스가 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$”를 켜면 공급됩니다.",
+    "message": "현재 설정으로는 이 규칙과 일치하는 소스가 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$” 옵션을 켜면 발견할 수 있습니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3280,7 +3280,7 @@
     }
   },
   "routeDebuggerReachabilityOff": {
-    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$”을 켜면 포함됩니다.",
+    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 옵션을 켜면 포함됩니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3289,7 +3289,7 @@
     }
   },
   "routeDebuggerReachabilityOffEither": {
-    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$”를 켜면 포함됩니다.",
+    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$” 옵션을 켜면 포함됩니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3302,7 +3302,7 @@
     }
   },
   "routeDebuggerReachabilityOffData": {
-    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$”과 “$DATAOPTION$”을 켜면 포함됩니다.",
+    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 및 “$DATAOPTION$” 옵션을 켜면 포함됩니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3315,7 +3315,7 @@
     }
   },
   "routeDebuggerReachabilityOffEitherData": {
-    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$”와 함께 “$DATAOPTION$”을 켜면 포함됩니다.",
+    "message": "현재 설정으로는 이 소스가 자동으로 발견되지 않습니다. “$OPTION$” 또는 “$OPTION2$” 옵션과 함께 “$DATAOPTION$” 옵션을 켜면 포함됩니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3335,7 +3335,7 @@
     "message": "일반 링크는 자동으로 저장되지 않으므로 현재 설정으로는 이 소스를 찾을 수 없습니다."
   },
   "routeDebuggerReachabilityAutomaticOff": {
-    "message": "자동 저장이 꺼져 있어 이 소스는 “$OPTION$”을 켤 때까지 저장되지 않습니다.",
+    "message": "자동 저장이 꺼져 있어 이 소스는 “$OPTION$” 옵션을 켤 때까지 저장되지 않습니다.",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3362,7 +3362,7 @@
     "message": "다운로드 요청 헤더"
   },
   "html_temporarilyAddsThePageUrlAsRefererForExactSaveInRequests": {
-    "message": "사이트에 필요한 경우 정확히 일치하는 Save In 요청에 페이지 URL을 Referer로 일시적으로 추가합니다."
+    "message": "사이트에서 요구하는 경우, 해당 Save In 요청에만 페이지 URL을 Referer로 일시적으로 추가합니다."
   },
   "matchPatternInvalid": {
     "message": "잘못된 WebExtension 일치 패턴"
@@ -3479,7 +3479,7 @@
     "message": "일치하는 사이트에서 Save In 끄기(선택 사항)"
   },
   "o_cPerSiteDisableListHelp": {
-    "message": "한 줄에 하나씩 WebExtension 일치 패턴을 입력하세요. 일치하는 페이지에서는 클릭하여 저장, 페이지 소스, 자동 저장이 꺼집니다."
+    "message": "한 줄에 하나씩 WebExtension 일치 패턴을 입력하세요. 일치하는 페이지에서는 “클릭하여 저장”, 페이지 소스, 자동 저장이 꺼집니다."
   },
   "o_cPerSiteDisableListInvalid": {
     "message": "잘못된 패턴입니다. 수정할 때까지 이 줄이 무시됩니다."
@@ -3548,10 +3548,10 @@
     "message": "유지 관리 및 진단"
   },
   "webhookStateOn": {
-    "message": "켬"
+    "message": "켜짐"
   },
   "webhookStateOff": {
-    "message": "끔"
+    "message": "꺼짐"
   },
   "pathTextEmptyExample": {
     "message": "images\ndocuments/:year:/:month:"
@@ -4024,7 +4024,7 @@
     "message": "실행 취소 실패 — 선택하여 다시 시도"
   },
   "savedUndoBlocked": {
-    "message": "실행 취소하기 전에 다른 편집을 완료하거나 취소하세요."
+    "message": "실행 취소하기 전에 다른 편집을 완료하거나 버리세요."
   },
   "savedUndoDeclined": {
     "message": "실행 취소가 거부되었습니다"
@@ -4069,7 +4069,7 @@
     "message": "승인 중…"
   },
   "externalApprovalFailed": {
-    "message": "$ID$을(를) 승인할 수 없습니다.",
+    "message": "$ID$ 확장 프로그램을 승인할 수 없습니다.",
     "placeholders": {
       "id": {
         "content": "$1",
@@ -4102,28 +4102,28 @@
     "message": "고급: 다른 URL 가져오기"
   },
   "html_captureReferencesAndRoutingVariablesSubstituteVerbatim": {
-    "message": "; 캡처 참조와 라우팅 변수는 파일명 정리 없이 그대로 치환됩니다."
+    "message": "로 시작해야 합니다. 캡처 참조와 라우팅 변수는 파일 이름 정리 없이 그대로 치환됩니다."
   },
   "html_downloadsFromAnExpandedUrlTemplateInsteadOfTheMatched": {
-    "message": "일치한 소스 대신 확장된 URL 템플릿에서 다운로드합니다;"
+    "message": "절은 일치한 소스 대신 확장된 URL 템플릿에서 다운로드합니다."
   },
   "html_downloadsFromThisUrlTemplateInsteadOfTheMatchedSource": {
-    "message": "일치한 소스 대신 이 URL 템플릿에서 다운로드합니다;"
+    "message": "일치한 소스 대신 이 URL 템플릿에서 다운로드합니다."
   },
   "html_downloadsTheOriginalResolutionImageInstead": {
     "message": "작은 미리보기 대신 원본 해상도 이미지를 다운로드합니다."
   },
   "html_fetchClauseCompatibility": {
-    "message": "일반 브라우저 다운로드 라우팅에서는 건너뜁니다. 이 라우팅은 이름만 바꿀 수 있고 URL은 바꿀 수 없습니다. 메뉴, 클릭하여 저장, 자동 저장에서는 계속 사용되지만 확장 결과가 사용 가능한 HTTP(S) URL이 아니면 저장에 실패합니다."
+    "message": "일반 브라우저 다운로드 라우팅에서는 건너뜁니다. 이 라우팅은 이름만 바꿀 수 있고 URL은 바꿀 수 없습니다. 메뉴, “클릭하여 저장”, 자동 저장에서는 계속 사용되지만 확장 결과가 사용 가능한 HTTP(S) URL이 아니면 저장에 실패합니다."
   },
   "html_orLiteral": {
     "message": "또는"
   },
   "html_stillControlsTheDestinationAndFilename": {
-    "message": "대상과 파일명을 계속 제어합니다."
+    "message": "절이 저장 위치와 파일 이름을 계속 결정합니다."
   },
   "html_stillSetsTheDestinationAndFilenameMustStartWith": {
-    "message": "대상과 파일명을 계속 설정합니다. 다음으로 시작해야 합니다"
+    "message": "절이 저장 위치와 파일 이름을 계속 설정합니다. URL은"
   },
   "routeDebuggerFetchTemplate": {
     "message": "재작성 템플릿"
@@ -4162,10 +4162,10 @@
     "message": "Reddit 이미지 원본"
   },
   "ruleTemplateSluggedTitleRenameDescription": {
-    "message": "파일명을 소문자와 하이픈으로 된 페이지 제목으로 바꾸고 확인된 확장자는 유지합니다"
+    "message": "파일 이름을 소문자와 하이픈으로 된 페이지 제목으로 바꾸고 확인된 확장자는 유지합니다"
   },
   "ruleTemplateSluggedTitleRenameName": {
-    "message": "제목 슬러그로 파일명 변경"
+    "message": "제목 슬러그로 파일 이름 변경"
   },
   "ruleTemplateTwitterHandlePrefixDescription": {
     "message": "Twitter 또는 X 게시물에서 저장한 파일 앞에 계정 핸들을 붙입니다"
@@ -4174,10 +4174,10 @@
     "message": "Twitter/X 핸들 접두사"
   },
   "ruleTemplateTwitterOriginalsDescription": {
-    "message": "Twitter 및 X 이미지 링크를 원본 풀 해상도 파일로 재작성합니다"
+    "message": "Twitter 및 X 이미지 링크를 공개된 최대 크기 이미지로 재작성합니다"
   },
   "ruleTemplateTwitterOriginalsName": {
-    "message": "Twitter/X 이미지 원본"
+    "message": "Twitter/X 최대 크기 이미지"
   },
   "ruleTemplateWikimediaOriginalDescription": {
     "message": "Wikimedia Commons 썸네일 링크를 원본 전체 크기 파일로 재작성합니다"
@@ -4252,7 +4252,7 @@
     "message": "패턴과 대체 텍스트는 ' -> '로 구분하세요"
   },
   "html_renameReplacesMatchesInTheFinalFilename": {
-    "message": "최종 파일 이름에서 정규 표현식과 일치하는 부분을 다음 구분 기호 뒤의 리터럴 텍스트로 바꿉니다:"
+    "message": "최종 파일 이름에서 정규식과 일치하는 부분을 다음 구분 기호 뒤의 리터럴 텍스트로 바꿉니다:"
   },
   "html_renameReplacementExpandsVariables": {
     "message": ". 대체 텍스트가 비어 있으면 일치 부분을 삭제하며, 대체 텍스트에서는 라우팅 변수와 다음과 같은 캡처 참조가 확장됩니다:"
@@ -4264,7 +4264,7 @@
     "message": "고급: 저장되는 파일 이름 바꾸기"
   },
   "html_renameGuideDescription": {
-    "message": "은(는) 최종 파일 이름을 편집합니다. ' -> ' 앞의 패턴은 정규 표현식이고, 그 뒤의 리터럴 대체 텍스트에는 라우팅 변수와 캡처 참조를 사용할 수 있습니다. 폴더에는 영향을 주지 않습니다."
+    "message": "절은 최종 파일 이름을 편집합니다. ' -> ' 앞의 패턴은 정규식이고, 그 뒤의 리터럴 대체 텍스트에는 라우팅 변수와 캡처 참조를 사용할 수 있습니다. 폴더에는 영향을 주지 않습니다."
   },
   "routeVisualRenameLabel": {
     "message": "파일 이름 바꾸기"
@@ -4291,10 +4291,10 @@
     "message": "파일을 저장할 위치를 설명하고 검토할 라우팅 규칙 하나를 제안받으세요."
   },
   "html_theAssistantNeedsTheBrowsersBuiltIn": {
-    "message": "이 어시스턴트에는 브라우저에 내장된"
+    "message": "이 도우미에는 브라우저에 내장된"
   },
   "html_whichOnlySomeBrowsersAndDevicesProvide": {
-    "message": "이(가) 필요하며, 일부 브라우저와 기기에서만 제공됩니다."
+    "message": "가 필요하며, 일부 브라우저와 기기에서만 제공됩니다."
   },
   "promptAssistantDisclosure": {
     "message": "규칙 초안 작성"
@@ -4384,7 +4384,7 @@
     "message": "저장하지 않은 초안으로 규칙 편집기에 추가됨"
   },
   "html_cssMatcherDescription": {
-    "message": "소스를 발견한 페이지 요소와 일치합니다. 자동 페이지 소스, 클릭하여 저장, 페이지 소스 패널 저장에서 사용할 수 있습니다."
+    "message": "소스를 발견한 페이지 요소와 일치합니다. 페이지 소스 자동 저장, “클릭하여 저장”, 페이지 소스 패널 저장에서 사용할 수 있습니다."
   },
   "html_pageTextMatcherDescription": {
     "message": "이 CSS 선택자에 해당하면서 텍스트가 있는 요소가 페이지에 있으면 일치하며, 그 텍스트를 :pagetext:에 사용할 수 있도록 보관합니다. 컨텍스트 메뉴, 클릭하여 저장, 페이지 소스 패널 저장, 자동 페이지 소스에서 사용할 수 있습니다."
@@ -4402,7 +4402,7 @@
     "message": "빠른 저장"
   },
   "contextMenuQuickSaveOnly": {
-    "message": "빠른 저장 (Save In)"
+    "message": "빠른 저장(Save In)"
   },
   "contextMenuQuickSaveToDirectory": {
     "message": "$DIRECTORY$에 저장",
@@ -4426,16 +4426,16 @@
     "message": "빠른 저장 폴더"
   },
   "o_cQuickSaveUseDirectory": {
-    "message": "다운로드 대신 이 폴더에 저장"
+    "message": "다운로드 폴더 대신 이 폴더에 저장"
   },
   "o_cQuickSaveOnly": {
     "message": "컨텍스트 메뉴에 빠른 저장만 표시"
   },
   "o_cQuickSaveOnlyHelp": {
-    "message": "Save In 하위 메뉴를 없애 한 번의 클릭으로 저장합니다. 브라우저는 항목이 하나일 때만 하위 메뉴를 생략하므로 폴더 목록, 마지막 사용, 나머지 메뉴 동작도 함께 사라집니다."
+    "message": "Save In 하위 메뉴를 없애 한 번의 클릭으로 저장합니다. 브라우저는 항목이 하나일 때만 하위 메뉴를 생략하므로 폴더 목록, 마지막 사용 위치, 나머지 메뉴 작업도 함께 사라집니다."
   },
   "o_cClickToSaveUseDefault": {
-    "message": "항상 기본 대상에 저장"
+    "message": "항상 기본 저장 위치에 저장"
   },
   "o_cClickToSaveUseDefaultHelp": {
     "message": "끄면 ‘클릭하여 저장’은 메뉴에서 마지막으로 선택한 폴더를 다시 사용합니다."
@@ -4480,7 +4480,7 @@
     "message": "입력이 길면 패턴 처리에 너무 오래 걸릴 수 있습니다"
   },
   "ruleDestinationMustBeRelative": {
-    "message": "대상은 상대 경로여야 하며 .. 경로 구성 요소를 포함할 수 없습니다"
+    "message": "저장 위치는 상대 경로여야 하며 .. 경로 구성 요소를 포함할 수 없습니다"
   },
   "html_gestureMatcherDescription": {
     "message": "클릭하여 저장할 때 사용된 클릭 제스처와 일치합니다. 패턴은 값 안 어디에서나 일치하므로, left-click이 double-left-click 또는 long-left-click과도 일치하지 않도록 (^left-click$)처럼 고정하세요."

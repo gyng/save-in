@@ -6,7 +6,7 @@
     "message": "在本次瀏覽器工作階段使用 Save In 下載一次且未開啟「另存新檔」對話框後，可用於「下載」內的子資料夾。直接儲存在「下載」資料夾中的瀏覽器下載不會更新上次使用位置。不需要將瀏覽器下載新增至 Save In 歷史記錄。"
   },
   "historyRetentionLimit": {
-    "message": "保留已完成的項目"
+    "message": "保留的已完成項目數"
   },
   "historyRetentionLimitHelp": {
     "message": "設為 0 時會顯示進行中的儲存，但完成後會移除。"
@@ -48,7 +48,7 @@
     "message": "將與某個頁面 URL 區段相關的下載項目路由到專用資料夾"
   },
   "html_matchesTheMimeContentType": {
-    "message": "符合解析後的 MIME Content-Type。Save In 可能會要求伺服器標頭。"
+    "message": "比對解析後的 MIME Content-Type。Save In 可能會要求伺服器標頭。"
   },
   "html_referrerDomainMatcherDescription": {
     "message": "比對參照來源的主機名稱；若無，則使用頁面主機名稱。"
@@ -57,7 +57,7 @@
     "message": "比對參照來源 URL；若無，則使用頁面 URL。"
   },
   "html_matchesTheRootHostname": {
-    "message": "符合不含子網域的主機名稱。"
+    "message": "比對不含子網域的主機名稱。"
   },
   "extensionName": {
     "message": "Save In"
@@ -180,10 +180,10 @@
     "message": "擷取參照沒有對應的擷取群組"
   },
   "ruleMultipleCapture": {
-    "message": "一項規則只能包含一個擷取子句"
+    "message": "一條規則只能包含一個擷取子句"
   },
   "ruleMissingInto": {
-    "message": "新增一個非空白的 into: 目的地"
+    "message": "新增一個非空白的 into: 儲存位置"
   },
   "ruleIntoConstantFilename": {
     "message": "會將所有符合項目重新命名為相同名稱。以 / 結尾可歸入資料夾，以 :filename: 結尾可保留下載的名稱"
@@ -198,7 +198,7 @@
     "message": "不支援此路徑變數"
   },
   "ruleInvalidRegex": {
-    "message": "正規表示式無效"
+    "message": "模式或旗標不是有效的正規表示式"
   },
   "ruleShadowed": {
     "message": "規則 $P1$ 已涵蓋所有符合此規則的下載項目",
@@ -218,7 +218,7 @@
     "message": "路徑不能以 .. 或 / 開頭"
   },
   "tabstripMenuSelectedTab": {
-    "message": "儲存選取的分頁"
+    "message": "儲存此分頁"
   },
   "tabstripMenuMultipleSelectedTab": {
     "message": "儲存選取的分頁"
@@ -266,25 +266,25 @@
     "message": "瀏覽器下載"
   },
   "o_lBrowserDownloadsHelp": {
-    "message": "您可以追蹤或路由由網頁或瀏覽器啟動的下載。Save In 或其他擴充功能啟動的下載不在此限。"
+    "message": "您可以追蹤或路由由網頁或瀏覽器啟動的下載，但不包含 Save In 或其他擴充功能啟動的下載。"
   },
   "o_cTrackBrowserDownloads": {
     "message": "將瀏覽器下載新增至 Save In 歷史記錄"
   },
   "o_cTrackBrowserDownloadsHelp": {
-    "message": "在 Save In 記錄中記下相符的下載項目，但不接管這些下載。Save In 不會重試，也不會顯示提示或通知。"
+    "message": "在 Save In 歷史記錄中記下相符的下載項目，但不接管這些下載。Save In 不會重試，也不會顯示提示或通知。"
   },
   "o_cRouteBrowserDownloads": {
     "message": "使用路由規則處理瀏覽器下載"
   },
   "o_cRouteBrowserDownloadsHelp": {
-    "message": "如果瀏覽器支援，比對規則可以重新命名瀏覽器下載項目或將其放入子資料夾。可在路由規則 › + 新增規則中建立。不相符的下載項目維持不變。"
+    "message": "如果瀏覽器支援，相符的規則可以重新命名瀏覽器下載項目或將其放入子資料夾。可在「路由規則 › + 新增規則」中建立規則。不相符的下載項目維持不變。"
   },
   "o_cRouteBrowserDownloadsFirefox": {
     "message": "重新路由相符的瀏覽器下載"
   },
   "o_cRouteBrowserDownloadsFirefoxHelp": {
-    "message": "Firefox 缺少原生檔案名稱路由功能，因此 Save In 會取消每個符合的下載並啟動替代下載。POST 請求、即將過期的 URL、自訂標頭或需要驗證的下載可能會失敗。"
+    "message": "Firefox 缺少原生檔案名稱路由功能，因此 Save In 會取消每個符合的下載並啟動替代下載。POST 要求、限時有效的 URL、自訂標頭或需要驗證的下載可能會失敗。"
   },
   "o_cBrowserDownloadPageDetails": {
     "message": "使用已開啟分頁的頁面資訊"
@@ -347,7 +347,7 @@
     "message": "某些影片播放器使用暫時 URL，或透過指令碼載入媒體，因此 Save In 不一定能偵測到所有影片。有時可以找到串流播放清單（HLS/DASH），但這些檔案只列出個別影片片段；儲存播放清單並不會儲存完整影片。"
   },
   "o_cSourcePanelEnabled": {
-    "message": "啟用頁面來源"
+    "message": "啟用頁面來源瀏覽"
   },
   "o_cSourcePanelBackgrounds": {
     "message": "包含 CSS 背景圖片"
@@ -377,7 +377,7 @@
     "message": "鍵盤快速鍵"
   },
   "o_lSourcePanelShortcutHelp": {
-    "message": "請使用瀏覽器快速鍵語法，例如 Ctrl+Shift+Y 或 Command+Shift+Y。瀏覽器會拒絕保留的快速鍵。"
+    "message": "選擇一或兩個修飾鍵和一個按鍵。部分瀏覽器快速鍵已保留或正在使用。"
   },
   "o_lHistoryFilter": {
     "message": "依檔案、資料夾、類型或來源篩選"
@@ -416,7 +416,7 @@
     "message": "失敗"
   },
   "o_lHistoryDateSaved": {
-    "message": "開始日期"
+    "message": "開始時間"
   },
   "o_lHistoryAnyTime": {
     "message": "任何時間"
@@ -449,13 +449,13 @@
     "message": "在選項中搜尋"
   },
   "o_lVariableList": {
-    "message": "變數列表"
+    "message": "變數清單"
   },
   "o_lMenuPreview": {
     "message": "選單預覽"
   },
   "o_lLiveVariables": {
-    "message": "即時變數列表"
+    "message": "即時變數清單"
   },
   "o_sVisualEditor": {
     "message": "視覺化編輯器"
@@ -524,7 +524,7 @@
     "message": "設定 Save In 選單項目的存取鍵。"
   },
   "o_cLastUsedMenu": {
-    "message": "顯示上次使用的選單項"
+    "message": "顯示「上次使用」選單項目"
   },
   "persistPrivateActivity": {
     "message": "記住隱私瀏覽活動"
@@ -551,7 +551,7 @@
     "message": "僅儲存頁面文件；不包含圖片、樣式表與其他外部檔案。"
   },
   "o_cSaveTabstrip": {
-    "message": "在分頁選單中顯示 Save In 動作"
+    "message": "在分頁選單中顯示 Save In 操作"
   },
   "o_cSaveTabstripHelp": {
     "message": "儲存分頁、分頁群組或左側/右側的分頁"
@@ -608,7 +608,7 @@
     "message": "HTML 重新導向（.html）"
   },
   "o_lShortcutTypeFirefoxUnavailable": {
-    "message": "Firefox 拒絕儲存以 .url 或 .desktop 結尾的檔案，因此這裡無法使用這些格式。儲存將改用 HTML 轉址。"
+    "message": "Firefox 拒絕儲存以 .url 或 .desktop 結尾的檔案，因此這裡無法使用這些格式。儲存將改用 HTML 重新導向。"
   },
   "o_cSaveShortcutsTypeMac": {
     "message": "Legacy macOS shortcut (.url)"
@@ -635,10 +635,10 @@
     "message": "從分頁內容選單將分頁儲存為捷徑檔案"
   },
   "o_cKeyboardShortcutSaveInMenu": {
-    "message": "Save In 上下文選單項目"
+    "message": "Save In 內容選單項目"
   },
   "o_cKeyboardShortcutSubmenu": {
-    "message": "最後使用的上下文子選單項"
+    "message": "內容子選單中的「上次使用」項目"
   },
   "o_cKeyboardShortcutNumbers": {
     "message": "在內容子選單項目加入數字鍵快速鍵"
@@ -656,10 +656,10 @@
     "message": "授予存取權限"
   },
   "o_cKeyboardShortcutModifierLeftClick": {
-    "message": "左鍵點選"
+    "message": "按一下滑鼠左鍵"
   },
   "o_cKeyboardShortcutModifierMiddleClick": {
-    "message": "中鍵點選"
+    "message": "按一下滑鼠中鍵"
   },
   "o_cKeyboardShortcutModifierRightClick": {
     "message": "按一下滑鼠右鍵"
@@ -695,7 +695,7 @@
     "message": "當檔案名稱沒有副檔名時加入副檔名"
   },
   "o_cAppendMimeExtensionHelp": {
-    "message": "對於沒有副檔名的 URL，請從伺服器的 Content-Type 衍生出一個。這僅在需要時增加一點延遲。"
+    "message": "對於沒有副檔名的 URL，會根據伺服器的 Content-Type 加入副檔名。這僅在需要時增加一點延遲。"
   },
   "o_cFallbackFetch": {
     "message": "透過 Save In 重試失敗的下載"
@@ -713,7 +713,7 @@
     "message": "包含網站登入 Cookie"
   },
   "o_cIncludeFetchCredentialsHelp": {
-    "message": "Save In 在背景擷取檔案時（包括重新導向後），會使用適用的 Cookie 與瀏覽器管理的登入資訊。隱私視窗中的請求仍維持匿名。由瀏覽器直接下載時，瀏覽器會自行管理登入憑證。"
+    "message": "Save In 在背景擷取檔案時（包括重新導向後），會使用適用的 Cookie 與瀏覽器管理的登入資訊。隱私視窗中的要求仍維持匿名。由瀏覽器直接下載時，瀏覽器會自行管理登入憑證。"
   },
   "o_cSetRefererHeader": {
     "message": "缺失時使用頁面 URL 作為 Referer"
@@ -743,10 +743,10 @@
     "message": "從來沒有"
   },
   "optionsUnsavedChanges": {
-    "message": "放棄未儲存的更改，還是繼續編輯？"
+    "message": "要捨棄未儲存的變更，還是繼續編輯？"
   },
   "optionsEditorUnsaved": {
-    "message": "未儲存的更改"
+    "message": "未儲存的變更"
   },
   "o_lDirectoryDefinitions": {
     "message": "資料夾選單定義"
@@ -776,7 +776,7 @@
     "message": "無驗證錯誤"
   },
   "notificationLinkPreferred": {
-    "message": "下載了連結目標"
+    "message": "已改為下載連結目標"
   },
   "notificationPrivateLinkPreferredMessage": {
     "message": "已選取隱私瀏覽連結的目標。"
@@ -794,7 +794,7 @@
     "message": "首選連結的正規表示式無效"
   },
   "o_cNotifyLinkPreferred": {
-    "message": "改為下載連結目標時顯示通知"
+    "message": "下載連結目標而非內嵌媒體時顯示通知"
   },
   "o_cCloseTabOnSave": {
     "message": "儲存後關閉每個分頁"
@@ -830,7 +830,7 @@
     "message": "關於 Save In"
   },
   "html_absolutePathsAndHiddenPathSegmentsSuchAs": {
-    "message": "、絕對路徑和隱藏路徑段，例如"
+    "message": "的路徑、絕對路徑，以及隱藏路徑段，如"
   },
   "html_add": {
     "message": "。若要加入註解，請在行末使用"
@@ -845,7 +845,7 @@
     "message": "新增一層巢狀結構。"
   },
   "html_areNotSupported": {
-    "message": "不支援。"
+    "message": "等。"
   },
   "html_askAnAiAgentToDraftADownloadsMenu": {
     "message": "請 AI 代理程式起草資料夾選單"
@@ -866,13 +866,13 @@
     "message": "，但顯示「貓的圖片」。"
   },
   "html_changeADisplayedName": {
-    "message": "更改顯示名稱"
+    "message": "變更顯示名稱"
   },
   "html_changeTheDisplayedName": {
-    "message": "更改顯示名稱"
+    "message": "變更顯示名稱"
   },
   "html_copyThisPromptThenReplaceTheExampleDestinations": {
-    "message": "複製此提示，然後取代範例目標。"
+    "message": "複製此提示，然後取代範例儲存位置。"
   },
   "html_createASubmenu": {
     "message": "建立子選單"
@@ -923,7 +923,7 @@
     "message": "開啟預設下載資料夾"
   },
   "html_pathsContaining": {
-    "message": "路徑包含"
+    "message": "不支援包含"
   },
   "html_perLevel": {
     "message": "符號。"
@@ -938,7 +938,7 @@
     "message": "儲存到「下載」資料夾以外的位置"
   },
   "html_separateGroups": {
-    "message": "單獨分組"
+    "message": "分隔群組"
   },
   "html_settingsSaveIn": {
     "message": "設定 — Save In"
@@ -947,7 +947,7 @@
     "message": "範本"
   },
   "html_the": {
-    "message": "的"
+    "message": "指"
   },
   "html_toCreateNestedSubmenusUsingOne": {
     "message": "；每深入一個層級，就多使用一個"
@@ -968,19 +968,19 @@
     "message": "比對來自 example.com 及其子網域的 HTTPS 下載。"
   },
   "html_andLaterGroupsIn": {
-    "message": "，以及後來的組"
+    "message": "，以及後續編號的群組，並將其寫入"
   },
   "html_askAnAiAgentToDraftRoutingRules": {
     "message": "請 AI 代理程式起草路由規則"
   },
   "html_automaticallyMoveOrRenameDownloadsWhenTheirFilenameSource": {
-    "message": "當檔案名稱、來源、頁面或上下文符合時，自動移動或重新命名下載。"
+    "message": "當檔案名稱、來源、頁面或情境相符時，自動移動或重新命名下載。"
   },
   "o_lRouteBrowserDownloadsFromRules": {
-    "message": "規則適用於你透過 Save In 進行的儲存。瀏覽器自行開始的下載只有在你啟用後才會被處理。"
+    "message": "規則適用於您透過 Save In 進行的儲存。瀏覽器自行開始的下載只有在您啟用相應選項後才會被處理。"
   },
   "o_lOpenBrowserDownloads": {
-    "message": "開啟瀏覽器下載"
+    "message": "開啟「瀏覽器下載」"
   },
   "html_becomes": {
     "message": "變成"
@@ -989,10 +989,10 @@
     "message": "子句與變數參考"
   },
   "html_copyThisPromptIntoAnAgentOrUseWebmcp": {
-    "message": "將此提示複製到代理程式中，或使用外部整合中的 WebMCP。"
+    "message": "將此提示複製到 AI 代理程式中，或使用「外部整合」中的 WebMCP。"
   },
   "html_destination": {
-    "message": "儲存位置。"
+    "message": "儲存位置結尾。"
   },
   "html_destinationsAreRelativeToTheDownloadsMenuDestinationYou": {
     "message": "儲存位置是相對於您在選單中選擇的資料夾的路徑，但點選儲存與自動儲存時會從下載資料夾開始。點選儲存時，透過 comment: 或 menuindex: 比對相符的規則會儲存在您上次從選單中選擇的資料夾內。比對器值是規則運算式；請參閱"
@@ -1040,7 +1040,7 @@
     "message": "選填"
   },
   "html_parenthesesCapturePartsOfAMatcherSelectTheMatcher": {
-    "message": "括號會擷取比對器的一部分。請選擇比對器"
+    "message": "括號會擷取比對器的一部分。請使用下列子句選擇比對器："
   },
   "html_regularExpressionGuide": {
     "message": "正規表示式指南"
@@ -1103,7 +1103,7 @@
     "message": "篩選來源"
   },
   "html_historyTableTools": {
-    "message": "記錄表工具"
+    "message": "歷史記錄表格工具"
   },
   "html_image": {
     "message": "圖片"
@@ -1133,7 +1133,7 @@
     "message": "更多"
   },
   "html_mouseOnlyLeftClickWillReplaceNormalClicksOn": {
-    "message": "啟用此功能後，僅使用滑鼠左鍵單擊將取代可儲存媒體和連結的正常單擊。"
+    "message": "啟用此功能後，不按修飾鍵的左鍵點選會取代對可儲存媒體和連結的一般點選。"
   },
   "html_ms": {
     "message": "秒"
@@ -1151,13 +1151,13 @@
     "message": "「頁面來源」面板預覽"
   },
   "html_primaryModifier": {
-    "message": "主要修飾符"
+    "message": "主要修飾鍵"
   },
   "html_saveTheseAsShortcutFiles": {
     "message": "以下項目使用捷徑檔案"
   },
   "html_secondModifier": {
-    "message": "第二個修飾符"
+    "message": "第二個修飾鍵"
   },
   "html_selection": {
     "message": "選取內容"
@@ -1181,7 +1181,7 @@
     "message": "影片 · 2.4 MB · #2"
   },
   "html_advancedEditIdsAsText": {
-    "message": "進階：將 ID 編輯為文字"
+    "message": "進階：以文字方式編輯 ID"
   },
   "html_allow": {
     "message": "允許"
@@ -1232,7 +1232,7 @@
     "message": "整合指南"
   },
   "html_letTrustedExtensionsSendUrlsThroughSaveInS": {
-    "message": "讓受信任的擴充功能透過 Save In 的路由和重新命名規則發送 URL。"
+    "message": "讓受信任的擴充功能透過 Save In 的路由和重新命名規則傳送 URL。"
   },
   "html_mdnMatchPatterns": {
     "message": "MDN：比對模式"
@@ -1328,16 +1328,16 @@
     "message": "詢問社群"
   },
   "html_aVeryDiligentOrganizer": {
-    "message": "非常用心的組織者"
+    "message": "非常勤快的整理員"
   },
   "html_aWatercolorLuckyCatCarefullyOrganizingDocumentsPhotographsFilm": {
-    "message": "一隻水彩招財貓仔細整理文件、照片、影片與書籍"
+    "message": "一隻水彩招財貓仔細整理文件、照片、底片與書籍"
   },
   "html_buildInformation": {
     "message": "建構資訊"
   },
   "html_checking": {
-    "message": "檢查…"
+    "message": "正在檢查…"
   },
   "html_closeAboutSaveIn": {
     "message": "關閉「關於 Save In」"
@@ -1379,13 +1379,13 @@
     "message": "正在載入變數…"
   },
   "html_luckyOrganizingCat": {
-    "message": "幸運的組織貓"
+    "message": "愛整理的招財貓"
   },
   "html_messageFirstOrASmallRelayExtensionMustDo": {
     "message": " 訊息，否則必須由小型中繼擴充功能代為傳送。Video DownloadHelper 沒有提供可供 Save In 直接呼叫的穩定整合 API。"
   },
   "html_offscreen": {
-    "message": "銀幕外"
+    "message": "螢幕外文件"
   },
   "html_privacyPolicy": {
     "message": "隱私權政策"
@@ -1400,16 +1400,16 @@
     "message": "報告問題"
   },
   "html_reportsCompletedSavesAndActionableFailuresWhenEnabled": {
-    "message": "啟用後報告已完成的儲存和可操作的失敗。"
+    "message": "啟用後，回報已完成的儲存和需要處理的失敗。"
   },
   "html_saveInDoesNotAdoptDownloadsThatAnotherExtension": {
     "message": "Save In 不會接管其他擴充功能已經開始的下載，包含 Video DownloadHelper。發起下載的擴充功能必須先向 Save In 傳送"
   },
   "html_saveInHasNoAnalyticsAdvertisingDeveloperOperatedServer": {
-    "message": "Save In 沒有分析、廣告、開發人員操作的伺服器或遠端執行程式碼。設定和歷史記錄保留在瀏覽器管理的擴充儲存中。"
+    "message": "Save In 不含分析、廣告、由開發人員營運的伺服器，也不含可執行的遠端程式碼。設定和歷史記錄保留在由瀏覽器管理的擴充功能儲存空間中。"
   },
   "html_saveInIsALocalFirstDownloadsHelperFor": {
-    "message": "Save In 是一款以本機處理為優先的下載輔助工具，可透過內容選單資料夾、路由規則、重新命名、頁面資源和下載記錄來整理檔案。"
+    "message": "Save In 是一款以本機處理為優先的下載輔助工具，可透過內容選單資料夾、路由規則、重新命名、頁面來源和下載歷史記錄來整理檔案。"
   },
   "html_whichOnlySomeBrowsersProvideItRegisters": {
     "message": "，只有部分瀏覽器提供此功能。Save In 註冊 AI 代理程式在此選項頁面開啟時可以呼叫的工具，以變更設定、建立資料夾選單和編寫路由規則。"
@@ -1430,13 +1430,13 @@
     "message": "開始儲存、選擇檔案名稱、監視結果並支援重試。"
   },
   "html_storage": {
-    "message": "儲存"
+    "message": "儲存空間"
   },
   "html_theSessionLogBelowAlwaysKeepsASmallLocal": {
     "message": "近期失敗會保留在此裝置上，直到瀏覽器工作階段結束。詳細記錄也會將路由與下載詳細資訊寫入瀏覽器開發人員主控台，並會持續啟用，直到您將其關閉。除非啟用「記住隱私瀏覽活動」，否則不會記錄隱私活動。"
   },
   "html_toConnectOpenThisPageInABrowserThat": {
-    "message": "若要連線，請在支援 WebMCP 的瀏覽器中開啟此頁面並保持開啟，然後讓瀏覽器內的 AI 代理程式使用此分頁。您可以直接用自然語言提問，例如：「依網站和日期將下載項目整理到資料夾、為每個檔案編號，並且只有在失敗時才通知我。」"
+    "message": "若要連線，請在支援 WebMCP 的瀏覽器中開啟此頁面並保持開啟，然後讓瀏覽器內的 AI 代理程式使用此分頁。您可以直接用日常語言提出要求，例如：「依網站和日期將下載項目整理到資料夾、為每個檔案編號，並且只有在失敗時才通知我。」"
   },
   "html_tools": {
     "message": "工具"
@@ -1472,7 +1472,7 @@
     "message": "目前是星期幾（英文）"
   },
   "html_currentHour24Hour": {
-    "message": "目前時間（24 小時）"
+    "message": "目前小時（24 小時制）"
   },
   "html_currentMinute": {
     "message": "目前分鐘"
@@ -1487,7 +1487,7 @@
     "message": "目前秒數"
   },
   "html_currentYear": {
-    "message": "本年度"
+    "message": "目前年份"
   },
   "html_iso8601WeekYear": {
     "message": "ISO 8601 週次年份"
@@ -1499,7 +1499,7 @@
     "message": "來源的主機名稱"
   },
   "html_iso8601WeekNumber": {
-    "message": "ISO 8601 週數（"
+    "message": "ISO 8601 週次（"
   },
   "html_lastLabelOfTheSourceHostname": {
     "message": "來源主機名稱的最後一個標籤"
@@ -1508,7 +1508,7 @@
     "message": "不含子網域的頁面主機名稱"
   },
   "html_pageTitleLowercasedAndDashed": {
-    "message": "頁面標題，小寫和虛線"
+    "message": "頁面標題（小寫，以連字號連接）"
   },
   "html_pageTitleLowercasedWithUnderscores": {
     "message": "頁面標題，小寫並有底線"
@@ -1520,7 +1520,7 @@
     "message": "不含子網域的來源主機名稱"
   },
   "html_standard": {
-    "message": "標準型"
+    "message": "標準"
   },
   "html_linkTextVariableDescription": {
     "message": "瀏覽器提供的連結文字；儲存分頁時使用分頁標題。"
@@ -1529,7 +1529,7 @@
     "message": "頁面上目前選取的文字"
   },
   "html_theNaiveFilenameUrlBasedUseTheRoutingFeature": {
-    "message": "從 URL 派生的檔案名稱。如果不準確，請使用路由規則。"
+    "message": "從 URL 衍生的檔案名稱。如果不準確，請使用路由規則。"
   },
   "html_titleOfThePage": {
     "message": "頁面標題"
@@ -1547,7 +1547,7 @@
     "message": "變數用於資料夾和檔案名稱模式。"
   },
   "html_actualResolvedFilenameExtensionAlias": {
-    "message": "實際解析的檔案副檔名。別名："
+    "message": "實際解析的副檔名。別名："
   },
   "html_aRandomV4UuidUniquePerUse": {
     "message": "隨機 v4 UUID，每次使用都是唯一的"
@@ -1556,22 +1556,22 @@
     "message": "每儲存一個下載項目，數字就會增加，並在重新啟動後保留。可在「下載計數器」下檢視或重設。"
   },
   "html_blankIfTheServerDoesnTAnswer": {
-    "message": " 不可用時為空白。"
+    "message": " （無法取得時為空白）。"
   },
   "html_captureGroupWhere": {
-    "message": "群組擷取的文字"
+    "message": "擷取群組"
   },
   "html_charactersForDeeperNesting": {
-    "message": "用於更深層巢狀結構的字元"
+    "message": "字元以建立更深層的巢狀結構"
   },
   "html_createsASeparatorInTheContextMenu": {
-    "message": "在上下文選單中建立分隔符"
+    "message": "在內容選單中建立分隔符號"
   },
   "html_createsASubmenuItemAddMore": {
-    "message": "建立子選單項目；新增更多"
+    "message": "建立子選單項目；可加入更多"
   },
   "html_fileExtensionDerivedFromThe": {
-    "message": "檔案副檔名源自"
+    "message": "副檔名源自"
   },
   "html_first12LowercaseHexCharactersOfTheDownloadedFile": {
     "message": "下載檔案 SHA-256 的前 12 個小寫十六進位字元。準備此值時，Save In 會在儲存前擷取檔案並計算雜湊，因此預覽時或無法取得時會留空。雜湊失敗時仍會繼續下載。您可以在歷史記錄中取消耗時過久的準備工作。"
@@ -1580,7 +1580,7 @@
     "message": "完整的 64 字元小寫 SHA-256。若同時使用，會與"
   },
   "html_fullActualFilenameAfterContentDisposition": {
-    "message": "解析後的檔名，包含 Content-Disposition"
+    "message": "解析後的檔名（已考量 Content-Disposition）"
   },
   "html_handyForExtensionlessOrQuerySuffixedUrls": {
     "message": "。適用於沒有副檔名或帶有查詢字串後綴的 URL。"
@@ -1598,19 +1598,19 @@
     "message": "僅在「儲存選單」中使用的特殊行"
   },
   "html_theN": {
-    "message": "；請將 1 替換為群組編號。"
+    "message": "中的文字；請將 1 替換為群組編號。"
   },
   "html_theServerS": {
     "message": "伺服器的"
   },
   "html_theUrlAfterFollowingRedirectsViaTheSameHead": {
-    "message": "重新導向後的 URL。它使用與以下項目相同的要求："
+    "message": "重新導向後的 URL。所用要求與下列變數相同："
   },
   "html_urlDerivedExtensionAlias": {
     "message": "從 URL 衍生的副檔名。別名："
   },
   "html_viaAHeadRequestAddsASmallDelayAnd": {
-    "message": "。這會增加一點延遲，並且在不可用時顯示為空白。"
+    "message": "。這會增加一點延遲，並且在無法取得時顯示為空白。"
   },
   "html_whenBothVariablesAreUsed": {
     "message": "一併計算。"
@@ -1631,13 +1631,13 @@
     "message": "比對器"
   },
   "html_matchesTheCommentOfTheClickedMenuItem": {
-    "message": "與所選選單項目的註釋相符。"
+    "message": "比對所選選單項目的註解。"
   },
   "html_matchesTheCurrentPageTitle": {
-    "message": "符合目前頁面標題。"
+    "message": "比對目前頁面標題。"
   },
   "html_matchesTheCurrentPageUrl": {
-    "message": "符合目前頁面 URL。"
+    "message": "比對目前頁面 URL。"
   },
   "html_matchesTheFinalFilename": {
     "message": "比對瀏覽器處理 Content-Disposition 後決定的檔名。"
@@ -1655,16 +1655,16 @@
     "message": "比對媒體類型："
   },
   "html_matchesTheMenuIndexOfTheClickedMenuItem": {
-    "message": "符合所選選單項目的索引（1、2、3…）。"
+    "message": "比對所選選單項目的索引（1、2、3…）。"
   },
   "html_directoryMatcherDescription": {
-    "message": "比對你在 Save In 選單中選擇的資料夾。未選擇資料夾的儲存為空。"
+    "message": "比對您在 Save In 選單中選擇的資料夾。儲存時未選擇資料夾，則此值為空白。"
   },
   "html_matchesTheNaiveFilename": {
-    "message": "符合從 URL 派生的檔案名稱。"
+    "message": "比對從 URL 衍生的檔案名稱。"
   },
   "html_matchesThePageHostname": {
-    "message": "符合頁面主機名稱。"
+    "message": "比對頁面主機名稱。"
   },
   "html_actualFileExtensionMatcherDescription": {
     "message": "比對從檔案名稱或 MIME 類型解析出的副檔名。"
@@ -1679,13 +1679,13 @@
     "message": "比對待儲存來源的 URL。"
   },
   "html_matchesTheUrlOfTheCurrentFrame": {
-    "message": "符合目前框架 URL。"
+    "message": "比對目前框架 URL。"
   },
   "html_contextMatcherDescription": {
     "message": "比對儲存的啟動方式：media、link、selection、page、click、auto、browser 或 tab。儲存分頁需要 Firefox 或 Chrome 150+。"
   },
   "html_or": {
-    "message": ", 或"
+    "message": "，或"
   },
   "html_outputAndCapture": {
     "message": "輸出與擷取"
@@ -1700,13 +1700,13 @@
     "message": "必填"
   },
   "html_routesDownloadsToOrRewritesDownloadFilenamesIntoThe": {
-    "message": "將下載項目移至指定路徑，或依指定模式重新命名。若要移至資料夾，請在模式末尾加入"
+    "message": "將下載項目移至指定路徑，或依指定模式重新命名。在模式末尾加入"
   },
   "html_selectsTheMatcherForRegexCaptureGroupVariables": {
-    "message": "選擇要提供規則運算式擷取群組變數的比對器"
+    "message": "選擇要以其正規表示式擷取群組提供下列變數的比對器："
   },
   "html_splitMultipleCaptureTargetsWithA": {
-    "message": "。多個擷取目標之間請使用"
+    "message": "。請使用下列符號分隔多個擷取目標："
   },
   "html_captureClauseCompatibility": {
     "message": "使用 capturegroups: 可在多個比對子句之間連續編號群組。capture: 會保留舊版扁平索引配置。"
@@ -1793,7 +1793,7 @@
     "message": "將 Save In 的下載回報到 Webhook"
   },
   "html_webhookAlwaysIncludes": {
-    "message": "每個要求都包含資源 URL、屬於哪個事件、下載 ID 和 ISO 8601 時間戳記。"
+    "message": "每個要求都包含資源 URL、事件類型、下載 ID 和 ISO 8601 時間戳記。"
   },
   "html_webhookAdditionalData": {
     "message": "其他資料"
@@ -1808,7 +1808,7 @@
     "message": "選取的文字"
   },
   "html_webhookPrivacy": {
-    "message": "Save In 不會傳送 Cookie 或瀏覽器認證資訊、不會跟隨端點重新導向，也不會重試失敗的要求；隱私視窗不會傳送任何內容。要求會從您的瀏覽器直接傳送到端點。"
+    "message": "Save In 不會傳送 Cookie 或瀏覽器憑證、不會跟隨端點重新導向，也不會重試失敗的要求；隱私視窗不會傳送任何內容。要求會從您的瀏覽器直接傳送到端點。"
   },
   "html_webhookPayloadPreview": {
     "message": "承載資料預覽"
@@ -1972,13 +1972,13 @@
     "message": "檔名"
   },
   "o_lShortcutEnterOrReset": {
-    "message": "輸入快速鍵或使用「重設」。"
+    "message": "輸入快速鍵，或還原預設設定。"
   },
   "o_lShortcutFormat": {
     "message": "使用 Ctrl+Shift+G 等格式。"
   },
   "o_lShortcutPrimaryModifier": {
-    "message": "將 Ctrl、Alt、Command 或 MacCtrl 用作修飾鍵。"
+    "message": "請至少包含 Ctrl、Alt、Command 或 MacCtrl 其中一個作為修飾鍵。"
   },
   "o_lShortcutAddKey": {
     "message": "在修飾鍵後加入一個按鍵。"
@@ -2008,10 +2008,10 @@
     "message": "快速鍵已更新。"
   },
   "o_lShortcutResetUnsupported": {
-    "message": "此瀏覽器不支援在這裡重設快速鍵。"
+    "message": "此瀏覽器不支援在這裡還原預設快速鍵。"
   },
   "o_lShortcutReset": {
-    "message": "快速鍵已重設。"
+    "message": "快速鍵已還原為預設值。"
   },
   "o_lShortcutLegacyValue": {
     "message": "舊格式值：$VALUE$",
@@ -2029,7 +2029,7 @@
     "message": "適用於任何瀏覽器"
   },
   "o_lShortcutFormatLegacyInternet": {
-    "message": "舊版網路捷徑"
+    "message": "舊版網際網路捷徑"
   },
   "o_lShortcutFormatMac": {
     "message": "原生 macOS 捷徑"
@@ -2074,7 +2074,7 @@
     "message": "依月份整理螢幕截圖"
   },
   "ruleTemplateScreenshotsByMonthDescription": {
-    "message": "將螢幕截圖和畫面擷取檔名儲存至日期資料夾"
+    "message": "將檔名顯示為螢幕截圖的檔案儲存至依日期劃分的資料夾"
   },
   "ruleTemplatePdfsName": {
     "message": "將 PDF 儲存至文件資料夾"
@@ -2188,7 +2188,7 @@
     "message": "連結下載收件匣"
   },
   "ruleTemplateLinkInboxDescription": {
-    "message": "將透過連結儲存的檔案與嵌入媒體分開"
+    "message": "將透過連結儲存的檔案與內嵌媒體分開"
   },
   "ruleTemplateSelectionInboxName": {
     "message": "選取文字收件匣"
@@ -2348,10 +2348,10 @@
     "message": "無法復原此次儲存。"
   },
   "historyMoveSave": {
-    "message": "移動儲存（將檔案重新下載到所選資料夾）"
+    "message": "移動已儲存的檔案（重新下載到所選資料夾）"
   },
   "historyMoveSaveNamed": {
-    "message": "移動 $FILE$ 的儲存",
+    "message": "移動已儲存的 $FILE$",
     "placeholders": {
       "file": {
         "content": "$1",
@@ -2366,16 +2366,16 @@
     "message": "移動"
   },
   "historyMoveDownloadsRoot": {
-    "message": "下載"
+    "message": "「下載」資料夾"
   },
   "historyMoveDone": {
-    "message": "儲存已移動。檔案已下載到新資料夾。"
+    "message": "檔案已移動，並已下載到新資料夾。"
   },
   "historyMoveOriginalKept": {
     "message": "已儲存到新資料夾。原始檔案無法移除。"
   },
   "historyMoveFailed": {
-    "message": "無法移動此儲存。"
+    "message": "無法移動此檔案。"
   },
   "historyRoutingApplied": {
     "message": "已套用"
@@ -2505,7 +2505,7 @@
     "message": "變數"
   },
   "o_lSourcePanelShortcutResetHelp": {
-    "message": "重設會還原瀏覽器建議的預設值。"
+    "message": "「還原預設設定」會使用瀏覽器建議的快速鍵。"
   },
   "o_lShortcutFormatLinux": {
     "message": "Linux 桌面捷徑"
@@ -2538,7 +2538,7 @@
     "message": "經典主題"
   },
   "o_lUiThemeGroupSaveIn": {
-    "message": "客製化"
+    "message": "原創主題"
   },
   "o_lUiThemeGroupPremium": {
     "message": "高級"
@@ -2604,7 +2604,7 @@
     "message": "莓果"
   },
   "o_lUiThemeNebula": {
-    "message": "Nebula"
+    "message": "星雲"
   },
   "o_lUiThemeGlacier": {
     "message": "冰川"
@@ -2622,7 +2622,7 @@
     "message": "已封鎖外部下載"
   },
   "notificationExternalDownloadBlockedMessage": {
-    "message": "已封鎖來自 $SENDER_ID$ 的請求。按一下即可在選項中檢視。",
+    "message": "已封鎖來自 $SENDER_ID$ 的要求。按一下即可在選項中檢視。",
     "placeholders": {
       "sender_id": {
         "content": "$1",
@@ -2950,7 +2950,7 @@
     "message": "任何媒體類型"
   },
   "routeDebuggerMatcherCount": {
-    "message": "$TOTAL$ 個條件中有 $MATCHED$ 個符合",
+    "message": "$TOTAL$ 個條件中已滿足 $MATCHED$ 個",
     "placeholders": {
       "matched": {
         "content": "$1",
@@ -3054,7 +3054,7 @@
     }
   },
   "routeVisualDestinationAccessible": {
-    "message": "規則 $RULE$ 的目的地",
+    "message": "規則 $RULE$ 的儲存位置",
     "placeholders": {
       "rule": {
         "content": "$1",
@@ -3102,13 +3102,13 @@
     "message": "已啟用"
   },
   "html_disableThisDestinationAndItsChildren": {
-    "message": "不在選單中顯示此目的地及其子項目"
+    "message": "不在選單中顯示此儲存位置及其子項目"
   },
   "html_keepsARuleWithoutRunningIt": {
     "message": "保留規則但不執行"
   },
   "autoDownloadHeading": {
-    "message": "自動儲存來源"
+    "message": "自動儲存頁面來源"
   },
   "autoDownloadHelp": {
     "message": "僅在已啟用的規則同時符合頁面和來源時，才儲存新發現的頁面來源。"
@@ -3117,22 +3117,22 @@
     "message": "自動儲存符合項目"
   },
   "autoDownloadLive": {
-    "message": "監看頁面載入後新增的來源"
+    "message": "包含頁面載入後新增的來源"
   },
   "autoDownloadPrivate": {
     "message": "允許在隱私視窗中自動儲存"
   },
   "autoDownloadLinks": {
-    "message": "包含頁面連結的媒體"
+    "message": "包含頁面中連結指向的媒體"
   },
   "autoDownloadCoverageHeading": {
     "message": "自動掃描涵蓋範圍"
   },
   "autoDownloadDocuments": {
-    "message": "包含連結的文件與串流"
+    "message": "包含連結指向的文件與串流"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "即使未包含連結的媒體，也會儲存連結的 PDF 與串流播放清單檔案（HLS/DASH）。"
+    "message": "即使未包含連結指向的媒體，也會儲存連結指向的 PDF 與串流播放清單檔案（HLS/DASH）。"
   },
   "autoDownloadBackgrounds": {
     "message": "包含 CSS 背景圖片"
@@ -3165,7 +3165,7 @@
     "message": "自動化規則"
   },
   "autoDownloadRulesHelp": {
-    "message": "每項規則都需要頁面條件、來源條件和目的地。第一個相符的規則會執行。"
+    "message": "每條規則都需要頁面條件、來源條件和儲存位置。系統會執行第一條相符的規則。"
   },
   "autoDownloadEditorMode": {
     "message": "自動化規則編輯器模式"
@@ -3231,7 +3231,7 @@
     "message": "新增 pageurl:、pagedomain: 或 pagerootdomain: 條件"
   },
   "ruleAutomaticMissingSource": {
-    "message": "新增來源位址、網域、類型或副檔名條件"
+    "message": "新增來源位址、網域、類型、副檔名或頁面元素條件"
   },
   "ruleReachabilityAutomaticOff": {
     "message": "自動儲存已關閉，此規則將維持閒置，直到開啟「$OPTION$」。",
@@ -3398,7 +3398,7 @@
     "message": "捨棄變更"
   },
   "restoreDefaultsConfirm": {
-    "message": "要將所有設定還原為預設值嗎？下載記錄將會保留。"
+    "message": "要將所有設定還原為預設值嗎？下載歷史記錄將會保留。"
   },
   "restoreDefaultsCancel": {
     "message": "保留目前設定"
@@ -3527,7 +3527,7 @@
     "message": "取代目前的資料夾？"
   },
   "welcomeEmptyConfirmDescription": {
-    "message": "這會取代目前的資料夾設定，只保留瀏覽器的「下載」目的地。"
+    "message": "這會取代目前的資料夾設定，只保留瀏覽器的「下載」資料夾。"
   },
   "welcomeKeepCurrentFolders": {
     "message": "保留目前的資料夾"
@@ -3758,7 +3758,7 @@
     "message": "背景程序"
   },
   "diagnosticsHost": {
-    "message": "主機"
+    "message": "執行環境"
   },
   "diagnosticsExtension": {
     "message": "擴充功能"
@@ -4054,13 +4054,13 @@
     }
   },
   "externalRequestActiveTab": {
-    "message": "使用中分頁請求"
+    "message": "使用中分頁要求"
   },
   "externalRequestUrl": {
-    "message": "URL 請求"
+    "message": "URL 要求"
   },
   "externalRequestDownload": {
-    "message": "下載請求"
+    "message": "下載要求"
   },
   "externalApprove": {
     "message": "核准"
@@ -4078,7 +4078,7 @@
     }
   },
   "externalRejectionsLoadFailed": {
-    "message": "無法載入遭拒絕的請求。"
+    "message": "無法載入遭拒絕的要求。"
   },
   "referenceInsertValue": {
     "message": "插入 $VALUE$",
@@ -4090,7 +4090,7 @@
     }
   },
   "versionViewReleases": {
-    "message": "Save In v$VERSION$ — 查看版本",
+    "message": "Save In v$VERSION$ — 檢視版本",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -4102,7 +4102,7 @@
     "message": "進階：擷取其他 URL"
   },
   "html_captureReferencesAndRoutingVariablesSubstituteVerbatim": {
-    "message": "；擷取參照與路由變數會原樣替換，不會清理檔名。"
+    "message": "開頭；擷取參照與路由變數會原樣替換，不會進行檔名清理。"
   },
   "html_downloadsFromAnExpandedUrlTemplateInsteadOfTheMatched": {
     "message": "從展開後的 URL 範本下載，而非比對到的來源；"
@@ -4120,10 +4120,10 @@
     "message": "或"
   },
   "html_stillControlsTheDestinationAndFilename": {
-    "message": "仍控制目的地與檔名。"
+    "message": "仍控制儲存位置與檔名。"
   },
   "html_stillSetsTheDestinationAndFilenameMustStartWith": {
-    "message": "仍設定目的地與檔名。必須以"
+    "message": "仍設定儲存位置與檔名。必須以"
   },
   "routeDebuggerFetchTemplate": {
     "message": "改寫範本"
@@ -4168,16 +4168,16 @@
     "message": "以標題 slug 重新命名"
   },
   "ruleTemplateTwitterHandlePrefixDescription": {
-    "message": "為從 Twitter 或 X 貼文儲存的檔案加上其帳號名稱前綴"
+    "message": "為從 Twitter 或 X 貼文儲存的檔案加上其使用者名稱前綴"
   },
   "ruleTemplateTwitterHandlePrefixName": {
     "message": "Twitter/X 使用者名稱前綴"
   },
   "ruleTemplateTwitterOriginalsDescription": {
-    "message": "將 Twitter 與 X 的圖片連結改寫為原始全解析度檔案"
+    "message": "將 Twitter 與 X 的圖片連結改寫為公開提供的最大尺寸版本"
   },
   "ruleTemplateTwitterOriginalsName": {
-    "message": "Twitter/X 圖片原始檔"
+    "message": "Twitter/X 最大尺寸圖片"
   },
   "ruleTemplateWikimediaOriginalDescription": {
     "message": "將 Wikimedia Commons 的縮圖連結改寫為原始完整尺寸檔案"
@@ -4315,7 +4315,7 @@
     "message": "將 example.com 的 PNG 檔案儲存到 Images/example"
   },
   "promptAssistantPromptHelp": {
-    "message": "此要求為全域且不會儲存。助理不會讀取您開啟的分頁；請說明所需的網站、檔案類型和資料夾。"
+    "message": "此要求不限於特定頁面，且不會儲存。助理不會讀取您開啟的分頁；請說明所需的網站、檔案類型和資料夾。"
   },
   "promptAssistantSuggest": {
     "message": "建議規則"
@@ -4348,7 +4348,7 @@
     "message": "瀏覽器正在下載裝置端模型"
   },
   "promptAssistantStatusUnavailable": {
-    "message": "此瀏覽器或裝置無法使用"
+    "message": "無法在此瀏覽器或裝置上使用"
   },
   "promptAssistantStatusUnusable": {
     "message": "模型未傳回可用的規則"
@@ -4396,7 +4396,7 @@
     "message": "無效的 CSS 選取器"
   },
   "ruleCssFlags": {
-    "message": "css: 不接受規則運算式旗標"
+    "message": "css: 不接受正規表示式旗標"
   },
   "contextMenuQuickSave": {
     "message": "快速儲存"
@@ -4429,10 +4429,10 @@
     "message": "儲存至此資料夾而非下載資料夾"
   },
   "o_cQuickSaveOnly": {
-    "message": "右鍵選單只顯示快速儲存"
+    "message": "在內容選單中只顯示「快速儲存」"
   },
   "o_cQuickSaveOnlyHelp": {
-    "message": "去掉 Save In 子選單，一次點擊即可儲存。資料夾清單、最近使用和其他選單動作也會一併消失，因為瀏覽器只有在僅剩一個項目時才會省略子選單。"
+    "message": "移除 Save In 子選單，點選一次即可儲存。資料夾清單、「上次使用」和其他選單操作也會一併消失，因為瀏覽器只有在僅剩一個項目時才會省略子選單。"
   },
   "o_cClickToSaveUseDefault": {
     "message": "一律儲存到預設位置"
@@ -4468,7 +4468,7 @@
     "message": ":pagetext: 需要同一條規則中有 pagetext: 子句"
   },
   "ruleClauseFlags": {
-    "message": "此子句不接受規則運算式旗標"
+    "message": "此子句不接受正規表示式旗標"
   },
   "ruleEmptyMatcher": {
     "message": "空白條件會比對所有內容；請明確寫出 .*"
@@ -4480,7 +4480,7 @@
     "message": "處理較長的輸入時，此模式可能耗時過久"
   },
   "ruleDestinationMustBeRelative": {
-    "message": "目的地必須是相對路徑，且不能包含 .. 路徑元件"
+    "message": "儲存位置必須是相對路徑，且不能包含 .. 路徑元件"
   },
   "html_gestureMatcherDescription": {
     "message": "比對點選儲存時使用的點選手勢。模式會比對值中的任意位置，因此請將其錨定 (^left-click$)，避免 left-click 也比對到 double-left-click 或 long-left-click。"

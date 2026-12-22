@@ -6,7 +6,7 @@
     "message": "本次浏览器会话中使用 Save In 下载一次且未打开“另存为”对话框后，可用于“下载”内的子文件夹。直接保存在“下载”文件夹中的浏览器下载不会更新上次使用位置。无需将浏览器下载添加到 Save In 历史记录。"
   },
   "historyRetentionLimit": {
-    "message": "保留已完成的条目"
+    "message": "保留的已完成条目数"
   },
   "historyRetentionLimitHelp": {
     "message": "设为 0 时会显示进行中的保存，但完成后会移除。"
@@ -63,7 +63,7 @@
     "message": "Save In"
   },
   "extensionDescription": {
-    "message": "将图像、视频、音频、链接、选定文本和页面保存到默认下载文件夹内的文件夹中。"
+    "message": "将图片、视频、音频、链接、选定文本和页面保存到默认下载文件夹内的文件夹中。"
   },
   "manifestActionListPageSources": {
     "message": "列出页面来源"
@@ -108,7 +108,7 @@
     "message": "选定的文本"
   },
   "contextMenuContextPage": {
-    "message": "页"
+    "message": "页面"
   },
   "contextMenuShowDefaultFolder": {
     "message": "打开默认下载文件夹"
@@ -183,7 +183,7 @@
     "message": "一条规则只能包含一个捕获子句"
   },
   "ruleMissingInto": {
-    "message": "添加一个非空的 into: 目标位置"
+    "message": "添加一个非空的 into: 保存位置"
   },
   "ruleIntoConstantFilename": {
     "message": "会将所有匹配项重命名为同一名称。以 / 结尾可归入文件夹，以 :filename: 结尾可保留下载的名称"
@@ -218,13 +218,13 @@
     "message": "路径不能以 .. 或 / 开头"
   },
   "tabstripMenuSelectedTab": {
-    "message": "保存选定的选项卡"
+    "message": "保存此标签页"
   },
   "tabstripMenuMultipleSelectedTab": {
-    "message": "保存选中的选项卡"
+    "message": "保存选中的标签页"
   },
   "tabstripMenuSaveChildrenTabs": {
-    "message": "保存从此选项卡打开的选项卡"
+    "message": "保存从此标签页打开的标签页"
   },
   "tabstripMenuSaveLeftTabs": {
     "message": "保存此选项卡及其左侧的所有选项卡"
@@ -233,10 +233,10 @@
     "message": "保存此选项卡及其左侧的所有选项卡（需要路由规则）"
   },
   "tabstripMenuSaveRightTabs": {
-    "message": "保存此选项卡及其右侧的所有选项卡"
+    "message": "保存此标签页及其右侧的所有标签页"
   },
   "tabstripMenuSaveRightTabsMatched": {
-    "message": "保存此选项卡及其右侧的所有选项卡（需要路由规则）"
+    "message": "保存此标签页及其右侧的所有标签页（需要路由规则）"
   },
   "o_sDownloads": {
     "message": "保存菜单"
@@ -257,7 +257,7 @@
     "message": "选择上下文菜单中显示的 Save In 操作。"
   },
   "o_lAlsoAskWhen": {
-    "message": "还询问在以下情况下保存在哪里："
+    "message": "在以下情况下也询问保存位置："
   },
   "o_sDynamicDownloads": {
     "message": "路由规则"
@@ -272,19 +272,19 @@
     "message": "将浏览器下载添加到 Save In 历史记录"
   },
   "o_cTrackBrowserDownloadsHelp": {
-    "message": "在 Save In 历史记录中记录匹配的下载，而不获取它们的所有权。它们不会重试，也不会触发 Save In 提示或通知。"
+    "message": "在 Save In 历史记录中记录匹配的下载，但不接管这些下载。Save In 不会重试它们，也不会为其显示提示或通知。"
   },
   "o_cRouteBrowserDownloads": {
     "message": "使用路由规则处理浏览器下载"
   },
   "o_cRouteBrowserDownloadsHelp": {
-    "message": "如果浏览器支持，匹配规则可以重命名浏览器下载或将其放入子文件夹。可在路由规则 › + 添加规则中创建。不匹配的下载保持不变。"
+    "message": "如果浏览器支持，匹配的规则可以重命名浏览器下载或将其放入子文件夹。可在“路由规则 › + 添加规则”中创建规则。不匹配的下载保持不变。"
   },
   "o_cRouteBrowserDownloadsFirefox": {
     "message": "重新路由匹配的浏览器下载"
   },
   "o_cRouteBrowserDownloadsFirefoxHelp": {
-    "message": "Firefox 缺少原生文件名路由功能，因此 Save In 会取消每个匹配的下载并启动替代下载。POST 请求、即将过期的 URL、自定义标头或需要身份验证的下载可能会失败。"
+    "message": "Firefox 缺少原生文件名路由功能，因此 Save In 会取消每个匹配的下载并启动替代下载。POST 请求、限时有效的 URL、自定义标头或需要身份验证的下载可能会失败。"
   },
   "o_cBrowserDownloadPageDetails": {
     "message": "使用已打开标签页的页面信息"
@@ -299,7 +299,7 @@
     "message": "仅包含匹配的下载 URL（可选）"
   },
   "o_cBrowserDownloadFilterHelp": {
-    "message": "留空以处理每个浏览器下载，或每行输入一个 WebExtension 匹配模式。此过滤器适用于 Save In 历史记录跟踪、上次使用位置更新和路由。"
+    "message": "留空以处理每个浏览器下载，或每行输入一个 WebExtension 匹配模式。此筛选器适用于 Save In 历史记录跟踪、上次使用位置更新和路由。"
   },
   "o_cBrowserDownloadExcludeFilter": {
     "message": "排除匹配的下载 URL（可选）"
@@ -347,16 +347,16 @@
     "message": "某些视频播放器使用临时 URL 或通过脚本加载媒体，因此 Save In 可能无法检测到所有视频。有时可以找到流媒体视频播放列表（HLS/DASH），但其中仅列出单独的视频片段；保存播放列表并不会保存完整视频。"
   },
   "o_cSourcePanelEnabled": {
-    "message": "启用页面来源"
+    "message": "启用页面来源浏览"
   },
   "o_cSourcePanelBackgrounds": {
-    "message": "包含 CSS 背景图像"
+    "message": "包含 CSS 背景图片"
   },
   "o_cSourcePanelLive": {
     "message": "页面媒体更改时刷新"
   },
   "o_cSourcePanelPreviews": {
-    "message": "显示图像和视频预览"
+    "message": "显示图片和视频预览"
   },
   "o_cSourcePanelResourceHints": {
     "message": "尽可能查找流媒体视频播放列表（HLS/DASH）"
@@ -377,13 +377,13 @@
     "message": "键盘快捷键"
   },
   "o_lSourcePanelShortcutHelp": {
-    "message": "使用浏览器快捷键语法，例如 Ctrl+Shift+Y 或 Command+Shift+Y。浏览器会拒绝保留的快捷键。"
+    "message": "选择一个或两个修饰键和一个按键。部分浏览器快捷键已被保留或正在使用。"
   },
   "o_lHistoryFilter": {
-    "message": "按文件、文件夹、类型或来源过滤"
+    "message": "按文件、文件夹、类型或来源筛选"
   },
   "o_lHistoryFacets": {
-    "message": "历史过滤器"
+    "message": "历史记录筛选条件"
   },
   "o_lHistorySource": {
     "message": "来源"
@@ -416,7 +416,7 @@
     "message": "失败"
   },
   "o_lHistoryDateSaved": {
-    "message": "开始日期"
+    "message": "开始时间"
   },
   "o_lHistoryAnyTime": {
     "message": "任何时间"
@@ -440,7 +440,7 @@
     "message": "结束日期"
   },
   "o_cClearHistoryFilters": {
-    "message": "清除过滤器"
+    "message": "清除筛选条件"
   },
   "o_cDeleteAllHistory": {
     "message": "删除所有历史记录…"
@@ -497,7 +497,7 @@
     "message": "语言"
   },
   "o_lLanguageChangeFailed": {
-    "message": "无法更改语言。再试一次。"
+    "message": "无法更改语言。请重试。"
   },
   "o_lRoutingLastDownload": {
     "message": "上次下载"
@@ -524,7 +524,7 @@
     "message": "设置 Save In 菜单项的访问键。"
   },
   "o_cLastUsedMenu": {
-    "message": "显示上次使用的菜单项"
+    "message": "显示“上次使用”菜单项"
   },
   "persistPrivateActivity": {
     "message": "记住隐私浏览活动"
@@ -548,16 +548,16 @@
     "message": "显示当前页面的操作"
   },
   "o_cSavePageHelp": {
-    "message": "仅保存页面文档；不包括图像、样式表和其他外部文件。"
+    "message": "仅保存页面文档；不包括图片、样式表和其他外部文件。"
   },
   "o_cSaveTabstrip": {
-    "message": "在选项卡菜单中显示 Save In 操作"
+    "message": "在标签页菜单中显示 Save In 操作"
   },
   "o_cSaveTabstripHelp": {
     "message": "保存选项卡、选项卡组或左侧/右侧的选项卡"
   },
   "o_cOpenDialog": {
-    "message": "总是询问保存在哪里"
+    "message": "始终询问保存位置"
   },
   "o_cOpenDialogNoExt": {
     "message": "文件名没有扩展名"
@@ -584,7 +584,7 @@
     "message": "当文件已经存在时："
   },
   "o_cOpenDialogIfNoRulesMatch": {
-    "message": "当没有路由规则匹配时询问保存在哪里"
+    "message": "没有路由规则匹配时询问保存位置"
   },
   "o_cExclusiveMode": {
     "message": "隐藏文件夹选项"
@@ -605,10 +605,10 @@
     "message": "文件格式"
   },
   "o_cSaveShortcutsTypeHtml": {
-    "message": "HTML 重定向 (.html)"
+    "message": "HTML 重定向（.html）"
   },
   "o_lShortcutTypeFirefoxUnavailable": {
-    "message": "Firefox 拒绝保存以 .url 或 .desktop 结尾的文件，因此这里无法使用这些格式。保存将改用 HTML 跳转。"
+    "message": "Firefox 拒绝保存以 .url 或 .desktop 结尾的文件，因此这里无法使用这些格式。保存将改用 HTML 重定向。"
   },
   "o_cSaveShortcutsTypeMac": {
     "message": "Legacy macOS shortcut (.url)"
@@ -632,13 +632,13 @@
     "message": "将页面保存为快捷方式文件"
   },
   "o_cSaveShortcutsTabsInstead": {
-    "message": "从选项卡上下文菜单将选项卡保存为快捷方式文件"
+    "message": "从标签页上下文菜单将标签页保存为快捷方式文件"
   },
   "o_cKeyboardShortcutSaveInMenu": {
     "message": "Save In 上下文菜单项"
   },
   "o_cKeyboardShortcutSubmenu": {
-    "message": "最后使用的上下文子菜单项"
+    "message": "上下文子菜单中的“上次使用”项"
   },
   "o_cKeyboardShortcutNumbers": {
     "message": "为上下文子菜单项添加数字键快捷键"
@@ -647,10 +647,10 @@
     "message": "启用点击保存"
   },
   "o_cKeyboardShortcutClickToHelp": {
-    "message": "默认情况下，按住 Alt 并单击图像或媒体项目可将其保存到上次使用的文件夹或默认下载文件夹。Save In 会为页面添加点击监听器；有些变量不可用。"
+    "message": "默认情况下，按住 Alt 并单击图片或媒体项目可将其保存到上次使用的文件夹或默认下载文件夹。Save In 会为页面添加点击监听器；有些变量不可用。"
   },
   "o_cHostPermissionMissing": {
-    "message": "Save In 无法访问页面内容。请授予所有网站的访问权限以使用点击保存。"
+    "message": "Save In 无法访问页面内容。请授予所有网站的访问权限以使用“点击保存”。"
   },
   "o_cHostPermissionGrant": {
     "message": "授予访问权限"
@@ -734,7 +734,7 @@
     "message": "导出设置"
   },
   "o_cDebugMode": {
-    "message": "启用详细的开发人员日志记录"
+    "message": "启用详细的开发者日志"
   },
   "o_cLastSavedAt": {
     "message": "最后更新： "
@@ -776,7 +776,7 @@
     "message": "无验证错误"
   },
   "notificationLinkPreferred": {
-    "message": "下载了链接目标"
+    "message": "已改为下载链接目标"
   },
   "notificationPrivateLinkPreferredMessage": {
     "message": "已选择隐私浏览链接的目标。"
@@ -785,7 +785,7 @@
     "message": "仅在匹配的页面上"
   },
   "o_cPreferLinksFilter": {
-    "message": "匹配页面 URL"
+    "message": "匹配的页面 URL"
   },
   "o_cPreferLinksFilterHelp": {
     "message": "每行输入一个正则表达式。模式与页面 URL 进行匹配。"
@@ -797,7 +797,7 @@
     "message": "当下载链接目标而不是嵌入媒体时发出通知"
   },
   "o_cCloseTabOnSave": {
-    "message": "保存后关闭每个选项卡"
+    "message": "保存后关闭每个标签页"
   },
   "o_lClickToSaveButton": {
     "message": "点击手势"
@@ -830,7 +830,7 @@
     "message": "关于 Save In"
   },
   "html_absolutePathsAndHiddenPathSegmentsSuchAs": {
-    "message": "、绝对路径和隐藏路径段，例如"
+    "message": "的路径、绝对路径，以及隐藏路径段，如"
   },
   "html_add": {
     "message": "。要添加注释，请在行末使用"
@@ -845,7 +845,7 @@
     "message": "添加一层嵌套。"
   },
   "html_areNotSupported": {
-    "message": "不支持。"
+    "message": "等。"
   },
   "html_askAnAiAgentToDraftADownloadsMenu": {
     "message": "请 AI 智能体起草文件夹菜单"
@@ -872,7 +872,7 @@
     "message": "更改显示名称"
   },
   "html_copyThisPromptThenReplaceTheExampleDestinations": {
-    "message": "复制此提示，然后替换示例目标。"
+    "message": "复制此提示词，然后替换示例保存位置。"
   },
   "html_createASubmenu": {
     "message": "创建子菜单"
@@ -923,13 +923,13 @@
     "message": "打开默认下载文件夹"
   },
   "html_pathsContaining": {
-    "message": "路径包含"
+    "message": "不支持包含"
   },
   "html_perLevel": {
     "message": "符号。"
   },
   "html_saveInWiki": {
-    "message": "Save In 维基"
+    "message": "Save In Wiki"
   },
   "html_savesTo": {
     "message": "保存至"
@@ -938,7 +938,7 @@
     "message": "保存在“下载”文件夹之外"
   },
   "html_separateGroups": {
-    "message": "单独分组"
+    "message": "分隔各组"
   },
   "html_settingsSaveIn": {
     "message": "设置 — Save In"
@@ -947,7 +947,7 @@
     "message": "模板"
   },
   "html_the": {
-    "message": "的"
+    "message": "指"
   },
   "html_toCreateNestedSubmenusUsingOne": {
     "message": "；每深入一级，就多使用一个"
@@ -968,31 +968,31 @@
     "message": "匹配来自 example.com 及其子域的 HTTPS 下载。"
   },
   "html_andLaterGroupsIn": {
-    "message": "，以及后来的组"
+    "message": "，以及后续编号的组，并将其写入"
   },
   "html_askAnAiAgentToDraftRoutingRules": {
     "message": "请 AI 智能体起草路由规则"
   },
   "html_automaticallyMoveOrRenameDownloadsWhenTheirFilenameSource": {
-    "message": "当文件名、源、页面或上下文匹配时，自动移动或重命名下载。"
+    "message": "当文件名、来源、页面或上下文匹配时，自动移动或重命名下载。"
   },
   "o_lRouteBrowserDownloadsFromRules": {
-    "message": "规则适用于你通过 Save In 进行的保存。浏览器自行开始的下载只有在你启用后才会被处理。"
+    "message": "规则适用于您通过 Save In 进行的保存。浏览器自行开始的下载只有在您启用相应选项后才会被处理。"
   },
   "o_lOpenBrowserDownloads": {
-    "message": "打开浏览器下载"
+    "message": "打开“浏览器下载”"
   },
   "html_becomes": {
     "message": "变成"
   },
   "html_clauseAndVariableReference": {
-    "message": "子句和变量引用"
+    "message": "子句和变量参考"
   },
   "html_copyThisPromptIntoAnAgentOrUseWebmcp": {
-    "message": "将此提示复制到 AI 智能体中，或使用外部集成中的 WebMCP。"
+    "message": "将此提示词复制到 AI 智能体中，或使用“外部集成”中的 WebMCP。"
   },
   "html_destination": {
-    "message": "保存位置。"
+    "message": "保存位置结尾。"
   },
   "html_destinationsAreRelativeToTheDownloadsMenuDestinationYou": {
     "message": "保存位置是相对于您在菜单中选择的文件夹的路径，但点击保存和自动保存时会从下载文件夹开始。点击保存时，通过 comment: 或 menuindex: 匹配的规则会保存在您上次从菜单中选择的文件夹内。匹配器值是正则表达式；请参阅"
@@ -1022,7 +1022,7 @@
     "message": "匹配 HTTP 和 HTTPS。"
   },
   "html_howDoDownloadUrlFiltersWork": {
-    "message": "URL 过滤器如何匹配下载"
+    "message": "URL 筛选器如何匹配下载"
   },
   "html_howRoutingRulesWork": {
     "message": "路由规则如何工作"
@@ -1040,7 +1040,7 @@
     "message": "可选"
   },
   "html_parenthesesCapturePartsOfAMatcherSelectTheMatcher": {
-    "message": "括号捕获匹配器的一部分。选择匹配器"
+    "message": "括号会捕获匹配器的一部分。请使用以下子句选择匹配器："
   },
   "html_regularExpressionGuide": {
     "message": "正则表达式指南"
@@ -1133,7 +1133,7 @@
     "message": "更多"
   },
   "html_mouseOnlyLeftClickWillReplaceNormalClicksOn": {
-    "message": "启用此功能后，仅使用鼠标左键单击将取代对可保存媒体和链接的正常单击。"
+    "message": "启用此功能后，不按修饰键的左键单击会取代对可保存媒体和链接的正常点击。"
   },
   "html_ms": {
     "message": "秒"
@@ -1151,13 +1151,13 @@
     "message": "“页面来源”面板预览"
   },
   "html_primaryModifier": {
-    "message": "主要修饰符"
+    "message": "主要修饰键"
   },
   "html_saveTheseAsShortcutFiles": {
     "message": "对以下内容使用快捷方式文件"
   },
   "html_secondModifier": {
-    "message": "第二个修饰符"
+    "message": "第二个修饰键"
   },
   "html_selection": {
     "message": "所选文本"
@@ -1172,7 +1172,7 @@
     "message": "流 · HLS · #3"
   },
   "html_tab": {
-    "message": "选项卡"
+    "message": "标签页"
   },
   "html_video": {
     "message": "视频"
@@ -1181,7 +1181,7 @@
     "message": "视频 · 2.4 MB · #2"
   },
   "html_advancedEditIdsAsText": {
-    "message": "高级：将 ID 编辑为文本"
+    "message": "高级：以文本方式编辑 ID"
   },
   "html_allow": {
     "message": "允许"
@@ -1328,10 +1328,10 @@
     "message": "询问社区"
   },
   "html_aVeryDiligentOrganizer": {
-    "message": "非常用心的组织者"
+    "message": "非常勤快的整理员"
   },
   "html_aWatercolorLuckyCatCarefullyOrganizingDocumentsPhotographsFilm": {
-    "message": "一只水彩招财猫仔细整理文件、照片、电影和书籍"
+    "message": "一只水彩招财猫仔细整理文档、照片、胶片和书籍"
   },
   "html_buildInformation": {
     "message": "构建信息"
@@ -1379,7 +1379,7 @@
     "message": "正在加载变量…"
   },
   "html_luckyOrganizingCat": {
-    "message": "幸运的组织猫"
+    "message": "爱整理的招财猫"
   },
   "html_messageFirstOrASmallRelayExtensionMustDo": {
     "message": " 消息，否则必须由小型中继扩展程序代为发送。Video DownloadHelper 没有提供可供 Save In 直接调用的稳定集成 API。"
@@ -1400,13 +1400,13 @@
     "message": "报告问题"
   },
   "html_reportsCompletedSavesAndActionableFailuresWhenEnabled": {
-    "message": "启用后报告已完成的保存和可操作的失败。"
+    "message": "启用后，报告已完成的保存和需要处理的失败。"
   },
   "html_saveInDoesNotAdoptDownloadsThatAnotherExtension": {
     "message": "Save In 不会接管其他扩展程序已经开始的下载，包括 Video DownloadHelper。发起下载的扩展程序必须先向 Save In 发送"
   },
   "html_saveInHasNoAnalyticsAdvertisingDeveloperOperatedServer": {
-    "message": "Save In 没有分析、广告、开发人员操作的服务器或远程可执行代码。设置和历史记录保留在浏览器管理的扩展存储中。"
+    "message": "Save In 不含数据分析、广告、由开发者运营的服务器或远程可执行代码。设置和历史记录保留在由浏览器管理的扩展程序存储中。"
   },
   "html_saveInIsALocalFirstDownloadsHelperFor": {
     "message": "Save In 是一款本地优先的下载助手，可通过上下文菜单文件夹、路由规则、重命名、页面来源和下载历史记录来整理文件。"
@@ -1415,7 +1415,7 @@
     "message": "，只有部分浏览器提供该功能。Save In 会注册 AI 智能体可在此选项页面打开时调用的工具，用于更改设置、构建文件夹菜单和编写路由规则。"
   },
   "o_cWebmcpEnabled": {
-    "message": "允许 AI 代理读取和更改 Save In 设置"
+    "message": "允许 AI 智能体读取和更改 Save In 设置"
   },
   "o_cWebmcpEnabledHelp": {
     "message": "这些工具可以启动下载并更改所有设置，包括 Webhook 的发送地址。"
@@ -1424,7 +1424,7 @@
     "message": "已关闭"
   },
   "html_showsSaveInCommandsOnPagesLinksMediaAnd": {
-    "message": "在页面、链接、媒体和选项卡上显示 Save In 命令。"
+    "message": "在页面、链接、媒体和标签页上显示 Save In 命令。"
   },
   "html_startsSavesChoosesFilenamesMonitorsResultsAndSupportsRetries": {
     "message": "开始保存、选择文件名、监视结果并支持重试。"
@@ -1436,7 +1436,7 @@
     "message": "近期失败记录会保留在此设备上，直到浏览器会话结束。详细日志还会将路由和下载详情写入浏览器开发者控制台，并在您关闭前保持启用。除非启用“记住隐私浏览活动”，否则不会记录隐私活动。"
   },
   "html_toConnectOpenThisPageInABrowserThat": {
-    "message": "连接方法：在支持 WebMCP 的浏览器中打开此页面并保持打开，然后让浏览器内的 AI 智能体使用此选项卡。您可以直接用自然语言提问，例如：“按网站和日期将下载内容整理到文件夹中，为每个文件编号，并且只在失败时通知我。”"
+    "message": "连接方法：在支持 WebMCP 的浏览器中打开此页面并保持打开，然后让浏览器内的 AI 智能体使用此标签页。您可以直接用日常语言提出要求，例如：“按网站和日期将下载内容整理到文件夹中，为每个文件编号，并且只在失败时通知我。”"
   },
   "html_tools": {
     "message": "工具"
@@ -1487,7 +1487,7 @@
     "message": "当前秒"
   },
   "html_currentYear": {
-    "message": "本年度"
+    "message": "当前年份"
   },
   "html_iso8601WeekYear": {
     "message": "ISO 8601 周编号年份"
@@ -1496,13 +1496,13 @@
     "message": "页面的主机名"
   },
   "html_hostnameOfTheSource": {
-    "message": "源的主机名"
+    "message": "来源的主机名"
   },
   "html_iso8601WeekNumber": {
-    "message": "ISO 8601 周数（"
+    "message": "ISO 8601 周编号（"
   },
   "html_lastLabelOfTheSourceHostname": {
-    "message": "源主机名的最后一个标签"
+    "message": "来源主机名的最后一个标签"
   },
   "html_pageHostnameWithoutSubdomains": {
     "message": "没有子域的页面主机名"
@@ -1514,10 +1514,10 @@
     "message": "页面标题，小写并带下划线"
   },
   "html_pathPartOfTheSourceUrlSeparatorsAreSanitized": {
-    "message": "源 URL 的路径部分（分隔符已清理）"
+    "message": "来源 URL 的路径部分（分隔符已清理）"
   },
   "html_sourceHostnameWithoutSubdomains": {
-    "message": "不带子域的源主机名"
+    "message": "不含子域的来源主机名"
   },
   "html_standard": {
     "message": "标准"
@@ -1553,22 +1553,22 @@
     "message": "随机 v4 UUID，每次使用都是唯一的"
   },
   "html_autoIncrementingNumberThatAdvancesOncePerSavedDownload": {
-    "message": "每次保存下载后增加的数字并在重新启动后持续存在。在下载计数器下查看或重置它。"
+    "message": "每保存一个下载就会增加的数字，重新启动后仍会保留。可在“下载计数器”下查看或重置。"
   },
   "html_blankIfTheServerDoesnTAnswer": {
-    "message": " 不可用时为空白。"
+    "message": " （不可用时为空白）。"
   },
   "html_captureGroupWhere": {
     "message": "捕获组"
   },
   "html_charactersForDeeperNesting": {
-    "message": "用于更深层次嵌套的字符"
+    "message": "字符以实现更深层嵌套"
   },
   "html_createsASeparatorInTheContextMenu": {
     "message": "在上下文菜单中创建分隔符"
   },
   "html_createsASubmenuItemAddMore": {
-    "message": "创建子菜单项；添加更多"
+    "message": "创建子菜单项；可添加更多"
   },
   "html_fileExtensionDerivedFromThe": {
     "message": "文件扩展名源自"
@@ -1580,7 +1580,7 @@
     "message": "完整的 64 字符小写 SHA-256。同时使用两个变量时，它会与"
   },
   "html_fullActualFilenameAfterContentDisposition": {
-    "message": "解析的文件名，包括 Content-Disposition"
+    "message": "解析后的文件名（已考虑 Content-Disposition）"
   },
   "html_handyForExtensionlessOrQuerySuffixedUrls": {
     "message": "。对于没有扩展名或带有查询后缀的 URL 很有用。"
@@ -1592,7 +1592,7 @@
     "message": "仅在路由或重命名文件时可用"
   },
   "html_routingAndFilenamesOnly": {
-    "message": "仅路由和文件名"
+    "message": "仅用于路由和文件名"
   },
   "html_specialRowsUsedOnlyInTheDownloadsMenu": {
     "message": "仅在“保存菜单”中使用的特殊行"
@@ -1604,10 +1604,10 @@
     "message": "服务器的"
   },
   "html_theUrlAfterFollowingRedirectsViaTheSameHead": {
-    "message": "重定向后的 URL。它使用与以下相同的请求"
+    "message": "重定向后的 URL。所用请求与以下变量相同："
   },
   "html_urlDerivedExtensionAlias": {
-    "message": "URL 派生的扩展。别名："
+    "message": "从 URL 派生的扩展名。别名："
   },
   "html_viaAHeadRequestAddsASmallDelayAnd": {
     "message": "。这会增加一点延迟，并且在不可用时显示为空白。"
@@ -1622,7 +1622,7 @@
     "message": "模板提供可自定义的现成规则。Save In 使用首个匹配项，因此请将通用模板放在特定模板之后。"
   },
   "html_forCaseInsensitiveMatching": {
-    "message": "用于不区分大小写的匹配。"
+    "message": "可进行不区分大小写的匹配。"
   },
   "html_matcherClausesUse": {
     "message": "匹配子句使用"
@@ -1658,7 +1658,7 @@
     "message": "匹配所选菜单项的索引（1、2、3…）。"
   },
   "html_directoryMatcherDescription": {
-    "message": "匹配你在 Save In 菜单中选择的文件夹。未选择文件夹的保存为空。"
+    "message": "匹配您在 Save In 菜单中选择的文件夹。保存时未选择文件夹，则此值为空。"
   },
   "html_matchesTheNaiveFilename": {
     "message": "匹配从 URL 派生的文件名。"
@@ -1685,7 +1685,7 @@
     "message": "匹配保存的启动方式：media、link、selection、page、click、auto、browser 或 tab。保存标签页需要 Firefox 或 Chrome 150+。"
   },
   "html_or": {
-    "message": ", 或"
+    "message": "，或"
   },
   "html_outputAndCapture": {
     "message": "输出和捕获"
@@ -1700,13 +1700,13 @@
     "message": "必填"
   },
   "html_routesDownloadsToOrRewritesDownloadFilenamesIntoThe": {
-    "message": "将下载移动到指定路径，或按指定模式重命名。若要移至文件夹，请在模式末尾添加"
+    "message": "将下载移动到指定路径，或按指定模式重命名。在模式末尾添加"
   },
   "html_selectsTheMatcherForRegexCaptureGroupVariables": {
     "message": "选择正则表达式捕获组可供以下变量使用的匹配器："
   },
   "html_splitMultipleCaptureTargetsWithA": {
-    "message": "。多个捕获目标之间用"
+    "message": "。请使用以下符号分隔多个捕获目标："
   },
   "html_captureClauseCompatibility": {
     "message": "使用 capturegroups: 可在多个匹配子句之间连续编号分组。capture: 会保留旧版扁平索引布局。"
@@ -1793,7 +1793,7 @@
     "message": "将 Save In 的下载报告到 Webhook"
   },
   "html_webhookAlwaysIncludes": {
-    "message": "每个请求都包含资源 URL、属于哪个事件、下载 ID 和 ISO 8601 时间戳。"
+    "message": "每个请求都包含资源 URL、事件类型、下载 ID 和 ISO 8601 时间戳。"
   },
   "html_webhookAdditionalData": {
     "message": "其他数据"
@@ -1972,13 +1972,13 @@
     "message": "文件名"
   },
   "o_lShortcutEnterOrReset": {
-    "message": "输入快捷键或使用“重置”。"
+    "message": "输入快捷键，或恢复默认设置。"
   },
   "o_lShortcutFormat": {
     "message": "使用 Ctrl+Shift+G 等格式。"
   },
   "o_lShortcutPrimaryModifier": {
-    "message": "将 Ctrl、Alt、Command 或 MacCtrl 用作修饰键。"
+    "message": "请至少包含 Ctrl、Alt、Command 或 MacCtrl 中的一个作为修饰键。"
   },
   "o_lShortcutAddKey": {
     "message": "在修饰键后添加一个按键。"
@@ -2008,10 +2008,10 @@
     "message": "快捷键已更新。"
   },
   "o_lShortcutResetUnsupported": {
-    "message": "此浏览器不支持在这里重置快捷键。"
+    "message": "此浏览器不支持在这里恢复默认快捷键。"
   },
   "o_lShortcutReset": {
-    "message": "快捷键已重置。"
+    "message": "快捷键已恢复为默认值。"
   },
   "o_lShortcutLegacyValue": {
     "message": "旧格式值：$VALUE$",
@@ -2074,7 +2074,7 @@
     "message": "按月整理屏幕截图"
   },
   "ruleTemplateScreenshotsByMonthDescription": {
-    "message": "将屏幕截图和屏幕捕获文件名存入日期文件夹"
+    "message": "将文件名表明为屏幕截图的文件存入按日期划分的文件夹"
   },
   "ruleTemplatePdfsName": {
     "message": "将 PDF 存入文档文件夹"
@@ -2197,10 +2197,10 @@
     "message": "集中存放根据页面所选文本创建的文件"
   },
   "ruleTemplateTabInboxName": {
-    "message": "选项卡保存收件箱"
+    "message": "标签页保存收件箱"
   },
   "ruleTemplateTabInboxDescription": {
-    "message": "集中存放通过选项卡操作保存的文件"
+    "message": "集中存放通过标签页操作保存的文件"
   },
   "ruleTemplateAdded": {
     "message": "已添加"
@@ -2348,10 +2348,10 @@
     "message": "无法撤销此次保存。"
   },
   "historyMoveSave": {
-    "message": "移动保存（将文件重新下载到所选文件夹）"
+    "message": "移动已保存的文件（重新下载到所选文件夹）"
   },
   "historyMoveSaveNamed": {
-    "message": "移动 $FILE$ 的保存",
+    "message": "移动已保存的 $FILE$",
     "placeholders": {
       "file": {
         "content": "$1",
@@ -2366,16 +2366,16 @@
     "message": "移动"
   },
   "historyMoveDownloadsRoot": {
-    "message": "下载"
+    "message": "下载文件夹"
   },
   "historyMoveDone": {
-    "message": "保存已移动。文件已下载到新文件夹。"
+    "message": "文件已移动，并已下载到新文件夹。"
   },
   "historyMoveOriginalKept": {
     "message": "已保存到新文件夹。原始文件无法移除。"
   },
   "historyMoveFailed": {
-    "message": "无法移动此保存。"
+    "message": "无法移动此文件。"
   },
   "historyRoutingApplied": {
     "message": "已应用"
@@ -2463,7 +2463,7 @@
     "message": "已存在"
   },
   "historyColumnInitiated": {
-    "message": "开始"
+    "message": "开始时间"
   },
   "historyColumnSource": {
     "message": "来源"
@@ -2505,7 +2505,7 @@
     "message": "变量"
   },
   "o_lSourcePanelShortcutResetHelp": {
-    "message": "重置会恢复浏览器建议的默认值。"
+    "message": "“恢复默认设置”会使用浏览器建议的快捷键。"
   },
   "o_lShortcutFormatLinux": {
     "message": "Linux 桌面快捷方式"
@@ -2538,7 +2538,7 @@
     "message": "经典主题"
   },
   "o_lUiThemeGroupSaveIn": {
-    "message": "定制"
+    "message": "原创主题"
   },
   "o_lUiThemeGroupPremium": {
     "message": "高级"
@@ -2616,7 +2616,7 @@
     "message": "余烬"
   },
   "o_lUiThemeHelp": {
-    "message": "选择用于设置和页面来源的颜色主题。"
+    "message": "选择用于设置和“页面来源”的颜色主题。"
   },
   "notificationExternalDownloadBlockedTitle": {
     "message": "外部下载已阻止"
@@ -2749,7 +2749,7 @@
     "message": "没有符合当前筛选条件的来源。"
   },
   "sourcePanelNoSources": {
-    "message": "尚未检测到页面中的媒体或流式视频播放列表。"
+    "message": "尚未检测到页面中的媒体或流媒体视频播放列表。"
   },
   "sourcePanelSourceInstructions": {
     "message": "$URL$。右键单击：Save In；Alt+单击：立即保存。",
@@ -2950,7 +2950,7 @@
     "message": "任意媒体类型"
   },
   "routeDebuggerMatcherCount": {
-    "message": "$TOTAL$ 个条件中有 $MATCHED$ 个匹配",
+    "message": "$TOTAL$ 个条件中已满足 $MATCHED$ 个",
     "placeholders": {
       "matched": {
         "content": "$1",
@@ -3054,7 +3054,7 @@
     }
   },
   "routeVisualDestinationAccessible": {
-    "message": "规则 $RULE$ 的目标位置",
+    "message": "规则 $RULE$ 的保存位置",
     "placeholders": {
       "rule": {
         "content": "$1",
@@ -3102,7 +3102,7 @@
     "message": "已启用"
   },
   "html_disableThisDestinationAndItsChildren": {
-    "message": "不在菜单中显示此目标位置及其子项"
+    "message": "不在菜单中显示此保存位置及其子项"
   },
   "html_keepsARuleWithoutRunningIt": {
     "message": "保留规则但不执行"
@@ -3123,19 +3123,19 @@
     "message": "允许在隐私窗口中自动保存"
   },
   "autoDownloadLinks": {
-    "message": "包含页面链接的媒体"
+    "message": "包含页面中链接指向的媒体"
   },
   "autoDownloadCoverageHeading": {
     "message": "自动扫描覆盖范围"
   },
   "autoDownloadDocuments": {
-    "message": "包含链接的文档和流媒体"
+    "message": "包含链接指向的文档和流媒体"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "即使未包含链接的媒体，也会保存链接的 PDF 和流媒体播放列表文件（HLS/DASH）。"
+    "message": "即使未包含链接指向的媒体，也会保存链接指向的 PDF 和流媒体播放列表文件（HLS/DASH）。"
   },
   "autoDownloadBackgrounds": {
-    "message": "包含 CSS 背景图像"
+    "message": "包含 CSS 背景图片"
   },
   "autoDownloadManifests": {
     "message": "尽可能查找流媒体视频播放列表（HLS/DASH）"
@@ -3144,10 +3144,10 @@
     "message": "保存播放列表文件，而非视频本身。"
   },
   "autoDownloadDataUrls": {
-    "message": "包含内联 data: 图像和媒体"
+    "message": "包含内联 data: 图片和媒体"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "保存页面自身内嵌的图像和媒体，每个最大 2 MB。更大的会被跳过。"
+    "message": "保存页面自身内嵌的图片和媒体，每个最大 2 MB。更大的会被跳过。"
   },
   "autoDownloadScriptMedia": {
     "message": "包含脚本加载的媒体"
@@ -3165,7 +3165,7 @@
     "message": "自动化规则"
   },
   "autoDownloadRulesHelp": {
-    "message": "每条规则都需要页面条件、来源条件和目标位置。执行首条匹配的规则。"
+    "message": "每条规则都需要页面条件、来源条件和保存位置。系统会执行首条匹配的规则。"
   },
   "autoDownloadEditorMode": {
     "message": "自动化规则编辑器模式"
@@ -3231,7 +3231,7 @@
     "message": "添加 pageurl:、pagedomain: 或 pagerootdomain: 条件"
   },
   "ruleAutomaticMissingSource": {
-    "message": "添加来源地址、域名、类型或扩展名条件"
+    "message": "添加来源地址、域名、类型、扩展名或页面元素条件"
   },
   "ruleReachabilityAutomaticOff": {
     "message": "自动保存已关闭，此规则将保持闲置，直到开启“$OPTION$”。",
@@ -3467,10 +3467,10 @@
     "message": "适用于 Save In 历史记录跟踪、上次使用位置更新和路由。"
   },
   "o_cBrowserDownloadFilterInvalid": {
-    "message": "无效的模式。启用 URL 过滤时，在修复之前不会匹配任何下载。"
+    "message": "无效的模式。启用 URL 筛选时，在修复之前不会匹配任何下载。"
   },
   "o_cBrowserDownloadExcludeFilterInvalid": {
-    "message": "无效的模式。启用 URL 过滤时，在修复之前会忽略此行。"
+    "message": "无效的模式。启用 URL 筛选时，在修复之前会忽略此行。"
   },
   "o_lPerSiteDisableHeading": {
     "message": "在指定网站上停用 Save In"
@@ -4102,7 +4102,7 @@
     "message": "高级：获取其他 URL"
   },
   "html_captureReferencesAndRoutingVariablesSubstituteVerbatim": {
-    "message": "；捕获引用和路由变量会按原样替换，不会清理文件名。"
+    "message": "开头；捕获引用和路由变量会按原样替换，不会进行文件名清理。"
   },
   "html_downloadsFromAnExpandedUrlTemplateInsteadOfTheMatched": {
     "message": "从展开后的 URL 模板下载，而不是匹配到的来源；"
@@ -4144,10 +4144,10 @@
     "message": "改写下载 URL"
   },
   "ruleTemplateCategorySiteFiling": {
-    "message": "按站点归档"
+    "message": "按网站归档"
   },
   "ruleTemplateCategorySiteOriginals": {
-    "message": "站点原始文件"
+    "message": "网站原始文件"
   },
   "ruleTemplatePagePathNoSchemeDescription": {
     "message": "根据页面主机名和路径创建文件夹，不包含凭据、端口、查询或片段"
@@ -4168,16 +4168,16 @@
     "message": "标题 slug 重命名"
   },
   "ruleTemplateTwitterHandlePrefixDescription": {
-    "message": "为从 Twitter 或 X 帖子保存的文件加上其账户名称前缀"
+    "message": "为从 Twitter 或 X 帖子保存的文件加上其用户名前缀"
   },
   "ruleTemplateTwitterHandlePrefixName": {
     "message": "Twitter/X 用户名前缀"
   },
   "ruleTemplateTwitterOriginalsDescription": {
-    "message": "将 Twitter 和 X 的图片链接改写为原始全分辨率文件"
+    "message": "将 Twitter 和 X 的图片链接改写为公开提供的最大尺寸版本"
   },
   "ruleTemplateTwitterOriginalsName": {
-    "message": "Twitter/X 图片原图"
+    "message": "Twitter/X 最大尺寸图片"
   },
   "ruleTemplateWikimediaOriginalDescription": {
     "message": "将 Wikimedia Commons 的缩略图链接改写为原始完整尺寸文件"
@@ -4303,7 +4303,7 @@
     "message": "启用设备端助手"
   },
   "promptAssistantEnableHelp": {
-    "message": "关闭后，Save In 不会检查模型、创建会话或发送提示。"
+    "message": "关闭后，Save In 不会检查模型、创建会话或发送提示词。"
   },
   "promptAssistantStatusLabel": {
     "message": "状态"
@@ -4315,7 +4315,7 @@
     "message": "将 example.com 的 PNG 文件保存到 Images/example"
   },
   "promptAssistantPromptHelp": {
-    "message": "此请求全局有效且不会保存。助手不会读取您打开的标签页；请说明所需的网站、文件类型和文件夹。"
+    "message": "此请求不针对特定页面，且不会保存。助手不会读取您打开的标签页；请说明所需的网站、文件类型和文件夹。"
   },
   "promptAssistantSuggest": {
     "message": "建议规则"
@@ -4330,10 +4330,10 @@
     "message": "清除草稿"
   },
   "promptAssistantPrivacy": {
-    "message": "浏览器在此设备上运行模型。Save In 不会将提示或结果发送到服务器。生成的规则绝不会自动应用。"
+    "message": "浏览器在此设备上运行模型。Save In 不会将提示词或结果发送到服务器。生成的规则绝不会自动应用。"
   },
   "promptAssistantStatusOff": {
-    "message": "已关闭 — 不检查模型或发送提示"
+    "message": "已关闭 — 不检查模型或发送提示词"
   },
   "promptAssistantStatusChecking": {
     "message": "正在检查设备端模型…"
@@ -4348,7 +4348,7 @@
     "message": "浏览器正在下载设备端模型"
   },
   "promptAssistantStatusUnavailable": {
-    "message": "此浏览器或设备不可用"
+    "message": "在此浏览器或设备上不可用"
   },
   "promptAssistantStatusUnusable": {
     "message": "模型未返回可用的规则"
@@ -4429,10 +4429,10 @@
     "message": "保存到此文件夹而非下载文件夹"
   },
   "o_cQuickSaveOnly": {
-    "message": "右键菜单只显示快速保存"
+    "message": "在上下文菜单中只显示“快速保存”"
   },
   "o_cQuickSaveOnlyHelp": {
-    "message": "去掉 Save In 子菜单，一次点击即可保存。文件夹列表、最近使用和其他菜单操作也会一并消失，因为浏览器只有在仅剩一个项目时才会省略子菜单。"
+    "message": "移除 Save In 子菜单，单击一次即可保存。文件夹列表、“上次使用”和其他菜单操作也会一并消失，因为浏览器只有在仅剩一个项目时才会省略子菜单。"
   },
   "o_cClickToSaveUseDefault": {
     "message": "始终保存到默认位置"
@@ -4480,7 +4480,7 @@
     "message": "处理较长输入时，此模式可能耗时过久"
   },
   "ruleDestinationMustBeRelative": {
-    "message": "目标必须是相对路径，且不能包含 .. 路径组件"
+    "message": "保存位置必须是相对路径，且不能包含 .. 路径组件"
   },
   "html_gestureMatcherDescription": {
     "message": "匹配点击保存时使用的点击手势。模式会匹配值中的任意位置，因此请锚定它们 (^left-click$)，以避免 left-click 也匹配 double-left-click 或 long-left-click。"
@@ -4489,7 +4489,7 @@
     "message": "匹配启动保存的点击保存手势中按住的按键，例如 alt、ctrl+shift 或 none。按键为小写，并按 ctrl、alt、shift、meta 的顺序排列，因此请锚定模式 (^alt$)，以避免 alt 也匹配 ctrl+alt。"
   },
   "o_cKeyboardShortcutModifierDoubleLeftClick": {
-    "message": "双击鼠标左键"
+    "message": "左键双击"
   },
   "o_cKeyboardShortcutModifierLongLeftClick": {
     "message": "长按鼠标左键"

@@ -27,7 +27,7 @@
     "message": "前回使用した場所は変更されませんでした"
   },
   "browserLastUsedOutsideDownloads": {
-    "message": "そのフォルダーはダウンロードの外にあるため、Save In では再利用できません。"
+    "message": "そのフォルダーはダウンロードフォルダーの外にあるため、Save In では再利用できません。"
   },
   "browserLastUsedUnsupportedPath": {
     "message": "そのフォルダーのパスは Save In で安全に再利用できません。"
@@ -45,10 +45,10 @@
     "message": "サイト内のセクションからのダウンロード"
   },
   "ruleTemplateDownloadsFromSiteSectionDescription": {
-    "message": "ページ URL の1つのセクションに関連するダウンロードを専用フォルダーに振り分けます"
+    "message": "ページ URL の 1 つのセクションに関連するダウンロードを専用フォルダーに振り分けます"
   },
   "html_matchesTheMimeContentType": {
-    "message": "解決済みの MIME Content-Type と照合します。Save In がサーバーヘッダーを要求する場合があります。"
+    "message": "解決済みの MIME Content-Type と一致します。Save In がサーバーヘッダーを要求する場合があります。"
   },
   "html_referrerDomainMatcherDescription": {
     "message": "参照元のホスト名と一致します。ない場合はページのホスト名を使用します。"
@@ -57,13 +57,13 @@
     "message": "参照元の URL と一致します。ない場合はページの URL を使用します。"
   },
   "html_matchesTheRootHostname": {
-    "message": "サブドメインを除いたホスト名と照合します。"
+    "message": "サブドメインを除いたホスト名と一致します。"
   },
   "extensionName": {
     "message": "Save In"
   },
   "extensionDescription": {
-    "message": "画像、ビデオ、オーディオ、リンク、選択したテキスト、ページをデフォルトのダウンロードフォルダー内のフォルダーに保存します。"
+    "message": "画像、動画、音声、リンク、選択したテキスト、ページを既定のダウンロードフォルダー内のフォルダーに保存します。"
   },
   "manifestActionListPageSources": {
     "message": "ページソースを一覧表示"
@@ -96,7 +96,7 @@
     "message": "Save In…"
   },
   "contextMenuLastUsed": {
-    "message": "最後に使用した"
+    "message": "前回使用した場所"
   },
   "contextMenuContextMedia": {
     "message": "メディア"
@@ -111,7 +111,7 @@
     "message": "ページ"
   },
   "contextMenuShowDefaultFolder": {
-    "message": "デフォルトのダウンロードフォルダーを開く"
+    "message": "既定のダウンロードフォルダーを開く"
   },
   "notificationSuccessTitle": {
     "message": "保存されました"
@@ -192,10 +192,10 @@
     "message": "ルールには into: 句を 1 つだけ含めることができます"
   },
   "ruleUnknownMatcher": {
-    "message": "マッチャー名はサポートされていません"
+    "message": "このマッチャー名はサポートされていません"
   },
   "ruleUnknownDestinationVariable": {
-    "message": "パス変数はサポートされていません"
+    "message": "このパス変数はサポートされていません"
   },
   "ruleInvalidRegex": {
     "message": "パターンまたはフラグが有効な正規表現ではありません"
@@ -218,13 +218,13 @@
     "message": "パスを .. または / で始めることはできません"
   },
   "tabstripMenuSelectedTab": {
-    "message": "選択したタブを保存する"
+    "message": "このタブを保存"
   },
   "tabstripMenuMultipleSelectedTab": {
-    "message": "選択したタブを保存"
+    "message": "選択したすべてのタブを保存"
   },
   "tabstripMenuSaveChildrenTabs": {
-    "message": "このタブから開いたタブを保存する"
+    "message": "このタブから開いたタブを保存"
   },
   "tabstripMenuSaveLeftTabs": {
     "message": "このタブとその左側にあるすべてのタブを保存します"
@@ -233,10 +233,10 @@
     "message": "このタブとその左側にあるすべてのタブを保存します（ルーティングルールが必要です）"
   },
   "tabstripMenuSaveRightTabs": {
-    "message": "このタブとその右側にあるすべてのタブを保存します"
+    "message": "このタブとその右側にあるすべてのタブを保存"
   },
   "tabstripMenuSaveRightTabsMatched": {
-    "message": "このタブとその右側にあるすべてのタブを保存します（ルーティングルールが必要です）"
+    "message": "このタブとその右側にあるすべてのタブを保存（ルーティングルールが必要）"
   },
   "o_sDownloads": {
     "message": "保存メニュー"
@@ -257,7 +257,7 @@
     "message": "コンテキストメニューに表示する Save In アクションを選択します。"
   },
   "o_lAlsoAskWhen": {
-    "message": "また、次の場合に保存場所を尋ねます。"
+    "message": "次の場合にも保存場所を尋ねる:"
   },
   "o_sDynamicDownloads": {
     "message": "ルーティングルール"
@@ -272,7 +272,7 @@
     "message": "ブラウザーのダウンロードを Save In 履歴に追加"
   },
   "o_cTrackBrowserDownloadsHelp": {
-    "message": "所有権を取得せずに、Save In 履歴に一致するダウンロードを記録します。これらは再試行されず、Save In プロンプトや通知もトリガーされません。"
+    "message": "一致するダウンロードを、管理対象にはせずに Save In 履歴へ記録します。再試行は行わず、Save In のプロンプトや通知も表示しません。"
   },
   "o_cRouteBrowserDownloads": {
     "message": "ルーティングルールでブラウザーのダウンロードをルーティング"
@@ -299,13 +299,13 @@
     "message": "一致するダウンロード URL のみを含める（任意）"
   },
   "o_cBrowserDownloadFilterHelp": {
-    "message": "すべてのブラウザーのダウンロードを処理するには空白のままにするか、1 行に 1 つの WebExtension 一致パターンを入力します。このフィルターは Save In の履歴追跡、前回使用した場所の更新、ルーティングに適用されます。"
+    "message": "すべてのブラウザーのダウンロードを処理するには空白のままにするか、1 行に 1 つの WebExtension マッチパターンを入力します。このフィルターは Save In の履歴追跡、前回使用した場所の更新、ルーティングに適用されます。"
   },
   "o_cBrowserDownloadExcludeFilter": {
     "message": "一致するダウンロード URL を除外する（任意）"
   },
   "o_cBrowserDownloadExcludeFilterHelp": {
-    "message": "1 行に 1 つの WebExtension 一致パターンを入力します。除外は、上記の一致する URL より優先され、Save In の履歴追跡、前回使用した場所の更新、ルーティングに適用されます。"
+    "message": "1 行に 1 つの WebExtension マッチパターンを入力します。除外は、上記の一致する URL より優先され、Save In の履歴追跡、前回使用した場所の更新、ルーティングに適用されます。"
   },
   "o_lBrowserDownloadVariables": {
     "message": "URL、提案されたファイル名、MIME タイプ、現在時刻、カウンター、UUID"
@@ -341,7 +341,7 @@
     "message": "ページソースを参照"
   },
   "o_lPageSourcesHelp": {
-    "message": "現在のページにある画像、ビデオ、オーディオ、ドキュメント、およびダウンロード可能なリンクを参照します。保存されたアイテムには、通常のルーティングおよび名前変更ルールが使用されます。"
+    "message": "現在のページにある画像、動画、音声、ドキュメント、およびダウンロード可能なリンクを参照します。保存されたアイテムには、通常のルーティングおよび名前変更ルールが使用されます。"
   },
   "o_lPageSourcesNetworkLimit": {
     "message": "一部の動画プレーヤーは一時 URL を使用したり、スクリプトでメディアを読み込んだりするため、Save In ですべての動画を検出できるとは限りません。ストリーミング動画のプレイリスト (HLS/DASH) が見つかる場合もありますが、記載されているのは個別の動画セグメントだけです。プレイリストを保存しても動画全体は保存されません。"
@@ -356,7 +356,7 @@
     "message": "ページのメディアが変更されたときに更新する"
   },
   "o_cSourcePanelPreviews": {
-    "message": "画像とビデオのプレビューを表示する"
+    "message": "画像と動画のプレビューを表示する"
   },
   "o_cSourcePanelResourceHints": {
     "message": "ストリーミング動画のプレイリストを可能な範囲で検出する (HLS/DASH)"
@@ -377,7 +377,7 @@
     "message": "キーボードショートカット"
   },
   "o_lSourcePanelShortcutHelp": {
-    "message": "Ctrl+Shift+Y や Command+Shift+Y などのブラウザーのショートカット構文を使用します。ブラウザーは予約されたショートカットを拒否します。"
+    "message": "修飾キーを 1 つか 2 つと、キーを 1 つ選択してください。ブラウザーのショートカットには、予約済みのものや使用中のものがあります。"
   },
   "o_lHistoryFilter": {
     "message": "ファイル、フォルダー、種類、保存元で絞り込む"
@@ -386,25 +386,25 @@
     "message": "履歴フィルター"
   },
   "o_lHistorySource": {
-    "message": "取得元"
+    "message": "保存元"
   },
   "o_lHistoryStatus": {
     "message": "状態"
   },
   "o_lHistoryType": {
-    "message": "タイプ"
+    "message": "種類"
   },
   "o_lHistoryAllSources": {
-    "message": "すべてのソース"
+    "message": "すべての保存元"
   },
   "o_lHistoryAllStatuses": {
     "message": "すべての状態"
   },
   "o_lHistoryAllTypes": {
-    "message": "全種類"
+    "message": "すべての種類"
   },
   "o_lHistoryBrowser": {
-    "message": "ブラウザ"
+    "message": "ブラウザー"
   },
   "o_lHistorySaved": {
     "message": "保存済み"
@@ -416,7 +416,7 @@
     "message": "失敗"
   },
   "o_lHistoryDateSaved": {
-    "message": "開始日"
+    "message": "開始日時"
   },
   "o_lHistoryAnyTime": {
     "message": "期間指定なし"
@@ -464,7 +464,7 @@
     "message": "フォルダー"
   },
   "o_bAddSeparator": {
-    "message": "セパレータ"
+    "message": "区切り線"
   },
   "o_lClauses": {
     "message": "句"
@@ -506,7 +506,7 @@
     "message": "まだありません"
   },
   "o_lRoutingRenamedTo": {
-    "message": "に名前変更"
+    "message": "変更後の名前"
   },
   "o_lRoutingNoMatches": {
     "message": "一致なし"
@@ -545,7 +545,7 @@
     "message": "選択したテキストに対するアクションを表示する"
   },
   "o_cSavePage": {
-    "message": "現在のページのアクションを表示します"
+    "message": "現在のページのアクションを表示する"
   },
   "o_cSavePageHelp": {
     "message": "ページドキュメントのみを保存します。画像、スタイルシート、その他の外部ファイルは含まれません。"
@@ -557,19 +557,19 @@
     "message": "タブ、タブグループ、または左側か右側のタブを保存します"
   },
   "o_cOpenDialog": {
-    "message": "どこに保存するかを常に尋ねる"
+    "message": "常に保存場所を尋ねる"
   },
   "o_cOpenDialogNoExt": {
-    "message": "ファイル名には拡張子がありません"
+    "message": "ファイル名に拡張子がない場合"
   },
   "o_cOpenDialogShift": {
-    "message": "Shift キーを押したままメニュー項目を選択すると"
+    "message": "Shift キーを押しながらメニュー項目を選択した場合"
   },
   "o_cOpenDialogOnFailure": {
-    "message": "ダウンロードが失敗する"
+    "message": "ダウンロードが失敗した場合"
   },
   "o_cDupeUniquify": {
-    "message": "一意の名前を作成します"
+    "message": "一意の名前を作成する"
   },
   "o_cDupeOverwrite": {
     "message": "上書き"
@@ -638,19 +638,19 @@
     "message": "Save In コンテキストメニュー項目"
   },
   "o_cKeyboardShortcutSubmenu": {
-    "message": "最後に使用したコンテキストサブメニュー項目"
+    "message": "「前回使用した場所」のサブメニュー項目"
   },
   "o_cKeyboardShortcutNumbers": {
     "message": "コンテキストサブメニュー項目に数字キーのショートカットを追加する"
   },
   "o_cKeyboardShortcutClickToSave": {
-    "message": "クリックして保存を有効にする"
+    "message": "「クリックして保存」を有効にする"
   },
   "o_cKeyboardShortcutClickToHelp": {
     "message": "既定では、Alt キーを押しながら画像またはメディア項目をクリックすると、前回使用したフォルダーまたは既定のダウンロードフォルダーに保存されます。Save In はページにクリックリスナーを追加します。一部の変数は使用できません。"
   },
   "o_cHostPermissionMissing": {
-    "message": "Save In はページのコンテンツにアクセスできません。クリックして保存を使用するには、すべてのサイトへのアクセスを許可します。"
+    "message": "Save In はページのコンテンツにアクセスできません。「クリックして保存」を使用するには、すべてのサイトへのアクセスを許可します。"
   },
   "o_cHostPermissionGrant": {
     "message": "アクセスを許可する"
@@ -668,7 +668,7 @@
     "message": "戻るボタン (4)"
   },
   "o_cKeyboardShortcutModifierForwardClick": {
-    "message": "進むボタン(5)"
+    "message": "進むボタン (5)"
   },
   "o_cKeyboardShortcutModifierHelp": {
     "message": "選択した修飾キーを押したまま、選択したクリック操作を行います。クリック操作だけを使用するには、両方の修飾キーで「None」を選択します。変更は既に開いているページにも適用されます。"
@@ -677,7 +677,7 @@
     "message": "別々のフォルダーに保存するには、同じクリック操作を別のキーで追加し、それぞれを keys: ルールで振り分けます。"
   },
   "o_cRestoreDefaults": {
-    "message": "デフォルトに戻す"
+    "message": "既定値に戻す"
   },
   "o_cTruncatePath": {
     "message": "ファイル名またはフォルダー名あたりの最大 UTF-8 バイト数"
@@ -686,13 +686,13 @@
     "message": "既定値: 240。Linux では通常、名前は 255 バイトに制限されます。Windows と macOS では通常、文字数ベースの制限が使われるため、より大きなバイト値が機能する場合があります。Save In は保存先のファイルシステムを検出できません。0 は制限なしです。"
   },
   "o_cReplaceInvalidCharsWith": {
-    "message": "無効な文字を次のように置き換えます"
+    "message": "無効な文字の置換先"
   },
   "o_cReplaceInvalidCharsWithHelp": {
     "message": "削除するには空白のままにします。無効な置換文字は無視されます。"
   },
   "o_cAppendMimeExtension": {
-    "message": "ファイル名に拡張子がない場合は拡張子を追加します"
+    "message": "ファイル名に拡張子がない場合は拡張子を追加する"
   },
   "o_cAppendMimeExtensionHelp": {
     "message": "拡張子のない URL の場合は、サーバーの Content-Type から拡張子を取得します。これにより、必要な場合にのみ小さな遅延が追加されます。"
@@ -716,10 +716,10 @@
     "message": "リダイレクト後など、Save In がバックグラウンドでファイルを取得するときに、該当する Cookie とブラウザー管理のサインインが含まれます。プライベートウィンドウのリクエストは匿名のままです。ブラウザーから直接ダウンロードする場合、認証情報はブラウザーが管理します。"
   },
   "o_cSetRefererHeader": {
-    "message": "Referer がない場合は、ページ URL を Referer として使用します"
+    "message": "Referer がない場合は、ページ URL を Referer として使用する"
   },
   "o_cSetRefererHeaderHelp": {
-    "message": "ウェブサイトではファイルを開けるのに Save In ではダウンロードできない、403 やアクセス拒否が表示される、またはエラーページが保存される場合に有効にしてください。影響を受けるファイルホストだけを下に追加してください。ページ URL がそのホストに送信されます。Chrome では、保存中に一致する各ファイルもメモリに保持されます。"
+    "message": "Web サイトではファイルを開けるのに Save In ではダウンロードできない、403 やアクセス拒否が表示される、またはエラーページが保存される場合に有効にしてください。影響を受けるファイルホストだけを下に追加してください。ページ URL がそのホストに送信されます。Chrome では、保存中に一致する各ファイルもメモリに保持されます。"
   },
   "o_cSetRefererHeaderFilter": {
     "message": "対象サイトに Referer を設定"
@@ -731,7 +731,7 @@
     "message": "設定をインポート"
   },
   "o_cExportSettings": {
-    "message": "設定のエクスポート"
+    "message": "設定をエクスポート"
   },
   "o_cDebugMode": {
     "message": "詳細な開発者ログを有効にする"
@@ -743,7 +743,7 @@
     "message": "なし"
   },
   "optionsUnsavedChanges": {
-    "message": "保存していない変更を破棄しますか、それとも編集を続けますか?"
+    "message": "保存していない変更を破棄しますか？それとも編集を続けますか？"
   },
   "optionsEditorUnsaved": {
     "message": "未保存の変更"
@@ -797,7 +797,7 @@
     "message": "埋め込みメディアの代わりにリンクターゲットがダウンロードされたときに通知する"
   },
   "o_cCloseTabOnSave": {
-    "message": "保存したら各タブを閉じます"
+    "message": "保存後に各タブを閉じる"
   },
   "o_lClickToSaveButton": {
     "message": "クリック操作"
@@ -830,7 +830,7 @@
     "message": "Save In について"
   },
   "html_absolutePathsAndHiddenPathSegmentsSuchAs": {
-    "message": "、絶対パス、および次のような非表示のパスセグメント"
+    "message": "）を含むパス、絶対パス、隠しパスセグメント（例:"
   },
   "html_add": {
     "message": "。コメントを付けるには行末に"
@@ -842,10 +842,10 @@
     "message": "保存先を追加"
   },
   "html_addsOneNestingLevel": {
-    "message": "ネストレベルが 1 つ追加されます。"
+    "message": "1 つごとに、階層が 1 つ深くなります。"
   },
   "html_areNotSupported": {
-    "message": "はサポートされていません。"
+    "message": "）はサポートされていません。"
   },
   "html_askAnAiAgentToDraftADownloadsMenu": {
     "message": "AI エージェントにフォルダーメニューの下書きを依頼する"
@@ -857,13 +857,13 @@
     "message": "を追加します。サブメニューを入れ子にするには行頭に"
   },
   "html_browsersOnlyLetExtensionsSaveInsideTheDefault": {
-    "message": "ブラウザでは、拡張機能の保存先が次のフォルダー内に限定されます："
+    "message": "ブラウザーでは、拡張機能の保存先が次の既定のフォルダー内に限定されます："
   },
   "html_buildTheDestinationsAndSubmenusShownInSaveIn": {
     "message": "Save In のコンテキストメニューに表示されるフォルダーとサブメニューを選択します。"
   },
   "html_butShowsCatPictures": {
-    "message": "、ただし「猫の写真」が表示されます。"
+    "message": "、表示名は「Cat pictures」です。"
   },
   "html_changeADisplayedName": {
     "message": "表示名を変更する"
@@ -878,13 +878,13 @@
     "message": "サブメニューを作成する"
   },
   "html_createsTwoSelectableRowsInTheDownloadsMenu": {
-    "message": "［保存メニュー］に 2 つのフォルダーを作成します。"
+    "message": "「保存メニュー」に 2 つのフォルダーを作成します。"
   },
   "html_defaultDownloadsDirectory": {
-    "message": "デフォルトのダウンロードフォルダー"
+    "message": "既定のダウンロードフォルダー"
   },
   "html_directoryEditorMode": {
-    "message": "フォルダーエディターモード"
+    "message": "フォルダーエディターのモード"
   },
   "html_discussions": {
     "message": "ディスカッション"
@@ -893,10 +893,10 @@
     "message": "ダウンロードフォルダー"
   },
   "html_each": {
-    "message": "それぞれ"
+    "message": "行頭の"
   },
   "html_eachLineAddsADestinationRelativeToYourBrowser": {
-    "message": "各行に保存先を追加します。基準はブラウザの"
+    "message": "各行が 1 つの保存先になります。基準の場所は、ブラウザーの"
   },
   "html_forExample": {
     "message": "たとえば、"
@@ -905,13 +905,13 @@
     "message": "保存先の作成方法"
   },
   "html_insertionReferences": {
-    "message": "挿入参照"
+    "message": "挿入用リファレンス"
   },
   "html_issues": {
-    "message": "問題点"
+    "message": "Issue"
   },
   "html_itself": {
-    "message": "それ自体"
+    "message": "そのもの"
   },
   "html_moreMenuSyntax": {
     "message": "その他のメニュー構文"
@@ -920,10 +920,10 @@
     "message": "相対フォルダーまたはメニュー命令を 1 行に 1 つ入力します。ファイルの保存先は次の場所を基準にします："
   },
   "html_openTheDefaultDownloadsDirectory": {
-    "message": "デフォルトのダウンロードフォルダーを開きます"
+    "message": "既定のダウンロードフォルダーを開く"
   },
   "html_pathsContaining": {
-    "message": "を含むパス"
+    "message": "親フォルダーの表記（"
   },
   "html_perLevel": {
     "message": "を 1 つ追加します。"
@@ -932,13 +932,13 @@
     "message": "Save In ウィキ"
   },
   "html_savesTo": {
-    "message": "保存先"
+    "message": "保存先は"
   },
   "html_savingOutsideTheDownloadsFolder": {
     "message": "ダウンロードフォルダー以外に保存する"
   },
   "html_separateGroups": {
-    "message": "別々のグループ"
+    "message": "グループを区切る"
   },
   "html_settingsSaveIn": {
     "message": "設定 — Save In"
@@ -947,7 +947,7 @@
     "message": "テンプレート"
   },
   "html_the": {
-    "message": "の"
+    "message": "ブラウザーの"
   },
   "html_toCreateNestedSubmenusUsingOne": {
     "message": "を追加します。階層が深くなるごとに"
@@ -962,16 +962,16 @@
     "message": "ウィキ"
   },
   "html_advancedUseCaptureGroups": {
-    "message": "詳細: キャプチャグループを使用する"
+    "message": "上級者向け: キャプチャグループを使用する"
   },
   "html_andItsSubdomainsUse": {
     "message": "example.com とそのサブドメインからの HTTPS ダウンロードに一致します。"
   },
   "html_andLaterGroupsIn": {
-    "message": "、およびその後のグループ"
+    "message": "。以降のグループも同様です。使用する場所:"
   },
   "html_askAnAiAgentToDraftRoutingRules": {
-    "message": "AI エージェントにルーティングルールの草案を依頼する"
+    "message": "AI エージェントにルーティングルールの下書きを依頼する"
   },
   "html_automaticallyMoveOrRenameDownloadsWhenTheirFilenameSource": {
     "message": "ファイル名、ソース、ページ、またはコンテキストが一致すると、ダウンロードの移動または名前変更が自動的に行われます。"
@@ -983,16 +983,16 @@
     "message": "ブラウザーのダウンロードを開く"
   },
   "html_becomes": {
-    "message": "になる"
+    "message": "→"
   },
   "html_clauseAndVariableReference": {
-    "message": "句と変数の参照"
+    "message": "句と変数のリファレンス"
   },
   "html_copyThisPromptIntoAnAgentOrUseWebmcp": {
-    "message": "このプロンプトをエージェントにコピーするか、外部統合から WebMCP を使用します。"
+    "message": "このプロンプトをエージェントにコピーするか、外部連携から WebMCP を使用します。"
   },
   "html_destination": {
-    "message": "保存先。"
+    "message": "で保存先を指定します。"
   },
   "html_destinationsAreRelativeToTheDownloadsMenuDestinationYou": {
     "message": "保存先はメニューで選んだフォルダーからの相対パスですが、クリックして保存する場合と自動保存の場合はダウンロードフォルダーが起点になります。クリックして保存する場合、comment: または menuindex: で一致したルールは、メニューで最後に選んだフォルダー内に保存されます。マッチャーの値には正規表現を使用します。詳しくは"
@@ -1010,7 +1010,7 @@
     "message": "保存ルールの末尾には次を指定します"
   },
   "html_filterClauses": {
-    "message": "フィルタ句"
+    "message": "句を絞り込む"
   },
   "html_filterRoutingTemplates": {
     "message": "ルーティングテンプレートを絞り込む"
@@ -1040,7 +1040,7 @@
     "message": "任意"
   },
   "html_parenthesesCapturePartsOfAMatcherSelectTheMatcher": {
-    "message": "括弧はマッチャーの一部をキャプチャします。でマッチャーを選択します"
+    "message": "括弧でマッチャーの一部をキャプチャします。対象のマッチャーを選択する句は"
   },
   "html_regularExpressionGuide": {
     "message": "正規表現ガイド"
@@ -1049,7 +1049,7 @@
     "message": "ルールは空白行で区切ります。"
   },
   "html_thenUse": {
-    "message": "、次に使用します"
+    "message": "です。キャプチャした値は次の変数で参照します:"
   },
   "html_toIncludeEveryPathThisIsNotARegular": {
     "message": "すべてのパスに一致します。クエリパラメーターと明示的なポートは照合できません。"
@@ -1076,7 +1076,7 @@
     "message": "トリガー"
   },
   "html_clickToSaveShortcutCombination": {
-    "message": "クリックして保存するショートカットの組み合わせ"
+    "message": "「クリックして保存」のショートカットの組み合わせ"
   },
   "html_columns": {
     "message": "列"
@@ -1133,7 +1133,7 @@
     "message": "もっと見る"
   },
   "html_mouseOnlyLeftClickWillReplaceNormalClicksOn": {
-    "message": "この機能が有効になっている間は、保存可能なメディアとリンクに対する通常のクリックがマウスのみの左クリックに置き換えられます。"
+    "message": "この機能が有効な間は、保存可能なメディアやリンクを修飾キーなしで左クリックすると、通常のクリック動作の代わりに保存されます。"
   },
   "html_ms": {
     "message": "秒"
@@ -1151,13 +1151,13 @@
     "message": "「ページソース」パネルのプレビュー"
   },
   "html_primaryModifier": {
-    "message": "主な修飾子"
+    "message": "1 つ目の修飾キー"
   },
   "html_saveTheseAsShortcutFiles": {
     "message": "ショートカットファイルを使用する対象"
   },
   "html_secondModifier": {
-    "message": "2 番目の修飾子"
+    "message": "2 つ目の修飾キー"
   },
   "html_selection": {
     "message": "選択"
@@ -1175,10 +1175,10 @@
     "message": "タブ"
   },
   "html_video": {
-    "message": "ビデオ"
+    "message": "動画"
   },
   "html_video24Mb2": {
-    "message": "ビデオ · 2.4 MB · #2"
+    "message": "動画 · 2.4 MB · #2"
   },
   "html_advancedEditIdsAsText": {
     "message": "上級者向け：ID をテキストとして編集"
@@ -1202,7 +1202,7 @@
     "message": "スニペットをクリックしてコピーします。"
   },
   "html_counterValue": {
-    "message": "カウンタ値"
+    "message": "カウンターの値"
   },
   "html_current": {
     "message": "現在"
@@ -1223,13 +1223,13 @@
     "message": "拡張機能 ID"
   },
   "html_externalDownloadAccess": {
-    "message": "外部ダウンロードへのアクセス"
+    "message": "外部からのダウンロード許可"
   },
   "html_externalIntegrations": {
-    "message": "外部統合"
+    "message": "外部連携"
   },
   "html_integrationGuide": {
-    "message": "統合ガイド"
+    "message": "連携ガイド"
   },
   "html_letTrustedExtensionsSendUrlsThroughSaveInS": {
     "message": "信頼できる拡張機能が Save In のルーティングルールと名前変更ルールを介して URL を送信できるようにします。"
@@ -1304,10 +1304,10 @@
     "message": "承認待ち"
   },
   "html_resetTo0": {
-    "message": "0にリセット"
+    "message": "0 にリセット"
   },
   "html_setValue": {
-    "message": "設定値"
+    "message": "値を設定"
   },
   "html_theseExtensionsTriedToStartADownloadAddOnly": {
     "message": "これらの拡張機能からダウンロード開始の要求がありました。信頼できる拡張機能だけを追加してください。要求された URL は保存されません。"
@@ -1328,7 +1328,7 @@
     "message": "コミュニティに質問する"
   },
   "html_aVeryDiligentOrganizer": {
-    "message": "とても熱心な主催者です"
+    "message": "とても働き者の整理係"
   },
   "html_aWatercolorLuckyCatCarefullyOrganizingDocumentsPhotographsFilm": {
     "message": "書類、写真、フィルム、本を丁寧に整理する水彩の招き猫"
@@ -1340,10 +1340,10 @@
     "message": "チェック中…"
   },
   "html_closeAboutSaveIn": {
-    "message": "Save In について閉じる"
+    "message": "「Save In について」を閉じる"
   },
   "html_closeReferences": {
-    "message": "参照を閉じる"
+    "message": "リファレンスを閉じる"
   },
   "html_contextMenus": {
     "message": "コンテキストメニュー"
@@ -1367,19 +1367,19 @@
     "message": "Save In は"
   },
   "html_keepsSettingsRoutingRulesLocalHistoryAndRestartSafe": {
-    "message": "設定、ルーティングルール、ローカル履歴、再起動しても安全な状態を保持します。"
+    "message": "設定、ルーティングルール、ローカル履歴、再起動後も引き継ぐ状態を保存します。"
   },
   "html_letsChromeConvertFetchedFileDataIntoTemporaryDownload": {
-    "message": "Chrome で、フェッチしたファイルデータを一時的なダウンロード URL に変換します。"
+    "message": "Chrome で、取得したファイルデータを一時的なダウンロード URL に変換できるようにします。"
   },
   "html_loadingClauses": {
-    "message": "条項をロード中…"
+    "message": "句を読み込み中…"
   },
   "html_loadingVariables": {
-    "message": "変数をロード中…"
+    "message": "変数を読み込み中…"
   },
   "html_luckyOrganizingCat": {
-    "message": "幸運な整理猫"
+    "message": "整理する招き猫"
   },
   "html_messageFirstOrASmallRelayExtensionMustDo": {
     "message": " メッセージを送信するか、小さな中継用拡張機能が代わりに送信する必要があります。Video DownloadHelper には、Save In から直接呼び出せる安定した連携 API がありません。"
@@ -1394,7 +1394,7 @@
     "message": "リファレンス"
   },
   "html_referenceType": {
-    "message": "参照タイプ"
+    "message": "リファレンスの種類"
   },
   "html_reportAnIssue": {
     "message": "問題を報告する"
@@ -1436,7 +1436,7 @@
     "message": "最近の失敗はブラウザーセッションが終了するまでこのデバイスに保存されます。詳細ログを有効にすると、ルーティングとダウンロードの詳細もブラウザーの開発者コンソールに出力され、オフにするまで有効なままです。「プライベートブラウジングのアクティビティを記憶する」が有効でない限り、プライベートブラウジングでの操作は除外されます。"
   },
   "html_toConnectOpenThisPageInABrowserThat": {
-    "message": "接続するには: WebMCP をサポートするブラウザでこのページを開き、開いたままにして、ブラウザ内エージェントにこのタブを指定します。わかりやすい言葉で質問してください — 例: 「ダウンロードしたファイルをウェブサイトと日付ごとにフォルダーに分類し、各ファイルに番号を付け、失敗した場合にのみ通知します。」"
+    "message": "接続するには、WebMCP をサポートするブラウザーでこのページを開いたままにし、ブラウザー内エージェントにこのタブを指定します。普段の言葉で依頼できます。例:「ダウンロードしたファイルを Web サイトと日付ごとにフォルダーに分け、各ファイルに番号を付けて、失敗したときだけ通知して。」"
   },
   "html_tools": {
     "message": "ツール"
@@ -1445,13 +1445,13 @@
     "message": "バージョン"
   },
   "html_websiteAccess": {
-    "message": "ウェブサイトへのアクセス"
+    "message": "Web サイトへのアクセス"
   },
   "html_whyThesePermissionsAreNeeded": {
     "message": "これらの権限が必要な理由"
   },
   "html_alsoWorks": {
-    "message": "も動作します）"
+    "message": "も使用できます）"
   },
   "html_amOrPmLocalTime": {
     "message": "午前または午後（現地時間）"
@@ -1478,7 +1478,7 @@
     "message": "現在の分"
   },
   "html_currentMonth": {
-    "message": "当月"
+    "message": "現在の月"
   },
   "html_currentMonthNameEnglish": {
     "message": "現在の月の名前（英語）"
@@ -1487,10 +1487,10 @@
     "message": "現在の秒"
   },
   "html_currentYear": {
-    "message": "今年"
+    "message": "現在の年"
   },
   "html_iso8601WeekYear": {
-    "message": "ISO 8601週番号の年"
+    "message": "ISO 8601 週番号の年"
   },
   "html_hostnameOfThePage": {
     "message": "ページのホスト名"
@@ -1499,25 +1499,25 @@
     "message": "ソースのホスト名"
   },
   "html_iso8601WeekNumber": {
-    "message": "ISO 8601 週番号 ("
+    "message": "ISO 8601 週番号（"
   },
   "html_lastLabelOfTheSourceHostname": {
     "message": "ソースホスト名の最後のラベル"
   },
   "html_pageHostnameWithoutSubdomains": {
-    "message": "サブドメインのないページのホスト名"
+    "message": "サブドメインを除いたページのホスト名"
   },
   "html_pageTitleLowercasedAndDashed": {
-    "message": "ページタイトル、小文字、破線"
+    "message": "ページタイトル（小文字、ハイフン区切り）"
   },
   "html_pageTitleLowercasedWithUnderscores": {
-    "message": "ページタイトル、小文字でアンダースコア付き"
+    "message": "ページタイトル（小文字、アンダースコア区切り）"
   },
   "html_pathPartOfTheSourceUrlSeparatorsAreSanitized": {
     "message": "ソース URL のパス部分（区切り文字はサニタイズされます）"
   },
   "html_sourceHostnameWithoutSubdomains": {
-    "message": "サブドメインのないソースホスト名"
+    "message": "サブドメインを除いたソースのホスト名"
   },
   "html_standard": {
     "message": "標準"
@@ -1553,31 +1553,31 @@
     "message": "使用ごとに一意のランダムな v4 UUID"
   },
   "html_autoIncrementingNumberThatAdvancesOncePerSavedDownload": {
-    "message": "ダウンロードが保存されるたびに増加し、再起動しても維持される数値。ダウンロードカウンターの下で表示またはリセットします。"
+    "message": "ダウンロードが保存されるたびに増加し、再起動しても維持される数値。「ダウンロードカウンター」で表示またはリセットできます。"
   },
   "html_blankIfTheServerDoesnTAnswer": {
     "message": " 利用できない場合は空白になります。"
   },
   "html_captureGroupWhere": {
-    "message": "グループごとにキャプチャされたテキスト"
+    "message": "次のグループでキャプチャされたテキスト:"
   },
   "html_charactersForDeeperNesting": {
-    "message": "より深いネストのための文字"
+    "message": "を追加します"
   },
   "html_createsASeparatorInTheContextMenu": {
-    "message": "コンテキストメニューにセパレータを作成します"
+    "message": "コンテキストメニューに区切り線を作成します"
   },
   "html_createsASubmenuItemAddMore": {
-    "message": "サブメニュー項目を作成します。さらに追加"
+    "message": "サブメニュー項目を作成します。階層を深くするには、さらに"
   },
   "html_fileExtensionDerivedFromThe": {
-    "message": "ファイル拡張子は、"
+    "message": "次の情報から判定したファイル拡張子:"
   },
   "html_first12LowercaseHexCharactersOfTheDownloadedFile": {
-    "message": "ダウンロードしたファイルの SHA-256 の最初の 12 文字の小文字 16 進数。この値を準備すると、保存する前にファイルがフェッチされてハッシュ化されるため、プレビューまたは使用できない場合は空白になります。ハッシュが失敗してもダウンロードは続行されます。長い準備は履歴からキャンセルできます。"
+    "message": "ダウンロードしたファイルの SHA-256 の先頭 12 文字（小文字の 16 進数）。この値を得るために保存前にファイルを取得してハッシュを計算するため、プレビューでは空白になります。使用できない場合も空白です。ハッシュの計算に失敗してもダウンロードは続行されます。時間のかかる準備は「履歴」からキャンセルできます。"
   },
   "html_full64CharacterLowercaseSha256ItSharesThe": {
-    "message": "完全な 64 文字の小文字 SHA-256。と合わせて計算されます。"
+    "message": "SHA-256 の全 64 文字（小文字）。変数"
   },
   "html_fullActualFilenameAfterContentDisposition": {
     "message": "解決されたファイル名（Content-Disposition を含む）"
@@ -1595,16 +1595,16 @@
     "message": "ルーティングとファイル名のみ"
   },
   "html_specialRowsUsedOnlyInTheDownloadsMenu": {
-    "message": "［保存メニュー］でのみ使用される特別な行"
+    "message": "「保存メニュー」でのみ使用される特別な行"
   },
   "html_theN": {
-    "message": "; 1 をグループ番号に置き換えます。"
+    "message": "。1 は目的のグループ番号に置き換えてください。"
   },
   "html_theServerS": {
     "message": "サーバーの"
   },
   "html_theUrlAfterFollowingRedirectsViaTheSameHead": {
-    "message": "リダイレクト後の URL。と同じリクエストを使用します"
+    "message": "リダイレクト後の URL。取得には次と同じリクエストを使用します:"
   },
   "html_urlDerivedExtensionAlias": {
     "message": "URL から派生した拡張子。別名:"
@@ -1613,7 +1613,7 @@
     "message": "。これによりわずかな遅延が発生し、使用できない場合は空白になります。"
   },
   "html_whenBothVariablesAreUsed": {
-    "message": "両方の変数が使用される場合。"
+    "message": "も使用する場合は、両方の値がまとめて計算されます。"
   },
   "html_clausesAreOnlyUsedInRuleDefinitionsForRouting": {
     "message": "ルーティングルールは、句を使用して、どのダウンロードを移動または名前変更するかを決定します。"
@@ -1622,10 +1622,10 @@
     "message": "テンプレートにはカスタマイズできる既製のルールがあります。Save In は最初の一致を使用するため、一般的なテンプレートは特定のテンプレートより後に配置してください。"
   },
   "html_forCaseInsensitiveMatching": {
-    "message": "大文字と小文字を区別しないマッチングの場合。"
+    "message": "とすると、大文字と小文字を区別せずに照合します。"
   },
   "html_matcherClausesUse": {
-    "message": "マッチャー句が使用する"
+    "message": "マッチャー句の値は"
   },
   "html_matchers": {
     "message": "マッチャー"
@@ -1694,7 +1694,7 @@
     "message": "正規表現"
   },
   "html_renamingTheFileKeepsItsOwnNameEG": {
-    "message": "変更されないため、元の名前が維持されます（例："
+    "message": "変更されないため、元の名前が維持されます (例:"
   },
   "html_required": {
     "message": "必須"
@@ -1703,19 +1703,19 @@
     "message": "ダウンロードを指定したパスへ移動するか、指定したパターンで名前を変更します。フォルダーへ移動するには、パターンの末尾に"
   },
   "html_selectsTheMatcherForRegexCaptureGroupVariables": {
-    "message": "正規表現キャプチャグループが利用可能なマッチャーを選択します。"
+    "message": "次の変数で使用する正規表現キャプチャグループを持つマッチャーを選択します:"
   },
   "html_splitMultipleCaptureTargetsWithA": {
-    "message": "。複数のキャプチャ対象を区切る"
+    "message": "。複数のキャプチャ対象の区切り文字は"
   },
   "html_captureClauseCompatibility": {
     "message": "マッチャー句をまたいでグループ番号を連続させるには capturegroups: を使用します。capture: は従来の平坦化されたインデックス配置を維持します。"
   },
   "html_stringsAddJavascriptRegexFlagsAfterTheMatcherName": {
-    "message": "。マッチャー名の後に JavaScript フラグを追加します。たとえば、使用します"
+    "message": "です。マッチャー名の後に JavaScript フラグを追加できます。たとえば、"
   },
   "html_toRouteIntoAFolder": {
-    "message": "を付けるとフォルダーへ移動できます。"
+    "message": "を付けます。"
   },
   "sourcePanelDockFloating": {
     "message": "フローティング"
@@ -1793,7 +1793,7 @@
     "message": "Save In のダウンロードを Webhook に通知する"
   },
   "html_webhookAlwaysIncludes": {
-    "message": "すべてのリクエストにリソース URL、どのイベントか、ダウンロード ID、ISO 8601 のタイムスタンプが含まれます。"
+    "message": "すべてのリクエストに、リソース URL、イベントの種類、ダウンロード ID、ISO 8601 形式のタイムスタンプが含まれます。"
   },
   "html_webhookAdditionalData": {
     "message": "追加データ"
@@ -1865,7 +1865,7 @@
     "message": "ソースの種類"
   },
   "routeDebuggerAnySourceKind": {
-    "message": "任意のソースの種類"
+    "message": "すべてのソースの種類"
   },
   "routeDebuggerMenuIndex": {
     "message": "メニューインデックス"
@@ -1972,25 +1972,25 @@
     "message": "ファイル名は"
   },
   "o_lShortcutEnterOrReset": {
-    "message": "ショートカットを入力するか、「リセット」を使用します。"
+    "message": "ショートカットを入力するか、「既定値に戻す」を選択してください。"
   },
   "o_lShortcutFormat": {
     "message": "Ctrl+Shift+G のような形式を使用します。"
   },
   "o_lShortcutPrimaryModifier": {
-    "message": "修飾子として Ctrl、Alt、Command、または MacCtrl を含めます。"
+    "message": "修飾キーとして Ctrl、Alt、Command、または MacCtrl を含めてください。"
   },
   "o_lShortcutAddKey": {
-    "message": "修飾子の後にキーを追加します。"
+    "message": "修飾キーの後にキーを追加してください。"
   },
   "o_lShortcutOneKey": {
-    "message": "修飾子には 1 つのキーを使用します。"
+    "message": "修飾キーと組み合わせるキーは 1 つだけにしてください。"
   },
   "o_lShortcutValidKey": {
     "message": "Y、5、F12、PageDown などの有効なキーを選択します。"
   },
   "o_lShortcutNoRepeats": {
-    "message": "キーや修飾子を繰り返さないでください。"
+    "message": "キーや修飾キーを繰り返さないでください。"
   },
   "o_lClickToSaveDuplicateBinding": {
     "message": "2 つのクリック操作で同じクリックとキーが使われています。どちらかを変更してください。"
@@ -1999,19 +1999,19 @@
     "message": "適用できます。"
   },
   "o_lShortcutChangeUnsupported": {
-    "message": "このブラウザは、ここでのショートカットの変更をサポートしていません。"
+    "message": "このブラウザーは、ここでのショートカットの変更をサポートしていません。"
   },
   "o_lShortcutRejected": {
-    "message": "ブラウザはこのショートカットを受け入れませんでした。予約されているか使用中の可能性があります。"
+    "message": "ブラウザーはこのショートカットを受け入れませんでした。予約されているか使用中の可能性があります。"
   },
   "o_lShortcutUpdated": {
     "message": "ショートカットが更新されました。"
   },
   "o_lShortcutResetUnsupported": {
-    "message": "このブラウザは、ここでのショートカットのリセットをサポートしていません。"
+    "message": "このブラウザーでは、ここでショートカットを既定値に戻すことはできません。"
   },
   "o_lShortcutReset": {
-    "message": "ショートカットをリセットしました。"
+    "message": "ショートカットを既定値に戻しました。"
   },
   "o_lShortcutLegacyValue": {
     "message": "旧形式の値：$VALUE$",
@@ -2023,10 +2023,10 @@
     }
   },
   "o_lAccessKeyInvalid": {
-    "message": "1 つの文字または数字を使用します。既存の保存された値は、変更されるまでサポートされ続けます。"
+    "message": "英数字を 1 文字使用してください。保存済みの値は、変更するまで引き続き使用できます。"
   },
   "o_lShortcutFormatAnyBrowser": {
-    "message": "どのブラウザでも動作します"
+    "message": "どのブラウザーでも動作します"
   },
   "o_lShortcutFormatLegacyInternet": {
     "message": "従来のインターネットショートカット"
@@ -2050,7 +2050,7 @@
     "message": "サイトと URL"
   },
   "ruleTemplateCategorySaveContext": {
-    "message": "保存元"
+    "message": "保存の開始方法"
   },
   "ruleTemplateImagesPerSiteName": {
     "message": "サイト別フォルダーに画像を保存"
@@ -2074,7 +2074,7 @@
     "message": "スクリーンショットを月別に整理"
   },
   "ruleTemplateScreenshotsByMonthDescription": {
-    "message": "スクリーンショットと画面キャプチャのファイル名を日付別フォルダーに保存します"
+    "message": "スクリーンショットや画面キャプチャのファイルを日付別フォルダーに保存します"
   },
   "ruleTemplatePdfsName": {
     "message": "PDF をドキュメントフォルダーに保存"
@@ -2176,7 +2176,7 @@
     "message": "URL の一部を取り込む"
   },
   "ruleTemplateCaptureUrlDescription": {
-    "message": "正規表現のキャプチャグループを保存先ファイル名に使用します"
+    "message": "正規表現のキャプチャグループを保存するファイル名に使用します"
   },
   "ruleTemplateBrowserInboxName": {
     "message": "ブラウザーのダウンロード用フォルダー"
@@ -2366,7 +2366,7 @@
     "message": "移動"
   },
   "historyMoveDownloadsRoot": {
-    "message": "ダウンロード"
+    "message": "ダウンロードフォルダー"
   },
   "historyMoveDone": {
     "message": "保存を移動しました。ファイルは新しいフォルダーにダウンロードされました。"
@@ -2505,7 +2505,7 @@
     "message": "変数"
   },
   "o_lSourcePanelShortcutResetHelp": {
-    "message": "リセットすると、ブラウザーが推奨する既定値に戻ります。"
+    "message": "「既定値に戻す」を選ぶと、ブラウザーが提案するショートカットになります。"
   },
   "o_lShortcutFormatLinux": {
     "message": "Linux デスクトップショートカット"
@@ -2538,7 +2538,7 @@
     "message": "クラシックテーマ"
   },
   "o_lUiThemeGroupSaveIn": {
-    "message": "オーダーメイド"
+    "message": "オリジナル"
   },
   "o_lUiThemeGroupPremium": {
     "message": "プレミアム"
@@ -2592,7 +2592,7 @@
     "message": "ミッドナイト"
   },
   "o_lUiThemePastelPink": {
-    "message": "ブラッシュ"
+    "message": "ブラッシュピンク"
   },
   "o_lUiThemePaper": {
     "message": "ペーパー"
@@ -2725,7 +2725,7 @@
     "message": "新しい順"
   },
   "sourcePanelSortRelevance": {
-    "message": "関連性"
+    "message": "関連度順"
   },
   "sourcePanelSortOldest": {
     "message": "古い順"
@@ -2737,7 +2737,7 @@
     "message": "名前順"
   },
   "sourcePanelKindAudio": {
-    "message": "オーディオ"
+    "message": "音声"
   },
   "sourcePanelKindDocument": {
     "message": "ドキュメント"
@@ -2884,7 +2884,7 @@
     "message": "展開後のパス"
   },
   "routeDebuggerPathBase": {
-    "message": "メニューから保存すると、選んだフォルダーがこのパスの前に付きます。クリックして保存する場合と自動保存の場合は、ダウンロードフォルダーが起点になります。"
+    "message": "メニューから保存すると、選んだフォルダーがこのパスの前に付きます。「クリックして保存」と自動保存の場合は、ダウンロードフォルダーが起点になります。"
   },
   "routeDebuggerFinalPath": {
     "message": "最終パス"
@@ -2899,7 +2899,7 @@
     }
   },
   "routeDebuggerSelected": {
-    "message": "使用"
+    "message": "一致（使用）"
   },
   "routeDebuggerAlsoMatches": {
     "message": "一致（未使用）"
@@ -2972,7 +2972,7 @@
     }
   },
   "routeVisualEditorMode": {
-    "message": "ルーティングルールの編集モード"
+    "message": "ルーティングルールエディターのモード"
   },
   "routeVisualAddRule": {
     "message": "ルールを追加"
@@ -3105,7 +3105,7 @@
     "message": "この保存先とその子項目をメニューに表示しない"
   },
   "html_keepsARuleWithoutRunningIt": {
-    "message": "ルールを実行せずに保持します"
+    "message": "を指定すると、ルールを実行せずに残せます"
   },
   "autoDownloadHeading": {
     "message": "ページソースを自動保存"
@@ -3201,7 +3201,7 @@
     "message": "ビジュアルモードに切り替える前に、テキストモードでエラーを修正してください。"
   },
   "autoDownloadEmpty": {
-    "message": "自動保存ルールはまだありません。ルールを追加し、サイトとソースを選択してから有効にしてください。"
+    "message": "自動化ルールはまだありません。ルールを追加し、サイトとソースを選択してから有効にしてください。"
   },
   "autoDownloadRule": {
     "message": "ルール"
@@ -3231,7 +3231,7 @@
     "message": "pageurl:、pagedomain:、pagerootdomain: のいずれかの条件を追加してください"
   },
   "ruleAutomaticMissingSource": {
-    "message": "ソースのアドレス、ドメイン、種類、拡張子のいずれかの条件を追加してください"
+    "message": "ソースのアドレス、ドメイン、種類、拡張子、ページ要素のいずれかの条件を追加してください"
   },
   "ruleReachabilityAutomaticOff": {
     "message": "自動保存がオフのため、このルールは「$OPTION$」をオンにするまで動作しません。",
@@ -3243,7 +3243,7 @@
     }
   },
   "ruleReachabilityChannelOff": {
-    "message": "現在の設定では、このルールに一致するソースは検出されません。「$OPTION$」をオンにすると供給されます。",
+    "message": "現在の設定では、このルールに一致するソースは検出されません。「$OPTION$」をオンにすると検出されるようになります。",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3252,7 +3252,7 @@
     }
   },
   "ruleReachabilityChannelOffEither": {
-    "message": "現在の設定では、このルールに一致するソースは検出されません。「$OPTION$」または「$OPTION2$」をオンにすると供給されます。",
+    "message": "現在の設定では、このルールに一致するソースは検出されません。「$OPTION$」または「$OPTION2$」をオンにすると検出されるようになります。",
     "placeholders": {
       "option": {
         "content": "$1",
@@ -3479,7 +3479,7 @@
     "message": "一致するサイトで Save In をオフにする（任意）"
   },
   "o_cPerSiteDisableListHelp": {
-    "message": "1 行につき 1 つの WebExtension 一致パターンを入力します。一致するページでは、クリックして保存、ページソース、自動保存がオフになります。"
+    "message": "1 行につき 1 つの WebExtension マッチパターンを入力します。一致するページでは、「クリックして保存」、ページソース、自動保存がオフになります。"
   },
   "o_cPerSiteDisableListInvalid": {
     "message": "無効なパターンです。修正するまでこの行は無視されます。"
@@ -3710,13 +3710,13 @@
     "message": "最近の保存先"
   },
   "o_lRecentLocationsHelp": {
-    "message": "最近使用した保存先を0～5件表示します。"
+    "message": "最近使用した保存先を 0～5 件表示します。"
   },
   "pathVisualAlwaysAsk": {
-    "message": "保存場所を常に確認"
+    "message": "常に保存場所を尋ねる"
   },
   "pathVisualAlwaysAskAccessible": {
-    "message": "$ROW$ の保存場所を常に確認",
+    "message": "$ROW$ の保存場所を常に尋ねる",
     "placeholders": {
       "row": {
         "content": "$1",
@@ -3949,7 +3949,7 @@
     "message": "選択を解除"
   },
   "sourcePanelSelectedCount": {
-    "message": "$COUNT$件を選択中",
+    "message": "$COUNT$ 件を選択中",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -3958,7 +3958,7 @@
     }
   },
   "sourcePanelHiddenSelectedCount": {
-    "message": "$COUNT$件が非表示",
+    "message": "$COUNT$ 件が非表示",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -3970,7 +3970,7 @@
     "message": "選択項目を保存"
   },
   "sourcePanelBatchConfirm": {
-    "message": "選択した$COUNT$件のソースを保存しますか？",
+    "message": "選択した $COUNT$ 件のソースを保存しますか？",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -3985,7 +3985,7 @@
     "message": "キャンセル"
   },
   "sourcePanelBatchSaving": {
-    "message": "$COUNT$件のソースを保存中…",
+    "message": "$COUNT$ 件のソースを保存中…",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -3994,7 +3994,7 @@
     }
   },
   "sourcePanelBatchSaved": {
-    "message": "$COUNT$件のダウンロードを開始しました",
+    "message": "$COUNT$ 件のダウンロードを開始しました",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -4099,22 +4099,22 @@
     }
   },
   "html_advancedFetchADifferentUrl": {
-    "message": "詳細: 別の URL を取得する"
+    "message": "上級者向け: 別の URL を取得する"
   },
   "html_captureReferencesAndRoutingVariablesSubstituteVerbatim": {
-    "message": "、キャプチャ参照とルーティング変数はそのまま置き換わり、ファイル名のサニタイズは行われません。"
+    "message": "のいずれかにしてください。キャプチャ参照とルーティング変数はそのまま置き換わり、ファイル名のサニタイズは行われません。"
   },
   "html_downloadsFromAnExpandedUrlTemplateInsteadOfTheMatched": {
-    "message": "一致したソースではなく、展開された URL テンプレートからダウンロードします。"
+    "message": "は、一致したソースの代わりに、展開した URL テンプレートからダウンロードします。"
   },
   "html_downloadsFromThisUrlTemplateInsteadOfTheMatchedSource": {
-    "message": "一致したソースではなく、この URL テンプレートからダウンロードします。"
+    "message": "一致したソースの代わりに、この URL テンプレートからダウンロードします。"
   },
   "html_downloadsTheOriginalResolutionImageInstead": {
     "message": "小さいプレビューではなく、元の解像度の画像をダウンロードします。"
   },
   "html_fetchClauseCompatibility": {
-    "message": "通常のブラウザーダウンロードのルーティングではスキップされます。名前の変更はできますが、URL の置き換えはできません。メニュー、クリックして保存、自動保存では引き続き使用されますが、展開後に使用可能な HTTP(S) URL にならない場合は保存に失敗します。"
+    "message": "通常のブラウザーダウンロードのルーティングではスキップされます。名前の変更はできますが、URL の置き換えはできません。メニュー、「クリックして保存」、自動保存では引き続き使用されますが、展開後に使用可能な HTTP(S) URL にならない場合は保存に失敗します。"
   },
   "html_orLiteral": {
     "message": "または"
@@ -4123,7 +4123,7 @@
     "message": "は引き続き保存先とファイル名を制御します。"
   },
   "html_stillSetsTheDestinationAndFilenameMustStartWith": {
-    "message": "は引き続き保存先とファイル名を設定します。次で始める必要があります"
+    "message": "は引き続き保存先とファイル名を設定します。URL の先頭は"
   },
   "routeDebuggerFetchTemplate": {
     "message": "書き換えテンプレート"
@@ -4168,16 +4168,16 @@
     "message": "タイトルスラッグへのファイル名変更"
   },
   "ruleTemplateTwitterHandlePrefixDescription": {
-    "message": "Twitter または X の投稿から保存したファイルにアカウントのハンドルを先頭に追加します"
+    "message": "Twitter または X の投稿から保存したファイル名の先頭にアカウントのハンドルを追加します"
   },
   "ruleTemplateTwitterHandlePrefixName": {
     "message": "Twitter/X のハンドルを先頭に追加"
   },
   "ruleTemplateTwitterOriginalsDescription": {
-    "message": "Twitter と X の画像リンクを元のフル解像度ファイルに書き換えます"
+    "message": "Twitter と X の画像リンクを、公開されている最大サイズの画像に書き換えます"
   },
   "ruleTemplateTwitterOriginalsName": {
-    "message": "Twitter/X 画像の元データ"
+    "message": "Twitter/X の最大サイズ画像"
   },
   "ruleTemplateWikimediaOriginalDescription": {
     "message": "Wikimedia Commons のサムネイルリンクを元のフルサイズファイルに書き換えます"
@@ -4261,7 +4261,7 @@
     "message": "ファイル名が完全に解決された後（fetch: の書き換えを含む）、長さ制限の前に適用されます。フォルダーには影響しません。記録された通常のブラウザーダウンロードでは、置換にコンテンツハッシュが不要な場合にだけ使用されます。パターン内でリテラルの ' -> ' を使うには、スペースをエスケープして書きます (\\x20->)。"
   },
   "html_advancedRenameTheSavedFile": {
-    "message": "詳細: 保存するファイルの名前を変更する"
+    "message": "上級者向け: 保存するファイルの名前を変更する"
   },
   "html_renameGuideDescription": {
     "message": "は最終ファイル名を編集します。' -> ' の前のパターンは正規表現で、その後のリテラル置換テキストではルーティング変数とキャプチャ参照を使用できます。フォルダーには影響しません。"
@@ -4288,7 +4288,7 @@
     "message": "デバイス上のルールアシスタント"
   },
   "promptAssistantIntro": {
-    "message": "ファイルの保存先を説明すると、確認用の振り分けルールを1つ提案します。"
+    "message": "ファイルの保存先を説明すると、確認用のルーティングルールを 1 つ提案します。"
   },
   "html_theAssistantNeedsTheBrowsersBuiltIn": {
     "message": "このアシスタントにはブラウザー内蔵の"
@@ -4309,7 +4309,7 @@
     "message": "状態"
   },
   "promptAssistantPromptLabel": {
-    "message": "振り分けルールを説明"
+    "message": "ルーティングルールを説明"
   },
   "promptAssistantPromptPlaceholder": {
     "message": "example.com の PNG ファイルを Images/example に保存"
@@ -4426,13 +4426,13 @@
     "message": "クイック保存フォルダー"
   },
   "o_cQuickSaveUseDirectory": {
-    "message": "ダウンロードではなくこのフォルダーに保存する"
+    "message": "ダウンロードフォルダーではなくこのフォルダーに保存する"
   },
   "o_cQuickSaveOnly": {
     "message": "コンテキストメニューにクイック保存のみを表示"
   },
   "o_cQuickSaveOnlyHelp": {
-    "message": "Save In のサブメニューをなくし、1 クリックで保存します。ブラウザーは項目が 1 つのときだけサブメニューを省くため、フォルダー一覧・最後に使用した項目・その他のメニュー操作も同時になくなります。"
+    "message": "Save In のサブメニューをなくし、1 クリックで保存します。ブラウザーは項目が 1 つのときだけサブメニューを省くため、フォルダー一覧、「前回使用した場所」、その他のメニュー操作も表示されなくなります。"
   },
   "o_cClickToSaveUseDefault": {
     "message": "常に既定の保存先に保存する"
@@ -4444,7 +4444,7 @@
     "message": "新しいフォルダーにダウンロードしています。完了後に元のファイルを削除します。"
   },
   "promptAssistantSingleRule": {
-    "message": "下書きにはルールを1つだけ含める必要があります"
+    "message": "下書きにはルールを 1 つだけ含める必要があります"
   },
   "ruleCssSyntaxUnverified": {
     "message": "バックグラウンド検証では CSS セレクターの構文は確認されません"
@@ -4519,7 +4519,7 @@
     "message": "クリック操作"
   },
   "routeDebuggerAnyGesture": {
-    "message": "任意のクリック操作"
+    "message": "すべてのクリック操作"
   },
   "routeDebuggerClickKeys": {
     "message": "クリックして保存のキー"
@@ -4528,10 +4528,10 @@
     "message": "クリックして保存"
   },
   "html_linkTitleVariableDescription": {
-    "message": "クリックしたリンクにページで指定された title 属性です。"
+    "message": "クリックしたリンクの title 属性です（ページで指定されている場合）。"
   },
   "html_linkDownloadVariableDescription": {
-    "message": "リンクにページで指定されたダウンロード名です。"
+    "message": "リンクが提案するダウンロード名です（ページで指定されている場合）。"
   },
   "html_altTextVariableDescription": {
     "message": "保存した画像にページで指定された alt 属性です。"
