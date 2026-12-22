@@ -527,6 +527,24 @@ describe("page source collection", () => {
     ]);
   });
 
+  test("classifies less common media links and previews only what browsers play", () => {
+    document.body.innerHTML = `
+      <a href="a.m4v">a</a><a href="b.OGV">b</a><a href="c.avi">c</a>
+      <a href="d.opus">d</a><a href="e.wma">e</a><a href="module.ts">f</a>`;
+    expect(
+      collectPageSources(document, { includeBackgrounds: false, resourceHints: false }).map(
+        ({ kind, previewable }) => [kind, previewable],
+      ),
+    ).toEqual([
+      ["video", true],
+      ["video", true],
+      ["video", false],
+      ["audio", true],
+      ["audio", false],
+      ["link", true],
+    ]);
+  });
+
   test("classifies linked audio and streams and can omit all links", () => {
     document.body.innerHTML = `
       <a href="sound.flac">sound</a><a href="playlist.m3u8">playlist</a><a href="">same page</a>`;

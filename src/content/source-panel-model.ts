@@ -820,16 +820,19 @@ export const collectPageSourceCandidates = (
       const path = new URL(href).pathname.toLocaleLowerCase();
       const kind: PageSourceKind = /\.(?:png|jpe?g|gif|webp|svg|avif)$/.test(path)
         ? "image"
-        : /\.(?:mp4|webm|mov|mkv)$/.test(path)
+        : /\.(?:mp4|m4v|webm|ogv|mov|mkv|avi|mpe?g|3gp|wmv|flv)$/.test(path)
           ? "video"
-          : /\.(?:mp3|ogg|wav|m4a|flac)$/.test(path)
+          : /\.(?:mp3|ogg|oga|opus|wav|m4a|aac|weba|wma|flac)$/.test(path)
             ? "audio"
             : /\.(?:m3u8|mpd)$/.test(path)
               ? "stream"
               : path.endsWith(".pdf")
                 ? "document"
                 : "link";
-      add(href, kind, element, true, undefined, "anchor");
+      // Media the browser cannot play still counts as media, but gets a plain
+      // icon, and stays out of automatic saves, which take previewable media only.
+      const playable = !/\.(?:avi|mpe?g|wmv|flv|wma)$/.test(path);
+      add(href, kind, element, playable, undefined, "anchor");
     });
   }
   if (options.includeBackgrounds !== false) {
