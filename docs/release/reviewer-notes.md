@@ -5,7 +5,7 @@ why it requests each permission, how to exercise the main flows, and what data
 it does and does not handle. Keep this in sync with `manifest.json` and the
 [store descriptions](../store/descriptions.md) at each release.
 
-- Version: 4.2.0
+- Version: 4.3.0
 - Manifest: MV3, one shared `manifest.json` for Firefox (event page) and Chrome
   (service worker). Minimum Firefox 140, minimum Chrome 123.
 
@@ -37,6 +37,10 @@ is no account and no first-party server.
   HLS/DASH manifests and fetch/XHR media, including from workers and
   cross-origin frames, that the DOM scan misses. Turning the option off or
   revoking the permission tears the listener down immediately.
+- `scripting` — adds one bundled script, `content-frame.js`, to the embedded
+  frames of a page while its Page Sources panel is open, so the panel can list
+  video and audio in players from other sites. It is not added at any other time,
+  and no remote code is injected.
 - `storage` — saves the user's settings, routing rules, and local history in
   `storage.local`; transient per-download state and the separate private **Last
   used** destination in `storage.session`. The private destination is removed

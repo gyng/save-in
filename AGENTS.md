@@ -126,7 +126,10 @@ temporary URLs, or special request context. Page-generated `blob:` downloads
 are unreadable to Firefox's background, so a second experimental option has the
 content script take over the link click and send the bytes; every result other
 than a confirmed save must replay the download natively, and the click may only
-be cancelled once the page's policy is known to allow the read. Downloads
+be cancelled once the page's policy is known to allow the read. Pages that click
+a link they never attach are invisible to it, so the background also reroutes
+such a download from `onCreated`: it saves a routed copy first and removes the
+browser's file only once that copy is complete and at a different path. Downloads
 initiated by Save In or another extension are excluded. A shared optional
 WebExtension match-pattern filter limits both tracking and routing.
 
