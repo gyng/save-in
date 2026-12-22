@@ -166,7 +166,8 @@ export const runScriptMediaVisitScenario = async ({
   const filenames = async (minimumComplete = 1) =>
     (
       await control.downloads.wait({
-        filenameRegex: folder,
+        // Windows paths separate the folders with backslashes.
+        filenameRegex: folder.replace(/^.*\//, ""),
         minimumComplete,
         timeoutMs: 10000,
       })
