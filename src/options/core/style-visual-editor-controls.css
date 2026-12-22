@@ -18,15 +18,15 @@
   opacity: 0.75;
 }
 
-.visual-editor-control:hover {
+.visual-editor-control:where(:not(:disabled)):hover {
   color: inherit;
   background-color: var(--hover-bg);
   opacity: 1;
 }
 
 .visual-editor-control:disabled {
+  color: var(--disabled-control-color);
   cursor: default;
-  opacity: 0.25;
 }
 
 /* The More button is the same control in both editors, so it is described once.

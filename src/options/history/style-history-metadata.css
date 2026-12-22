@@ -161,6 +161,20 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  max-inline-size: 100%;
+}
+
+.history-move-picker select {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* A word, not an icon: opt out of the fixed icon box. */
+.history-move-picker .history-move-confirm {
+  flex: none;
+  inline-size: auto;
+  padding-inline: var(--space-2);
+  opacity: 1;
 }
 
 .history-file {

@@ -88,8 +88,14 @@
 }
 
 :is(.path-editor-action-menu, .rule-editor-card-action-menu, .rule-add-menu-options).menu-popover
-  > :is(button, .visual-editor-control):is(:hover, :active) {
+  > :is(button, .visual-editor-control):not(:disabled):is(:hover, :active) {
   background: var(--hover-bg);
+}
+
+/* Outranks each menu's own text and danger colors. */
+:is(.path-editor-action-menu, .rule-editor-card-action-menu).menu-popover
+  .visual-editor-control:disabled {
+  color: var(--disabled-control-color);
 }
 
 .visual-editor-row-actions {

@@ -210,6 +210,9 @@ body:not(#settings-page) {
   block-size: 18px;
   vertical-align: text-bottom;
   margin-inline-end: var(--space-2);
+  /* The row centers on control height; the icon belongs with the title's capitals. */
+  position: relative;
+  inset-block-start: 2px;
   align-self: center;
   filter: var(--app-icon-filter);
 }

@@ -86,6 +86,10 @@
     align-items: center;
   }
 
+  .history-table td > .routed-chip {
+    justify-self: start;
+  }
+
   .history-table td.history-status::before {
     flex: 0 0 100%;
   }

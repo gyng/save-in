@@ -197,7 +197,10 @@
   background-color: var(--panel-border);
 }
 
-.path-editor-row.is-disabled > :not(.visual-editor-enabled) {
+/* The More menu stays out: opacity would show the rows behind it, and its
+   stacking context would let the rows below cover the menu and take clicks. */
+.path-editor-row.is-disabled > :not(.visual-editor-enabled, .path-editor-actions),
+.path-editor-row.is-disabled > .path-editor-actions > :not(.path-editor-more) {
   opacity: 0.55;
 }
 

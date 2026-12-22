@@ -119,14 +119,15 @@
 .history-table th {
   text-align: start;
   font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-text-muted);
   font-weight: 600;
   padding-block: 0 var(--space-1);
   padding-inline: 0 var(--space-3);
   border-block-end: 1px solid var(--panel-border);
-  white-space: nowrap;
+  /* Long translated headings break inside their column, not over the next. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
 }
 
 .history-table th.sortable {
@@ -143,8 +144,6 @@
   color: inherit;
   background: transparent;
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
 }
 
 .history-sort-button:hover {
