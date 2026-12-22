@@ -33,14 +33,18 @@ const toAsciiHost = (value: string): string => {
 };
 
 const parseMatchPattern = (pattern: string): ParsedMatchPattern | Error => {
-  const parts = pattern.match(/^(\*|https?|file|ftp):\/\/([^/]*)(\/.*)$/);
+  // `blob:` before a web pattern is a Save In extension to the WebExtension
+  // grammar: a page-minted download's URL is `blob:<origin>/<uuid>`, and the
+  // standard grammar has no way to name it (#240). It must be written out, so
+  // existing web patterns keep excluding blobs.
+  const parts = pattern.match(/^((?:blob:)?(?:\*|https?)|file|ftp):\/\/([^/]*)(\/.*)$/);
   if (!parts) return new Error("Invalid WebExtension match pattern");
   const [, rawScheme, host, path] = parts as RegExpMatchArray & [string, string, string, string];
   if (rawScheme !== "file" && host.length === 0) {
     return new Error("Network match patterns require a host");
   }
   const escapeRegExp = (value: string): string => value.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
-  const scheme = rawScheme === "*" ? "https?" : rawScheme;
+  const scheme = rawScheme.replace("*", "https?");
   // Hosts are case-insensitive per the match-pattern spec, and the URL parser
   // lowercases them, so compile the host lowercased to match. The path stays
   // case-sensitive, and `host` is returned unchanged for the editor's offsets.
@@ -109,6 +113,8 @@ const withoutFragment = (url: string): string => {
 const canonicalForMatch = (url: string): string => {
   try {
     const parsed = new URL(url);
+    // A blob URL has no host of its own; the origin lives in its opaque path.
+    if (parsed.protocol === "blob:") return `blob:${canonicalForMatch(parsed.pathname)}`;
     return `${parsed.protocol}//${parsed.host}${parsed.pathname}${parsed.search}`;
   } catch {
     return withoutFragment(url);

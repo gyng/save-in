@@ -1349,6 +1349,54 @@ test("ordinary browser downloads can be routed and tracked without adoption", as
   }
 });
 
+test("page-minted blob downloads can be routed through a blob URL filter", async () => {
+  const server = http.createServer((_req, res) => {
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.end('<a id="minted" download="minted.bin">download</a>');
+  });
+  const port = await listenLocal(server);
+  const target = `127.0.0.1:${port}`;
+
+  try {
+    await control.options.set({
+      routeBrowserDownloads: true,
+      browserDownloadFiltersEnabled: true,
+      browserDownloadFilter: "blob:http://127.0.0.1/*",
+      filenamePatterns: "sourceurl: ^blob:http://127\\.0\\.0\\.1\ninto: blob-routed/:filename:",
+    });
+    await cdp.openTab(PORT, `http://${target}/`);
+    await waitForPageCondition(
+      (expression, timeoutMs) => cdp.evalInTarget(PORT, target, expression, timeoutMs),
+      "Boolean(document.querySelector('#minted'))",
+      { description: "page-minted blob download page" },
+    );
+    // Revoke straight after the click, as pages that mint downloads commonly do.
+    await cdp.evalInTarget(
+      PORT,
+      target,
+      `(() => {
+        const link = document.querySelector("#minted");
+        link.href = URL.createObjectURL(new Blob(["page-minted bytes"]));
+        link.click();
+        URL.revokeObjectURL(link.href);
+        return true;
+      })()`,
+    );
+
+    const rows = await waitForDownloads("minted.*\\.bin");
+    expect(rows.at(-1)?.state).toBe("complete");
+    expect(rows.at(-1)?.filename).toMatch(/blob-routed[\\/]minted.*\.bin$/);
+  } finally {
+    await control.options.set({
+      routeBrowserDownloads: false,
+      browserDownloadFiltersEnabled: false,
+      browserDownloadFilter: "",
+      filenamePatterns: "",
+    });
+    await closeLocal(server);
+  }
+});
+
 test("paths textarea renders a live menu-tree preview", async () => {
   const preview = decodeString(
     await evalOptions(`new Promise((resolve, reject) => {

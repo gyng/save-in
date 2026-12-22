@@ -63,6 +63,26 @@ describe("pattern list grammar", () => {
     ]);
   });
 
+  test("blob: patterns match page-minted URLs by origin without widening web patterns", () => {
+    const blob = "blob:https://claude.ai/0b0d4c1e-7a52-4f0e-9d53-6a3b1f0e2c11";
+    expect(matchesAnyPattern(blob, "blob:https://claude.ai/*")).toBe(true);
+    expect(matchesAnyPattern(blob, "blob:*://*.claude.ai/*")).toBe(true);
+    expect(matchesAnyPattern("blob:http://127.0.0.1:8080/id", "blob:*://127.0.0.1/*")).toBe(true);
+
+    expect(matchesAnyPattern(blob, "blob:https://other.test/*")).toBe(false);
+    expect(matchesAnyPattern(blob, "*://claude.ai/*")).toBe(false);
+    expect(matchesAnyPattern("https://claude.ai/file", "blob:https://claude.ai/*")).toBe(false);
+    // An opaque-origin blob names no site to match.
+    expect(matchesAnyPattern("blob:null/id", "blob:*://*/*")).toBe(false);
+
+    const { entries, issues } = parseMatchPatternList(
+      "blob:https://claude.ai/*\nblob:file:///*\nblob:https:///*",
+    );
+    // The editor derives token offsets from the scheme's written length.
+    expect(entries.map(({ value }) => value.scheme)).toEqual(["blob:https"]);
+    expect(issues.map(({ line }) => line)).toEqual([2, 3]);
+  });
+
   test("compiles regular expressions atomically for callers", () => {
     const valid = parseRegularExpressionList("example\\.com\n/files/");
     expect(valid.issues).toEqual([]);

@@ -11,6 +11,7 @@ export interface E2EStoredOptionValues {
   autoDownloadLive: boolean;
   autoDownloadMaxPerPage: string | number;
   autoDownloadPrivate: boolean;
+  browserDownloadFiltersEnabled: boolean;
   browserDownloadFilter: string;
   browserDownloadPageDetails: boolean;
   closeTabOnSave: boolean;

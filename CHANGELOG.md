@@ -224,6 +224,10 @@
 
 # 4.1.0
 
+- Browser-download URL filters now accept `blob:` patterns such as
+  `blob:https://claude.ai/*`, so Chrome can route files a page generates itself
+  while a filter is on (#240). Existing patterns match exactly what they did
+  before. Firefox still cannot reroute these downloads.
 - Expanded click-to-save from one modifier/button pair to multiple configurable
   gestures, including middle, right, back, forward, double-left, and long-left
   click with a hold configurable from 250 to 2,000 milliseconds. Routing rules
