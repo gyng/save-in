@@ -12,6 +12,7 @@ import {
   SOURCE_PANEL_COPY_VALUE_SLOT,
   formatSourcePanelCopy,
 } from "../shared/source-panel-copy.ts";
+import { lastingSourceUrl } from "../shared/page-blob.ts";
 import { preferredScrollBehavior } from "../shared/motion-preference.ts";
 import { sourcePanelViewport } from "./source-panel-format.ts";
 import { createSourceKindIcon, setButtonIcon } from "./source-panel-icons.ts";
@@ -470,7 +471,8 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     save.addEventListener("click", () => ctx.panelSendDownload(currentSourceRecord(source)));
 
     actionMenu.append(locate);
-    if (panelOptions.onCreateRule) {
+    // Automatic rules match a source's site, which only a web address names.
+    if (panelOptions.onCreateRule && /^https?:/.test(source.url)) {
       const createRule = document.createElement("button");
       createRule.type = "button";
       createRule.setAttribute("role", "menuitem");
@@ -504,7 +506,8 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   };
 
   // Copies the URL for a downloader like yt-dlp: streams cannot be saved
-  // through the downloads API, so the panel hands over the address instead.
+  // through the downloads API, so the panel hands over the address instead. A
+  // player's blob: stream has none, but downloaders accept the page's.
   const buildCopyCommandAction = (source: PageSource): HTMLButtonElement => {
     const { copy } = ctx;
     const copyCommand = document.createElement("button");
@@ -514,7 +517,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     copyCommand.title = copy.copyYtDlpHelp;
     copyCommand.addEventListener("click", () => {
       void navigator.clipboard
-        .writeText(source.url)
+        .writeText(lastingSourceUrl(source.url, window.location.href))
         .then(() => {
           copyCommand.textContent = copy.copied;
           ctx.announce(copy.copied);

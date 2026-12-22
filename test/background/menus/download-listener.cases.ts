@@ -1860,6 +1860,18 @@ describe("addDownloadListener", () => {
       expect(lastState().info.suggestedFilename).toBe("shortcut.url");
     });
 
+    test("a shortcut to a generated image points at its page", async () => {
+      options.shortcutMedia = true;
+      Menus.addPaths(["dir1"], ["image"]);
+      await listener({ ...mediaClick, srcUrl: "blob:https://example.com/id" });
+      expect(vi.mocked(makeShortcut)).toHaveBeenCalledWith(
+        "HTML_REDIRECT",
+        mediaClick.pageUrl,
+        undefined,
+        expect.anything(),
+      );
+    });
+
     test("link clicks can save shortcuts", async () => {
       options.shortcutLink = true;
 

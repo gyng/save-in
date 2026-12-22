@@ -1,6 +1,7 @@
 import { options } from "../config/options-data.ts";
 import { Path } from "../routing/path.ts";
 import { DOWNLOAD_TYPES } from "../shared/constants.ts";
+import { lastingSourceUrl } from "../shared/page-blob.ts";
 import type { DownloadPipelineState, SourceSidecarRequest } from "./download-types.ts";
 import { launchDownload } from "./download.ts";
 import { makeShortcut, sourceSidecarPath } from "./shortcut.ts";
@@ -10,7 +11,7 @@ export const createSourceSidecarRequest = (
   sourceUrl: string,
   title?: string,
 ): SourceSidecarRequest => ({
-  sourceUrl,
+  sourceUrl: lastingSourceUrl(sourceUrl, state.info.pageUrl),
   ...(title ? { title } : {}),
   ...(state.info.pageUrl ? { pageUrl: state.info.pageUrl } : {}),
   ...(state.info.menuItemId ? { menuItemId: state.info.menuItemId } : {}),
@@ -41,7 +42,7 @@ export const launchSourceSidecar = async (
     options.shortcutType,
     options.truncateLength,
   );
-  // Null for a source a shortcut cannot point at, such as a `data:` or `blob:`
+  // Null for a source a shortcut cannot point at, such as a `data:`
   // address: there is nothing to link back to.
   const shortcutUrl = makeShortcut(options.shortcutType, request.sourceUrl, request.title);
   if (shortcutUrl === null) return;

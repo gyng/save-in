@@ -27,6 +27,16 @@ describe("shortcut content creation", () => {
     ).toEqual({ sourceUrl: "https://example.com/source" });
   });
 
+  test("a source link for a generated file points at its page", () => {
+    const request = (info: { pageUrl?: string }) =>
+      createSourceSidecarRequest(
+        { info, scratch: {}, path: { finalize: () => ".", toString: () => "." } },
+        "blob:https://example.com/id",
+      ).sourceUrl;
+    expect(request({ pageUrl: "https://example.com/view" })).toBe("https://example.com/view");
+    expect(request({})).toBe("blob:https://example.com/id");
+  });
+
   test("keeps the routed folder while adopting the browser-resolved filename", async () => {
     expect(
       resolveSourceSidecarPrimaryPath(

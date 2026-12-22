@@ -46,6 +46,7 @@ import {
   parseContextImage,
   type ContextImage,
 } from "../shared/context-image.ts";
+import { lastingSourceUrl } from "../shared/page-blob.ts";
 import { rebuildMenus } from "./menu-rebuild.ts";
 import {
   CONTEXT_LINK_METADATA_REQUEST,
@@ -506,9 +507,12 @@ const handleContextMenuClickInternal = async (
       (downloadType === DOWNLOAD_TYPES.PAGE && options.shortcutPage);
 
     if (saveAsShortcut) {
-      const shortcut = makeShortcut(options.shortcutType, url, clickTab?.title, {
-        browserDocument: downloadType === DOWNLOAD_TYPES.PAGE,
-      });
+      const shortcut = makeShortcut(
+        options.shortcutType,
+        lastingSourceUrl(url, info.pageUrl),
+        clickTab?.title,
+        { browserDocument: downloadType === DOWNLOAD_TYPES.PAGE },
+      );
       // Fetchable but not linkable, such as a `data:` image: a shortcut to it
       // would open nothing, and saving the media in its place is not what the
       // option asks for.

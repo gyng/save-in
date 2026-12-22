@@ -3011,6 +3011,22 @@ describe("Page Sources panel interactions", () => {
     );
   });
 
+  test("a generated video offers its page to downloaders and no automatic rule", async () => {
+    document.body.innerHTML = `<video src="blob:http://localhost/id"></video>`;
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    toggleSourcePanel(vi.fn(), { includeBackgrounds: false, live: false, onCreateRule: vi.fn() });
+    const actions = [
+      ...getSourcePanelHostForTesting()!.shadowRoot!.querySelectorAll<HTMLButtonElement>(
+        ".action-menu button",
+      ),
+    ];
+    expect(actions.some(({ textContent }) => textContent === "Create automatic rule")).toBe(false);
+    actions.find(({ textContent }) => textContent?.includes("yt-dlp"))!.click();
+    expect(writeText).toHaveBeenCalledWith(window.location.href);
+    vi.unstubAllGlobals();
+  });
+
   test("Alt-clicking non-save action buttons does not trigger a row download", () => {
     document.body.innerHTML = `<img src="cat.jpg">`;
     const sendDownload = vi.fn();
