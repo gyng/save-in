@@ -290,7 +290,7 @@
     "description": "Warning under a Visual-editor automatic rule card whose sourcekind:/mediatype: patterns match none of the six page source kinds. Used in src/options/rule-editor/rule-visual-editor.ts."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "This rule only matches plain links, which automatic saving never adopts.",
+    "message": "This rule only matches plain links, which are never saved automatically.",
     "description": "Warning under a Visual-editor automatic rule card whose source kind conditions only match the plain link kind. Used in src/options/rule-editor/rule-visual-editor.ts."
   },
   "ruleReachabilityEmptyVariable": {
@@ -360,7 +360,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "Automatic discovery never adopts plain links, so current settings would never discover this source.",
+    "message": "Plain links are never saved automatically, so current settings would never find this source.",
     "description": "Route debugger note when the debugged automatic-context input names the plain link kind, which automatic discovery never adopts. Used in src/options/route-debugger/route-debugger.ts."
   },
   "routeDebuggerReachabilityAutomaticOff": {
@@ -551,7 +551,7 @@
     "description": "Section heading on the options page. Used in src/options/options.html."
   },
   "o_sBrowserDownloads": {
-    "message": "Browser routings",
+    "message": "Browser downloads",
     "description": "Section heading on the options page. Used in src/options/options.html."
   },
   "o_lBrowserDownloadsHelp": {
@@ -4929,7 +4929,7 @@
     "description": "Checkbox label that opts in to adopting anchors (<a href>) pointing at PDF documents or HLS/DASH stream manifests during automatic saving. Off by default. Used in src/options/options.html."
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Adopts linked PDF and HLS/DASH manifest files, whether or not linked media is included.",
+    "message": "Saves linked PDFs and streaming playlist files (HLS/DASH), even when linked media is not included.",
     "description": "Explains that this option turns on link discovery for documents and streams independently of the media-links option. Used in src/options/options.html."
   },
   "autoDownloadBackgrounds": {
@@ -4941,7 +4941,7 @@
     "description": "Checkbox label that opts in to adopting HLS/DASH manifest URLs discovered in resource timing during automatic saving. Off by default. Used in src/options/options.html."
   },
   "autoDownloadManifestsHelp": {
-    "message": "Saves the manifest file itself, not the assembled stream.",
+    "message": "Saves the playlist file, not the video itself.",
     "description": "Clarifies that Save In downloads the playlist file and does not assemble segmented media. Used in src/options/options.html."
   },
   "autoDownloadDataUrls": {
@@ -4949,7 +4949,7 @@
     "description": "Checkbox label that opts in to adopting self-contained inline data: image, video, and audio URLs during automatic saving. Off by default. Used in src/options/options.html."
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Adopts self-contained data: URLs, up to 2 MB each; larger ones are skipped.",
+    "message": "Saves images and media stored in the page itself, up to 2 MB each. Larger ones are skipped.",
     "description": "Explains that inline data: sources are adopted with a 2 MB per-URL size limit. Used in src/options/options.html."
   },
   "autoDownloadScriptMedia": {

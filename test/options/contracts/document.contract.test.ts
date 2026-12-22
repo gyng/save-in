@@ -83,7 +83,7 @@ test.each([
   expect(group).not.toBeNull();
 });
 
-test("keeps Browser routings actions concise, described, and task ordered", () => {
+test("keeps Browser downloads actions concise, described, and task ordered", () => {
   const document = documentForOptions();
   const panel = document.getElementById("section-browser-downloads")?.parentElement;
   const controls = [

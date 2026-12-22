@@ -688,7 +688,7 @@
     "message": "Regras de roteamento"
   },
   "o_sBrowserDownloads": {
-    "message": "Roteamento do navegador"
+    "message": "Downloads do navegador"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Opcionalmente, rastreie ou direcione downloads iniciados por páginas da web ou pelo navegador. Os downloads iniciados por Save In ou outra extensão são excluídos."
@@ -1543,7 +1543,7 @@
     "message": "JSON – dados completos"
   },
   "html_key": {
-    "message": "Chave"
+    "message": "Tecla"
   },
   "html_link": {
     "message": "Link"
@@ -3132,7 +3132,7 @@
     "message": "Incluir documentos e transmissões vinculados"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Adota arquivos PDF e manifestos HLS/DASH vinculados, independentemente de a mídia vinculada estar incluída."
+    "message": "Salva PDFs e playlists de streaming (HLS/DASH) vinculados, mesmo quando a mídia vinculada não está incluída."
   },
   "autoDownloadBackgrounds": {
     "message": "Incluir imagens de fundo CSS"
@@ -3141,13 +3141,13 @@
     "message": "Procurar playlists de vídeo por streaming quando possível (HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Salva o próprio arquivo de manifesto, não a transmissão remontada."
+    "message": "Salva a playlist, não o vídeo em si."
   },
   "autoDownloadDataUrls": {
     "message": "Incluir imagens e mídias data: embutidas"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Adota URLs data: autônomas, até 2 MB cada; as maiores são ignoradas."
+    "message": "Salva imagens e mídias contidas na própria página, até 2 MB cada. As maiores são ignoradas."
   },
   "autoDownloadScriptMedia": {
     "message": "Incluir mídia carregada por scripts"
@@ -3268,7 +3268,7 @@
     "message": "As condições de tipo de fonte não correspondem a nenhum tipo de fonte da página; esta regra nunca poderá ser aplicada."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Esta regra corresponde apenas a links simples, que o salvamento automático nunca adota."
+    "message": "Esta regra corresponde apenas a links simples, que nunca são salvos automaticamente."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "A variável $VARIABLE$ fica sempre vazia em salvamentos automáticos.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "A descoberta automática nunca adota links simples; portanto, esta fonte nunca seria descoberta."
+    "message": "Links simples nunca são salvos automaticamente; portanto, as configurações atuais nunca encontrariam esta fonte."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "O salvamento automático está desativado; esta fonte não seria salva até “$OPTION$” ser ativado.",

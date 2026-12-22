@@ -164,7 +164,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
       case "link-only":
         return localize(
           "ruleReachabilityLinkOnly",
-          "This rule only matches plain links, which automatic saving never adopts.",
+          "This rule only matches plain links, which are never saved automatically.",
         );
       case "empty-variable":
         return localize(

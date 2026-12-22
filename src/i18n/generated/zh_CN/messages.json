@@ -263,7 +263,7 @@
     "message": "路由规则"
   },
   "o_sBrowserDownloads": {
-    "message": "浏览器路由"
+    "message": "浏览器下载"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "可选择跟踪或路由由网页或浏览器启动的下载。由 Save In 或其他扩展程序启动的下载除外。"
@@ -446,7 +446,7 @@
     "message": "删除所有历史记录…"
   },
   "o_lSearchOptions": {
-    "message": "搜索选项"
+    "message": "在选项中搜索"
   },
   "o_lVariableList": {
     "message": "变量列表"
@@ -3132,7 +3132,7 @@
     "message": "包含链接的文档和流媒体"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "无论是否包含链接的媒体，都会采集链接的 PDF 和 HLS/DASH 清单文件。"
+    "message": "即使未包含链接的媒体，也会保存链接的 PDF 和流媒体播放列表文件（HLS/DASH）。"
   },
   "autoDownloadBackgrounds": {
     "message": "包含 CSS 背景图像"
@@ -3141,13 +3141,13 @@
     "message": "尽可能查找流媒体视频播放列表（HLS/DASH）"
   },
   "autoDownloadManifestsHelp": {
-    "message": "保存清单文件本身，而非合成后的流媒体。"
+    "message": "保存播放列表文件，而非视频本身。"
   },
   "autoDownloadDataUrls": {
     "message": "包含内联 data: 图像和媒体"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "采集自包含的 data: URL，每个最大 2 MB；更大的会被跳过。"
+    "message": "保存页面自身内嵌的图像和媒体，每个最大 2 MB。更大的会被跳过。"
   },
   "autoDownloadScriptMedia": {
     "message": "包含脚本加载的媒体"
@@ -3268,7 +3268,7 @@
     "message": "来源类型条件与任何页面来源类型都不匹配，因此此规则永远不会生效。"
   },
   "ruleReachabilityLinkOnly": {
-    "message": "此规则只匹配普通链接，而自动保存从不采用普通链接。"
+    "message": "此规则只匹配普通链接，而普通链接从不会自动保存。"
   },
   "ruleReachabilityEmptyVariable": {
     "message": "$VARIABLE$ 变量在自动保存中始终为空。",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "自动发现从不采用普通链接，因此当前设置永远不会发现此来源。"
+    "message": "普通链接从不会自动保存，因此当前设置永远不会找到此来源。"
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "自动保存已关闭，开启“$OPTION$”后才会保存此来源。",

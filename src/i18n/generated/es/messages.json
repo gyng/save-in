@@ -688,7 +688,7 @@
     "message": "Reglas de enrutamiento"
   },
   "o_sBrowserDownloads": {
-    "message": "Enrutamiento del navegador"
+    "message": "Descargas del navegador"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Puede registrar o enrutar las descargas iniciadas por páginas web o por el navegador. Se excluyen las descargas iniciadas por Save In u otra extensión."
@@ -871,7 +871,7 @@
     "message": "Eliminar todo el historial…"
   },
   "o_lSearchOptions": {
-    "message": "Opciones de búsqueda"
+    "message": "Buscar opciones"
   },
   "o_lVariableList": {
     "message": "Lista de variables"
@@ -3132,7 +3132,7 @@
     "message": "Incluir documentos y transmisiones enlazados"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Adopta archivos PDF y manifiestos HLS/DASH enlazados, se incluyan o no los medios enlazados."
+    "message": "Guarda los PDF y las listas de reproducción de streaming (HLS/DASH) enlazados, aunque no se incluyan los medios enlazados."
   },
   "autoDownloadBackgrounds": {
     "message": "Incluir imágenes de fondo CSS"
@@ -3141,13 +3141,13 @@
     "message": "Buscar listas de reproducción de vídeo en streaming cuando sea posible (HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Guarda el propio archivo de manifiesto, no la transmisión ensamblada."
+    "message": "Guarda la lista de reproducción, no el vídeo."
   },
   "autoDownloadDataUrls": {
     "message": "Incluir imágenes y medios data: incrustados"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Adopta URL data: autónomas de hasta 2 MB cada una; las mayores se omiten."
+    "message": "Guarda las imágenes y los medios contenidos en la propia página, de hasta 2 MB cada uno. Los más grandes se omiten."
   },
   "autoDownloadScriptMedia": {
     "message": "Incluir medios cargados por scripts"
@@ -3268,7 +3268,7 @@
     "message": "Las condiciones de tipo de fuente no coinciden con ningún tipo de fuente de página; esta regla nunca podrá aplicarse."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Esta regla solo coincide con enlaces simples, que el guardado automático nunca adopta."
+    "message": "Esta regla solo coincide con enlaces simples, que nunca se guardan automáticamente."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "La variable $VARIABLE$ siempre está vacía en los guardados automáticos.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "El descubrimiento automático nunca adopta enlaces simples, por lo que esta fuente nunca se descubriría."
+    "message": "Los enlaces simples nunca se guardan automáticamente, por lo que la configuración actual nunca encontraría esta fuente."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "El guardado automático está desactivado; esta fuente no se guardaría hasta activar «$OPTION$».",

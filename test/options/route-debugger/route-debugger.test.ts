@@ -1549,7 +1549,7 @@ test("conjunctive gates, link inputs, and the parked master switch each note pre
   sourceKind.value = "link";
   sourceUrl.value = "https://example.test/page";
   run.click();
-  await vi.waitFor(() => expect(noteText()).toContain("plain links"));
+  await vi.waitFor(() => expect(noteText()).toContain("Plain links"));
   expect(noteText()).not.toContain("Turn on");
 
   // The parked master switch is an informational footnote after the advice.
@@ -1571,7 +1571,7 @@ test("conjunctive gates, link inputs, and the parked master switch each note pre
   sourceKind.value = "link";
   sourceUrl.value = "https://example.test/other";
   run.click();
-  await vi.waitFor(() => expect(noteText()).toContain("plain links"));
+  await vi.waitFor(() => expect(noteText()).toContain("Plain links"));
   expect(result.querySelectorAll(".route-debugger-reachability-note").length).toBe(1);
 });
 

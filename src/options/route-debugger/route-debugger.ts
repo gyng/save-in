@@ -454,7 +454,7 @@ export const setupRouteDebugger = (): void => {
           "warning",
           localize(
             "routeDebuggerReachabilityLink",
-            "Automatic discovery never adopts plain links, so current settings would never discover this source.",
+            "Plain links are never saved automatically, so current settings would never find this source.",
           ),
         ),
       );

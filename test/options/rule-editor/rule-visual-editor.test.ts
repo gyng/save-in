@@ -647,7 +647,7 @@ describe("routing visual editor", () => {
     );
   });
 
-  test("opens the shared editor from Browser routings without changing its mode", () => {
+  test("opens the shared editor from Browser downloads without changing its mode", () => {
     localStorage.setItem("saveInRulesEditorMode", "text");
     const navigate = vi.fn();
     document.addEventListener("save-in:navigate-option", navigate, { once: true });
@@ -662,7 +662,7 @@ describe("routing visual editor", () => {
     );
   });
 
-  test("navigates Browser routings to the active visual editor", () => {
+  test("navigates Browser downloads to the active visual editor", () => {
     localStorage.setItem("saveInRulesEditorMode", "visual");
     const navigate = vi.fn();
     document.addEventListener("save-in:navigate-option", navigate, { once: true });

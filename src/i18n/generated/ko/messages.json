@@ -263,7 +263,7 @@
     "message": "라우팅 규칙"
   },
   "o_sBrowserDownloads": {
-    "message": "브라우저 라우팅"
+    "message": "브라우저 다운로드"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "선택적으로 웹페이지나 브라우저에서 시작된 다운로드를 추적하거나 라우팅합니다. Save In 또는 다른 확장 프로그램으로 시작된 다운로드는 제외됩니다."
@@ -446,7 +446,7 @@
     "message": "모든 기록 삭제…"
   },
   "o_lSearchOptions": {
-    "message": "검색 옵션"
+    "message": "옵션 검색"
   },
   "o_lVariableList": {
     "message": "변수 목록"
@@ -3132,7 +3132,7 @@
     "message": "링크된 문서와 스트림 포함"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "링크된 미디어 포함 여부와 관계없이 링크된 PDF와 HLS/DASH 매니페스트 파일을 가져옵니다."
+    "message": "링크된 미디어를 포함하지 않아도 링크된 PDF와 스트리밍 재생목록 파일(HLS/DASH)을 저장합니다."
   },
   "autoDownloadBackgrounds": {
     "message": "CSS 배경 이미지 포함"
@@ -3141,13 +3141,13 @@
     "message": "가능한 범위에서 스트리밍 동영상 재생목록 찾기(HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "조립된 스트림이 아니라 매니페스트 파일 자체를 저장합니다."
+    "message": "동영상 자체가 아니라 재생목록 파일을 저장합니다."
   },
   "autoDownloadDataUrls": {
     "message": "인라인 data: 이미지 및 미디어 포함"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "자체 포함된 data: URL을 개당 최대 2 MB까지 가져옵니다. 더 큰 것은 건너뜁니다."
+    "message": "페이지 자체에 포함된 이미지와 미디어를 개당 최대 2 MB까지 저장합니다. 더 큰 것은 건너뜁니다."
   },
   "autoDownloadScriptMedia": {
     "message": "스크립트가 불러오는 미디어 포함"
@@ -3268,7 +3268,7 @@
     "message": "소스 종류 조건이 어떤 페이지 소스 종류와도 일치하지 않아 이 규칙은 적용될 수 없습니다."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "이 규칙은 일반 링크에만 일치하며, 자동 저장은 이를 채택하지 않습니다."
+    "message": "이 규칙은 일반 링크에만 일치하며, 일반 링크는 자동으로 저장되지 않습니다."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "$VARIABLE$ 변수는 자동 저장에서 항상 비어 있습니다.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "자동 발견은 일반 링크를 채택하지 않으므로 이 소스는 발견되지 않습니다."
+    "message": "일반 링크는 자동으로 저장되지 않으므로 현재 설정으로는 이 소스를 찾을 수 없습니다."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "자동 저장이 꺼져 있어 이 소스는 “$OPTION$”을 켤 때까지 저장되지 않습니다.",

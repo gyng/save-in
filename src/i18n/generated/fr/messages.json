@@ -700,7 +700,7 @@
     "message": "Règles de routage"
   },
   "o_sBrowserDownloads": {
-    "message": "Routage du navigateur"
+    "message": "Téléchargements du navigateur"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Vous pouvez suivre ou acheminer les téléchargements lancés par des pages Web ou par le navigateur. Les téléchargements lancés par Save In ou une autre extension sont exclus."
@@ -883,7 +883,7 @@
     "message": "Supprimer tout l’historique…"
   },
   "o_lSearchOptions": {
-    "message": "Options de recherche"
+    "message": "Rechercher une option"
   },
   "o_lVariableList": {
     "message": "Liste des variables"
@@ -1555,7 +1555,7 @@
     "message": "JSON — données complètes"
   },
   "html_key": {
-    "message": "Clé"
+    "message": "Touche"
   },
   "html_link": {
     "message": "Lien"
@@ -3132,7 +3132,7 @@
     "message": "Inclure les documents et flux liés"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Récupère les fichiers PDF et les manifestes HLS/DASH liés, que les médias liés soient inclus ou non."
+    "message": "Enregistre les PDF et les listes de lecture en streaming (HLS/DASH) liés, même si les médias liés ne sont pas inclus."
   },
   "autoDownloadBackgrounds": {
     "message": "Inclure des images d’arrière-plan CSS"
@@ -3141,13 +3141,13 @@
     "message": "Rechercher les listes de lecture vidéo en streaming (HLS/DASH, dans la mesure du possible)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Enregistre le fichier manifeste lui-même, pas le flux assemblé."
+    "message": "Enregistre la liste de lecture, pas la vidéo elle-même."
   },
   "autoDownloadDataUrls": {
     "message": "Inclure les images et médias data: en ligne"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Récupère les URL data: autonomes, jusqu’à 2 Mo chacune ; les plus grandes sont ignorées."
+    "message": "Enregistre les images et les médias contenus dans la page elle-même, jusqu’à 2 Mo chacun. Les plus volumineux sont ignorés."
   },
   "autoDownloadScriptMedia": {
     "message": "Inclure les médias chargés par des scripts"
@@ -3268,7 +3268,7 @@
     "message": "Les conditions de type de source ne correspondent à aucun type de source de page ; cette règle ne pourra jamais s’appliquer."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Cette règle ne correspond qu’à des liens simples, que l’enregistrement automatique n’adopte jamais."
+    "message": "Cette règle ne correspond qu’à des liens simples, qui ne sont jamais enregistrés automatiquement."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "La variable $VARIABLE$ est toujours vide lors des enregistrements automatiques.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "La découverte automatique n’adopte jamais les liens simples ; cette source ne serait donc jamais découverte."
+    "message": "Les liens simples ne sont jamais enregistrés automatiquement ; les réglages actuels ne trouveraient donc jamais cette source."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "L’enregistrement automatique est désactivé ; cette source ne serait pas enregistrée tant que « $OPTION$ » n’est pas activé.",

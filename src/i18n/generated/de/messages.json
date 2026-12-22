@@ -688,7 +688,7 @@
     "message": "Routing-Regeln"
   },
   "o_sBrowserDownloads": {
-    "message": "Browser-Routing"
+    "message": "Browser-Downloads"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Downloads, die von Webseiten oder dem Browser gestartet werden, können optional erfasst oder weitergeleitet werden. Von Save In oder einer anderen Erweiterung gestartete Downloads sind ausgeschlossen."
@@ -871,7 +871,7 @@
     "message": "Gesamten Verlauf löschen…"
   },
   "o_lSearchOptions": {
-    "message": "Suchoptionen"
+    "message": "Optionen durchsuchen"
   },
   "o_lVariableList": {
     "message": "Variablenliste"
@@ -1543,7 +1543,7 @@
     "message": "JSON – vollständige Daten"
   },
   "html_key": {
-    "message": "Schlüssel"
+    "message": "Taste"
   },
   "html_link": {
     "message": "Link"
@@ -3132,7 +3132,7 @@
     "message": "Verlinkte Dokumente und Streams einbeziehen"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Übernimmt verlinkte PDF- und HLS/DASH-Manifestdateien, unabhängig davon, ob verlinkte Medien einbezogen werden."
+    "message": "Speichert verlinkte PDFs und Streaming-Wiedergabelisten (HLS/DASH), auch wenn verlinkte Medien nicht einbezogen werden."
   },
   "autoDownloadBackgrounds": {
     "message": "CSS-Hintergrundbilder einbeziehen"
@@ -3141,13 +3141,13 @@
     "message": "Nach Wiedergabelisten für Streamingvideos suchen (HLS/DASH; soweit möglich)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Speichert die Manifestdatei selbst, nicht den zusammengesetzten Stream."
+    "message": "Speichert die Wiedergabeliste, nicht das Video selbst."
   },
   "autoDownloadDataUrls": {
     "message": "Inline-data:-Bilder und -Medien einbeziehen"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Übernimmt eigenständige data:-URLs bis zu je 2 MB; größere werden übersprungen."
+    "message": "Speichert Bilder und Medien, die direkt in der Seite enthalten sind, bis zu je 2 MB. Größere werden übersprungen."
   },
   "autoDownloadScriptMedia": {
     "message": "Von Skripten geladene Medien einbeziehen"
@@ -3268,7 +3268,7 @@
     "message": "Die Quellart-Bedingungen passen auf keine der Seitenquellen-Arten; diese Regel kann nie angewendet werden."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Diese Regel passt nur auf einfache Links, die das automatische Speichern nie übernimmt."
+    "message": "Diese Regel passt nur auf einfache Links, die nie automatisch gespeichert werden."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "Die Variable $VARIABLE$ ist bei automatischen Speicherungen immer leer.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "Die automatische Erkennung übernimmt nie einfache Links; diese Quelle würde daher nie gefunden."
+    "message": "Einfache Links werden nie automatisch gespeichert; mit den aktuellen Einstellungen würde diese Quelle daher nie gefunden."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "Automatisches Speichern ist aus; diese Quelle würde erst gespeichert, wenn „$OPTION$“ aktiviert ist.",

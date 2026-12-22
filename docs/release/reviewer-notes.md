@@ -63,7 +63,7 @@ is no account and no first-party server.
    save; both act only on saves the user initiates.
 3. Open Page Sources (toolbar action or the shortcut) on a media-rich page to
    list and batch-save its images, video, and audio.
-4. Optionally enable Browser routings to record or route downloads the browser
+4. Optionally use Browser downloads to record or route downloads the browser
    starts on its own; it is off by default.
 5. In Page Sources settings, optionally turn on "Detect media loaded by
    scripts" and accept the permission prompt to also surface HLS/DASH and

@@ -263,7 +263,7 @@
     "message": "ルーティングルール"
   },
   "o_sBrowserDownloads": {
-    "message": "ブラウザーのルーティング"
+    "message": "ブラウザーのダウンロード"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "必要に応じて、Web ページまたはブラウザーによって開始されたダウンロードを追跡またはルーティングします。Save In または別の拡張機能によって開始されたダウンロードは除外されます。"
@@ -3132,7 +3132,7 @@
     "message": "リンクされたドキュメントとストリームを含める"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "リンクされたメディアを含めるかどうかにかかわらず、リンクされた PDF と HLS/DASH マニフェストファイルを取り込みます。"
+    "message": "リンク先のメディアを含めない場合でも、リンクされた PDF とストリーミング用プレイリスト (HLS/DASH) を保存します。"
   },
   "autoDownloadBackgrounds": {
     "message": "CSS 背景画像を含める"
@@ -3141,13 +3141,13 @@
     "message": "ストリーミング動画のプレイリストを可能な範囲で検出する (HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "組み立て済みのストリームではなく、マニフェストファイル自体を保存します。"
+    "message": "動画そのものではなく、プレイリストファイルを保存します。"
   },
   "autoDownloadDataUrls": {
     "message": "インライン data: 画像とメディアを含める"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "自己完結型の data: URL を 1 件あたり最大 2 MB まで取り込みます。それより大きいものはスキップされます。"
+    "message": "ページ自体に埋め込まれた画像とメディアを、1 件あたり最大 2 MB まで保存します。それより大きいものはスキップされます。"
   },
   "autoDownloadScriptMedia": {
     "message": "スクリプトが読み込むメディアも含める"
@@ -3268,7 +3268,7 @@
     "message": "ソース種別の条件がどのページソース種別にも一致しないため、このルールは適用されません。"
   },
   "ruleReachabilityLinkOnly": {
-    "message": "このルールは通常のリンクのみに一致しますが、自動保存がそれを採用することはありません。"
+    "message": "このルールは通常のリンクのみに一致しますが、通常のリンクが自動的に保存されることはありません。"
   },
   "ruleReachabilityEmptyVariable": {
     "message": "変数 $VARIABLE$ は自動保存では常に空です。",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "自動検出は通常のリンクを採用しないため、このソースが検出されることはありません。"
+    "message": "通常のリンクは自動的に保存されないため、現在の設定ではこのソースは見つかりません。"
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "自動保存がオフのため、このソースは「$OPTION$」をオンにするまで保存されません。",

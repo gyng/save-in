@@ -688,7 +688,7 @@
     "message": "Routningsregler"
   },
   "o_sBrowserDownloads": {
-    "message": "Webbläsarroutning"
+    "message": "Webbläsarnedladdningar"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Spåra eller routa eventuellt nedladdningar som startats av webbsidor eller webbläsaren. Nedladdningar som startas av Save In eller annat tillägg är uteslutna."
@@ -871,7 +871,7 @@
     "message": "Radera all historik…"
   },
   "o_lSearchOptions": {
-    "message": "Sökalternativ"
+    "message": "Sök bland alternativen"
   },
   "o_lVariableList": {
     "message": "Variabellista"
@@ -1543,7 +1543,7 @@
     "message": "JSON — fullständiga data"
   },
   "html_key": {
-    "message": "Nyckel"
+    "message": "Tangent"
   },
   "html_link": {
     "message": "Länk"
@@ -3132,7 +3132,7 @@
     "message": "Inkludera länkade dokument och strömmar"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Tar med länkade PDF- och HLS/DASH-manifestfiler, oavsett om länkad media är inkluderad."
+    "message": "Sparar länkade PDF-filer och spellistor för strömning (HLS/DASH), även när länkad media inte är inkluderad."
   },
   "autoDownloadBackgrounds": {
     "message": "Inkludera CSS-bakgrundsbilder"
@@ -3141,13 +3141,13 @@
     "message": "Sök efter spellistor för strömmande video när det är möjligt (HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Sparar själva manifestfilen, inte den sammansatta strömmen."
+    "message": "Sparar spellistan, inte själva videon."
   },
   "autoDownloadDataUrls": {
     "message": "Inkludera inbäddade data:-bilder och media"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Tar med fristående data:-URL:er, upp till 2 MB styck; större hoppas över."
+    "message": "Sparar bilder och media som finns i själva sidan, upp till 2 MB styck. Större hoppas över."
   },
   "autoDownloadScriptMedia": {
     "message": "Inkludera media som läses in av skript"
@@ -3268,7 +3268,7 @@
     "message": "Källtypsvillkoren matchar ingen av sidkällornas typer; regeln kan aldrig tillämpas."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Regeln matchar bara vanliga länkar, som automatisk sparning aldrig tar med."
+    "message": "Regeln matchar bara vanliga länkar, som aldrig sparas automatiskt."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "Variabeln $VARIABLE$ är alltid tom vid automatisk sparning.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "Automatisk upptäckt tar aldrig med vanliga länkar, så källan skulle aldrig upptäckas."
+    "message": "Vanliga länkar sparas aldrig automatiskt, så med de nuvarande inställningarna skulle källan aldrig hittas."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "Automatisk sparning är av; källan sparas inte förrän ”$OPTION$” är på.",

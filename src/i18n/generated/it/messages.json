@@ -251,7 +251,7 @@
     "message": "Regole di routing"
   },
   "o_sBrowserDownloads": {
-    "message": "Routing del browser"
+    "message": "Download del browser"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Facoltativamente, traccia o instrada i download avviati dalle pagine Web o dal browser. Sono esclusi i download avviati da Save In o da un'altra estensione."
@@ -434,7 +434,7 @@
     "message": "Elimina tutta la cronologia…"
   },
   "o_lSearchOptions": {
-    "message": "Opzioni di ricerca"
+    "message": "Cerca opzioni"
   },
   "html_whichOnlySomeBrowsersProvideItRegisters": {
     "message": ", disponibile solo su alcuni browser. Registra gli strumenti che un agente AI può chiamare mentre questa pagina di opzioni è aperta, per modificare le impostazioni, creare menu di cartelle e scrivere regole di routing."
@@ -3132,7 +3132,7 @@
     "message": "Includi documenti e stream collegati"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Acquisisce i file PDF e i manifest HLS/DASH collegati, indipendentemente dal fatto che i contenuti multimediali collegati siano inclusi."
+    "message": "Salva i PDF e le playlist di streaming (HLS/DASH) collegati, anche se i media collegati non sono inclusi."
   },
   "autoDownloadBackgrounds": {
     "message": "Includi immagini di sfondo CSS"
@@ -3141,13 +3141,13 @@
     "message": "Cerca playlist di streaming (HLS/DASH; rilevamento non garantito)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Salva il file manifest stesso, non lo stream assemblato."
+    "message": "Salva la playlist, non il video."
   },
   "autoDownloadDataUrls": {
     "message": "Includi immagini e contenuti data: incorporati"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Acquisisce URL data: autonomi, fino a 2 MB ciascuno; quelli più grandi vengono ignorati."
+    "message": "Salva le immagini e i contenuti multimediali presenti nella pagina stessa, fino a 2 MB ciascuno. Quelli più grandi vengono ignorati."
   },
   "autoDownloadScriptMedia": {
     "message": "Includi i media caricati dagli script"
@@ -3268,7 +3268,7 @@
     "message": "Le condizioni sul tipo di fonte non corrispondono ad alcun tipo di fonte della pagina; questa regola non potrà mai essere applicata."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Questa regola corrisponde solo a link semplici, che il salvataggio automatico non adotta mai."
+    "message": "Questa regola corrisponde solo a link semplici, che non vengono mai salvati automaticamente."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "La variabile $VARIABLE$ è sempre vuota nei salvataggi automatici.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "La scoperta automatica non adotta mai i link semplici, quindi questa fonte non verrebbe mai scoperta."
+    "message": "I link semplici non vengono mai salvati automaticamente, quindi le impostazioni attuali non troverebbero mai questa fonte."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "Il salvataggio automatico è disattivato; questa fonte non verrebbe salvata finché «$OPTION$» non è attivo.",

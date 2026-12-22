@@ -688,7 +688,7 @@
     "message": "Routeringsregels"
   },
   "o_sBrowserDownloads": {
-    "message": "Browserroutering"
+    "message": "Browserdownloads"
   },
   "o_lBrowserDownloadsHelp": {
     "message": "Volg of routeer optioneel downloads die zijn gestart door webpagina's of de browser. Downloads gestart door Save In of een andere extensie zijn uitgesloten."
@@ -871,7 +871,7 @@
     "message": "Alle geschiedenis verwijderen…"
   },
   "o_lSearchOptions": {
-    "message": "Zoekopties"
+    "message": "Opties doorzoeken"
   },
   "o_lVariableList": {
     "message": "Variabelenlijst"
@@ -1543,7 +1543,7 @@
     "message": "JSON — volledige gegevens"
   },
   "html_key": {
-    "message": "Sleutel"
+    "message": "Toets"
   },
   "html_link": {
     "message": "Koppeling"
@@ -3132,7 +3132,7 @@
     "message": "Gekoppelde documenten en streams opnemen"
   },
   "autoDownloadDocumentsHelp": {
-    "message": "Neemt gekoppelde PDF- en HLS/DASH-manifestbestanden over, ongeacht of gekoppelde media is opgenomen."
+    "message": "Slaat gekoppelde PDF's en afspeellijsten voor streaming (HLS/DASH) op, ook als gekoppelde media niet wordt opgenomen."
   },
   "autoDownloadBackgrounds": {
     "message": "CSS-achtergrondafbeeldingen opnemen"
@@ -3141,13 +3141,13 @@
     "message": "Zoeken naar afspeellijsten voor streamingvideo indien mogelijk (HLS/DASH)"
   },
   "autoDownloadManifestsHelp": {
-    "message": "Slaat het manifestbestand zelf op, niet de samengestelde stream."
+    "message": "Slaat de afspeellijst op, niet de video zelf."
   },
   "autoDownloadDataUrls": {
     "message": "Inline data:-afbeeldingen en -media opnemen"
   },
   "autoDownloadDataUrlsHelp": {
-    "message": "Neemt op zichzelf staande data:-URL's over, tot 2 MB per stuk; grotere worden overgeslagen."
+    "message": "Slaat afbeeldingen en media op die in de pagina zelf staan, tot 2 MB per stuk. Grotere worden overgeslagen."
   },
   "autoDownloadScriptMedia": {
     "message": "Media die door scripts worden geladen opnemen"
@@ -3268,7 +3268,7 @@
     "message": "De bronsoort-voorwaarden komen met geen enkele paginabronsoort overeen; deze regel kan nooit worden toegepast."
   },
   "ruleReachabilityLinkOnly": {
-    "message": "Deze regel komt alleen overeen met gewone links, die automatisch opslaan nooit overneemt."
+    "message": "Deze regel komt alleen overeen met gewone links, die nooit automatisch worden opgeslagen."
   },
   "ruleReachabilityEmptyVariable": {
     "message": "De variabele $VARIABLE$ is bij automatisch opslaan altijd leeg.",
@@ -3332,7 +3332,7 @@
     }
   },
   "routeDebuggerReachabilityLink": {
-    "message": "Automatische detectie neemt gewone links nooit over; deze bron zou dus nooit worden gevonden."
+    "message": "Gewone links worden nooit automatisch opgeslagen, dus met de huidige instellingen zou deze bron nooit worden gevonden."
   },
   "routeDebuggerReachabilityAutomaticOff": {
     "message": "Automatisch opslaan staat uit; deze bron wordt pas opgeslagen zodra “$OPTION$” aan staat.",
