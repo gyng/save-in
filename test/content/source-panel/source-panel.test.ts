@@ -3103,6 +3103,7 @@ describe("Page Sources panel interactions", () => {
     await vi.advanceTimersByTimeAsync(250);
     expect(names().toSorted()).toEqual(["nested.png", "next.mp4"]);
 
+    shadow.append("Loading");
     shadow.innerHTML = `<div><style></style><video src="/rebuilt.mp4"></video></div>`;
     await vi.advanceTimersByTimeAsync(250);
     expect(names()).toEqual(["rebuilt.mp4"]);
@@ -3126,7 +3127,11 @@ describe("Page Sources panel interactions", () => {
     };
     const sendDownload = vi.fn();
     toggleSourcePanel(sendDownload, { includeBackgrounds: false, live: true, frameSources });
-    mergeScriptMediaSources([{ url, kind: "video" }]);
+    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+    // Script detection usually hears of it before the frame has answered.
+    mergeScriptMediaSources([{ url, kind: "video", framed: true }]);
+    expect(shadow.querySelectorAll(".row")).toHaveLength(1);
+    expect(shadow.querySelector(".row video")).toBeNull();
     deliver({
       frameId: 3,
       frameUrl: "https://player.test/",
@@ -3134,7 +3139,6 @@ describe("Page Sources panel interactions", () => {
       embeds: false,
       sources: [{ url, kind: "video" }],
     });
-    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
     expect(shadow.querySelector(".row video")).toBeNull();
     shadow.querySelector<HTMLButtonElement>(".primary-action")!.click();
     expect(sendDownload.mock.lastCall![0]).toMatchObject({ url, frameId: 3 });

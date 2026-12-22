@@ -92,8 +92,10 @@ test("frames without media leave room for those with it", () => {
   expect(onChange).not.toHaveBeenCalled();
   report(61, "https://a.test/");
   expect(onChange.mock.lastCall![0]).toHaveLength(1);
-  report(61, "https://a.test/", { sources: [] });
+  report(61, "https://a.test/", { sources: [], embeds: true });
   expect(onChange.mock.lastCall![0]).toEqual([]);
+  vi.advanceTimersByTime(2000);
+  expect(request).toHaveBeenCalledTimes(2);
 });
 
 test("asks again when a frame loads, and drops frames that no longer answer", () => {
@@ -163,6 +165,16 @@ test("a removed frame takes its media with it", () => {
   element.remove();
   feed.prune();
   expect(onChange.mock.lastCall![0]).toEqual([]);
+});
+
+test("ignores what a removed frame had already sent", () => {
+  const player = frame("https://a.test/");
+  feed.refresh(LIVE);
+  const asked = token();
+  player.remove();
+  feed.prune();
+  report(1, "https://a.test/", { token: asked });
+  expect(onChange).not.toHaveBeenCalled();
 });
 
 test("asks about frames in shadow roots and frames inside frames", () => {

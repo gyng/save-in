@@ -407,6 +407,33 @@ test("a top-level navigation resets a tab restored from session storage (cold wo
   expect(browser.tabs.sendMessage).not.toHaveBeenCalled();
 });
 
+test("marks media only an embedded frame requested, also after a worker restart", async () => {
+  const { mod, listener } = await setup();
+  withStoredTab(7, [{ url: "https://cdn.test/stored.mp4", kind: "video", at: 1, framed: true }]);
+  const request = (name: string, details: Partial<Details>) =>
+    listener!({ url: `https://cdn.test/${name}.mp4`, tabId: 7, type: "media", ...details });
+  const top = { frameId: 0, documentId: "page" };
+  const embedded = { frameId: 3, parentFrameId: 0, parentDocumentId: "page" };
+  request("page", top);
+  request("player", embedded);
+  request("prerendered", { frameId: 9, frameType: "outermost_frame" });
+  // The page keeps knowing what it once asked for, but the next page does not.
+  request("both", top);
+  request("both", embedded);
+  request("earlier", { ...top, documentId: "old" });
+  request("earlier", embedded);
+  mod.pushBufferedScriptMedia(7);
+  // The replay, then the debounced push of the new requests.
+  await vi.waitFor(() => expect(browser.tabs.sendMessage).toHaveBeenCalledTimes(2));
+  const replay = vi.mocked(browser.tabs.sendMessage).mock.calls[0] as [number, any];
+  const framed = replay[1].body.sources.filter((source: any) => source.framed);
+  expect(framed.map(({ url }: any) => url)).toEqual([
+    "https://cdn.test/stored.mp4",
+    "https://cdn.test/player.mp4",
+    "https://cdn.test/earlier.mp4",
+  ]);
+});
+
 test("a permission revoke mid-hydrate does not resurrect buffers or push stale media", async () => {
   await setup();
   // Hang the in-flight hydrate's storage read so a revoke can interleave with

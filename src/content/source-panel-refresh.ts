@@ -13,7 +13,7 @@ import {
   type PageSourceCandidate,
 } from "./source-panel-model.ts";
 import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-element-scan.ts";
-import { SCRIPT_MEDIA_SOURCE_LIMIT, type PageSourceKind } from "../shared/page-source.ts";
+import { SCRIPT_MEDIA_SOURCE_LIMIT } from "../shared/page-source.ts";
 import { PANEL_HOST_ID, cleanupPanelHost, panelOpenChanges } from "./source-panel-host.ts";
 import { createBlobMediaProbe } from "./blob-media-probe.ts";
 import { LAZY_MEDIA_ATTRIBUTES, isFetchedMedia } from "./declared-media.ts";
@@ -61,8 +61,8 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       sourceCandidates,
       backgroundCandidates,
       resourceHintSources,
-      // First of the two: script detection also sees inside frames, but cannot say
-      // so, and media from a frame must not be previewed in this page.
+      // First of the two: script detection also sees inside frames, but cannot
+      // say which frame, and a save needs that.
       frameSources,
       scriptMediaSources,
     ].flat();
@@ -471,10 +471,11 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         : {}),
     });
 
-  const addScriptMediaSources = (sources: Array<{ url: string; kind: PageSourceKind }>) => {
+  const addScriptMediaSources: SourcePanelContext["addScriptMediaSources"] = (sources) => {
     let changed = false;
-    for (const { url, kind } of sources) {
+    for (const { url, kind, framed: fromFrame } of sources) {
       if (!url) continue;
+      const framed = fromFrame === true;
       const existingIndex = scriptMediaSources.findIndex((source) => source.url === url);
       const existing = existingIndex < 0 ? undefined : scriptMediaSources[existingIndex];
       if (existingIndex >= 0) scriptMediaSources.splice(existingIndex, 1);
@@ -484,9 +485,10 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         element: document.body,
         collectorOriginElements: [],
         channel: "resource-hint",
+        framed,
       };
       scriptMediaSources.push(candidate);
-      changed ||= !existing || existing.kind !== kind;
+      changed ||= !existing || existing.kind !== kind || existing.framed !== framed;
       while (scriptMediaSources.length > SCRIPT_MEDIA_SOURCE_LIMIT) {
         const nonStreamIndex = scriptMediaSources.findIndex((source) => source.kind !== "stream");
         scriptMediaSources.splice(nonStreamIndex < 0 ? 0 : nonStreamIndex, 1);

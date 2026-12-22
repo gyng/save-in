@@ -73,10 +73,10 @@ export const createFrameSourceFeed = (
 
   const unsubscribe = transport.subscribe((report) => {
     if (report.token !== token || !requested) return;
+    if (report.embeds) scheduleRequest();
     if (report.sources.length === 0) {
       // Frames that only hold other frames answer too, and must not use up the limit.
       if (reports.delete(report.frameId)) publish();
-      if (report.embeds) scheduleRequest();
       return;
     }
     if (!reports.has(report.frameId) && reports.size >= FRAME_LIMIT) return;
@@ -95,7 +95,6 @@ export const createFrameSourceFeed = (
       })),
     });
     publish();
-    if (report.embeds) scheduleRequest();
   });
 
   const requestAll = () => {
@@ -105,6 +104,8 @@ export const createFrameSourceFeed = (
     askedFrames = embeddedFrames();
     askedAt = performance.now();
     if (askedFrames.length === 0) {
+      // A frame just removed may have an answer on its way.
+      token = nextToken();
       if (reports.size > 0) {
         reports.clear();
         publish();

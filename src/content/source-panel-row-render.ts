@@ -31,6 +31,10 @@ const decodeSourcePart = (value: string): string => {
   }
 };
 
+// Opening it here would show the page around the frame what the frame requested.
+const isFrameMedia = ({ frameUrl, framed }: PageSource): boolean =>
+  frameUrl !== undefined || framed === true;
+
 /** Renders the filtered/sorted source list: kind facets, the empty state,
  * and per-row previews, metadata, selection checkbox, and action menu. This
  * is the panel's core view — most other builders exist to feed it state
@@ -244,7 +248,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       panelOptions.previews !== false &&
       source.previewable !== false &&
       !source.blobState &&
-      !source.frameUrl &&
+      !isFrameMedia(source) &&
       ["image", "video"].includes(source.kind);
     if (previewable) {
       // Name each tag rather than choose one inside createElement: the tag-name
@@ -267,7 +271,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
           ? "PDF"
           : source.kind === "link"
             ? "↗"
-            : panelOptions.previews === false || source.frameUrl
+            : panelOptions.previews === false || isFrameMedia(source)
               ? source.kind === "image"
                 ? "▧"
                 : "▶"
@@ -706,7 +710,9 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     // The tooltip opens the media, which only its own player may do before the
     // probe has settled what the address is.
     const hasRichTooltip =
-      ["image", "video", "audio"].includes(source.kind) && !source.blobState && !source.frameUrl;
+      ["image", "video", "audio"].includes(source.kind) &&
+      !source.blobState &&
+      !isFrameMedia(source);
     const sourceLink = buildSourceLink(source, hasRichTooltip);
     const { text, updateBytes } = buildTextBlock(source, preview);
     sourceLink.append(preview, text);
@@ -750,6 +756,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     cached.source.previewable === source.previewable &&
     cached.blobState === source.blobState &&
     cached.source.frameUrl === source.frameUrl &&
+    cached.source.framed === source.framed &&
     cached.source.responsive?.descriptor === source.responsive?.descriptor &&
     cached.source.responsive?.selected === source.responsive?.selected;
 

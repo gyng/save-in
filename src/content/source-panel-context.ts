@@ -106,7 +106,9 @@ export type SourcePanelContext = {
   resyncResourceTiming: () => void;
   // Background webRequest collector → merge opt-in script-loaded media (URL-only,
   // resource-hint channel) into the panel.
-  addScriptMediaSources: (sources: Array<{ url: string; kind: PageSourceKind }>) => void;
+  addScriptMediaSources: (
+    sources: Array<{ url: string; kind: PageSourceKind; framed?: unknown }>,
+  ) => void;
 
   rowCache: Map<string, CachedRow>;
   deactivateAndRemove: (cached: CachedRow) => void;

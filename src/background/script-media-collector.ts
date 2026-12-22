@@ -73,15 +73,23 @@ const FLUSH_DELAY_MS = 300;
 // back/forward-cache restore sends no navigation request, and Chrome can drop
 // the navigation that should have reset it (see above). See
 // isScriptMediaFromVisit. `opaque` marks a media-element load whose URL named
-// no media type (see isStreamEvidence).
+// no media type (see isStreamEvidence). `framed` marks media only an embedded
+// frame requested, which Page Sources must not open in the page around it.
 type BufferedMedia = {
   kind: PageSourceKind;
   auto: boolean;
   at: number;
   doc?: string;
   opaque?: true;
+  framed?: true;
 };
-type ScriptMediaEntry = { url: string; kind: PageSourceKind; auto?: true; at?: number };
+type ScriptMediaEntry = {
+  url: string;
+  kind: PageSourceKind;
+  auto?: true;
+  at?: number;
+  framed?: true;
+};
 // The session mirror also keeps the document identity and the opaque marker,
 // which pages never see.
 type StoredScriptMediaEntry = ScriptMediaEntry & { doc?: string; opaque?: true };
@@ -306,6 +314,7 @@ const doHydrate = async (): Promise<void> => {
           at: typeof entry.at === "number" && Number.isFinite(entry.at) ? entry.at : 0,
           ...(typeof entry.doc === "string" ? { doc: entry.doc } : {}),
           ...(entry.opaque === true ? { opaque: true as const } : {}),
+          ...(entry.framed === true ? { framed: true as const } : {}),
         });
         while (map.size > SCRIPT_MEDIA_SOURCE_LIMIT) evictOldest(map);
       }
@@ -386,6 +395,7 @@ const wireEntry = (url: string, media: BufferedMedia): ScriptMediaEntry => ({
   kind: media.kind,
   ...(media.auto ? { auto: true as const } : {}),
   at: media.at,
+  ...(media.framed ? { framed: true as const } : {}),
 });
 
 const send = (tabId: number, sources: ScriptMediaEntry[]): void => {
@@ -495,6 +505,7 @@ const record = (
   at: number,
   doc: string | undefined,
   frameDoc: string | undefined,
+  framed: boolean,
 ): void => {
   let kind = classifyUrlKind(url);
   // A `media`-typed request with no telltale extension is still a media element
@@ -538,6 +549,10 @@ const record = (
     at,
     ...(doc !== undefined ? { doc } : {}),
     ...(opaque ? { opaque: true as const } : {}),
+    // Media this page already requested itself is no secret from it.
+    ...(framed && !(previous && !previous.framed && previous.doc === doc)
+      ? { framed: true as const }
+      : {}),
   };
   map.set(url, media);
   // A stream in a frame below the first level has no top-level document, and
@@ -563,8 +578,11 @@ const record = (
 // frame's parent is another frame, and Firefox reports no document for a
 // worker's requests, so those stay unattributed and only the visit's time
 // bound applies to them (isScriptMediaFromVisit).
+const isTopLevelRequest = (details: WebRequestDetails): boolean =>
+  details.frameId === 0 || details.frameType === "outermost_frame";
+
 const requestDocument = (details: WebRequestDetails): string | undefined => {
-  if (details.frameId === 0 || details.frameType === "outermost_frame") {
+  if (isTopLevelRequest(details)) {
     return typeof details.documentId === "string" ? details.documentId : undefined;
   }
   return details.parentFrameId === 0 && typeof details.parentDocumentId === "string"
@@ -624,6 +642,7 @@ const onBeforeRequest = (details: WebRequestDetails): void => {
       at,
       requestDocument(details),
       typeof details.documentId === "string" ? details.documentId : undefined,
+      details.frameId !== undefined && !isTopLevelRequest(details),
     );
   });
 };

@@ -224,7 +224,7 @@ export const toggleSourcePanel = (
 // into the live panel, if one is open. No-ops when the panel is closed; the
 // background replays the tab's buffer on the next SOURCE_PANEL_STATE open.
 export const mergeScriptMediaSources = (
-  sources: Array<{ url: string; kind: PageSourceKind }>,
+  sources: Array<{ url: string; kind: PageSourceKind; framed?: unknown }>,
 ): void => {
   const host = activePanelHost?.isConnected ? activePanelHost : null;
   if (host) panelScriptMedia.get(host)?.(sources);

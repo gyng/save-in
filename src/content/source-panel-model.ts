@@ -41,6 +41,9 @@ export type PageSource = {
   // the page must not learn about, so nothing from it may load in this page.
   frameUrl?: string | undefined;
   frameId?: number | undefined;
+  // Script detection saw a frame request it, but cannot say which address the
+  // frame has. The same rule applies.
+  framed?: boolean | undefined;
   detectedAt?: number | undefined;
   detectedOrder?: number | undefined;
   // Absent for media embedded directly on the page (img/video/audio) — the
