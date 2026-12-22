@@ -90,6 +90,10 @@
 }
 
 .routed-chip {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
   color: var(--link-color);
   background-color: color-mix(in srgb, var(--link-color) 10%, transparent);
 }

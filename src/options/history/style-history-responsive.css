@@ -13,7 +13,8 @@
   padding-block: var(--space-1);
 }
 
-@container options-panel (max-width: 640px) {
+/* Below this the default columns no longer fit their own headings and badges. */
+@container options-panel (max-width: 760px) {
   #history-list {
     max-inline-size: 100%;
     overflow: visible;
@@ -78,6 +79,17 @@
     text-transform: uppercase;
   }
 
+  /* The label takes the first line; the badge and row actions share the next. */
+  .history-table td.history-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .history-table td.history-status::before {
+    flex: 0 0 100%;
+  }
+
   .history-table
     td:is(
       [data-column="file"],
@@ -108,7 +120,9 @@
     position: static;
     inline-size: auto;
   }
+}
 
+@container options-panel (max-width: 640px) {
   .history-facet {
     flex: 1 1 10rem;
     align-items: center;

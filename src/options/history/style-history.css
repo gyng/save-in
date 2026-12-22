@@ -200,17 +200,24 @@
   cursor: default;
 }
 
+/* Wrap rather than cut off the time, the half that tells entries apart. */
+.history-table td.history-time {
+  white-space: normal;
+}
+
 .history-time {
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.history-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
+/* Stays a table cell, or the row's bottom border breaks at this column. */
+.history-table td.history-status {
   white-space: normal;
+}
+
+.history-status > * {
+  margin-inline-end: var(--space-1);
+  vertical-align: middle;
 }
 
 .history-open {

@@ -389,13 +389,13 @@ export type HistoryDisplayColumn = {
 };
 
 export const HISTORY_COLUMNS: HistoryDisplayColumn[] = [
-  { key: "time", label: "Started", sortable: true, width: "12%", defaultVisible: true },
-  { key: "file", label: "File", sortable: true, width: "22%", defaultVisible: true },
-  { key: "folder", label: "Folder", sortable: true, width: "16%", defaultVisible: true },
-  { key: "status", label: "Status", sortable: true, width: "14%", defaultVisible: true },
-  { key: "size", label: "Size", sortable: true, width: "8%", defaultVisible: true },
-  { key: "source", label: "Source", sortable: true, width: "9%", defaultVisible: true },
-  { key: "type", label: "Type", sortable: true, width: "8%", defaultVisible: true },
+  { key: "time", label: "Started", sortable: true, width: "15%", defaultVisible: true },
+  { key: "file", label: "File", sortable: true, width: "18%", defaultVisible: true },
+  { key: "folder", label: "Folder", sortable: true, width: "11%", defaultVisible: true },
+  { key: "status", label: "Status", sortable: true, width: "25%", defaultVisible: true },
+  { key: "size", label: "Size", sortable: true, width: "7%", defaultVisible: true },
+  { key: "source", label: "Source", sortable: true, width: "8%", defaultVisible: true },
+  { key: "type", label: "Type", sortable: true, width: "7%", defaultVisible: true },
   { key: "routed", label: "Routing", sortable: true, width: "9%", defaultVisible: true },
   { key: "index", label: "#", sortable: false, width: "4%", defaultVisible: false },
   {
