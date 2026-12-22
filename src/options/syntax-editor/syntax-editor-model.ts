@@ -15,10 +15,14 @@ export type SyntaxEditorLanguage =
   | "regular-expressions"
   | "webhook-endpoints";
 
-// A dialect whose grammar depends on a setting reads it from here. The other
-// four do not need one, so this stays optional and defaults to the safe answer:
+// A dialect whose grammar depends on its field or a setting reads it from here.
+// The others do not need one, so this stays optional and defaults to the safe answer:
 // an analysis with no options rejects plaintext endpoints.
-export type SyntaxAnalysisOptions = { readonly webhookAllowInsecure?: boolean | undefined };
+export type SyntaxAnalysisOptions = {
+  readonly webhookAllowInsecure?: boolean | undefined;
+  // Only fields tested against download URLs accept blob: patterns.
+  readonly allowBlobPatterns?: boolean | undefined;
+};
 
 export type SyntaxTokenKind =
   | "nesting"
@@ -315,8 +319,12 @@ const patternDiagnostics = (
     severity: "error",
   }));
 
-const matchPatternSnapshot = (source: string, lines: readonly SyntaxLine[]): SyntaxSnapshot => {
-  const parsed = parseMatchPatternList(source);
+const matchPatternSnapshot = (
+  source: string,
+  lines: readonly SyntaxLine[],
+  options: SyntaxAnalysisOptions,
+): SyntaxSnapshot => {
+  const parsed = parseMatchPatternList(source, options.allowBlobPatterns);
   const tokens: SyntaxToken[] = [];
   parsed.entries.forEach((entry) => {
     const { scheme, host, path } = entry.value;
@@ -409,7 +417,7 @@ export const analyzeSyntax = (
     case "routing":
       return routingSnapshot(source, lines);
     case "match-patterns":
-      return matchPatternSnapshot(source, lines);
+      return matchPatternSnapshot(source, lines, options);
     case "regular-expressions":
       return regularExpressionSnapshot(source, lines);
     case "webhook-endpoints":

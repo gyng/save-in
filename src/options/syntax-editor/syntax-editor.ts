@@ -548,19 +548,20 @@ export const setSyntaxEditorAnalysisOptions = (
 
 export const setupSyntaxEditors = (): SyntaxEditorController[] => {
   const result: SyntaxEditorController[] = [];
-  const editors: ReadonlyArray<readonly [string, SyntaxEditorLanguage]> = [
+  const editors: ReadonlyArray<readonly [string, SyntaxEditorLanguage, SyntaxAnalysisOptions?]> = [
     ["#paths", "directories"],
     ["#filenamePatterns", "routing"],
     ["#preferLinksFilter", "regular-expressions"],
-    ["#browserDownloadFilter", "match-patterns"],
-    ["#browserDownloadExcludeFilter", "match-patterns"],
+    ["#browserDownloadFilter", "match-patterns", { allowBlobPatterns: true }],
+    ["#browserDownloadExcludeFilter", "match-patterns", { allowBlobPatterns: true }],
     ["#setRefererHeaderFilter", "match-patterns"],
     ["#autoDownloadPausedSites", "match-patterns"],
     ["#perSiteDisableList", "match-patterns"],
     ["#webhookUrl", "webhook-endpoints"],
   ];
-  editors.forEach(([selector, language]) => {
+  editors.forEach(([selector, language, options]) => {
     const textarea = document.querySelector<HTMLTextAreaElement>(selector);
+    if (textarea && options) analysisOptions.set(textarea, options);
     if (textarea) result.push(createSyntaxEditor(textarea, language));
   });
   return result;

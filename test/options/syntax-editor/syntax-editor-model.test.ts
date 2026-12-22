@@ -99,6 +99,14 @@ describe("syntax editor model", () => {
     );
   });
 
+  test("accepts blob: patterns only where download URLs are tested", () => {
+    const source = "blob:https://example.com/*";
+    expect(analyzeSyntax("match-patterns", source).diagnostics).toHaveLength(1);
+    expect(
+      analyzeSyntax("match-patterns", source, { allowBlobPatterns: true }).diagnostics,
+    ).toEqual([]);
+  });
+
   test("highlights and validates WebExtension match-pattern lists", () => {
     const source = "  *://*.example.com/files/*  \nnot a pattern\n\nfile:///*";
     const snapshot = analyzeSyntax("match-patterns", source);

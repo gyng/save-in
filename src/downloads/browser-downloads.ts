@@ -70,6 +70,10 @@ export const isOrdinaryBrowserDownload = (
 // and an unreadable exclude must likewise withhold tracking rather than report
 // the download as un-excluded. Both leave an ordinary browser download alone
 // until the pattern is fixed, which the field's inline diagnostic asks for.
+//
+// A blob: URL carries the origin of the page that made it. Excluding a site has
+// to cover those files too, so exclusions also test that inner address; includes
+// match a blob only through an explicit blob: pattern.
 export const matchesBrowserDownloadFilter = (
   url: string,
   filter?: string,
@@ -77,10 +81,14 @@ export const matchesBrowserDownloadFilter = (
   enabled = true,
 ): boolean =>
   !enabled ||
-  ((!filter || filter.trim() === "" || matchesAnyPattern(url, filter)) &&
+  ((!filter || filter.trim() === "" || matchesAnyPattern(url, filter, true)) &&
     (!excludeFilter ||
       excludeFilter.trim() === "" ||
-      !matchesAnyPatternOrUnreadable(url, excludeFilter)));
+      !(
+        matchesAnyPatternOrUnreadable(url, excludeFilter, true) ||
+        (url.startsWith("blob:") &&
+          matchesAnyPatternOrUnreadable(url.slice("blob:".length), excludeFilter, true))
+      )));
 
 // Neither browser says which tab started a download; the referrer is the only
 // evidence, so every doubt yields no page rather than a guessed one. A

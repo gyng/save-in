@@ -176,6 +176,15 @@ describe("browser download URL filter", () => {
     expect(matchesBrowserDownloadFilter("https://cdn.example.com/other/a.zip", filter)).toBe(false);
   });
 
+  test("excluding a site covers the files it generates, but including it does not", () => {
+    const blob = "blob:https://bank.test/id";
+    expect(matchesBrowserDownloadFilter(blob, "", "*://bank.test/*")).toBe(false);
+    expect(matchesBrowserDownloadFilter(blob, "", "blob:https://bank.test/*")).toBe(false);
+    expect(matchesBrowserDownloadFilter(blob, "", "*://other.test/*")).toBe(true);
+    expect(matchesBrowserDownloadFilter(blob, "*://bank.test/*")).toBe(false);
+    expect(matchesBrowserDownloadFilter(blob, "blob:*://bank.test/*")).toBe(true);
+  });
+
   test("a nonblank invalid filter matches nothing", () => {
     expect(matchesBrowserDownloadFilter("https://example.com/a.zip", "not a pattern")).toBe(false);
   });

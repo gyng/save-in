@@ -182,11 +182,20 @@ describe("syntax editor surface", () => {
       '<textarea id="filenamePatterns">into: images</textarea>',
       '<textarea id="preferLinksFilter">example\\.com</textarea>',
       '<textarea id="browserDownloadFilter">*://example.com/*</textarea>',
-      '<textarea id="browserDownloadExcludeFilter"></textarea>',
-      '<textarea id="setRefererHeaderFilter">https://example.com/*</textarea>',
+      '<textarea id="browserDownloadExcludeFilter" data-syntax-validation-summary="exclude-error">blob:https://example.com/*</textarea>',
+      '<textarea id="setRefererHeaderFilter" data-syntax-validation-summary="referer-error">blob:https://example.com/*</textarea>',
+      '<div id="exclude-error"></div><div id="referer-error"></div>',
     ].join("");
 
     const editors = setupSyntaxEditors();
+    expect(editors.map(({ textarea }) => textarea.getAttribute("aria-invalid"))).toEqual([
+      null,
+      null,
+      null,
+      null,
+      null,
+      "true",
+    ]);
     expect(editors.map(({ language }) => language)).toEqual([
       "directories",
       "routing",

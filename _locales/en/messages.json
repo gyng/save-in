@@ -2276,6 +2276,10 @@
     "message": "Downloads the original-resolution image instead of the small preview.",
     "description": "Text in the options page. Used in src/options/options.html."
   },
+  "html_blobPatternsMatchGeneratedFiles": {
+    "message": "Matches files a page generates itself. To exclude them, a pattern for the site is enough.",
+    "description": "Explains the blob:https://example.com/* example in the browser-download URL filter guide. Files here are ones a page creates in the browser, such as exports. Used in src/options/options.html."
+  },
   "html_enterOneUrlLikeBrowserMatchPatternPerLine": {
     "message": "Add one WebExtension match pattern per line. These are not regular expressions. Each pattern uses a scheme, host, and path.",
     "description": "Text in the options page. Used in src/options/options.html."

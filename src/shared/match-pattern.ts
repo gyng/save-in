@@ -32,13 +32,15 @@ const toAsciiHost = (value: string): string => {
   }
 };
 
-const parseMatchPattern = (pattern: string): ParsedMatchPattern | Error => {
+const parseMatchPattern = (pattern: string, allowBlob: boolean): ParsedMatchPattern | Error => {
   // `blob:` before a web pattern is a Save In extension to the WebExtension
   // grammar: a page-minted download's URL is `blob:<origin>/<uuid>`, and the
-  // standard grammar has no way to name it (#240). It must be written out, so
-  // existing web patterns keep excluding blobs.
+  // standard grammar has no way to name it (#240). Only the lists tested
+  // against download URLs accept it; a list of page URLs could never match one,
+  // so it stays an error there instead of a line that silently does nothing.
   const parts = pattern.match(/^((?:blob:)?(?:\*|https?)|file|ftp):\/\/([^/]*)(\/.*)$/);
-  if (!parts) return new Error("Invalid WebExtension match pattern");
+  if (!parts || (!allowBlob && pattern.startsWith("blob:")))
+    return new Error("Invalid WebExtension match pattern");
   const [, rawScheme, host, path] = parts as RegExpMatchArray & [string, string, string, string];
   if (rawScheme !== "file" && host.length === 0) {
     return new Error("Network match patterns require a host");
@@ -84,13 +86,15 @@ const parseMatchPattern = (pattern: string): ParsedMatchPattern | Error => {
 };
 
 export const matchPatternToRegExp = (pattern: string): RegExp | null => {
-  const parsed = parseMatchPattern(pattern);
+  const parsed = parseMatchPattern(pattern, false);
   return parsed instanceof Error ? null : parsed.regexp;
 };
 
 export const parseMatchPatternList = (
   patterns: string | null | undefined,
-): PatternListResult<ParsedMatchPattern> => parsePatternList(patterns, parseMatchPattern);
+  allowBlob = false,
+): PatternListResult<ParsedMatchPattern> =>
+  parsePatternList(patterns, (pattern) => parseMatchPattern(pattern, allowBlob));
 
 // WebExtension match patterns are specified to ignore the URL fragment
 // (https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns),
@@ -121,9 +125,11 @@ const canonicalForMatch = (url: string): string => {
   }
 };
 
-export const matchesAnyPattern = (url: string, patterns: string): boolean => {
+export const matchesAnyPattern = (url: string, patterns: string, allowBlob = false): boolean => {
   const candidate = canonicalForMatch(url);
-  return parseMatchPatternList(patterns).entries.some(({ value }) => value.regexp.test(candidate));
+  return parseMatchPatternList(patterns, allowBlob).entries.some(({ value }) =>
+    value.regexp.test(candidate),
+  );
 };
 
 // A list that decides what to LEAVE ALONE cannot read a rejected pattern as
@@ -132,8 +138,12 @@ export const matchesAnyPattern = (url: string, patterns: string): boolean => {
 // asks for this instead, so an unreadable list withholds the action until the
 // user fixes it. matchesAnyPattern stays correct for allowlists, where a
 // rejected pattern already fails closed by matching nothing.
-export const matchesAnyPatternOrUnreadable = (url: string, patterns: string): boolean => {
-  const { entries, issues } = parseMatchPatternList(patterns);
+export const matchesAnyPatternOrUnreadable = (
+  url: string,
+  patterns: string,
+  allowBlob = false,
+): boolean => {
+  const { entries, issues } = parseMatchPatternList(patterns, allowBlob);
   if (issues.length > 0) return true;
   const candidate = canonicalForMatch(url);
   return entries.some(({ value }) => value.regexp.test(candidate));

@@ -1431,6 +1431,9 @@
   "html_intoDestinationsStartFromTheMenuFolder": {
     "message": "Bestemmingen zijn relatief ten opzichte van de map die u in het menu kiest, maar beginnen in de map Downloads bij klikken om op te slaan en bij automatische opslagacties. Bij klikken om op te slaan blijft een regel die overeenkomt via comment: of menuindex: in de map die u het laatst in het menu hebt gekozen."
   },
+  "html_blobPatternsMatchGeneratedFiles": {
+    "message": "Komt overeen met bestanden die een pagina zelf genereert. Om ze uit te sluiten is een patroon voor de site voldoende."
+  },
   "html_enterOneUrlLikeBrowserMatchPatternPerLine": {
     "message": "Voeg per regel één WebExtension-overeenkomstpatroon toe. Dit zijn geen reguliere expressies. Elk patroon gebruikt een schema, host en pad."
   },

@@ -1006,6 +1006,9 @@
   "html_intoDestinationsStartFromTheMenuFolder": {
     "message": "儲存位置是相對於您在選單中選擇的資料夾的路徑，但點選儲存與自動儲存時會從下載資料夾開始。點選儲存時，透過 comment: 或 menuindex: 比對相符的規則會儲存在您上次從選單中選擇的資料夾內。"
   },
+  "html_blobPatternsMatchGeneratedFiles": {
+    "message": "比對網頁自行產生的檔案。若要排除這些檔案，只需使用該網站的模式。"
+  },
   "html_enterOneUrlLikeBrowserMatchPatternPerLine": {
     "message": "每行新增一個 WebExtension 比對模式。這些不是正規表示式。每個模式由通訊協定、主機和路徑組成。"
   },

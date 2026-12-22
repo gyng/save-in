@@ -1006,6 +1006,9 @@
   "html_intoDestinationsStartFromTheMenuFolder": {
     "message": "保存先はメニューで選んだフォルダーからの相対パスですが、クリックして保存する場合と自動保存の場合はダウンロードフォルダーが起点になります。クリックして保存する場合、comment: または menuindex: で一致したルールは、メニューで最後に選んだフォルダー内に保存されます。"
   },
+  "html_blobPatternsMatchGeneratedFiles": {
+    "message": "ページ自身が生成したファイルに一致します。除外する場合は、サイトのパターンだけで十分です。"
+  },
   "html_enterOneUrlLikeBrowserMatchPatternPerLine": {
     "message": "1 行に 1 つの WebExtension マッチパターンを追加します。正規表現ではありません。各パターンはスキーム、ホスト、パスで構成されます。"
   },
