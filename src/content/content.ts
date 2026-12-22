@@ -63,6 +63,7 @@ import {
 import { parseRegularExpressionList } from "../shared/pattern-list.ts";
 import { configureContentPorts } from "./ports.ts";
 import { matchedCssSelectorsByOrigin, sourceOriginElements } from "./css-routing.ts";
+import { setupBlobDownloadRouting } from "./blob-download.ts";
 import { contextLinkMetadataFromEvent } from "./context-link-metadata.ts";
 import { contextImageFromEvent, imageAltText } from "./context-image.ts";
 import { capturePageText } from "./page-text.ts";
@@ -937,6 +938,7 @@ const removePageLongReleaseListeners = (): void => {
 };
 let removeClickToSave: (() => void) | null = null;
 let removeAutoDownload: (() => void) | null = null;
+let removeBlobDownloadRouting: (() => void) | null = null;
 // The mounted live discovery's intake for collector pushes, when it takes them.
 // Collector media is adopted only for the page visit it belongs to.
 const pageVisit = trackPageVisit(window);
@@ -995,6 +997,21 @@ const announceSourcePanelReady = () => {
     chrome.runtime.sendMessage({ type: "SOURCE_PANEL_READY" }, () => chrome.runtime.lastError);
   } catch {
     // Extension context invalidated while the page remained alive.
+  }
+};
+
+// Chrome renames generated downloads itself, and its JSON messages would drop
+// the bytes; an imported Firefox profile must not take over clicks there.
+// Private downloads always stay with the browser.
+const canSendBlobs = (): boolean => {
+  try {
+    return (
+      chrome.runtime.getURL("").startsWith("moz-extension:") &&
+      chrome.extension.inIncognitoContext !== true
+    );
+  } catch {
+    // Extension context invalidated while the page remained alive.
+    return false;
   }
 };
 
@@ -1090,6 +1107,16 @@ const applyOptions = (next: ContentOptions) => {
       );
     }
     if (!hasLongPress) removePageLongReleaseListeners();
+  }
+  const routesBlobDownloads =
+    currentOptions.routeBlobDownloadsFirefox &&
+    currentOptions.filenamePatterns.trim() !== "" &&
+    canSendBlobs();
+  if (routesBlobDownloads && !removeBlobDownloadRouting) {
+    removeBlobDownloadRouting = setupBlobDownloadRouting(isCurrentPageDisabled);
+  } else if (!routesBlobDownloads) {
+    removeBlobDownloadRouting?.();
+    removeBlobDownloadRouting = null;
   }
   announceSourcePanelReady();
 };

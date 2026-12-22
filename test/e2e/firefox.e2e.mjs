@@ -842,6 +842,105 @@ test("ordinary browser downloads can be tracked and experimentally rerouted on F
   }
 });
 
+test("page-generated blob downloads are routed on Firefox or left to the browser", async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+      "Content-Type": "text/html",
+      // connect-src also governs the content script, so this page's bytes are
+      // unreadable to it and the click must be left alone.
+      ...(req.url === "/strict"
+        ? { "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'" }
+        : {}),
+    });
+    // Mint, click, and revoke in one task, as generated-download code does.
+    res.end(`<button id="routed">routed</button><button id="native">native</button><button id="routed-strict">strict</button>
+<script>
+  for (const button of document.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob(["bytes for " + button.id], { type: "text/plain" }));
+      link.download = "minted-" + button.id + ".txt";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+    });
+  }
+</script>`);
+  });
+  const port = await listenLocal(server);
+  const origin = `127.0.0.1:${port}`;
+  /** @param {string} id @param {string} [target] */
+  const press = async (id, target = origin) => {
+    const point = parseJson(
+      await session.evaluateInTab(
+        target,
+        `(() => {
+          const rect = document.getElementById(${JSON.stringify(id)}).getBoundingClientRect();
+          return JSON.stringify({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        })()`,
+      ),
+      objectOf({ x: decodeNumber, y: decodeNumber }),
+    );
+    await session.bidi.click(target, point.x, point.y);
+  };
+
+  try {
+    await control.options.set({
+      routeBlobDownloadsFirefox: true,
+      browserDownloadFiltersEnabled: true,
+      browserDownloadFilter: "blob:http://127.0.0.1/*",
+      filenamePatterns:
+        "mime: ^text/plain$\nfilename: ^minted-routed\ninto: e2e/generated/:filename:",
+    });
+    /** @param {string} pathname */
+    const open = async (pathname) => {
+      const created = await control.tabs.create({ url: `http://${origin}${pathname}` });
+      const tabId = requireValue(created.id, "generated-download tab missing");
+      await control.tabs.wait({ id: tabId });
+      await control.tabs.waitContentReady(tabId);
+      await control.tabs.update(tabId, { active: true });
+    };
+    await open("/");
+
+    await press("routed");
+    const routed = await waitForDownloads("minted-routed.txt");
+    expect(routed).toHaveLength(1);
+    expect(routed[0]?.state).toBe("complete");
+    expect(routed[0]?.filename).toMatch(/e2e[\\/]generated[\\/]minted-routed\.txt$/);
+    expect(fs.readFileSync(requireValue(routed[0]?.filename, "routed path"), "utf8")).toBe(
+      "bytes for routed",
+    );
+    const observed = await control.history.wait({ context: "browser", status: "complete" });
+    expect(observed.at(-1)).toMatchObject({ status: "complete", info: { context: "browser" } });
+
+    // No rule matches, and the page has already revoked its URL: the file must
+    // still arrive, exactly once, where Firefox would have put it.
+    await press("native");
+    const native = await waitForDownloads("minted-native");
+    expect(native).toHaveLength(1);
+    expect(native[0]?.filename).not.toContain("generated");
+    expect(fs.readFileSync(requireValue(native[0]?.filename, "native path"), "utf8")).toBe(
+      "bytes for native",
+    );
+
+    // A rule matches, but the policy forbids reading the bytes.
+    await open("/strict");
+    await press("routed-strict", `${origin}/strict`);
+    const strict = await waitForDownloads("minted-routed-strict");
+    expect(strict).toHaveLength(1);
+    expect(strict[0]?.filename).not.toContain("generated");
+  } finally {
+    await control.options.set({
+      routeBlobDownloadsFirefox: false,
+      browserDownloadFiltersEnabled: false,
+      browserDownloadFilter: "",
+      filenamePatterns: "",
+    });
+    await closeLocal(server);
+  }
+});
+
 test("click-to-save rejects synthetic input and handles trusted single, double, and long clicks", async () => {
   const { server, port } = await startPageServer();
   const pageUrl = `http://127.0.0.1:${port}/`;

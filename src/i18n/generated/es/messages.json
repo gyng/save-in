@@ -711,6 +711,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox carece de enrutamiento de nombres de archivos nativo, por lo que Save In cancela cada descarga coincidente e inicia un reemplazo. Esto puede fallar en solicitudes POST, URL que caducan, encabezados personalizados o descargas autenticadas."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Enrutar archivos generados por páginas web"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Cuando hace clic en un enlace de descarga de un archivo generado por la página (una URL blob:), Save In lee el archivo de la página y lo guarda con la regla coincidente. Los archivos sin coincidencia se descargan normalmente. Algunas descargas generadas no se pueden detectar y las ventanas privadas quedan excluidas."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Usar los detalles de la página de la pestaña abierta"
   },

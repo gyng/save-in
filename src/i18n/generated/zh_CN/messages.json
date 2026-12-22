@@ -292,6 +292,12 @@
   "o_cBrowserDownloadPageDetailsHelp": {
     "message": "当恰好只有一个已打开的标签页显示浏览器下载的来源页面时，路由规则可以匹配页面标题和页面 URL。从不使用隐私浏览标签页。位于浏览器下载规则之上的页面规则可能会开始匹配这些下载。"
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "路由网页生成的文件"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "点击网页所生成文件（blob: URL）的下载链接时，Save In 会从网页读取该文件，并按匹配的规则保存。不匹配的文件会正常下载。部分生成的下载无法检测到，且不适用于隐私窗口。"
+  },
   "o_lFirefoxFilenameApiBug": {
     "message": "Mozilla Bug 1245652"
   },

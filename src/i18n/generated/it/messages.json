@@ -274,6 +274,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox non supporta il routing nativo dei nomi file, quindi Save In annulla ogni download corrispondente e ne avvia uno sostitutivo. L'operazione può non riuscire con richieste POST, URL temporanei, intestazioni personalizzate o download autenticati."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Instrada i file generati dalle pagine web"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Quando fai clic su un link di download per un file generato dalla pagina (un URL blob:), Save In legge il file dalla pagina e lo salva con la regola corrispondente. I file senza corrispondenza vengono scaricati normalmente. Alcuni download generati non possono essere rilevati e le finestre private sono escluse."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Usa i dettagli della pagina dalla scheda aperta"
   },

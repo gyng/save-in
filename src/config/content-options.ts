@@ -90,6 +90,7 @@ export type ResolvedContentOptions = {
   autoDownloadDataUrls: boolean;
   autoDownloadScriptMedia: boolean;
   autoDownloadMaxPerPage: number;
+  routeBlobDownloadsFirefox: boolean;
   sourcePanelEnabled: boolean;
   sourcePanelBackgrounds: boolean;
   sourcePanelLive: boolean;
@@ -131,6 +132,8 @@ export const CONTENT_OPTION_DEFAULTS: ResolvedContentOptions = {
   autoDownloadDataUrls: false,
   autoDownloadScriptMedia: false,
   autoDownloadMaxPerPage: 20,
+  // Off: taking over a page's download click is experimental and Firefox-only.
+  routeBlobDownloadsFirefox: false,
   sourcePanelEnabled: false,
   sourcePanelBackgrounds: true,
   sourcePanelLive: true,
@@ -233,6 +236,7 @@ const CONTENT_OPTION_NORMALIZERS: ContentOptionNormalizers = {
         ? stored
         : CONTENT_OPTION_DEFAULTS.autoDownloadMaxPerPage,
     ),
+  routeBlobDownloadsFirefox: booleanOption(CONTENT_OPTION_DEFAULTS.routeBlobDownloadsFirefox),
   sourcePanelEnabled: booleanOption(CONTENT_OPTION_DEFAULTS.sourcePanelEnabled),
   sourcePanelBackgrounds: booleanOption(CONTENT_OPTION_DEFAULTS.sourcePanelBackgrounds),
   sourcePanelLive: booleanOption(CONTENT_OPTION_DEFAULTS.sourcePanelLive),

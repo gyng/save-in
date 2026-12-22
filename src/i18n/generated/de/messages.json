@@ -711,6 +711,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox unterstützt keine native Weiterleitung anhand des Dateinamens. Daher bricht Save In jeden passenden Download ab und startet einen Ersatzdownload. Dies kann bei POST-Anfragen, ablaufenden URLs, benutzerdefinierten Headern oder authentifizierten Downloads fehlschlagen."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Von Webseiten erzeugte Dateien weiterleiten"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Wenn Sie auf einen Download-Link für eine von der Seite erzeugte Datei (eine blob:-URL) klicken, liest Save In die Datei aus der Seite und speichert sie mit der passenden Regel. Dateien ohne passende Regel werden normal heruntergeladen. Einige erzeugte Downloads können nicht erkannt werden, und private Fenster sind ausgeschlossen."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Seitendetails aus dem geöffneten Tab verwenden"
   },

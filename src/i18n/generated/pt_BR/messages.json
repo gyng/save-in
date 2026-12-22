@@ -711,6 +711,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox não possui roteamento de nome de arquivo nativo, então Save In cancela cada download correspondente e inicia uma substituição. Isso pode falhar em solicitações POST, URLs expiradas, cabeçalhos personalizados ou downloads autenticados."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Rotear arquivos gerados por páginas da web"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Quando você clica em um link de download de um arquivo gerado pela página (uma URL blob:), o Save In lê o arquivo da página e o salva com a regra correspondente. Arquivos sem correspondência são baixados normalmente. Alguns downloads gerados não podem ser detectados, e as janelas privadas são excluídas."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Usar detalhes da página da guia aberta"
   },

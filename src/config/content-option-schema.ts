@@ -82,6 +82,11 @@ export const CONTENT_FEATURE_OPTION_DEFINITIONS = [
     validate: isAutoDownloadLimit,
     default: CONTENT_OPTION_DEFAULTS.autoDownloadMaxPerPage,
   },
+  {
+    name: "routeBlobDownloadsFirefox",
+    type: "BOOL",
+    default: CONTENT_OPTION_DEFAULTS.routeBlobDownloadsFirefox,
+  },
   { name: "sourcePanelEnabled", type: "BOOL", default: CONTENT_OPTION_DEFAULTS.sourcePanelEnabled },
   {
     name: "sourcePanelBackgrounds",

@@ -711,6 +711,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox saknar inbyggd filnamnsroutning, så Save In avbryter varje matchande nedladdning och startar en ersättningsnedladdning. Detta kan misslyckas för POST-begäranden, URL:er som löper ut, anpassade HTTP-huvuden eller autentiserade nedladdningar."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Dirigera filer som genereras av webbsidor"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "När du klickar på en nedladdningslänk för en fil som sidan har genererat (en blob:-URL) läser Save In filen från sidan och sparar den med den matchande regeln. Filer utan matchning laddas ned som vanligt. Vissa genererade nedladdningar kan inte upptäckas och privata fönster är undantagna."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Använd siduppgifter från den öppna fliken"
   },

@@ -116,9 +116,13 @@ adopting them for retries, prompts, or notifications. Chrome can additionally
 route them through its synchronous `downloads.onDeterminingFilename` listener.
 Firefox has a separately labelled experimental path that cancels a matching
 HTTP(S) download and starts a routed replacement; this can lose POST bodies,
-temporary URLs, or special request context. Downloads initiated by Save In or
-another extension are excluded. A shared optional WebExtension match-pattern
-filter limits both tracking and routing.
+temporary URLs, or special request context. Page-generated `blob:` downloads
+are unreadable to Firefox's background, so a second experimental option has the
+content script take over the link click and send the bytes; every result other
+than a confirmed save must replay the download natively, and the click may only
+be cancelled once the page's policy is known to allow the read. Downloads
+initiated by Save In or another extension are excluded. A shared optional
+WebExtension match-pattern filter limits both tracking and routing.
 
 The pointer commands (`save-last-used`, `save-folder-1`..`3`, `open-picker`)
 and the in-page destination picker never save on their own path: each resolves

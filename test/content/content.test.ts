@@ -385,6 +385,42 @@ describe("content.js initialisation", () => {
     expect(global.chrome.runtime.onMessage.addListener).toHaveBeenCalledOnce();
   });
 
+  test("takes over generated downloads only in an ordinary Firefox window", async () => {
+    vi.doMock("../../src/content/blob-download.ts", () => ({ setupBlobDownloadRouting: setup }));
+    const stop = vi.fn();
+    const setup = vi.fn(() => stop);
+    const enabled = { routeBlobDownloadsFirefox: true, filenamePatterns: "into: a/:filename:" };
+    const getURL = vi.spyOn(chrome.runtime, "getURL");
+    const extension = chrome.extension;
+    try {
+      getURL.mockReturnValue("chrome-extension://id/");
+      await importContentWithOptions(enabled);
+      expect(setup).not.toHaveBeenCalled();
+
+      getURL.mockImplementation(() => {
+        throw new Error("Extension context invalidated");
+      });
+      await importContentWithOptions(enabled);
+      expect(setup).not.toHaveBeenCalled();
+
+      getURL.mockReset().mockReturnValue("moz-extension://id/");
+      Object.assign(chrome, { extension: { inIncognitoContext: true } });
+      await importContentWithOptions(enabled);
+      expect(setup).not.toHaveBeenCalled();
+
+      Object.assign(chrome, { extension: { inIncognitoContext: false } });
+      await importContentWithOptions(enabled);
+      expect(setup).toHaveBeenCalledOnce();
+      pushContentOptions({ links: false });
+      expect(setup).toHaveBeenCalledOnce();
+      pushContentOptions({ filenamePatterns: "" });
+      expect(stop).toHaveBeenCalledOnce();
+    } finally {
+      Object.assign(chrome, { extension });
+      vi.doUnmock("../../src/content/blob-download.ts");
+    }
+  });
+
   test("does not wake the background when Page Sources is disabled", async () => {
     await importContentWithOptions({ sourcePanelEnabled: false });
 

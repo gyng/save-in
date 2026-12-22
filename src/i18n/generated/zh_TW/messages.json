@@ -292,6 +292,12 @@
   "o_cBrowserDownloadPageDetailsHelp": {
     "message": "當恰好只有一個已開啟的分頁顯示瀏覽器下載的來源頁面時，路由規則可以比對頁面標題和頁面 URL。絕不使用隱私瀏覽分頁。位於瀏覽器下載規則之上的頁面規則可能會開始比對這些下載。"
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "路由網頁產生的檔案"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "點擊網頁所產生檔案（blob: URL）的下載連結時，Save In 會從網頁讀取該檔案，並依相符的規則儲存。不相符的檔案會正常下載。部分產生的下載無法偵測到，且不適用於隱私視窗。"
+  },
   "o_lFirefoxFilenameApiBug": {
     "message": "Mozilla Bug 1245652"
   },

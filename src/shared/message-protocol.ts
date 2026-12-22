@@ -206,12 +206,18 @@ type AutoDownloadSourceResponse = Response<
   { status: "started" | "skipped" | "failed" | "declined" }
 >;
 
+type BlobDownloadResponse = Response<
+  typeof MESSAGE_TYPES.BLOB_DOWNLOAD,
+  { status: "started" | "skipped" | "failed" }
+>;
+
 export type InternalResponseMap = {
   [MESSAGE_TYPES.WAKE_WARM]: OkResponse;
   [MESSAGE_TYPES.AUTOMATIC_PREVIEW]: Response<
     typeof MESSAGE_TYPES.AUTOMATIC_PREVIEW,
     { tabs: PreviewTab[] } | { preview: AutomaticPreview | null }
   >;
+  [MESSAGE_TYPES.BLOB_DOWNLOAD]: BlobDownloadResponse;
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: AutoDownloadSourceResponse;
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: OkResponse;
   [MESSAGE_TYPES.SOURCE_PANEL_READY]: OkResponse;
@@ -431,6 +437,10 @@ export type InternalMessage =
       typeof MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED,
       AutoDownloadLimitReachedRequestBody
     >
+  | RequiredBodyMessage<
+      typeof MESSAGE_TYPES.BLOB_DOWNLOAD,
+      { blob: Blob; url: string; filename: string }
+    >
   | Message<typeof MESSAGE_TYPES.SOURCE_PANEL_READY>
   | OptionalBodyMessage<
       typeof MESSAGE_TYPES.SCRIPT_MEDIA_AUTO_REPLAY,
@@ -516,6 +526,7 @@ const INTERNAL_MESSAGE_TYPE_MAP = {
   [MESSAGE_TYPES.AUTOMATIC_PREVIEW]: true,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: true,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: true,
+  [MESSAGE_TYPES.BLOB_DOWNLOAD]: true,
   [MESSAGE_TYPES.SOURCE_PANEL_READY]: true,
   [MESSAGE_TYPES.SCRIPT_MEDIA_AUTO_REPLAY]: true,
   [MESSAGE_TYPES.SOURCE_PANEL_STATE]: true,
@@ -764,6 +775,15 @@ const isMessageBodyValid = (message: Record<string, unknown> & { type: string })
       );
     case MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED:
       return isAutoDownloadLimitReachedBody(message.body);
+    case MESSAGE_TYPES.BLOB_DOWNLOAD:
+      return (
+        isStringKeyedRecord(message.body) &&
+        // Chrome serializes messages as JSON, which cannot carry a Blob.
+        message.body.blob instanceof Blob &&
+        typeof message.body.url === "string" &&
+        typeof message.body.filename === "string" &&
+        message.body.filename.length > 0
+      );
     case MESSAGE_TYPES.CREATE_SOURCE_RULE:
       return (
         isStringKeyedRecord(message.body) &&

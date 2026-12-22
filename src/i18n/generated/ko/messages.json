@@ -292,6 +292,12 @@
   "o_cBrowserDownloadPageDetailsHelp": {
     "message": "브라우저 다운로드가 시작된 페이지를 표시하는 열린 탭이 정확히 하나일 때 라우팅 규칙에서 페이지 제목과 페이지 URL을 비교할 수 있습니다. 비공개 브라우징 탭은 사용되지 않습니다. 브라우저 다운로드 규칙보다 위에 있는 페이지 규칙이 이러한 다운로드와도 일치하기 시작할 수 있습니다."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "웹페이지에서 생성한 파일 라우팅"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "페이지에서 생성한 파일(blob: URL)의 다운로드 링크를 클릭하면 Save In이 페이지에서 파일을 읽어 일치하는 규칙에 따라 저장합니다. 일치하지 않는 파일은 정상적으로 다운로드됩니다. 생성된 다운로드 중 일부는 감지할 수 없으며 사생활 보호 창은 제외됩니다."
+  },
   "o_lFirefoxFilenameApiBug": {
     "message": "Mozilla 버그 1245652"
   },

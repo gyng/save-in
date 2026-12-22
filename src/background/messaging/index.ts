@@ -83,6 +83,7 @@ import {
   handleAutoDownloadSource,
   handleScriptMediaAutoReplay,
 } from "./auto-download.ts";
+import { handleBlobDownload } from "./blob-download.ts";
 
 type Handler<M extends InternalMessage> = (
   request: M,
@@ -103,6 +104,7 @@ const internalHandlers = {
   [MESSAGE_TYPES.AUTO_DOWNLOAD_SOURCE]: handleAutoDownloadSource,
   [MESSAGE_TYPES.AUTO_DOWNLOAD_LIMIT_REACHED]: handleAutoDownloadLimitReached,
   [MESSAGE_TYPES.SCRIPT_MEDIA_AUTO_REPLAY]: handleScriptMediaAutoReplay,
+  [MESSAGE_TYPES.BLOB_DOWNLOAD]: handleBlobDownload,
   [MESSAGE_TYPES.SOURCE_PANEL_READY]: async (_request, sender, sendResponse) => {
     if (sender.tab?.id != null) await syncSourcePanelToTab(sender.tab.id);
     sendResponse({ type: MESSAGE_TYPES.OK });
@@ -608,6 +610,7 @@ const READY_MESSAGE_TYPES = new Set<InternalMessage["type"]>([
   // Its gate reads the automatic-save toggles, which are still the seeded
   // "off" defaults until init: an ungated replay answers "nothing buffered".
   MESSAGE_TYPES.SCRIPT_MEDIA_AUTO_REPLAY,
+  MESSAGE_TYPES.BLOB_DOWNLOAD,
   MESSAGE_TYPES.CREATE_SOURCE_RULE,
   // The picker lists and saves through the menu state init builds.
   MESSAGE_TYPES.PICKER_MODEL,

@@ -160,6 +160,8 @@ export const OptionsManagement: OptionsManagementApi = {
       "Experimentally cancel and re-download matching ordinary downloads on Firefox.",
     browserDownloadPageDetails:
       "Give routed ordinary browser downloads the page title and URL of the one open, non-private tab whose address equals the download's referrer.",
+    routeBlobDownloadsFirefox:
+      "Experimentally route page-generated (blob:) download links with routing rules on Firefox.",
     tabEnabled: "Enable the tab-strip context menu (Firefox or Chrome 150+).",
     closeTabOnSave: "Close a tab after saving it.",
     setRefererHeader: "Set the Referer header to the page URL for matching sites.",

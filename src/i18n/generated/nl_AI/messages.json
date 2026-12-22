@@ -711,6 +711,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox heeft geen ingebouwde bestandsnaamroutering, dus Save In annuleert elke overeenkomende download en start een vervangende download. Dit kan mislukken bij POST-verzoeken, verlopende URL's, aangepaste headers of geverifieerde downloads."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Door webpagina's gegenereerde bestanden routeren"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Wanneer u op een downloadlink klikt voor een bestand dat de pagina heeft gegenereerd (een blob:-URL), leest Save In het bestand uit de pagina en slaat het op met de overeenkomende regel. Bestanden zonder overeenkomst worden normaal gedownload. Sommige gegenereerde downloads kunnen niet worden gedetecteerd en privévensters zijn uitgesloten."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Paginagegevens van het geopende tabblad gebruiken"
   },

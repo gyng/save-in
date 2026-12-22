@@ -286,6 +286,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox にはネイティブのファイル名ルーティング機能がないため、Save In は一致するダウンロードをキャンセルして代替ダウンロードを開始します。POST リクエスト、期限切れになる URL、カスタムヘッダー、認証が必要なダウンロードでは失敗することがあります。"
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "ウェブページが生成したファイルをルーティング"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "ページが生成したファイル（blob: URL）のダウンロードリンクをクリックすると、Save In がページからファイルを読み取り、一致するルールで保存します。一致しないファイルは通常どおりダウンロードされます。生成されたダウンロードの一部は検出できず、プライベートウィンドウは対象外です。"
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "開いているタブのページ情報を使用"
   },

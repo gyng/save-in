@@ -38,6 +38,7 @@ export interface E2EStoredOptionValues {
   quickSaveOnly: boolean;
   quickSaveUseDirectory: boolean;
   routeBrowserDownloads: boolean;
+  routeBlobDownloadsFirefox: boolean;
   routeBrowserDownloadsFirefox: boolean;
   selection: boolean;
   setRefererHeader: boolean;

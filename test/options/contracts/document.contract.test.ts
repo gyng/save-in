@@ -92,6 +92,7 @@ test("keeps Browser downloads actions concise, described, and task ordered", () 
     ["routeBrowserDownloads", "route-browser-downloads-help"],
     ["routeBrowserDownloadsFirefox", "route-browser-downloads-firefox-help"],
     ["browserDownloadPageDetails", "browser-download-page-details-help"],
+    ["routeBlobDownloadsFirefox", "route-blob-downloads-firefox-help"],
   ] as const;
 
   for (const [controlId, helpId] of controls) {

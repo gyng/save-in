@@ -723,6 +723,12 @@
   "o_cRouteBrowserDownloadsFirefoxHelp": {
     "message": "Firefox ne permet pas d’acheminer nativement les noms de fichiers. Save In annule donc chaque téléchargement correspondant et lance un téléchargement de remplacement. Cette opération peut échouer pour les requêtes POST, les URL temporaires, les en-têtes personnalisés ou les téléchargements authentifiés."
   },
+  "o_cRouteBlobDownloadsFirefox": {
+    "message": "Acheminer les fichiers générés par les pages web"
+  },
+  "o_cRouteBlobDownloadsFirefoxHelp": {
+    "message": "Lorsque vous cliquez sur un lien de téléchargement d’un fichier généré par la page (une URL blob:), Save In lit le fichier depuis la page et l’enregistre selon la règle correspondante. Les fichiers sans correspondance sont téléchargés normalement. Certains téléchargements générés ne peuvent pas être détectés, et les fenêtres privées sont exclues."
+  },
   "o_cBrowserDownloadPageDetails": {
     "message": "Utiliser les détails de la page de l’onglet ouvert"
   },
