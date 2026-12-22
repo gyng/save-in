@@ -2548,6 +2548,9 @@
   "sourcePanelCopyYtDlpHelp": {
     "message": "Copia l'URL del video da usare con yt-dlp"
   },
+  "sourcePanelCopyUrl": {
+    "message": "Copia URL"
+  },
   "sourcePanelCopied": {
     "message": "Copiato"
   },
@@ -2592,6 +2595,12 @@
   },
   "sourcePanelEmbeddedSource": {
     "message": "Sorgente incorporata nella pagina"
+  },
+  "sourcePanelStreamingMedia": {
+    "message": "Contenuto in streaming"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "Non salvabile"
   },
   "sourcePanelMoreActions": {
     "message": "Altre azioni"

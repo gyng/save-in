@@ -15,6 +15,7 @@ import {
 import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-element-scan.ts";
 import { SCRIPT_MEDIA_SOURCE_LIMIT, type PageSourceKind } from "../shared/page-source.ts";
 import { PANEL_HOST_ID, cleanupPanelHost, panelOpenChanges } from "./source-panel-host.ts";
+import { createBlobMediaProbe } from "./blob-media-probe.ts";
 import type { SourcePanelContext } from "./source-panel-context.ts";
 
 // Coalesce a burst of page mutations, but never postpone discovery past the
@@ -47,6 +48,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     resourceHintSources.some((source) => source.url === url) ||
     scriptMediaSources.some((source) => source.url === url);
   const firstSeen = new Map<string, { at: number; order: number }>();
+  const blobMediaProbe = createBlobMediaProbe(() => commitSources());
   const commitSources = () => {
     const candidates = [
       sourceCandidates,
@@ -61,6 +63,10 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       if (timing) source.bytes = timing.encodedBodySize || timing.transferSize || undefined;
     });
     ctx.sourcesByUrl = indexPageSources(candidates);
+    ctx.sourcesByUrl.forEach((source) => {
+      source.blobState = blobMediaProbe.stateOf(source);
+      if (source.blobState === "stream") ctx.selectedSourceUrls.delete(source.url);
+    });
     ctx.selectedSourceUrls.forEach((url) => {
       if (!ctx.sourcesByUrl.has(url)) ctx.selectedSourceUrls.delete(url);
     });
@@ -440,6 +446,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     window.clearTimeout(refreshMaxWaitTimer);
     cancelResourceRefresh();
     cancelBackgroundScan();
+    blobMediaProbe.dispose();
     window.removeEventListener("resize", scheduleResponsiveRefresh);
     window.visualViewport?.removeEventListener("resize", scheduleResponsiveRefresh);
   });

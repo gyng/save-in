@@ -56,6 +56,8 @@ export type SourcePanelCopy = {
   clearFilters: string;
   sourceCountTemplate: string;
   embeddedSource: string;
+  streamingMedia: string;
+  streamNotSavable: string;
   sourceInstructionsTemplate: string;
   sizeUnknown: string;
   detectedAtTemplate: string;
@@ -65,6 +67,7 @@ export type SourcePanelCopy = {
   createAutomaticRule: string;
   save: string;
   savePlaylist: string;
+  copyUrl: string;
   copyYtDlp: string;
   copyYtDlpHelp: string;
   moreActions: string;
@@ -144,6 +147,8 @@ export const createSourcePanelCopy = (localize: SourcePanelLocalize): SourcePane
   sourceCountTemplate:
     localize("sourcePanelSourceCount", [VALUE_SLOT]) || `Sources found: ${VALUE_SLOT}`,
   embeddedSource: localize("sourcePanelEmbeddedSource") || "Embedded page source",
+  streamingMedia: localize("sourcePanelStreamingMedia") || "Streaming media",
+  streamNotSavable: localize("sourcePanelStreamNotSavable") || "Can’t be saved",
   sourceInstructionsTemplate:
     localize("sourcePanelSourceInstructions", [URL_SLOT]) ||
     `${URL_SLOT}. Right-click for Save In; Alt+click to save immediately.`,
@@ -156,6 +161,7 @@ export const createSourcePanelCopy = (localize: SourcePanelLocalize): SourcePane
   createAutomaticRule: localize("sourcePanelCreateAutomaticRule") || "Create automatic rule",
   save: localize("sourcePanelSave") || "Save",
   savePlaylist: localize("sourcePanelSavePlaylist") || "Save playlist",
+  copyUrl: localize("sourcePanelCopyUrl") || "Copy URL",
   copyYtDlp: localize("sourcePanelCopyYtDlp") || "Copy URL for yt-dlp",
   copyYtDlpHelp: localize("sourcePanelCopyYtDlpHelp") || "Copy the video URL to use with yt-dlp",
   moreActions: localize("sourcePanelMoreActions") || "More actions",

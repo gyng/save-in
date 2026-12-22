@@ -25,6 +25,8 @@ import type { SourcePanelDownload } from "./source-panel-host.ts";
 
 export type CachedRow = {
   source: PageSource;
+  /** The state this row was built for; the live source updates in place. */
+  blobState: PageSource["blobState"];
   row: HTMLElement;
   deactivate: () => void;
   updateBytes: (bytes: number | undefined) => void;

@@ -3946,6 +3946,14 @@
     "message": "Embedded page source",
     "description": "Friendly display name for data and blob URLs in Page Sources. Used in src/shared/source-panel-copy.ts."
   },
+  "sourcePanelStreamingMedia": {
+    "message": "Streaming media",
+    "description": "Name of a Page Sources row for video or audio that a page's own player streams in pieces, so it has no file name. Used in src/shared/source-panel-copy.ts."
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "Can’t be saved",
+    "description": "Shown in place of the size on a Page Sources row whose streaming video or audio has no file Save In can download. Used in src/shared/source-panel-copy.ts."
+  },
   "sourcePanelSourceInstructions": {
     "message": "$URL$. Right-click for Save In; Alt+click to save immediately.",
     "description": "Accessible instructions for a Page Sources result. Used in src/shared/source-panel-copy.ts.",
@@ -3993,6 +4001,10 @@
   "sourcePanelCopyYtDlpHelp": {
     "message": "Copy the video URL to use with yt-dlp",
     "description": "Tooltip for the Page Sources yt-dlp URL action. Used in src/shared/source-panel-copy.ts."
+  },
+  "sourcePanelCopyUrl": {
+    "message": "Copy URL",
+    "description": "Primary button on a streaming source in Page Sources; copies its URL for a downloader such as yt-dlp. Used in src/shared/source-panel-copy.ts."
   },
   "sourcePanelMoreActions": {
     "message": "More actions",

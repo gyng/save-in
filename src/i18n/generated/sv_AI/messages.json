@@ -2178,6 +2178,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "Inbäddad sidresurs"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "Strömmande media"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "Kan inte sparas"
+  },
   "sourcePanelMoreActions": {
     "message": "Fler åtgärder"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "Kopiera videons URL för användning med yt-dlp"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "Kopiera URL"
   },
   "sourcePanelCopied": {
     "message": "Kopierat"

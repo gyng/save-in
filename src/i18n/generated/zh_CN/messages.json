@@ -1753,6 +1753,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "页面内嵌来源"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "流媒体"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "无法保存"
+  },
   "sourcePanelMoreActions": {
     "message": "更多操作"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "复制要在 yt-dlp 中使用的视频 URL"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "复制 URL"
   },
   "sourcePanelCopied": {
     "message": "已复制"

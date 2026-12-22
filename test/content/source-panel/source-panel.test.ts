@@ -3027,6 +3027,72 @@ describe("Page Sources panel interactions", () => {
     vi.unstubAllGlobals();
   });
 
+  test("a player's stream copies its page address instead of offering a save", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+    document.body.innerHTML = `<video src="blob:http://localhost/mse"></video><img src="cat.jpg">`;
+    const player = document.querySelector("video")!;
+    Object.defineProperties(player, {
+      currentSrc: { value: "blob:http://localhost/mse" },
+      readyState: { value: 1 },
+    });
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const probes: HTMLVideoElement[] = [];
+    const create = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation((tag: string) => {
+      const element = create(tag);
+      if (element instanceof HTMLVideoElement) probes.push(element);
+      return element;
+    });
+    const sendDownload = vi.fn();
+    toggleSourcePanel(sendDownload, { includeBackgrounds: false, live: false });
+    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+    const row = () => shadow.querySelector<HTMLElement>('.row[data-kind="video"]')!;
+    const button = (label: string) =>
+      [...shadow.querySelectorAll<HTMLButtonElement>("button")].find(
+        ({ textContent }) => textContent === label,
+      )!;
+    expect(row().querySelector(".primary-action")?.textContent).toBe("Save");
+    expect(row().querySelector("video")).toBeNull();
+    row().querySelector<HTMLInputElement>("input")!.click();
+
+    probes[0]!.dispatchEvent(new Event("error"));
+
+    expect(row().querySelector(".name")?.textContent).toBe("Streaming media");
+    expect(row().querySelector(".source-size")?.textContent).toBe("Can’t be saved");
+    expect(row().querySelector(".source-link")?.hasAttribute("href")).toBe(false);
+    expect(row().querySelector<HTMLInputElement>("input")!.disabled).toBe(true);
+    row().dispatchEvent(new MouseEvent("click", { bubbles: true, button: 0, altKey: true }));
+    button("Select filtered").click();
+    button("Save selected").click();
+    await vi.waitFor(() => expect(sendDownload).toHaveBeenCalledTimes(1));
+    expect(sendDownload.mock.calls[0]![0].url).toContain("cat.jpg");
+
+    const copy = row().querySelector<HTMLButtonElement>(".primary-action")!;
+    expect(copy.textContent).toBe("Copy URL");
+    copy.click();
+    expect(writeText).toHaveBeenCalledWith(window.location.href);
+  });
+
+  test("a playlist copies its address first and keeps saving it in the menu", () => {
+    document.body.innerHTML = `<a href="https://site.test/master.m3u8">Watch</a>`;
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const sendDownload = vi.fn();
+    toggleSourcePanel(sendDownload, { includeBackgrounds: false, live: false });
+    const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+
+    shadow.querySelector<HTMLButtonElement>(".primary-action")!.click();
+    expect(writeText).toHaveBeenCalledWith("https://site.test/master.m3u8");
+
+    [...shadow.querySelectorAll<HTMLButtonElement>(".action-menu button")]
+      .find(({ textContent }) => textContent === "Save playlist")!
+      .click();
+    expect(sendDownload).toHaveBeenCalledWith(
+      expect.objectContaining({ url: "https://site.test/master.m3u8" }),
+    );
+  });
+
   test("Alt-clicking non-save action buttons does not trigger a row download", () => {
     document.body.innerHTML = `<img src="cat.jpg">`;
     const sendDownload = vi.fn();

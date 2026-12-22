@@ -71,6 +71,10 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       const mediaType = source.url.slice(5).split(/[;,]/, 1)[0] || "data";
       return { name: ctx.copy.embeddedSource, url: `data:${mediaType}` };
     }
+    if (source.blobState === "stream") {
+      const { hostname, pathname } = window.location;
+      return { name: ctx.copy.streamingMedia, url: `${hostname}${decodeSourcePart(pathname)}` };
+    }
     if (parsed.protocol === "blob:") return { name: ctx.copy.embeddedSource, url: "blob:" };
     const path = decodeSourcePart(parsed.pathname);
     const filename = path.split("/").filter(Boolean).at(-1);
@@ -239,6 +243,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const previewable =
       panelOptions.previews !== false &&
       source.previewable !== false &&
+      !source.blobState &&
       ["image", "video"].includes(source.kind);
     if (previewable) {
       // Name each tag rather than choose one inside createElement: the tag-name
@@ -255,7 +260,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const placeholder = document.createElement("div");
     placeholder.className = "audio";
     placeholder.textContent =
-      source.kind === "stream"
+      source.kind === "stream" || source.blobState === "stream"
         ? "≋"
         : source.kind === "document"
           ? "PDF"
@@ -285,13 +290,15 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     let displayedBytes = source.bytes;
 
     const formatSize = (sourceBytes: number): string =>
-      !sourceBytes
-        ? copy.sizeUnknown
-        : sourceBytes < 1024
-          ? `${formatters.number.format(sourceBytes)} B`
-          : sourceBytes < 1024 * 1024
-            ? `${formatters.number.format(Math.round(sourceBytes / 1024))} KB`
-            : `${formatters.number.format(sourceBytes / (1024 * 1024))} MB`;
+      source.blobState === "stream"
+        ? copy.streamNotSavable
+        : !sourceBytes
+          ? copy.sizeUnknown
+          : sourceBytes < 1024
+            ? `${formatters.number.format(sourceBytes)} B`
+            : sourceBytes < 1024 * 1024
+              ? `${formatters.number.format(Math.round(sourceBytes / 1024))} KB`
+              : `${formatters.number.format(sourceBytes / (1024 * 1024))} MB`;
 
     const updateMeta = () => {
       const sourceBytes = displayedBytes || 0;
@@ -399,6 +406,8 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const { copy } = ctx;
     const sourceLink = document.createElement("a");
     sourceLink.className = "source-link";
+    // Nothing can open a player's stream address, so it is not a link.
+    if (source.blobState === "stream") return sourceLink;
     sourceLink.href = source.url;
     sourceLink.target = "_blank";
     const instructions = formatSourcePanelCopy(
@@ -456,10 +465,13 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       }
     });
 
+    // Saving a stream gets at most its playlist, so its address comes first.
+    const isStream = source.kind === "stream" || source.blobState === "stream";
     const save = document.createElement("button");
     save.type = "button";
-    save.className = "primary-action";
-    save.textContent = copy.save;
+    if (isStream) save.setAttribute("role", "menuitem");
+    else save.className = "primary-action";
+    save.textContent = source.kind === "stream" ? copy.savePlaylist : copy.save;
     // The intent fires on press, before the click: the background needs waking
     // while the pointer is still down.
     save.addEventListener("pointerdown", (event) => {
@@ -468,9 +480,13 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     save.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") panelOptions.onSaveIntent?.();
     });
-    save.addEventListener("click", () => ctx.panelSendDownload(currentSourceRecord(source)));
+    save.addEventListener("click", () => {
+      if (isStream) closeMenu();
+      void ctx.panelSendDownload(currentSourceRecord(source));
+    });
 
     actionMenu.append(locate);
+    if (source.kind === "stream") actionMenu.append(save);
     // Automatic rules match a source's site, which only a web address names.
     if (panelOptions.onCreateRule && /^https?:/.test(source.url)) {
       const createRule = document.createElement("button");
@@ -483,8 +499,10 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       });
       actionMenu.append(createRule);
     }
-    if (source.kind === "stream" || source.kind === "video") {
-      actionMenu.append(buildCopyCommandAction(source));
+    if (source.kind === "video" && !isStream) {
+      const copyCommand = buildCopyCommandAction(source, copy.copyYtDlp);
+      copyCommand.setAttribute("role", "menuitem");
+      actionMenu.append(copyCommand);
     }
     more.append(moreButton, actionMenu);
     ctx.wirePanelMenu(more, moreButton, actionMenu);
@@ -492,7 +510,11 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       event.preventDefault();
       ctx.setPanelMenuOpen(more, moreButton, actionMenu, !more.open);
     });
-    actions.append(save, more);
+    if (isStream) {
+      const copyCommand = buildCopyCommandAction(source, copy.copyUrl);
+      copyCommand.className = "primary-action";
+      actions.append(copyCommand, more);
+    } else actions.append(save, more);
 
     return {
       actions,
@@ -508,12 +530,11 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
   // Copies the URL for a downloader like yt-dlp: streams cannot be saved
   // through the downloads API, so the panel hands over the address instead. A
   // player's blob: stream has none, but downloaders accept the page's.
-  const buildCopyCommandAction = (source: PageSource): HTMLButtonElement => {
+  const buildCopyCommandAction = (source: PageSource, label: string): HTMLButtonElement => {
     const { copy } = ctx;
     const copyCommand = document.createElement("button");
     copyCommand.type = "button";
-    copyCommand.setAttribute("role", "menuitem");
-    copyCommand.textContent = copy.copyYtDlp;
+    copyCommand.textContent = label;
     copyCommand.title = copy.copyYtDlpHelp;
     copyCommand.addEventListener("click", () => {
       void navigator.clipboard
@@ -521,7 +542,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
         .then(() => {
           copyCommand.textContent = copy.copied;
           ctx.announce(copy.copied);
-          window.setTimeout(() => (copyCommand.textContent = copy.copyYtDlp), 1200);
+          window.setTimeout(() => (copyCommand.textContent = label), 1200);
         })
         .catch(() => {
           copyCommand.textContent = copy.copyFailed;
@@ -679,7 +700,10 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
 
     const { selection, selectionInput } = buildSelection(source);
     const preview = buildPreview(source);
-    const hasRichTooltip = ["image", "video", "audio"].includes(source.kind);
+    const savable = source.blobState !== "stream";
+    // The tooltip opens the media, which only its own player may do before the
+    // probe has settled what the address is.
+    const hasRichTooltip = ["image", "video", "audio"].includes(source.kind) && !source.blobState;
     const sourceLink = buildSourceLink(source, hasRichTooltip);
     const { text, updateBytes } = buildTextBlock(source, preview);
     sourceLink.append(preview, text);
@@ -692,11 +716,13 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       sourceLink,
       hasRichTooltip,
     );
-    wireRowSaveGestures(source, row);
+    if (savable) wireRowSaveGestures(source, row);
+    selectionInput.disabled = !savable;
     row.append(selection, sourceLink, actions);
 
     return {
       source,
+      blobState: source.blobState,
       row,
       // A row leaving the list must not leave the page outlined or a menu open.
       deactivate: () => {
@@ -707,7 +733,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       updateBytes,
       updateSelection: (selected: boolean, disabled: boolean) => {
         selectionInput.checked = selected;
-        selectionInput.disabled = disabled;
+        selectionInput.disabled = disabled || !savable;
         row.dataset.selected = String(selected);
       },
     };
@@ -719,6 +745,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     cached.source.kind === source.kind &&
     cached.source.element === source.element &&
     cached.source.previewable === source.previewable &&
+    cached.blobState === source.blobState &&
     cached.source.responsive?.descriptor === source.responsive?.descriptor &&
     cached.source.responsive?.selected === source.responsive?.selected;
 

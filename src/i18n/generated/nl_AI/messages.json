@@ -2178,6 +2178,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "Ingesloten paginabron"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "Streamingmedia"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "Niet op te slaan"
+  },
   "sourcePanelMoreActions": {
     "message": "Meer acties"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "De video-URL kopiëren voor gebruik met yt-dlp"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "URL kopiëren"
   },
   "sourcePanelCopied": {
     "message": "Gekopieerd"

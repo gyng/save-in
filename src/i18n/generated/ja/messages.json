@@ -1753,6 +1753,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "ページに埋め込まれたソース"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "ストリーミングメディア"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "保存できません"
+  },
   "sourcePanelMoreActions": {
     "message": "その他の操作"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "yt-dlp で使用する動画 URL をコピー"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "URL をコピー"
   },
   "sourcePanelCopied": {
     "message": "コピーしました"

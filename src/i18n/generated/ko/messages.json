@@ -1753,6 +1753,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "페이지에 삽입된 소스"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "스트리밍 미디어"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "저장할 수 없음"
+  },
   "sourcePanelMoreActions": {
     "message": "추가 작업"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "yt-dlp에 사용할 동영상 URL 복사"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "URL 복사"
   },
   "sourcePanelCopied": {
     "message": "복사됨"

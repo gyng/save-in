@@ -2190,6 +2190,12 @@
   "sourcePanelEmbeddedSource": {
     "message": "Source intégrée à la page"
   },
+  "sourcePanelStreamingMedia": {
+    "message": "Média en streaming"
+  },
+  "sourcePanelStreamNotSavable": {
+    "message": "Non enregistrable"
+  },
   "sourcePanelMoreActions": {
     "message": "Plus d’actions"
   },
@@ -2798,6 +2804,9 @@
   },
   "sourcePanelCopyYtDlpHelp": {
     "message": "Copier l’URL de la vidéo à utiliser avec yt-dlp"
+  },
+  "sourcePanelCopyUrl": {
+    "message": "Copier l’URL"
   },
   "sourcePanelCopied": {
     "message": "Copié"

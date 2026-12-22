@@ -5,6 +5,8 @@ import {
 import type { PageSource } from "./source-panel-model.ts";
 import type { SourcePanelContext } from "./source-panel-context.ts";
 
+const isSavable = ({ blobState }: PageSource): boolean => blobState !== "stream";
+
 /** Multi-select: the selection bar, click-and-drag checkbox painting, the
  * large-batch confirmation dialog, and the batch save loop. */
 export const wirePanelSelection = (ctx: SourcePanelContext): void => {
@@ -78,7 +80,7 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
     saveSelected.hidden = !hasSelection;
     clearSelection.disabled = ctx.batchSaving;
     saveSelected.disabled = ctx.batchSaving;
-    selectFiltered.disabled = ctx.batchSaving || ctx.visibleSources.length === 0;
+    selectFiltered.disabled = ctx.batchSaving || !ctx.visibleSources.some(isSavable);
     selectionBar.setAttribute("aria-busy", String(ctx.batchSaving));
     ctx.list.inert = ctx.batchSaving;
     ctx.list.setAttribute("aria-busy", String(ctx.batchSaving));
@@ -237,7 +239,7 @@ export const wirePanelSelection = (ctx: SourcePanelContext): void => {
     );
   };
   selectFiltered.addEventListener("click", () => {
-    ctx.visibleSources.forEach(({ url }) => ctx.selectedSourceUrls.add(url));
+    ctx.visibleSources.filter(isSavable).forEach(({ url }) => ctx.selectedSourceUrls.add(url));
     updateSelectionUi();
     updateAllSelectionRows();
   });

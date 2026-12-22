@@ -2,6 +2,7 @@ import {
   SOURCE_PANEL_COPY_VALUE_SLOT,
   formatSourcePanelCopy,
 } from "../shared/source-panel-copy.ts";
+import { lastingSourceUrl } from "../shared/page-blob.ts";
 import { positionDraggedSourcePanel } from "./source-panel-model.ts";
 import { sourcePanelViewport } from "./source-panel-format.ts";
 import { setButtonIcon } from "./source-panel-icons.ts";
@@ -127,7 +128,13 @@ export const wirePanelHeader = (ctx: SourcePanelContext): void => {
   let disposed = false;
   copyUrls.addEventListener("click", () => {
     void navigator.clipboard
-      .writeText(ctx.visibleSources.map(({ url }) => url).join("\n"))
+      .writeText(
+        [
+          ...new Set(
+            ctx.visibleSources.map(({ url }) => lastingSourceUrl(url, window.location.href)),
+          ),
+        ].join("\n"),
+      )
       .then(() => {
         if (disposed) return;
         window.clearTimeout(copyResetTimer);

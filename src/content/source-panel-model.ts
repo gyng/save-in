@@ -1,6 +1,7 @@
 import type { UiTheme } from "../config/content-options.ts";
 import type { SourcePanelCopy } from "../shared/source-panel-copy.ts";
 import type { PageSourceChannel, PageSourceKind } from "../shared/page-source.ts";
+import type { BlobMediaState } from "./blob-media-probe.ts";
 import { isStringMember } from "../shared/util.ts";
 import {
   DATA_URL_COLLECTION_CHARACTER_BUDGET,
@@ -22,6 +23,9 @@ export type PageSource = {
   collectorOriginElements?: Element[] | undefined;
   bytes?: number | undefined;
   previewable?: boolean | undefined;
+  // Set only for blob: media. "stream" is a player's live MediaSource, which
+  // no download can read; "unchecked" may yet turn out to be one.
+  blobState?: BlobMediaState | undefined;
   detectedAt?: number | undefined;
   detectedOrder?: number | undefined;
   // Absent for media embedded directly on the page (img/video/audio) — the
