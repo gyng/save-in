@@ -56,6 +56,10 @@ check(
   "manifest content script template must target content.js",
 );
 check(
+  manifest.content_scripts?.length === 2,
+  "content-frame.js must be added on demand, never by a third manifest content script",
+);
+check(
   JSON.stringify(manifest.content_scripts?.[1]) ===
     JSON.stringify({
       matches: ["<all_urls>"],
