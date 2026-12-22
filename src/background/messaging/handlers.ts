@@ -539,7 +539,9 @@ export const handleDownloadMessage = (
     const opts: DownloadInfo = {
       // Prefer the tab the message came from over the tracked global (#172).
       currentTab: resolvedTab,
-      frameId: internal ? sender.frameId : undefined,
+      // Page Sources saves from the top frame on behalf of the frames in it.
+      frameId: internal ? (info.frameId ?? sender.frameId) : undefined,
+      frameUrl: internal ? info.frameUrl : undefined,
       now: new Date(),
       pageUrl: info.pageUrl,
       selectionText: info.selectionText,

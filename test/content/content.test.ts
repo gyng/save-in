@@ -1604,6 +1604,55 @@ describe("content.js initialisation", () => {
     }
   });
 
+  test("lists and saves media an embedded frame reports", async () => {
+    document.body.innerHTML = '<iframe src="https://player.test/embed"></iframe>';
+    await importContentWithOptions({
+      sourcePanelEnabled: true,
+      sourcePanelBackgrounds: false,
+      sourcePanelLive: false,
+    });
+    const sendMessage = vi.mocked(global.chrome.runtime.sendMessage);
+    const sent = (type: string) =>
+      sendMessage.mock.calls.map(([message]) => message as any).filter((m) => m.type === type);
+    const tell = vi.mocked(global.chrome.runtime.onMessage.addListener).mock.calls[0]![0] as (
+      message: any,
+    ) => void;
+    tell({ type: "SET_SOURCE_PANEL", body: { open: true } });
+    await vi.waitFor(() => expect(sent("FRAME_SOURCES_REQUEST")).toHaveLength(1));
+    const { token } = sent("FRAME_SOURCES_REQUEST")[0].body;
+    tell({ type: "SAVE_IN_FRAME_SOURCES_FOUND", body: null });
+    tell({
+      type: "SAVE_IN_FRAME_SOURCES_FOUND",
+      body: {
+        frameId: 3,
+        frameUrl: "https://player.test/embed",
+        token,
+        sources: [{ url: "https://player.test/clip.mp4", kind: "video" }],
+      },
+    });
+    const row = () =>
+      document.getElementById("save-in-source-panel")!.shadowRoot!.querySelector(".row");
+    await vi.waitFor(() => expect(row()).not.toBeNull());
+    // The page could see a preview load and learn what the frame holds.
+    expect(row()!.querySelector("video, img")).toBeNull();
+    row()!.querySelector<HTMLButtonElement>(".primary-action")!.click();
+    await vi.waitFor(() =>
+      expect(sent("DOWNLOAD")[0].body).toMatchObject({
+        url: "https://player.test/clip.mp4",
+        info: { frameUrl: "https://player.test/embed", frameId: 3 },
+      }),
+    );
+    expect(row()!.textContent).not.toContain("Create automatic rule");
+
+    sendMessage.mockImplementation(() => {
+      throw new Error("Extension context invalidated");
+    });
+    expect(() => tell({ type: "SET_SOURCE_PANEL", body: { open: false } })).not.toThrow();
+    // Closing is animated, and the frames are told to stop once it ends.
+    await vi.waitFor(() => expect(document.getElementById("save-in-source-panel")).toBeNull());
+    document.body.replaceChildren();
+  });
+
   test("closes Page Sources in response to explicit background state", async () => {
     await importContentWithOptions({ sourcePanelEnabled: true, sourcePanelBackgrounds: false });
     const runtimeListener = vi.mocked(global.chrome.runtime.onMessage.addListener).mock

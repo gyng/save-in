@@ -24,6 +24,7 @@ import {
 } from "./css-selector-attestation.ts";
 import { isPageTextCapture, type PageTextCapture } from "./page-text-capture.ts";
 import { isClickGesture, isClickKeys, type ClickGesture } from "./click-gesture.ts";
+import { isFrameSourcesRequest, type FrameSourcesRequest } from "./frame-sources.ts";
 
 export { isStringKeyedRecord } from "./util.ts";
 
@@ -234,6 +235,8 @@ export type InternalResponseMap = {
   [MESSAGE_TYPES.PICKER_MODEL]: Response<typeof MESSAGE_TYPES.PICKER_MODEL, PickerModel>;
   [MESSAGE_TYPES.PICKER_SAVE]: OkResponse;
   [MESSAGE_TYPES.OPEN_PICKER]: OpenPickerResponse;
+  [MESSAGE_TYPES.FRAME_SOURCES_REQUEST]: OkResponse;
+  [MESSAGE_TYPES.FRAME_SOURCES]: OkResponse;
   [MESSAGE_TYPES.DIAGNOSTICS_GET]: Response<
     typeof MESSAGE_TYPES.DIAGNOSTICS_GET,
     DiagnosticSnapshot
@@ -348,6 +351,8 @@ export type DownloadRequestBody = {
     | (Pick<
         DownloadInfo,
         | "pageUrl"
+        | "frameUrl"
+        | "frameId"
         | "selectionText"
         | "linkText"
         | "linkTitle"
@@ -452,6 +457,11 @@ export type InternalMessage =
   | Message<typeof MESSAGE_TYPES.PICKER_MODEL>
   | RequiredBodyMessage<typeof MESSAGE_TYPES.PICKER_SAVE, PickerSaveRequestBody>
   | OptionalBodyMessage<typeof MESSAGE_TYPES.OPEN_PICKER, OpenPickerRequestBody>
+  | RequiredBodyMessage<typeof MESSAGE_TYPES.FRAME_SOURCES_REQUEST, FrameSourcesRequest>
+  | RequiredBodyMessage<
+      typeof MESSAGE_TYPES.FRAME_SOURCES,
+      { token: number; sources: unknown[]; embeds?: boolean }
+    >
   | Message<typeof MESSAGE_TYPES.DIAGNOSTICS_GET>
   | Message<typeof MESSAGE_TYPES.DIAGNOSTICS_CLEAR_FAILURES>
   | Message<typeof MESSAGE_TYPES.HISTORY_GET>
@@ -535,6 +545,8 @@ const INTERNAL_MESSAGE_TYPE_MAP = {
   [MESSAGE_TYPES.PICKER_MODEL]: true,
   [MESSAGE_TYPES.PICKER_SAVE]: true,
   [MESSAGE_TYPES.OPEN_PICKER]: true,
+  [MESSAGE_TYPES.FRAME_SOURCES_REQUEST]: true,
+  [MESSAGE_TYPES.FRAME_SOURCES]: true,
   [MESSAGE_TYPES.DIAGNOSTICS_GET]: true,
   [MESSAGE_TYPES.DIAGNOSTICS_CLEAR_FAILURES]: true,
   [MESSAGE_TYPES.HISTORY_GET]: true,
@@ -605,6 +617,7 @@ const isDownloadInfo = (value: unknown): boolean => {
   return (
     [
       "pageUrl",
+      "frameUrl",
       "srcUrl",
       "selectionText",
       "linkText",
@@ -614,6 +627,7 @@ const isDownloadInfo = (value: unknown): boolean => {
       "mime",
       "mediaType",
     ].every((key) => hasOptionalString(value, key)) &&
+    (typeof value.frameId === "undefined" || Number.isSafeInteger(value.frameId)) &&
     (typeof value.sourceKind === "undefined" || isPageSourceKind(value.sourceKind)) &&
     (typeof value.gesture === "undefined" || isClickGesture(value.gesture)) &&
     // Only the type is checked here: the handler re-spells the value
@@ -789,6 +803,15 @@ const isMessageBodyValid = (message: Record<string, unknown> & { type: string })
         isStringKeyedRecord(message.body) &&
         typeof message.body.sourceUrl === "string" &&
         isPageSourceKind(message.body.sourceKind)
+      );
+    case MESSAGE_TYPES.FRAME_SOURCES_REQUEST:
+      return isFrameSourcesRequest(message.body);
+    case MESSAGE_TYPES.FRAME_SOURCES:
+      return (
+        isStringKeyedRecord(message.body) &&
+        Number.isSafeInteger(message.body.token) &&
+        Array.isArray(message.body.sources) &&
+        (message.body.embeds === undefined || typeof message.body.embeds === "boolean")
       );
     case MESSAGE_TYPES.PREVIEW_MENUS:
       return hasOptionalBody(

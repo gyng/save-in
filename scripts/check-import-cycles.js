@@ -390,6 +390,7 @@ const listenerOwners = new Set([
   // Per-transfer port listeners, not global browser wakeup listeners.
   "src/content/page-blob.ts",
   "src/downloads/page-blob.ts",
+  "src/content/frame-agent.ts",
   "src/downloads/filename-listener.ts",
   "src/downloads/notification.ts",
   "src/entries/offscreen.ts",

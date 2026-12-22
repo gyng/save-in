@@ -72,7 +72,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       return { name: ctx.copy.embeddedSource, url: `data:${mediaType}` };
     }
     if (source.blobState === "stream") {
-      const { hostname, pathname } = window.location;
+      const { hostname, pathname } = new URL(source.frameUrl ?? window.location.href);
       return { name: ctx.copy.streamingMedia, url: `${hostname}${decodeSourcePart(pathname)}` };
     }
     if (parsed.protocol === "blob:") return { name: ctx.copy.embeddedSource, url: "blob:" };
@@ -244,6 +244,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
       panelOptions.previews !== false &&
       source.previewable !== false &&
       !source.blobState &&
+      !source.frameUrl &&
       ["image", "video"].includes(source.kind);
     if (previewable) {
       // Name each tag rather than choose one inside createElement: the tag-name
@@ -266,7 +267,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
           ? "PDF"
           : source.kind === "link"
             ? "↗"
-            : panelOptions.previews === false
+            : panelOptions.previews === false || source.frameUrl
               ? source.kind === "image"
                 ? "▧"
                 : "▶"
@@ -487,8 +488,9 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
 
     actionMenu.append(locate);
     if (source.kind === "stream") actionMenu.append(save);
-    // Automatic rules match a source's site, which only a web address names.
-    if (panelOptions.onCreateRule && /^https?:/.test(source.url)) {
+    // Automatic rules match a source's site, which only a web address names, and
+    // automatic saves leave embedded frames alone.
+    if (panelOptions.onCreateRule && !source.frameUrl && /^https?:/.test(source.url)) {
       const createRule = document.createElement("button");
       createRule.type = "button";
       createRule.setAttribute("role", "menuitem");
@@ -538,7 +540,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     copyCommand.title = copy.copyYtDlpHelp;
     copyCommand.addEventListener("click", () => {
       void navigator.clipboard
-        .writeText(lastingSourceUrl(source.url, window.location.href))
+        .writeText(lastingSourceUrl(source.url, source.frameUrl ?? window.location.href))
         .then(() => {
           copyCommand.textContent = copy.copied;
           ctx.announce(copy.copied);
@@ -703,7 +705,8 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     const savable = source.blobState !== "stream";
     // The tooltip opens the media, which only its own player may do before the
     // probe has settled what the address is.
-    const hasRichTooltip = ["image", "video", "audio"].includes(source.kind) && !source.blobState;
+    const hasRichTooltip =
+      ["image", "video", "audio"].includes(source.kind) && !source.blobState && !source.frameUrl;
     const sourceLink = buildSourceLink(source, hasRichTooltip);
     const { text, updateBytes } = buildTextBlock(source, preview);
     sourceLink.append(preview, text);
@@ -746,6 +749,7 @@ export const wirePanelRowRender = (ctx: SourcePanelContext): void => {
     cached.source.element === source.element &&
     cached.source.previewable === source.previewable &&
     cached.blobState === source.blobState &&
+    cached.source.frameUrl === source.frameUrl &&
     cached.source.responsive?.descriptor === source.responsive?.descriptor &&
     cached.source.responsive?.selected === source.responsive?.selected;
 

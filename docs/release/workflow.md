@@ -49,6 +49,9 @@ Use these permission rationales:
   these two: the optional on-device rule assistant calls Chrome's Prompt API
   from the options page, not from the offscreen document, so a justification
   that claims the model for this permission overstates what it does.
+- `scripting`: add the bundled `content-frame.js` to a page's embedded frames while
+  Page Sources is open there, so media in embedded players can be listed and
+  saved. Never remote code.
 - `<all_urls>`: identify and fetch user-selected resources on arbitrary sites.
 - `webRequest` (optional): held only after the user turns on the off-by-default
   Page Sources "Detect media loaded by scripts" option; watches media-carrying

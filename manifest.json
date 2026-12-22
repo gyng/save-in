@@ -40,7 +40,8 @@
     "downloads",
     "notifications",
     "storage",
-    "offscreen"
+    "offscreen",
+    "scripting"
   ],
   "optional_permissions": ["webRequest"],
   "host_permissions": ["<all_urls>"],

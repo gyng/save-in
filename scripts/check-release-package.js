@@ -295,6 +295,7 @@ for (const name of [
   "background.sw.js",
   "content.js",
   "page-blob.js",
+  "content-frame.js",
   "options.js",
   "offscreen.js",
   "src/options/options.html",

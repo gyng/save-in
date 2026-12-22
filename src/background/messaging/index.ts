@@ -84,6 +84,7 @@ import {
   handleScriptMediaAutoReplay,
 } from "./auto-download.ts";
 import { handleBlobDownload } from "./blob-download.ts";
+import { relayFrameSources, requestFrameSources } from "../frame-sources.ts";
 
 type Handler<M extends InternalMessage> = (
   request: M,
@@ -154,6 +155,14 @@ const internalHandlers = {
   [MESSAGE_TYPES.PICKER_SAVE]: handlePickerSave,
   [MESSAGE_TYPES.OPEN_PICKER]: (request, sender, sendResponse) =>
     handleOpenPickerMessage(request, sender, sendResponse),
+  [MESSAGE_TYPES.FRAME_SOURCES_REQUEST]: async (request, sender, sendResponse) => {
+    await requestFrameSources(request.body, sender);
+    sendResponse({ type: MESSAGE_TYPES.OK });
+  },
+  [MESSAGE_TYPES.FRAME_SOURCES]: async (request, sender, sendResponse) => {
+    await relayFrameSources(request.body, sender);
+    sendResponse({ type: MESSAGE_TYPES.OK });
+  },
   [MESSAGE_TYPES.DIAGNOSTICS_GET]: async (_request, _sender, sendResponse) => {
     sendResponse({
       type: MESSAGE_TYPES.DIAGNOSTICS_GET,

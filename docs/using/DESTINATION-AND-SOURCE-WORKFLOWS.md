@@ -226,6 +226,10 @@ missing right after the page loads. Automatic saves can use the same observation
   started count means Save In accepted those requests; completion and failures
   appear later in History.
 
+Video and audio inside embedded players are listed too, without a preview, and
+they save like any other result. Streaming media that a page plays piece by piece
+can't be saved; **Copy URL** gives you an address for a tool such as yt-dlp.
+
 Open a result's **More actions** menu and choose **Create automatic rule** to
 open Routing rules with a disabled draft. The draft matches the current page
 root domain, source root domain, and source kind. Review its destination, enable

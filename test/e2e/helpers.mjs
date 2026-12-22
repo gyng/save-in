@@ -305,6 +305,48 @@ export const createLazyPageEvaluator = ({ evaluate, prepare }) => {
   };
 };
 
+/** The response for a page another site embeds, and for the video inside it.
+ * @param {string | undefined} url
+ * @param {import("node:http").ServerResponse} res @returns {boolean} */
+export const serveEmbeddedPlayer = (url, res) => {
+  if (url === "/embedded.mp4") {
+    res.writeHead(200, { "Content-Type": "video/mp4" }).end("embedded video");
+    return true;
+  }
+  if (url === "/embed") {
+    res
+      .writeHead(200, { "Content-Type": "text/html" })
+      .end('<!doctype html><video src="/embedded.mp4"></video>');
+    return true;
+  }
+  return false;
+};
+
+/** Embeds a player in a page whose Page Sources is open, and saves its video.
+ * @param {string} frameUrl @param {string} name @param {number} [timeoutMs] */
+export const embedPlayerAndSaveExpression = (frameUrl, name, timeoutMs = 8000) =>
+  `new Promise((resolve, reject) => {
+    const root = document.querySelector("#save-in-source-panel").shadowRoot;
+    const names = () => [...root.querySelectorAll(".row .name")];
+    const timeout = AbortSignal.timeout(${timeoutMs});
+    const check = () => {
+      const row = names().find((node) => node.textContent === ${JSON.stringify(name)})?.closest(".row");
+      if (!row) return;
+      observer.disconnect();
+      row.querySelector(".primary-action").click();
+      resolve(true);
+    };
+    const observer = new MutationObserver(check);
+    timeout.addEventListener("abort", () => {
+      observer.disconnect();
+      reject(new Error("no embedded source among " + names().map((node) => node.textContent)));
+    });
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    const frame = document.createElement("iframe");
+    frame.src = ${JSON.stringify(frameUrl)};
+    document.body.append(frame);
+  })`;
+
 /**
  * @param {string} source
  * @param {string} name

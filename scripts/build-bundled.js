@@ -28,6 +28,8 @@ const bundleFiles = [
   "background.sw.js.map",
   "content.js",
   "content.js.map",
+  "content-frame.js",
+  "content-frame.js.map",
   "offscreen.js",
   "offscreen.js.map",
   "options.js",

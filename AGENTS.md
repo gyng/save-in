@@ -81,6 +81,12 @@ Execution contexts:
   callback-style `chrome.*` APIs, which work in both browsers. Top frame
   only; `src/entries/page-blob.ts` is the separate, minimal script that runs
   in every frame to serve page-owned `blob:` bytes to the background.
+- **Frame script** (`src/content/frame-agent.ts`, bundled as `content-frame.js`):
+  reports video and audio from embedded frames, and never from the manifest: any
+  script costs the browser close to a megabyte per frame, so
+  `background/frame-sources.ts` adds it only while Page Sources is open. Keep the
+  routing engine out of its bundle, keep automatic saves out of frames, and never
+  load a frame's media in the page around it, which could observe the request.
 - **Options page** (`src/options/*`): talks to the background exclusively
   via `runtime.sendMessage` (never `getBackgroundPage()`, which MV3 lacks).
 - **Offscreen document** (`src/offscreen/offscreen.ts`, `src/offscreen.html`):

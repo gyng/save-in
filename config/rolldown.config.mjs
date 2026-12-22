@@ -101,6 +101,16 @@ export default defineConfig([
     },
   },
   {
+    input: "src/entries/content-frame.ts",
+    output: {
+      file: `${bundleDir}/content-frame.js`,
+      format: "iife",
+      name: "__saveInContentFrame",
+      minify: false,
+      sourcemap: true,
+    },
+  },
+  {
     input: "src/entries/reference-page.ts",
     output: {
       file: `${bundleDir}/reference-page.js`,

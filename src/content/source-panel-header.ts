@@ -131,7 +131,9 @@ export const wirePanelHeader = (ctx: SourcePanelContext): void => {
       .writeText(
         [
           ...new Set(
-            ctx.visibleSources.map(({ url }) => lastingSourceUrl(url, window.location.href)),
+            ctx.visibleSources.map(({ url, frameUrl }) =>
+              lastingSourceUrl(url, frameUrl ?? window.location.href),
+            ),
           ),
         ].join("\n"),
       )

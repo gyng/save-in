@@ -1,6 +1,7 @@
 import type { UiTheme } from "../config/content-options.ts";
 import type { SourcePanelCopy } from "../shared/source-panel-copy.ts";
 import type { PageSourceChannel, PageSourceKind } from "../shared/page-source.ts";
+import type { FrameSourceTransport } from "./frame-source-feed.ts";
 import type { BlobMediaState } from "./blob-media-probe.ts";
 import {
   LAZY_MEDIA_SELECTOR,
@@ -36,6 +37,10 @@ export type PageSource = {
   // Set only for blob: media. "stream" is a player's live MediaSource, which
   // no download can read; "unchecked" may yet turn out to be one.
   blobState?: BlobMediaState | undefined;
+  // The embedded frame a source came from. It belongs to another site, which
+  // the page must not learn about, so nothing from it may load in this page.
+  frameUrl?: string | undefined;
+  frameId?: number | undefined;
   detectedAt?: number | undefined;
   detectedOrder?: number | undefined;
   // Absent for media embedded directly on the page (img/video/audio) — the
@@ -58,6 +63,7 @@ export type SourcePanelOptions = {
   previews?: boolean;
   resourceHints?: boolean;
   includeLinks?: boolean;
+  frameSources?: FrameSourceTransport;
   // Media named by lazy-loading attributes and share metadata. The page has not
   // shown it, so automatic saves leave it out.
   includeDeclared?: boolean;

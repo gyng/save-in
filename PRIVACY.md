@@ -61,6 +61,11 @@ turning the option off, declining the prompt, or removing the permission stops
 it immediately. Matching URLs are only added to the same local Page Sources
 list; nothing leaves the device.
 
+While Page Sources is open, Save In also runs a small script inside the frames
+embedded in that page. It reports the addresses of video and audio in each frame,
+which stay in the browser. Save In does not load previews of them in the
+surrounding page, because that page could observe the request.
+
 External extensions can request a save only after the user allows their ID.
 Extension permissions support only the features described above.
 

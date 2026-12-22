@@ -28,6 +28,8 @@ import {
 import {
   checkAutomaticPreview,
   appendImageAndWaitForSourceExpression,
+  embedPlayerAndSaveExpression,
+  serveEmbeddedPlayer,
   arrayOf,
   beginResourceScope,
   closeLocal,
@@ -231,6 +233,7 @@ const SOURCE_PDF = Buffer.from(
 const startSourcePanelServer = async () => {
   const visitRoutes = createScriptMediaVisitRoutes();
   const server = http.createServer((req, res) => {
+    if (serveEmbeddedPlayer(req.url, res)) return;
     if (visitRoutes.handle(req, res)) return;
     if (req.url === "/script-media-frame") {
       res.writeHead(200, { "Content-Type": "text/html" });
@@ -1913,6 +1916,15 @@ test("Page Sources discovers, updates live, and restores across tabs", async () 
       })()`,
     );
     expect(await waitForDownloadUrl(`http://localhost:${port}/first.png`)).toMatch(/first\.png$/);
+
+    // Another site's player: only the script Save In adds to frames can see it.
+    await session.evaluateInTab(
+      firstTarget,
+      embedPlayerAndSaveExpression(`http://127.0.0.1:${port}/embed`, "embedded.mp4"),
+    );
+    expect(await waitForDownloadUrl(`http://127.0.0.1:${port}/embedded.mp4`)).toMatch(
+      /embedded\.mp4$/,
+    );
 
     const first = (await control.tabs.query()).find((tab) => tab.url?.includes(firstMatch));
     if (first?.id !== undefined) await control.tabs.remove(first.id);

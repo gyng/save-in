@@ -61,6 +61,12 @@ import {
   mostSpecificBinding,
 } from "./click-gesture-model.ts";
 import { parseRegularExpressionList } from "../shared/pattern-list.ts";
+import {
+  FRAME_SOURCES_FOUND,
+  parseFrameSourcesReport,
+  type FrameSourcesReport,
+} from "../shared/frame-sources.ts";
+import type { FrameSourceTransport } from "./frame-source-feed.ts";
 import { configureContentPorts } from "./ports.ts";
 import { matchedCssSelectorsByOrigin, sourceOriginElements } from "./css-routing.ts";
 import { setupBlobDownloadRouting } from "./blob-download.ts";
@@ -223,6 +229,8 @@ type ContentDownloadRequest = {
   url: string;
   info: {
     pageUrl: string;
+    frameUrl?: string;
+    frameId?: number;
     srcUrl: string;
     sourceKind?: PageSource["kind"];
     gesture?: ClickGesture;
@@ -1130,6 +1138,8 @@ const sendDownload = (source: PageSource) => {
       pageUrl: `${window.location}`,
       srcUrl: source.url,
       sourceKind: source.kind,
+      ...(source.frameUrl ? { frameUrl: source.frameUrl } : {}),
+      ...(source.frameId === undefined ? {} : { frameId: source.frameId }),
       ...altTextInfo(sourceOriginElements(source)),
       ...capturedPageTextInfo(rules),
       ...(hasCssSelectors
@@ -1268,6 +1278,23 @@ try {
       return copy;
     });
   };
+  const frameReportListeners = new Set<(report: FrameSourcesReport) => void>();
+  const frameSources: FrameSourceTransport = {
+    request: (body) => {
+      try {
+        chrome.runtime.sendMessage(
+          { type: "FRAME_SOURCES_REQUEST", body },
+          () => chrome.runtime.lastError,
+        );
+      } catch {
+        // Extension context invalidated while the page remained alive.
+      }
+    },
+    subscribe: (listener) => {
+      frameReportListeners.add(listener);
+      return () => frameReportListeners.delete(listener);
+    },
+  };
   let sourcePanelIsOpen = false;
   let sourcePanelForcedOpen = false;
   let panelLocalizationQueue = Promise.resolve();
@@ -1284,6 +1311,7 @@ try {
       (typeof chrome.i18n.getUILanguage === "function" ? chrome.i18n.getUILanguage() : ""),
     theme: currentOptions.uiTheme,
     onSaveIntent: warmBackground,
+    frameSources,
     // The background refuses private-page drafts so their page/source URLs
     // never cross into extension storage. Keep the content-side affordance in
     // sync with that boundary instead of offering an action that must silently
@@ -1419,6 +1447,11 @@ try {
         Object.keys(changed).forEach((key) => changedDuringRead.add(key));
       }
       if (Object.keys(changed).length > 0) applyOptions(changed);
+      return;
+    }
+    if (message?.type === FRAME_SOURCES_FOUND) {
+      const report = parseFrameSourcesReport(message.body);
+      if (report) frameReportListeners.forEach((listener) => listener(report));
       return;
     }
     if (message?.type === "SCRIPT_MEDIA_DETECTED") {

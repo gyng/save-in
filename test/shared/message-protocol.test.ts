@@ -374,6 +374,19 @@ describe("message protocol runtime validation", () => {
     expect(isInternalMessage({ type, body: null })).toBe(false);
   });
 
+  test("validates embedded frame messages, which no other extension may send", () => {
+    const request = {
+      type: MESSAGE_TYPES.FRAME_SOURCES_REQUEST,
+      body: { active: true, token: 1 },
+    };
+    const report = { type: MESSAGE_TYPES.FRAME_SOURCES, body: { token: 1, sources: [] } };
+    expect([request, report].map(isInternalMessage)).toEqual([true, true]);
+    expect([request, report].map(isExternalMessage)).toEqual([false, false]);
+    expect(isInternalMessage({ ...request, body: { active: true } })).toBe(false);
+    expect(isInternalMessage({ ...report, body: { token: 1 } })).toBe(false);
+    expect(isInternalMessage({ ...report, body: { ...report.body, embeds: 1 } })).toBe(false);
+  });
+
   test("validates optional and required internal message bodies", () => {
     expect(isInternalMessage({ type: MESSAGE_TYPES.PREVIEW_MENUS })).toBe(true);
     expect(isInternalMessage({ type: MESSAGE_TYPES.CHECK_ROUTES, body: {} })).toBe(true);

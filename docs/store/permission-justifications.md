@@ -9,10 +9,10 @@ use changes, update the matching entry here and the terse rationale list in
 
 The set below matches `manifest.json` exactly: `permissions` are `contextMenus`,
 `declarativeNetRequestWithHostAccess`, `downloads`, `notifications`, `storage`,
-`offscreen`; `optional_permissions` is `webRequest`; `host_permissions` is
-`<all_urls>`. A listing that requests a permission with no justification
-here — or justifies one it does not request — is the common review snag; keep
-this file and the manifest in step.
+`offscreen`, `scripting`; `optional_permissions` is `webRequest`;
+`host_permissions` is `<all_urls>`. A listing that requests a permission with no
+justification here — or justifies one it does not request — is the common review
+snag; keep this file and the manifest in step.
 
 ## Single purpose
 
@@ -99,6 +99,15 @@ the peripheral features fit a single purpose:
 >
 > The offscreen document is created only when one of these is needed and is
 > closed afterward. It performs no background or persistent activity.
+
+### `scripting`
+
+> Many videos sit in a player that a page embeds from another site, which the
+> extension's page script cannot see into. When the user opens Page Sources, Save
+> In uses this permission to add one small script, bundled in the package, to that
+> page's embedded frames. It lists the video and audio in each frame so the user
+> can save them. It is not added at any other time, and no remote code is ever
+> injected.
 
 ### `webRequest` (optional)
 

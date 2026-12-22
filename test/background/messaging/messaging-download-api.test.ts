@@ -749,6 +749,26 @@ describe("handleDownloadMessage", () => {
     });
   });
 
+  test("takes a source's embedded frame only from the page that lists it", async () => {
+    const url = "https://page.test/";
+    const fromFrame = request({
+      info: { pageUrl: url, frameUrl: "https://frame.test/player", frameId: 4 },
+    });
+    const launched = async (sender: object) => {
+      vi.mocked(Download.launchDownload).mockClear();
+      const sendResponse = vi.fn();
+      onMessage(fromFrame, { id: browser.runtime.id, ...sender }, sendResponse);
+      await waitForCall(sendResponse);
+      const { frameUrl, frameId } = vi.mocked(Download.launchDownload).mock.calls[0]![0]!.info;
+      return { frameUrl, frameId };
+    };
+    expect(await launched({ url, frameId: 0, tab: { id: 1, url } })).toEqual({
+      frameUrl: "https://frame.test/player",
+      frameId: 4,
+    });
+    expect(await launched({ url, frameId: 2, tab: { id: 1, url } })).toEqual({});
+  });
+
   test("accepts gesture provenance only from the trusted content channel", async () => {
     const gestureRequest = request({
       info: {

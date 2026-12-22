@@ -187,6 +187,8 @@ export const MESSAGE_TYPES = {
   // Content → background: the whole-file script media already buffered for the
   // sending tab, for an automatic discovery that mounted after it was pushed.
   SCRIPT_MEDIA_AUTO_REPLAY: "SCRIPT_MEDIA_AUTO_REPLAY",
+  FRAME_SOURCES_REQUEST: "FRAME_SOURCES_REQUEST",
+  FRAME_SOURCES: "FRAME_SOURCES",
   DIAGNOSTICS_GET: "DIAGNOSTICS_GET",
   DIAGNOSTICS_CLEAR_FAILURES: "DIAGNOSTICS_CLEAR_FAILURES",
   HISTORY_GET: "HISTORY_GET",

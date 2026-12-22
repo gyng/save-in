@@ -17,6 +17,7 @@ import { SCRIPT_MEDIA_SOURCE_LIMIT, type PageSourceKind } from "../shared/page-s
 import { PANEL_HOST_ID, cleanupPanelHost, panelOpenChanges } from "./source-panel-host.ts";
 import { createBlobMediaProbe } from "./blob-media-probe.ts";
 import { LAZY_MEDIA_ATTRIBUTES, isFetchedMedia } from "./declared-media.ts";
+import { createFrameSourceFeed } from "./frame-source-feed.ts";
 import { composedContains, openShadowRoots, shadowHostOf } from "./open-shadow-roots.ts";
 import type { SourcePanelContext } from "./source-panel-context.ts";
 
@@ -49,6 +50,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     ctx.selectedSourceUrls.has(url) ||
     resourceHintSources.some((source) => source.url === url) ||
     scriptMediaSources.some((source) => source.url === url);
+  let frameSources: PageSourceCandidate[] = [];
   const firstSeen = new Map<string, { at: number; order: number }>();
   const blobMediaProbe = createBlobMediaProbe(() => commitSources());
   const commitSources = () => {
@@ -57,6 +59,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       backgroundCandidates,
       resourceHintSources,
       scriptMediaSources,
+      frameSources,
     ].flat();
     // A candidate that becomes the representative only after its duplicate is
     // removed still needs metadata observed since it was first collected.
@@ -66,7 +69,8 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     });
     ctx.sourcesByUrl = indexPageSources(candidates);
     ctx.sourcesByUrl.forEach((source) => {
-      source.blobState = blobMediaProbe.stateOf(source);
+      // A frame probes its own addresses; they mean nothing here.
+      if (!source.frameUrl) source.blobState = blobMediaProbe.stateOf(source);
       if (source.blobState === "stream") ctx.selectedSourceUrls.delete(source.url);
     });
     ctx.selectedSourceUrls.forEach((url) => {
@@ -85,6 +89,12 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     });
     ctx.render();
   };
+  const frameFeed =
+    ctx.panelOptions.frameSources &&
+    createFrameSourceFeed(ctx.panelOptions.frameSources, (sources) => {
+      frameSources = sources;
+      commitSources();
+    });
   let backgroundScan: ChunkedElementScan | undefined;
   // Set when a rescan is asked for while one is running. Restarting the scan
   // each time would never let it finish on a page that keeps changing.
@@ -126,7 +136,12 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
   // Mutations inside a shadow root never reach an observer on the document.
   const discoverShadowRoots = (root: ParentNode): ShadowRoot[] => {
     const shadowRoots = openShadowRoots(root);
-    if (ctx.panelOptions.live !== false) shadowRoots.forEach(observeRoot);
+    if (ctx.panelOptions.live !== false) {
+      shadowRoots.forEach((shadowRoot) => {
+        observeRoot(shadowRoot);
+        frameFeed?.watch(shadowRoot);
+      });
+    }
     return shadowRoots;
   };
   const refreshSources = () => {
@@ -144,6 +159,10 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         ? []
         : collectResourceHintSources(timingByUrl, document.body);
     scheduleBackgroundRefresh(payloadBudget);
+    frameFeed?.refresh({
+      live: ctx.panelOptions.live !== false,
+      resourceHints: ctx.panelOptions.resourceHints !== false,
+    });
     commitSources();
   };
   const removeSourcesUnder = (root: Element, keepBackgrounds: boolean) => {
@@ -249,6 +268,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       if (root.isConnected) reconcileRoot(root);
     });
     pendingRoots.clear();
+    frameFeed?.prune();
     commitSources();
   };
   const scheduleRefresh = () => {
@@ -480,6 +500,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     cancelResourceRefresh();
     cancelBackgroundScan();
     blobMediaProbe.dispose();
+    frameFeed?.dispose();
     window.removeEventListener("resize", scheduleResponsiveRefresh);
     window.visualViewport?.removeEventListener("resize", scheduleResponsiveRefresh);
   });

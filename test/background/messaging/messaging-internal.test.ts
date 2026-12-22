@@ -1591,6 +1591,25 @@ describe("onMessage", () => {
     expect(cachedResponse).toHaveBeenCalledWith(firstResponse.mock.calls[0]![0]);
   });
 
+  test("relays between a page and its embedded frames", async () => {
+    (global.browser as any).scripting = { executeScript: vi.fn() };
+    const tab = { id: 12, url: "https://page.test/" };
+    const asked = vi.fn();
+    const body = { active: true, token: 1 };
+    onMessage({ type: MESSAGE_TYPES.FRAME_SOURCES_REQUEST, body }, { tab, frameId: 0 }, asked);
+    await waitForCall(asked);
+    const reported = vi.fn();
+    onMessage(
+      { type: MESSAGE_TYPES.FRAME_SOURCES, body: { token: 1, sources: [] } },
+      { tab, frameId: 5, url: "https://frame.test/" },
+      reported,
+    );
+    await waitForCall(reported);
+    expect(
+      vi.mocked(global.browser.tabs.sendMessage).mock.calls.map(([, message]) => message.type),
+    ).toEqual(["SAVE_IN_FRAME_SOURCES_COLLECT", "SAVE_IN_FRAME_SOURCES_FOUND"]);
+  });
+
   test("SOURCE_PANEL_STATE persists content-script close state", async () => {
     const sendResponse = vi.fn();
     expect(
