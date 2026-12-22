@@ -2377,7 +2377,7 @@ export const runRerouteLastSaveScenario = async ({ control, waitForDownloads, fi
     // The replacement completes under the new folder while the original file
     // is gone and its row is marked moved and linked, never deleted.
     const rerouted = await control.downloads.wait({
-      filenameIncludes: "e2e/reroute-to",
+      filenameIncludes: `e2e${path.sep}reroute-to`,
       timeoutMs: 8000,
     });
     const replacement = requireValue(

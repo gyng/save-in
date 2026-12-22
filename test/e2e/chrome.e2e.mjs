@@ -3325,7 +3325,8 @@ registerSharedBrowserCases({
   browserLabel: "chrome",
   browserProcess: () => proc,
   routingContent: "routed content",
-  symlinkSupported: false,
+  // Chrome refuses a symlinked folder but follows a Windows junction.
+  symlinkSupported: process.platform === "win32",
   failedDownloadFilename: "si-unreachable.bin",
   afterFailedDownload: async () => {
     const requested = (await control.logs.get()).filter(

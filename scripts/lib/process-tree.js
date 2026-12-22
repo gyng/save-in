@@ -24,17 +24,58 @@ const parseProcessMemoryRows = (output) =>
     ];
   });
 
+// Win32_Process takes seconds per query on a busy machine, and the RSS case
+// samples dozens of times, so read the kernel's process snapshot directly.
+const WINDOWS_PROCESS_ROWS_SCRIPT = `
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class ProcessRows {
+  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+  struct Entry {
+    public uint size, usage, pid;
+    public IntPtr heap;
+    public uint module, threads, parentPid;
+    public int priority;
+    public uint flags;
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string exe;
+  }
+  [DllImport("kernel32.dll")] static extern IntPtr CreateToolhelp32Snapshot(uint flags, uint pid);
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool Process32FirstW(IntPtr h, ref Entry e);
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool Process32NextW(IntPtr h, ref Entry e);
+  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+  public static string Read() {
+    var memory = new Dictionary<uint, long>();
+    foreach (var process in Process.GetProcesses()) memory[(uint)process.Id] = process.WorkingSet64;
+    var rows = new StringBuilder();
+    var snapshot = CreateToolhelp32Snapshot(2, 0);
+    var entry = new Entry();
+    entry.size = (uint)Marshal.SizeOf(typeof(Entry));
+    for (var ok = Process32FirstW(snapshot, ref entry); ok; ok = Process32NextW(snapshot, ref entry)) {
+      long bytes;
+      if (memory.TryGetValue(entry.pid, out bytes))
+        rows.AppendLine(entry.pid + " " + entry.parentPid + " " + (bytes + 1023) / 1024);
+    }
+    CloseHandle(snapshot);
+    return rows.ToString();
+  }
+}
+'@
+[ProcessRows]::Read()
+`;
+
 /** @returns {ProcessMemoryRow[]} */
 const readProcessMemoryRows = () => {
   if (process.platform === "win32") {
-    const script =
-      "Get-CimInstance Win32_Process | ForEach-Object { " +
-      "'{0} {1} {2}' -f $_.ProcessId, $_.ParentProcessId, " +
-      "[math]::Ceiling($_.WorkingSetSize / 1KB) }";
     return parseProcessMemoryRows(
-      execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], {
-        encoding: "utf8",
-      }),
+      execFileSync(
+        "powershell.exe",
+        ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_PROCESS_ROWS_SCRIPT],
+        { encoding: "utf8" },
+      ),
     );
   }
   return parseProcessMemoryRows(

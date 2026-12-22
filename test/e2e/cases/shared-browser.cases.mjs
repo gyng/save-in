@@ -77,9 +77,15 @@ export const registerSharedBrowserCases = (adapters) => {
     reloadOptions,
   } = adapters;
 
-  test("history rewrites keep browser RSS below the content-tab fan-out ceiling", async () => {
-    await runHistoryMemoryScenario({ browserLabel, browserProcess, control });
-  });
+  test(
+    "history rewrites keep browser RSS below the content-tab fan-out ceiling",
+    // Each of its ~50 process samples starts PowerShell on Windows, which takes
+    // about a second; elsewhere the suite default stands.
+    process.platform === "win32" ? { timeout: 180_000 } : {},
+    async () => {
+      await runHistoryMemoryScenario({ browserLabel, browserProcess, control });
+    },
+  );
 
   test("History cancels an in-flight acquisition and clears durable state", async () => {
     await runHistoryCancellationScenario({

@@ -221,6 +221,9 @@ const launch = async ({ extensionDir = ROOT } = {}) => {
   const proc = spawn(firefoxPath, args, {
     stdio: ["ignore", log, log],
     detached: process.platform !== "win32",
+    // Recent Firefox refuses the harness's privileged connection without this;
+    // versions that do not know it ignore it.
+    env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" },
   });
   fs.closeSync(log);
   /** @type {InstanceType<typeof FirefoxRdp> | undefined} */
