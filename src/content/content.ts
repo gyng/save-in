@@ -64,6 +64,7 @@ import { parseRegularExpressionList } from "../shared/pattern-list.ts";
 import { configureContentPorts } from "./ports.ts";
 import { matchedCssSelectorsByOrigin, sourceOriginElements } from "./css-routing.ts";
 import { setupBlobDownloadRouting } from "./blob-download.ts";
+import { composedElementsFromPoint } from "./open-shadow-roots.ts";
 import { contextLinkMetadataFromEvent } from "./context-link-metadata.ts";
 import { contextImageFromEvent, imageAltText } from "./context-image.ts";
 import { capturePageText } from "./page-text.ts";
@@ -155,8 +156,8 @@ const ClickToSave = {
       });
     }
 
-    if (!source && document.elementsFromPoint) {
-      document.elementsFromPoint(e.clientX, e.clientY).some((el) => {
+    if (!source) {
+      composedElementsFromPoint(e.clientX, e.clientY).some((el) => {
         source = mediaSource(el);
         return !!source;
       });

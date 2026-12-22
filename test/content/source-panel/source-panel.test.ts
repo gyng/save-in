@@ -3074,6 +3074,35 @@ describe("Page Sources panel interactions", () => {
     expect(writeText).toHaveBeenCalledWith(window.location.href);
   });
 
+  test("lists and follows media inside open shadow roots", async () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `<div id="player"></div>`;
+    const player = document.getElementById("player")!;
+    const shadow = player.attachShadow({ mode: "open" });
+    shadow.innerHTML = `<video src="/outer.mp4"></video><div id="nested"></div>`;
+    shadow.getElementById("nested")!.attachShadow({
+      mode: "open",
+    }).innerHTML = `<p style="background-image: url(/nested.png)">Now playing</p>`;
+    toggleSourcePanel(vi.fn(), { live: true });
+    const panel = getSourcePanelHostForTesting()!.shadowRoot!;
+    const names = () =>
+      [...panel.querySelectorAll(".source-link .name")].map(({ textContent }) => textContent);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(names().toSorted()).toEqual(["nested.png", "outer.mp4"]);
+
+    shadow.querySelector("video")!.setAttribute("src", "/next.mp4");
+    await vi.advanceTimersByTimeAsync(250);
+    expect(names().toSorted()).toEqual(["nested.png", "next.mp4"]);
+
+    shadow.prepend(document.createElement("style"));
+    await vi.advanceTimersByTimeAsync(250);
+    expect(names().toSorted()).toEqual(["nested.png", "next.mp4"]);
+
+    player.remove();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(names()).toEqual([]);
+  });
+
   test("a playlist copies its address first and keeps saving it in the menu", () => {
     document.body.innerHTML = `<a href="https://site.test/master.m3u8">Watch</a>`;
     const writeText = vi.fn(() => Promise.resolve());

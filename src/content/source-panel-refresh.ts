@@ -16,6 +16,7 @@ import { startChunkedElementScan, type ChunkedElementScan } from "./chunked-elem
 import { SCRIPT_MEDIA_SOURCE_LIMIT, type PageSourceKind } from "../shared/page-source.ts";
 import { PANEL_HOST_ID, cleanupPanelHost, panelOpenChanges } from "./source-panel-host.ts";
 import { createBlobMediaProbe } from "./blob-media-probe.ts";
+import { composedContains, openShadowRoots, shadowHostOf } from "./open-shadow-roots.ts";
 import type { SourcePanelContext } from "./source-panel-context.ts";
 
 // Coalesce a burst of page mutations, but never postpone discovery past the
@@ -121,6 +122,12 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     if (backgroundScan) backgroundRescanQueued = true;
     else scheduleBackgroundRefresh();
   };
+  // Mutations inside a shadow root never reach an observer on the document.
+  const discoverShadowRoots = (root: ParentNode): ShadowRoot[] => {
+    const shadowRoots = openShadowRoots(root);
+    if (ctx.panelOptions.live !== false) shadowRoots.forEach(observeRoot);
+    return shadowRoots;
+  };
   const refreshSources = () => {
     const payloadBudget = createPageSourcePayloadBudget();
     sourceCandidates = collectPageSourceCandidates(
@@ -128,6 +135,8 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
       { ...ctx.panelOptions, includeBackgrounds: false, resourceHints: false },
       timingByUrl,
       payloadBudget,
+      true,
+      discoverShadowRoots(document),
     );
     resourceHintSources =
       ctx.panelOptions.resourceHints === false
@@ -140,7 +149,7 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     const retainOutsideRoot = (sources: PageSourceCandidate[]): PageSourceCandidate[] =>
       sources.flatMap((source) => {
         const origins = source.collectorOriginElements;
-        const retained = origins.filter((element) => element !== root && !root.contains(element));
+        const retained = origins.filter((element) => !composedContains(root, element));
         if (retained.length === origins.length) return [source];
         if (retained.length === 0) return [];
         source.collectorOriginElements = retained;
@@ -178,6 +187,8 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         { ...ctx.panelOptions, includeBackgrounds: false, resourceHints: false },
         timingByUrl,
         payloadBudget,
+        true,
+        discoverShadowRoots(root),
       ),
     ]);
     if (ctx.panelOptions.includeBackgrounds !== false) {
@@ -314,6 +325,12 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
             node instanceof Element &&
             (node.matches("base") || Boolean(node.querySelector("base"))),
         );
+      const shadowHost = shadowHostOf(mutation.target);
+      if (shadowHost && (affectsStylesheet || affectsBase)) {
+        // Styles in a shadow root reach no further than its host.
+        queueRoot(shadowHost);
+        return;
+      }
       if (affectsStylesheet || affectsBase) {
         fullRefreshPending = true;
         return;
@@ -384,7 +401,20 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
     resourceObserver?.disconnect();
     cancelResourceRefresh();
     if (ctx.panelOptions.live === false) return;
-    observer.observe(document.documentElement, {
+    observeRoot(document.documentElement);
+    openShadowRoots(document).forEach(observeRoot);
+    try {
+      resourceObserver?.observe({ type: "resource", buffered: true });
+    } catch {
+      try {
+        resourceObserver?.observe({ entryTypes: ["resource"] });
+      } catch {
+        // Some older engines expose PerformanceObserver without resource entries.
+      }
+    }
+  };
+  const observeRoot = (root: Node) =>
+    observer.observe(root, {
       childList: true,
       subtree: true,
       attributes: true,
@@ -398,16 +428,6 @@ export const wirePanelRefresh = (ctx: SourcePanelContext): void => {
         ? { attributeFilter: ["src", "srcset", "style", "href", "hidden", "aria-hidden", "role"] }
         : {}),
     });
-    try {
-      resourceObserver?.observe({ type: "resource", buffered: true });
-    } catch {
-      try {
-        resourceObserver?.observe({ entryTypes: ["resource"] });
-      } catch {
-        // Some older engines expose PerformanceObserver without resource entries.
-      }
-    }
-  };
 
   const addScriptMediaSources = (sources: Array<{ url: string; kind: PageSourceKind }>) => {
     let changed = false;

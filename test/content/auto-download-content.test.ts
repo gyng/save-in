@@ -90,6 +90,28 @@ describe("automatic source discovery", () => {
     controller.stop();
   });
 
+  test("finds and keeps watching media inside open shadow roots", async () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = '<div id="player"></div>';
+    const shadow = document.getElementById("player")!.attachShadow({ mode: "open" });
+    shadow.innerHTML = '<img src="https://cdn.test/first.png">';
+    const sent: string[] = [];
+    const send = vi.fn(({ sourceUrl }: { sourceUrl: string }) => {
+      sent.push(sourceUrl);
+      return Promise.resolve("started" as const);
+    });
+    const controller = setupAutoDownloadDiscovery({ rules, live: true, maxPerPage: 20, send });
+    await settle();
+    expect(sent).toEqual(["https://cdn.test/first.png"]);
+
+    shadow.innerHTML = '<style>img { width: 1px }</style><img src="https://cdn.test/second.jpg">';
+    await flushLiveScan();
+    await settle();
+
+    expect(sent).toEqual(["https://cdn.test/first.png", "https://cdn.test/second.jpg"]);
+    controller.stop();
+  });
+
   test("adopts a previewable-media anchor only when link adoption is enabled", async () => {
     document.body.innerHTML = `
       <a href="https://cdn.test/linked.jpg">image link</a>

@@ -24,6 +24,7 @@ import { pageRouting } from "./page-routing.ts";
 import { pageTextSelectorsForPage } from "../routing/page-text.ts";
 import { capturePageText } from "./page-text.ts";
 import type { PageTextCapture } from "../shared/page-text-capture.ts";
+import { composedContains, openShadowRoots, shadowHostOf } from "./open-shadow-roots.ts";
 import { normalizeAutoDownloadLimit } from "../config/content-options.ts";
 import { isPageSourceKind, SCRIPT_MEDIA_SOURCE_LIMIT } from "../shared/page-source.ts";
 import {
@@ -316,11 +317,20 @@ export const setupAutoDownloadDiscovery = (
   const backgroundScans = new Map<Document | Element, ChunkedElementScan>();
   const cancelBackgroundScans = (within: Document | Element) => {
     for (const [root, pending] of backgroundScans) {
-      if (within !== document && root.isConnected && within !== root && !within.contains(root))
-        continue;
+      const superseded =
+        within === document ||
+        !root.isConnected ||
+        (within instanceof Element && root instanceof Element && composedContains(within, root));
+      if (!superseded) continue;
       pending.cancel();
       backgroundScans.delete(root);
     }
+  };
+
+  const observedShadowRoots = (root: Document | Element): ShadowRoot[] => {
+    const shadowRoots = openShadowRoots(root);
+    if (options.live) shadowRoots.forEach(observeRoot);
+    return shadowRoots;
   };
 
   const scan = (
@@ -357,6 +367,7 @@ export const setupAutoDownloadDiscovery = (
       includeLinks: options.includeLinks || options.includeDocuments,
     };
     if (!options.includeBackgrounds) {
+      const shadowRoots = observedShadowRoots(root);
       route(
         collectPageSourceCandidates(
           root,
@@ -364,6 +375,7 @@ export const setupAutoDownloadDiscovery = (
           timingByUrl,
           payloadBudget,
           preserveDuplicateOrigins,
+          shadowRoots,
         ),
       );
       return;
@@ -373,12 +385,14 @@ export const setupAutoDownloadDiscovery = (
       root = document;
       cancelBackgroundScans(document);
     }
+    const shadowRoots = observedShadowRoots(root);
     const elementCandidates = collectPageSourceCandidates(
       root,
       collectorOptions,
       timingByUrl,
       payloadBudget,
       preserveDuplicateOrigins,
+      shadowRoots,
     );
     const backgroundCandidates: PageSourceCandidate[] = [];
     let finished = false;
@@ -615,6 +629,13 @@ export const setupAutoDownloadDiscovery = (
             element.matches("base, style, link[rel~='stylesheet']") ||
             Boolean(element.querySelector("base, style, link[rel~='stylesheet']")),
         );
+      const shadowHost = shadowHostOf(mutation.target);
+      if (affectsGlobalDiscovery && shadowHost) {
+        // Styles in a shadow root reach no further than its host.
+        queueRoot(shadowHost);
+        relevant = true;
+        continue;
+      }
       if (affectsGlobalDiscovery) {
         fullScanPending = true;
         pendingRoots.clear();
@@ -645,17 +666,20 @@ export const setupAutoDownloadDiscovery = (
     if (relevant) scheduleLiveScan();
   });
 
-  if (options.live && automaticRules.length > 0) {
-    // Background discovery reads computed styles, so any attribute can change
-    // a selector match and reveal a new URL. Media-only scans retain the narrow
-    // filter unless CSS routing itself needs arbitrary selector attributes.
-    const observesStyleSensitiveAttributes = cssSelectors.length > 0 || options.includeBackgrounds;
-    observer.observe(document.documentElement, {
+  // Background discovery reads computed styles, so any attribute can change
+  // a selector match and reveal a new URL. Media-only scans retain the narrow
+  // filter unless CSS routing itself needs arbitrary selector attributes.
+  const observesStyleSensitiveAttributes = cssSelectors.length > 0 || options.includeBackgrounds;
+  const observeRoot = (root: Node) =>
+    observer.observe(root, {
       childList: true,
       subtree: true,
       attributes: true,
       ...(observesStyleSensitiveAttributes ? {} : { attributeFilter: ["href", "src", "srcset"] }),
     });
+
+  if (options.live && automaticRules.length > 0) {
+    observeRoot(document.documentElement);
     if (options.includeBackgrounds) {
       window.addEventListener("resize", scheduleResponsiveScan);
       window.visualViewport?.addEventListener("resize", scheduleResponsiveScan);

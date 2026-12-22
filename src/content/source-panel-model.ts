@@ -2,6 +2,7 @@ import type { UiTheme } from "../config/content-options.ts";
 import type { SourcePanelCopy } from "../shared/source-panel-copy.ts";
 import type { PageSourceChannel, PageSourceKind } from "../shared/page-source.ts";
 import type { BlobMediaState } from "./blob-media-probe.ts";
+import { composedClosest, openShadowRootOf, openShadowRoots } from "./open-shadow-roots.ts";
 import { isStringMember } from "../shared/util.ts";
 import {
   DATA_URL_COLLECTION_CHARACTER_BUDGET,
@@ -458,8 +459,8 @@ const sourceRelevanceBase = (source: PageSource): number => {
   else if (source.kind !== "link" && source.element.matches("a")) score += 12;
   if (source.previewable === true) score += 16;
   else if (source.previewable === false) score -= 18;
-  if (source.element.closest("main, article, [role='main']")) score += 16;
-  if (source.element.closest("[hidden], [aria-hidden='true']")) score -= 48;
+  if (composedClosest(source.element, "main, article, [role='main']")) score += 16;
+  if (composedClosest(source.element, "[hidden], [aria-hidden='true']")) score -= 48;
 
   const url = relevanceUrl(source.url);
   if (HIGH_VALUE_URL_HINT.test(url)) score += 12;
@@ -672,8 +673,11 @@ export const collectResourceHintSources = (
 const queryIncludingRoot = <ElementType extends Element>(
   root: ParentNode,
   selector: string,
+  shadowRoots: readonly ShadowRoot[],
 ): ElementType[] => {
-  const elements = [...root.querySelectorAll<ElementType>(selector)];
+  const elements = [root, ...shadowRoots].flatMap((scope) => [
+    ...scope.querySelectorAll<ElementType>(selector),
+  ]);
   if (root instanceof Element && root.matches(selector)) elements.unshift(root as ElementType);
   return elements;
 };
@@ -684,14 +688,20 @@ const isBackgroundCandidateElement = (element: Element): boolean =>
   element.hasAttribute("class") ||
   element.hasAttribute("id");
 
+function* visitBackgroundElement(element: Element): IterableIterator<Element> {
+  if (isBackgroundCandidateElement(element)) yield element;
+  const shadowRoot = openShadowRootOf(element);
+  if (shadowRoot) yield* iterateBackgroundElements(shadowRoot);
+}
+
 // Full background scans are chunked across idle callbacks. A TreeWalker keeps
 // only its current traversal position, while querySelectorAll plus array spread
 // retained a second reference to every classed/id'd element until the scan ended.
 export function* iterateBackgroundElements(root: ParentNode = document): IterableIterator<Element> {
-  if (root instanceof Element && isBackgroundCandidateElement(root)) yield root;
+  if (root instanceof Element) yield* visitBackgroundElement(root);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (node instanceof Element && isBackgroundCandidateElement(node)) yield node;
+    yield* visitBackgroundElement(node as Element);
   }
 }
 
@@ -732,6 +742,8 @@ export const collectPageSourceCandidates = (
   timingByUrl: ResourceTimingByUrl = resourceTimingByUrl(),
   payloadBudget: PageSourcePayloadBudget = createPageSourcePayloadBudget(),
   preserveDuplicateOrigins = true,
+  // Live callers also observe these roots, so they pass the ones they found.
+  shadowRoots: readonly ShadowRoot[] = openShadowRoots(root),
 ): PageSourceCandidate[] => {
   const found = createPageSourceCandidateAccumulator(false, preserveDuplicateOrigins);
   const admitUrl = createPageSourceUrlAdmission(payloadBudget);
@@ -758,7 +770,7 @@ export const collectPageSourceCandidates = (
     }
   };
 
-  queryIncludingRoot<HTMLImageElement>(root, "img").forEach((element) => {
+  queryIncludingRoot<HTMLImageElement>(root, "img", shadowRoots).forEach((element) => {
     const selectedUrl = element.currentSrc ? absoluteUrl(element.currentSrc) : null;
     const fallbackSource = element.getAttribute("src") || element.src;
     const ownCandidates = candidatesFromSrcset(element.getAttribute("srcset") || "");
@@ -800,7 +812,7 @@ export const collectPageSourceCandidates = (
       }),
     );
   });
-  queryIncludingRoot<HTMLMediaElement>(root, "video, audio").forEach((element) => {
+  queryIncludingRoot<HTMLMediaElement>(root, "video, audio", shadowRoots).forEach((element) => {
     const kind = element instanceof HTMLVideoElement ? "video" : "audio";
     const selectedUrl = element.currentSrc ? absoluteUrl(element.currentSrc) : null;
     const fallbackSource = element.getAttribute("src") || element.src;
@@ -818,7 +830,7 @@ export const collectPageSourceCandidates = (
     });
   });
   if (options.includeLinks !== false) {
-    queryIncludingRoot<HTMLAnchorElement>(root, "a[href]").forEach((element) => {
+    queryIncludingRoot<HTMLAnchorElement>(root, "a[href]", shadowRoots).forEach((element) => {
       const href = absoluteUrl(element.getAttribute("href") || element.href);
       if (!href) return;
       const path = new URL(href).pathname.toLocaleLowerCase();

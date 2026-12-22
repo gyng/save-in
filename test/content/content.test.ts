@@ -125,6 +125,22 @@ describe("findSource", () => {
     ).toBeUndefined();
   });
 
+  test("finds media below an overlay inside an open shadow root", () => {
+    document.body.innerHTML = '<div id="overlay"></div><div id="player"></div>';
+    const player = document.getElementById("player")!;
+    const shadow = player.attachShadow({ mode: "open" });
+    shadow.innerHTML = '<video src="http://x.test/clip.mp4"></video>';
+    const overlay = document.getElementById("overlay")!;
+    document.elementsFromPoint = vi.fn(() => [overlay, player]);
+    // Browsers also name the elements outside the root, its host included.
+    shadow.elementsFromPoint = vi.fn(() => [shadow.querySelector("video")!, player]);
+
+    expect(ClickToSave.findSource(event(overlay), false)).toEqual({
+      url: "http://x.test/clip.mp4",
+      kind: "video",
+    });
+  });
+
   test("falls back to the enclosing link when no media is found (#226)", () => {
     document.body.innerHTML = '<a href="/files/doc.pdf"><span id="s">PDF</span></a>';
     const span = document.getElementById("s");
