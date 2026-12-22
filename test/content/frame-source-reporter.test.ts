@@ -82,6 +82,21 @@ test("a fetched media file prompts another look, other requests do not", async (
   reporter.handle({ active: false, token: 2 });
 });
 
+test("a stream's pieces stay hidden after the player clears its records", async () => {
+  const pieces = (count: number) =>
+    Array.from({ length: count }, (_value, index) => ({
+      name: `https://cdn.test/film/${index}.mp4`,
+    })) as unknown as PerformanceEntryList;
+  const entries = vi.spyOn(performance, "getEntriesByType").mockReturnValue(pieces(13));
+  const reporter = createFrameSourceReporter();
+  reporter.handle({ active: true, token: 1, live: true, resourceHints: true });
+  entries.mockReturnValue(pieces(3));
+  onResources({ getEntries: () => [{ name: "https://cdn.test/film/2.mp4" }] });
+  await settle();
+  reporter.handle({ active: false, token: 2 });
+  expect(sendMessage).not.toHaveBeenCalled();
+});
+
 test("marks a player's stream", async () => {
   document.body.innerHTML = "<video></video>";
   Object.defineProperties(document.querySelector("video"), {

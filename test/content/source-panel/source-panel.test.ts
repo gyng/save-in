@@ -3128,9 +3128,14 @@ describe("Page Sources panel interactions", () => {
     const sendDownload = vi.fn();
     toggleSourcePanel(sendDownload, { includeBackgrounds: false, live: true, frameSources });
     const shadow = getSourcePanelHostForTesting()!.shadowRoot!;
+    // A row already shown for the page itself changes once only the frame has it.
+    mergeScriptMediaSources([{ url, kind: "video" }]);
+    expect(shadow.querySelector(".row video")).not.toBeNull();
     // Script detection usually hears of it before the frame has answered.
     mergeScriptMediaSources([{ url, kind: "video", framed: true }]);
     expect(shadow.querySelectorAll(".row")).toHaveLength(1);
+    shadow.querySelector(".source-link")!.dispatchEvent(new MouseEvent("mouseenter"));
+    expect(shadow.querySelector(".media-tooltip")).toBeNull();
     expect(shadow.querySelector(".row video")).toBeNull();
     deliver({
       frameId: 3,

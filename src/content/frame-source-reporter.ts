@@ -31,6 +31,7 @@ const sendSources = (token: number, sources: FrameSource[], embeds: boolean): bo
 export const createFrameSourceReporter = (): FrameSourceReporter => {
   let request: FrameSourcesRequest = { active: false, token: 0 };
   let probe: BlobMediaProbe | null = null;
+  const streamFolders = new Set<string>();
   let reported = "";
   let hasReported = false;
   let embeds = false;
@@ -51,6 +52,7 @@ export const createFrameSourceReporter = (): FrameSourceReporter => {
         undefined,
         false,
         shadowRoots,
+        streamFolders,
       ),
     ).flatMap((source): FrameSource[] =>
       isFrameSourceKind(source.kind)

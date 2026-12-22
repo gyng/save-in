@@ -764,6 +764,8 @@ export const collectPageSourceCandidates = (
   preserveDuplicateOrigins = true,
   // Live callers also observe these roots, so they pass the ones they found.
   shadowRoots: readonly ShadowRoot[] = openShadowRoots(root),
+  // Callers that scan again keep one, so a stream's pieces stay hidden.
+  streamFolders?: Set<string>,
 ): PageSourceCandidate[] => {
   const found = createPageSourceCandidateAccumulator(false, preserveDuplicateOrigins);
   const admitUrl = createPageSourceUrlAdmission(payloadBudget);
@@ -888,7 +890,7 @@ export const collectPageSourceCandidates = (
     }
   }
   if (options.resourceHints !== false) {
-    for (const source of collectResourceHintSources(timingByUrl)) {
+    for (const source of collectResourceHintSources(timingByUrl, document.body, streamFolders)) {
       found.add(
         source.url,
         source.kind,
