@@ -7,6 +7,7 @@ import type { PageSource } from "./source-panel-model.ts";
 // depend on the page's connect-src policy and be reported to the site.
 export type BlobMediaState = "unchecked" | "stream";
 
+// Open at once. The rest wait their turn: each probe that settles asks again.
 const PROBE_LIMIT = 32;
 
 export type BlobMediaProbe = {
@@ -15,14 +16,15 @@ export type BlobMediaProbe = {
 };
 
 export const createBlobMediaProbe = (onChange: () => void): BlobMediaProbe => {
-  const settled = new Map<string, BlobMediaState | undefined>();
+  // Kept with the element, so an endless feed of players leaves nothing behind.
+  const settled = new WeakMap<Element, { url: string; state: BlobMediaState | undefined }>();
   const probes = new Map<string, () => void>();
   const awaited = new WeakSet<Element>();
   const controller = new AbortController();
   const { signal } = controller;
 
-  const startProbe = (url: string, kind: "video" | "audio") => {
-    const probe = document.createElement(kind);
+  const startProbe = (url: string, element: HTMLMediaElement) => {
+    const probe = document.createElement(element instanceof HTMLVideoElement ? "video" : "audio");
     const stop = () => {
       probes.delete(url);
       probe.removeAttribute("src");
@@ -31,7 +33,7 @@ export const createBlobMediaProbe = (onChange: () => void): BlobMediaProbe => {
     const settle = (state: BlobMediaState | undefined) => {
       if (!probes.has(url)) return;
       stop();
-      settled.set(url, state);
+      settled.set(element, { url, state });
       onChange();
     };
     probes.set(url, stop);
@@ -45,7 +47,8 @@ export const createBlobMediaProbe = (onChange: () => void): BlobMediaProbe => {
   return {
     stateOf: ({ url, element }) => {
       if (!url.startsWith("blob:") || !(element instanceof HTMLMediaElement)) return undefined;
-      if (settled.has(url)) return settled.get(url);
+      const known = settled.get(element);
+      if (known?.url === url) return known.state;
       if (probes.has(url)) return "unchecked";
       // A MediaSource accepts whichever element opens it first, so probing one
       // its own player has not opened yet would break that player.
@@ -56,8 +59,8 @@ export const createBlobMediaProbe = (onChange: () => void): BlobMediaProbe => {
         }
         return "unchecked";
       }
-      if (settled.size + probes.size >= PROBE_LIMIT) return "unchecked";
-      startProbe(url, element instanceof HTMLVideoElement ? "video" : "audio");
+      if (probes.size >= PROBE_LIMIT) return "unchecked";
+      startProbe(url, element);
       return "unchecked";
     },
     dispose: () => {

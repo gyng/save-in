@@ -96,9 +96,24 @@ test("a page cannot make the probe open unlimited media, and disposing stops the
   probes.length = 0;
   players.forEach((source) => expect(probe.stateOf(source)).toBe("unchecked"));
   expect(probes).toHaveLength(32);
+  probes[0]!.dispatchEvent(new Event("error"));
+  players.forEach((source) => probe.stateOf(source));
+  expect(probes).toHaveLength(33);
+  onChange.mockClear();
 
   probe.dispose();
   expect(probes.every((element) => !element.hasAttribute("src"))).toBe(true);
-  probes[0]!.dispatchEvent(new Event("error"));
+  probes[1]!.dispatchEvent(new Event("error"));
   expect(onChange).not.toHaveBeenCalled();
+});
+
+test("a player that moves on to another address is checked again", () => {
+  const element = player("blob:http://localhost/one");
+  const probes = captureProbes();
+  const probe = createBlobMediaProbe(vi.fn());
+  probe.stateOf({ url: "blob:http://localhost/one", element });
+  probes[0]!.dispatchEvent(new Event("error"));
+  Object.defineProperty(element, "currentSrc", { value: "blob:http://localhost/two" });
+  expect(probe.stateOf({ url: "blob:http://localhost/two", element })).toBe("unchecked");
+  expect(probes).toHaveLength(2);
 });
