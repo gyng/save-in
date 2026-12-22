@@ -415,6 +415,8 @@ export const dispatchControlRequest = async (
       /** @type {chrome.tabs.Tab | undefined} */
       let lastTab;
       /** @param {chrome.tabs.Tab} tab */
+      // Pass urlIncludes with the id of a new tab: it reports about:blank as
+      // complete before it starts loading.
       const matches = (tab) =>
         (id === undefined || tab.id === id) &&
         (urlIncludes === undefined || tab.url?.includes(urlIncludes)) &&

@@ -1047,7 +1047,7 @@ test("real Incognito activity stays out of routing, history, and automatic saves
       const opened = await control.windows.create({ incognito: true, url });
       const [createdTab] = await control.tabs.query({ windowId: opened.id });
       const createdTabId = requireValue(createdTab?.id, "Private Chrome tab has no id");
-      const tab = await control.tabs.wait({ id: createdTabId });
+      const tab = await control.tabs.wait({ id: createdTabId, urlIncludes: url });
       const tabId = requireValue(tab.id, "Private Chrome tab has no id");
       const tabUrl = requireValue(tab.url, "Private Chrome tab has no URL");
       const target = `127.0.0.1:${new URL(tabUrl).port}/private-browser`;
