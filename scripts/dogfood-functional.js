@@ -506,7 +506,7 @@ const checkHistoryLifecycle = async (session) => {
     const exported = await waitForValue(
       session,
       `chrome.downloads.search({}).then((rows) => rows.find((row) =>
-        row.filename.endsWith("/save-in-history.json") && row.state === "complete") || null)`,
+        /[\\\\/]save-in-history\\.json$/.test(row.filename) && row.state === "complete") || null)`,
       "History JSON export",
     );
     const exportedFile = /** @type {{filename: string}} */ (exported);
