@@ -9,8 +9,9 @@
   `convert: png, bmp -> webp`, or `convert: off`, chooses the conversion for the
   saves a rule matches.
 - Notifications are clearer:
-  - Saving many files at once shows one summary instead of one notification per
-    file. The first few still appear on their own, with **Undo save** in Chrome.
+  - Saving many files at once shows one summary, naming the folders, instead of
+    one notification per file. The first few still appear on their own, with
+    **Undo save** in Chrome.
   - The "Saved" notification names the folder. A save that matches a rule no
     longer shows a second notification while success notifications are on, except
     in private windows.
