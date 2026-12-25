@@ -37,6 +37,8 @@ import type {
 import { downloadRuntime } from "./download-runtime-instance.ts";
 import { preparePageBlob } from "./page-blob.ts";
 import { resolveDownloadPlan } from "./download-plan.ts";
+import { finalizeFullPath } from "./download-disposition.ts";
+import { convertAcquiredImage, plannedImageConversion } from "./image-conversion.ts";
 import { beginAnonymousPrivateDownloadGuard } from "./private-download-guard.ts";
 import { ensureHistoryEntry } from "./history-entry.ts";
 import { historyDisplayUrl, isDataUrl, truncateDataUrlForDisplay } from "../shared/data-url.ts";
@@ -289,6 +291,52 @@ export const acquireDownloadUrl = async (
   return { url, source: "direct", ownedObjectUrl };
 };
 
+// Conversion needs the bytes, so an image the browser would have downloaded
+// itself is fetched here instead. Whenever that yields nothing to convert, the
+// copy is dropped and the save proceeds exactly as it would with the option
+// off, server filename and browser-owned request included.
+const acquireForSave = async (
+  plan: DownloadPlan,
+  signal: AbortSignal,
+  requestId?: string,
+): Promise<{ plan: DownloadPlan; acquired: AcquiredDownload }> => {
+  const { state } = plan;
+  // Decided first: acquisition consumes the loader and object-URL ownership
+  // that tell a page's image from a file this extension generated.
+  const format = await plannedImageConversion(state);
+  const acquired = await acquireDownloadUrl(plan, signal, requestId);
+  if (!format) return { plan, acquired };
+
+  let candidate = acquired;
+  if (!acquired.ownedObjectUrl && !acquired.offscreenRequestId) {
+    // contentFetchDisabled: this save needs headers a fetch cannot carry.
+    if (acquired.source !== "direct" || state.info.contentFetchDisabled) return { plan, acquired };
+    candidate = await acquireFetchedUrl(
+      requireDownloadUrl(state),
+      isPrivateDownloadState(state),
+      signal,
+      requestId,
+      state.info.protectedFetchReferer,
+    );
+    if (candidate.source !== "fetched") return { plan, acquired };
+  }
+  const converted = await convertAcquiredImage(state, candidate, format);
+  if (signal.aborted) {
+    await releaseAcquiredDownload(converted?.acquired ?? candidate);
+    throwIfAborted(signal);
+  }
+  if (!converted) {
+    if (candidate !== acquired) await releaseAcquiredDownload(candidate);
+    return { plan, acquired };
+  }
+  state.scratch.convertedExtension = converted.extension;
+  const finalFullPath = finalizeFullPath(state);
+  void historyPort
+    .patch(plan.historyEntryId, { finalFullPath })
+    .catch((error) => addDownloadLog(state, "converted name history failed", String(error)));
+  return { plan: { ...plan, finalFullPath }, acquired: converted.acquired };
+};
+
 // Firefox rejects downloads.download with exactly this message when the user
 // closes its Save As picker (ext-downloads.js createTarget, 140 through 158).
 // Chrome resolves first and reports the dismissal as a USER_CANCELED delta.
@@ -325,7 +373,10 @@ export const executeBrowserDownload = async (
     acquired.source === "direct" || acquired.source === "fetch-fallback-direct"
       ? getDownloadHeaders(state)
       : undefined;
-  const allowOriginalUrlFallback = !headers && isHttpDownloadUrl(requireDownloadUrl(state));
+  // Requesting the address again would put the original format under the
+  // converted name.
+  const allowOriginalUrlFallback =
+    !headers && !state.scratch.convertedExtension && isHttpDownloadUrl(requireDownloadUrl(state));
   const deferredRouteRecovery = state.scratch.deferredRouteRequirement
     ? createDeferredRouteRecovery(state)
     : undefined;
@@ -769,7 +820,11 @@ export const renameAndDownload = async (
   const recordedSnapshot = recordDownloadRequest(plan);
   let acquired: AcquiredDownload;
   try {
-    acquired = await acquireDownloadUrl(plan, preparationController.signal, activeRequestId);
+    ({ plan, acquired } = await acquireForSave(
+      plan,
+      preparationController.signal,
+      activeRequestId,
+    ));
   } catch (error) {
     downloadRuntime.forgetPendingState(state);
     await releaseUnusedContent(state);

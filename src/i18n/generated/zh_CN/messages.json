@@ -703,6 +703,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "对于没有扩展名的 URL，会根据服务器的 Content-Type 添加扩展名。这仅在需要时增加少许延迟。"
   },
+  "o_cConvertImages": {
+    "message": "将 WebP 和 AVIF 图片转换为"
+  },
+  "o_cConvertImagesOff": {
+    "message": "不转换"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG（无损）"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG（文件更小）"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "适用于静态图片。动画图片和无法转换的图片会保留原始格式。转换为 JPEG 时，透明区域会变成白色。相机、位置等内嵌信息不会保留。Save In 会获取每张图片以进行转换。"
+  },
   "o_cFallbackFetch": {
     "message": "通过 Save In 重试失败的下载"
   },

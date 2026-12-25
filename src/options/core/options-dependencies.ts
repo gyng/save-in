@@ -30,6 +30,10 @@ export const setupOptionDependencies = () => {
     const control = optionCheckbox(id);
     return control?.checked === true && !control.disabled;
   };
+  const convertsImages = () => {
+    const control = document.getElementById("convertImages");
+    return control instanceof HTMLSelectElement && control.value !== "off";
+  };
   const dependencies: Dependency[] = [
     // Not click-to-save's Apply or Add gesture buttons: shortcut-options.ts
     // enables those only for an unapplied change or a free gesture. This list
@@ -108,9 +112,9 @@ export const setupOptionDependencies = () => {
     },
     {
       parent: "fallbackFetch",
-      watches: ["fetchViaFetch"],
+      watches: ["fetchViaFetch", "convertImages"],
       children: ["includeFetchCredentials"],
-      when: () => checked("fallbackFetch") || checked("fetchViaFetch"),
+      when: () => checked("fallbackFetch") || checked("fetchViaFetch") || convertsImages(),
     },
     {
       parent: "browserDownloadFiltersEnabled",
@@ -144,7 +148,7 @@ export const setupOptionDependencies = () => {
     });
   };
   [...new Set(dependencies.flatMap(({ parent, watches = [] }) => [parent, ...watches]))].forEach(
-    (id) => optionCheckbox(id)?.addEventListener("change", update),
+    (id) => disableableControl(id)?.addEventListener("change", update),
   );
   update();
   return update;

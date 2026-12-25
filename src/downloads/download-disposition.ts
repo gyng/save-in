@@ -10,6 +10,7 @@ import { resolveHead } from "../routing/variable.ts";
 import { options } from "../config/options-data.ts";
 import { addDownloadLog, isHttpDownloadUrl } from "./download-pipeline-state.ts";
 import { isExecutableNameForMediaSave, MEDIA_NAME_REFUSED_LOG } from "./media-filename-guard.ts";
+import { withConvertedImageExtension } from "../shared/image-conversion.ts";
 import type { DownloadPipelineState, FinalizableDownloadState } from "./download-types.ts";
 
 const FIREFOX_CONTENT_DISPOSITION_COMPATIBILITY: ContentDispositionParseOptions = {
@@ -111,6 +112,10 @@ const finalizeFullPathWithMimeExtension = (
   // asynchronously, in renameAndDownload and stashed on scratch.
   if (mimeExtension && finalFilename && !EXTENSION_REGEX.test(finalFilename)) {
     finalFilename = `${finalFilename}.${mimeExtension}`;
+  }
+  const convertedExtension = _state.scratch?.convertedExtension;
+  if (convertedExtension && finalFilename) {
+    finalFilename = withConvertedImageExtension(finalFilename, convertedExtension);
   }
 
   if (finalFilename) {

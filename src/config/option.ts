@@ -129,6 +129,8 @@ export const OptionsManagement: OptionsManagementApi = {
     truncateLength: "Limit each file or folder name to this many UTF-8 bytes (0 = no limit).",
     appendMimeExtension:
       "Append a file extension from the server's Content-Type when the filename has none.",
+    convertImages:
+      "Convert saved still WebP and AVIF images to png or jpeg (off, png, or jpeg); others keep their format.",
     fetchViaFetch: "Download via the Fetch API instead of the downloads API.",
     fallbackFetch: "Retry a failed download once via a background fetch.",
     includeFetchCredentials:

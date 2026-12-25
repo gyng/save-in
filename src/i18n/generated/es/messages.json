@@ -1128,6 +1128,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "Para las URL sin extensión, obtiene una del Content-Type del servidor. Esto añade un pequeño retraso solo cuando es necesario."
   },
+  "o_cConvertImages": {
+    "message": "Convertir imágenes WebP y AVIF a"
+  },
+  "o_cConvertImagesOff": {
+    "message": "No convertir"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG (sin pérdida)"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG (archivos más pequeños)"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "Se aplica a imágenes fijas. Las imágenes animadas y las que no se pueden convertir conservan su formato original. Las zonas transparentes se vuelven blancas en JPEG. No se conservan los datos incrustados, como la cámara o la ubicación. Save In obtiene cada imagen para convertirla."
+  },
   "o_cFallbackFetch": {
     "message": "Reintentar las descargas fallidas mediante Save In"
   },

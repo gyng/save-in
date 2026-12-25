@@ -1,4 +1,5 @@
 import { MESSAGE_TYPES } from "./constants.ts";
+import { isImageConversionFormat, type ImageConversionFormat } from "./image-conversion.ts";
 
 // Which credentials an extension-owned fetch sends. The type is a fetch
 // contract, so it lives here with the rest of them; config/fetch-credentials.ts
@@ -50,6 +51,12 @@ export type OffscreenBlobCompleteRequest = {
   mime: string;
 };
 
+export type OffscreenImageConvertRequest = {
+  type: typeof MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT;
+  requestId: string;
+  format: ImageConversionFormat;
+};
+
 export type OffscreenFetchResponse = {
   blobUrl?: string;
   hash?: string;
@@ -59,6 +66,8 @@ export type OffscreenFetchResponse = {
   // offscreen document of an older extension instance stay valid.
   status?: number;
   finalUrl?: string;
+  // The new file extension, present only when an image was converted.
+  converted?: string;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -106,9 +115,17 @@ export const isOffscreenBlobCompleteRequest = (
   typeof value.requestId === "string" &&
   typeof value.mime === "string";
 
+export const isOffscreenImageConvertRequest = (
+  value: unknown,
+): value is OffscreenImageConvertRequest =>
+  isRecord(value) &&
+  value.type === MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT &&
+  typeof value.requestId === "string" &&
+  isImageConversionFormat(value.format);
+
 export const isOffscreenFetchResponse = (value: unknown): value is OffscreenFetchResponse =>
   isRecord(value) &&
-  ["blobUrl", "hash", "error", "finalUrl"].every(
+  ["blobUrl", "hash", "error", "finalUrl", "converted"].every(
     (key) => typeof value[key] === "undefined" || typeof value[key] === "string",
   ) &&
   (typeof value.status === "undefined" || typeof value.status === "number");

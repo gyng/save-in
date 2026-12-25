@@ -19,6 +19,8 @@ these documents assume.
   overwriting, and Firefox's Skip and Ask each time: how Save In detects an
   existing file and what it cannot see. Also the opt-in History check that
   skips an address already saved, in both browsers.
+- [Converting images](using/IMAGE-CONVERSION.md) — saving WebP and AVIF images as
+  PNG or JPEG: what is converted, how it meets routing rules, and its limits.
 
 ## Integrating with Save In — [`integrating/`](integrating/)
 

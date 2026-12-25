@@ -24,6 +24,10 @@ import {
 } from "../shared/storage-keys.ts";
 import { isWireDownloadState, type WireDownloadState } from "../shared/message-protocol.ts";
 import { fromWireDownloadState, toWireDownloadState } from "./wire-state.ts";
+import {
+  isConvertedImageExtension,
+  type ConvertedImageExtension,
+} from "../shared/image-conversion.ts";
 import { isStringKeyedRecord } from "../shared/util.ts";
 import { notifyExclusiveRouteMiss, notifyRouteExclusion } from "./route-outcome-notification.ts";
 import { getTrackedDownload, takeUnroutedDownload } from "./expected-downloads.ts";
@@ -84,6 +88,7 @@ export type DeferredRouteRecovery = {
   routeTemplateRaw?: string | undefined;
   renameTemplate?: RenameTransform | undefined;
   mimeExtension?: string | undefined;
+  convertedExtension?: ConvertedImageExtension | undefined;
   historyEntryId?: string | undefined;
 };
 
@@ -111,6 +116,9 @@ const normalizeDeferredRoute = (value: unknown): DeferredRouteRecovery | null =>
       : {}),
     ...(typeof candidate.mimeExtension === "string"
       ? { mimeExtension: candidate.mimeExtension }
+      : {}),
+    ...(isConvertedImageExtension(candidate.convertedExtension)
+      ? { convertedExtension: candidate.convertedExtension }
       : {}),
     ...(typeof candidate.historyEntryId === "string"
       ? { historyEntryId: candidate.historyEntryId }
@@ -144,6 +152,9 @@ export const createDeferredRouteRecovery = (
   ...(state.scratch.routeTemplateRaw ? { routeTemplateRaw: state.scratch.routeTemplateRaw } : {}),
   ...(state.scratch.renameTemplate ? { renameTemplate: state.scratch.renameTemplate } : {}),
   ...(state.scratch.mimeExtension ? { mimeExtension: state.scratch.mimeExtension } : {}),
+  ...(state.scratch.convertedExtension
+    ? { convertedExtension: state.scratch.convertedExtension }
+    : {}),
   ...(state.scratch.historyEntryId ? { historyEntryId: state.scratch.historyEntryId } : {}),
 });
 
@@ -182,6 +193,7 @@ const restoreDeferredRoute = (recovery: DeferredRouteRecovery): DownloadPipeline
       ...(recovery.routeTemplateRaw ? { routeTemplateRaw: recovery.routeTemplateRaw } : {}),
       ...(recovery.renameTemplate ? { renameTemplate: recovery.renameTemplate } : {}),
       ...(recovery.mimeExtension ? { mimeExtension: recovery.mimeExtension } : {}),
+      ...(recovery.convertedExtension ? { convertedExtension: recovery.convertedExtension } : {}),
       ...(recovery.historyEntryId ? { historyEntryId: recovery.historyEntryId } : {}),
     },
   };

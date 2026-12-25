@@ -19,6 +19,7 @@ import {
   runRenameRoutingScenario,
   runRoutingScenario,
   runRoutingActionsScenario,
+  runImageConversionScenario,
   runSkipSavedSourceScenario,
   runShortcutScenario,
   runSymlinkDestinationScenario,
@@ -379,6 +380,14 @@ export const registerSharedBrowserCases = (adapters) => {
       control,
       waitForDownloads,
       filename: `saved-once-${browserLabel}.bin`,
+    });
+  });
+
+  test("still WebP and AVIF images are saved in the chosen format", async () => {
+    await runImageConversionScenario({
+      control,
+      waitForDownloads,
+      filename: `converted-${browserLabel}`,
     });
   });
 };

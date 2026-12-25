@@ -703,6 +703,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "對於沒有副檔名的 URL，會根據伺服器的 Content-Type 加入副檔名。這僅在需要時增加一點延遲。"
   },
+  "o_cConvertImages": {
+    "message": "將 WebP 和 AVIF 圖片轉換為"
+  },
+  "o_cConvertImagesOff": {
+    "message": "不轉換"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG（無損）"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG（檔案較小）"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "適用於靜態圖片。動畫圖片和無法轉換的圖片會保留原始格式。轉換為 JPEG 時，透明區域會變成白色。相機、位置等內嵌資訊不會保留。Save In 會擷取每張圖片以進行轉換。"
+  },
   "o_cFallbackFetch": {
     "message": "透過 Save In 重試失敗的下載"
   },

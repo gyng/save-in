@@ -1,6 +1,7 @@
 import type { CurrentTab } from "../platform/current-tab.ts";
 import type { LazyDownloadMetadata } from "../shared/lazy-download-metadata.ts";
 import type { RenameTransform } from "../routing/rename.ts";
+import type { ConvertedImageExtension } from "../shared/image-conversion.ts";
 import type { RoutingDownloadInfo } from "../routing/rule-types.ts";
 
 export type PathValue = {
@@ -28,6 +29,9 @@ export type SourceSidecarRequest = {
 export type DownloadScratch = {
   hasExtension?: boolean | RegExpMatchArray | "" | null | undefined;
   mimeExtension?: string | undefined;
+  // Set once the bytes really were converted, so every later finalization of
+  // this save names the new format.
+  convertedExtension?: ConvertedImageExtension | undefined;
   pathTemplateRaw?: string | undefined;
   routeTemplateRaw?: string | undefined;
   fetchTemplateRaw?: string | undefined;

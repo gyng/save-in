@@ -9,6 +9,11 @@ import { MESSAGE_TYPES } from "../shared/constants.ts";
 import { isOffscreenFetchResponse } from "../shared/content-fetch-types.ts";
 import type { ContentFetchResult } from "../shared/content-fetch-types.ts";
 import type { ExtensionFetchCredentials } from "../shared/content-fetch-types.ts";
+import {
+  isConvertedImageExtension,
+  type ConvertedImageExtension,
+  type ImageConversionFormat,
+} from "../shared/image-conversion.ts";
 
 type OffscreenClientApi = {
   canUse: () => boolean;
@@ -23,6 +28,10 @@ type OffscreenClientApi = {
   release: (requestId: string) => Promise<unknown>;
   appendBlob: (requestId: string, data: string) => Promise<void>;
   completeBlob: (requestId: string, mime: string) => Promise<string>;
+  convertImage: (
+    requestId: string,
+    format: ImageConversionFormat,
+  ) => Promise<{ blobUrl: string; extension: ConvertedImageExtension } | null>;
 };
 
 // Carries the offscreen document's HTTP failure detail so callers can extend
@@ -156,4 +165,19 @@ export const OffscreenClient: OffscreenClientApi = {
         }
         return res.blobUrl;
       }),
+
+  // Null when the document kept the original. The request ID still owns the
+  // blob either way, so release() is unchanged.
+  convertImage: async (requestId, format) => {
+    const res: unknown = await chrome.runtime.sendMessage({
+      type: MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT,
+      requestId,
+      format,
+    });
+    if (!isOffscreenFetchResponse(res)) throw new Error("offscreen image conversion failed");
+    if (res.error) throw new Error(res.error);
+    return res.blobUrl && isConvertedImageExtension(res.converted)
+      ? { blobUrl: res.blobUrl, extension: res.converted }
+      : null;
+  },
 };

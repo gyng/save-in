@@ -1128,6 +1128,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "För URL:er utan filändelse, härled en från serverns Content-Type. Detta medför en liten fördröjning endast när det behövs."
   },
+  "o_cConvertImages": {
+    "message": "Konvertera WebP- och AVIF-bilder till"
+  },
+  "o_cConvertImagesOff": {
+    "message": "Konvertera inte"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG (förlustfritt)"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG (mindre filer)"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "Gäller stillbilder. Animerade bilder och bilder som inte kan konverteras behåller sitt ursprungliga format. Genomskinliga områden blir vita i JPEG. Inbäddade uppgifter, som kamera eller plats, behålls inte. Save In hämtar varje bild för att konvertera den."
+  },
   "o_cFallbackFetch": {
     "message": "Försök misslyckade nedladdningar igen via Save In"
   },

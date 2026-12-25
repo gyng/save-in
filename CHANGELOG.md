@@ -1,3 +1,10 @@
+# 4.4.0 (unreleased)
+
+- New off-by-default **Convert WebP and AVIF images to** option, under
+  Advanced → Files and downloads. Saved still images become PNG or JPEG, with a
+  matching file extension. Animated images, and any image that can't be
+  converted, are saved in their original format.
+
 # 4.3.0
 
 - Page Sources lists the video and audio inside embedded players, including

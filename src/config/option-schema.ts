@@ -25,6 +25,7 @@ import {
   defaultOptions,
 } from "./option-defaults.ts";
 import { parseWebhookEndpoints } from "../shared/webhook.ts";
+import { IMAGE_CONVERSION, type ImageConversion } from "../shared/image-conversion.ts";
 import { isStringMember } from "../shared/util.ts";
 import { isHistoryRetentionLimit } from "./history-retention.ts";
 
@@ -311,6 +312,13 @@ export const OPTION_KEYS = defineOptions([
     name: "appendMimeExtension",
     type: OPTION_TYPES.BOOL,
     default: OPTION_DEFAULTS.appendMimeExtension,
+  },
+  {
+    name: "convertImages",
+    type: OPTION_TYPES.VALUE,
+    validate: (value: unknown): value is ImageConversion =>
+      isStringMember(Object.values(IMAGE_CONVERSION), value),
+    default: OPTION_DEFAULTS.convertImages,
   },
   { name: "fetchViaFetch", type: OPTION_TYPES.BOOL, default: OPTION_DEFAULTS.fetchViaFetch },
   { name: "fallbackFetch", type: OPTION_TYPES.BOOL, default: OPTION_DEFAULTS.fallbackFetch },

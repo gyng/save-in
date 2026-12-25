@@ -703,6 +703,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "拡張子のない URL の場合は、サーバーの Content-Type から拡張子を取得します。これにより、必要な場合にのみ小さな遅延が追加されます。"
   },
+  "o_cConvertImages": {
+    "message": "WebP 画像と AVIF 画像の変換先"
+  },
+  "o_cConvertImagesOff": {
+    "message": "変換しない"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG（無劣化）"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG（ファイルサイズ小）"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "静止画に適用されます。アニメーション画像と変換できない画像は元の形式のまま保存されます。JPEG では透明な部分が白になります。カメラや位置情報などの埋め込み情報は残りません。変換のため、Save In が各画像を取得します。"
+  },
   "o_cFallbackFetch": {
     "message": "失敗したダウンロードを Save In で再試行"
   },

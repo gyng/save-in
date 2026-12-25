@@ -20,6 +20,7 @@ export interface E2EStoredOptionValues {
   contentClickToSaveBindings: string;
   contentClickToSaveCombo: string | number;
   contentClickToSaveLongPressMs: string | number;
+  convertImages: "off" | "png" | "jpeg";
   externalDownloadAllowlist: string;
   fallbackFetch: boolean;
   fetchViaFetch: boolean;

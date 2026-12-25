@@ -1128,6 +1128,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "Voor URL's zonder extensie wordt er een afgeleid uit de Content-Type van de server. Dit voegt alleen een kleine vertraging toe als dat nodig is."
   },
+  "o_cConvertImages": {
+    "message": "WebP- en AVIF-afbeeldingen converteren naar"
+  },
+  "o_cConvertImagesOff": {
+    "message": "Niet converteren"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG (zonder kwaliteitsverlies)"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG (kleinere bestanden)"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "Geldt voor stilstaande afbeeldingen. Geanimeerde afbeeldingen en afbeeldingen die niet kunnen worden geconverteerd, behouden hun oorspronkelijke indeling. Transparante delen worden wit in JPEG. Ingesloten gegevens, zoals camera of locatie, blijven niet behouden. Save In haalt elke afbeelding op om die te converteren."
+  },
   "o_cFallbackFetch": {
     "message": "Mislukte downloads opnieuw proberen via Save In"
   },

@@ -103,6 +103,7 @@ describe("persisted deferred-route queues", () => {
         routeTemplateRaw: "routed/:filename:",
         renameTemplate: { find: "a", flags: "g", replacement: "b" },
         mimeExtension: "jpg",
+        convertedExtension: "png",
         historyEntryId: "history-1",
       },
     });
@@ -111,6 +112,7 @@ describe("persisted deferred-route queues", () => {
       routeTemplateRaw: "routed/:filename:",
       renameTemplate: { find: "a", flags: "g", replacement: "b" },
       mimeExtension: "jpg",
+      convertedExtension: "png",
       historyEntryId: "history-1",
     });
 
@@ -135,12 +137,14 @@ describe("persisted deferred-route queues", () => {
             ...recovery("bad-rename"),
             renameTemplate: { find: "a", flags: "g" },
           },
+          malformedConversion: { ...recovery("bad-conversion"), convertedExtension: "exe" },
           valid: {
             ...recovery("one"),
             pathTemplateRaw: "path",
             routeTemplateRaw: "route",
             renameTemplate: { find: "a", flags: "g", replacement: "b" },
             mimeExtension: "jpg",
+            convertedExtension: "png",
             historyEntryId: "history-1",
           },
         },
@@ -151,12 +155,14 @@ describe("persisted deferred-route queues", () => {
       // A malformed persisted rename transform is dropped, not fatal: the
       // recovery entry itself stays usable.
       malformedRename: expect.not.objectContaining({ renameTemplate: expect.anything() }),
+      malformedConversion: expect.not.objectContaining({ convertedExtension: expect.anything() }),
       valid: [
         expect.objectContaining({
           id: "one",
           pathTemplateRaw: "path",
           renameTemplate: { find: "a", flags: "g", replacement: "b" },
           mimeExtension: "jpg",
+          convertedExtension: "png",
         }),
         recovery("two"),
       ],

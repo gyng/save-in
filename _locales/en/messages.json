@@ -1726,6 +1726,26 @@
     "message": "For URLs without an extension, derive one from the server's Content-Type. This adds a small delay only when needed.",
     "description": "Option control label or related help text. Used in src/options/options.html."
   },
+  "o_cConvertImages": {
+    "message": "Convert WebP and AVIF images to",
+    "description": "Label of a dropdown whose choices are Don't convert, PNG, and JPEG. Used in src/options/options.html."
+  },
+  "o_cConvertImagesOff": {
+    "message": "Don't convert",
+    "description": "Dropdown choice: saved images keep their original format. Used in src/options/options.html."
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG (lossless)",
+    "description": "Dropdown choice: image format, with its benefit in parentheses. Used in src/options/options.html."
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG (smaller files)",
+    "description": "Dropdown choice: image format, with its benefit in parentheses. Used in src/options/options.html."
+  },
+  "o_cConvertImagesHelp": {
+    "message": "Applies to still images. Animated images, and images that can't be converted, keep their original format. Transparent areas become white in JPEG. Embedded details such as the camera or location are not kept. Save In fetches each image to convert it.",
+    "description": "Help text for the image conversion dropdown. 'Embedded details' means photo metadata. Used in src/options/options.html."
+  },
   "o_cFallbackFetch": {
     "message": "Retry failed downloads through Save In",
     "description": "Option control label or related help text. Used in src/options/options.html."

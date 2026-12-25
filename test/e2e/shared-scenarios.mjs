@@ -2205,6 +2205,81 @@ export const runSkipSavedSourceScenario = async ({ control, waitForDownloads, fi
   }
 };
 
+// 4x4 images: a lossless WebP whose left half is transparent, a two-frame WebP,
+// and a still AVIF.
+const STILL_WEBP = "UklGRh4AAABXRUJQVlA4TBEAAAAvA8AAEA8Q8x/zH4wyRPQ/AAA=";
+const ANIMATED_WEBP =
+  "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAwAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAMAAGQAAAJWUDhMDwAAAC8DwAAABxDR//4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAMAAGQAAABWUDhMDwAAAC8DwAAABxD9j/4HIqL/AQA=";
+const STILL_AVIF =
+  "AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAI21kYXQSAAoFGAR9gQgyEBgACiiihAAAsBNWX0Ck6vg=";
+
+/**
+ * Converts real WebP and AVIF bytes with the browser's own codecs. The rule
+ * matches on the original extension, so a filename pass that ran against the
+ * converted name would lose the route.
+ *
+ * @param {{
+ *   control: ReturnType<typeof import("./control-client.mjs").createE2EControlClient>,
+ *   waitForDownloads: (filename: string, timeoutMs?: number) => Promise<DownloadSummary[]>,
+ *   filename: string,
+ * }} adapters
+ */
+export const runImageConversionScenario = async ({ control, waitForDownloads, filename }) => {
+  const cases = [
+    { id: "still", source: STILL_WEBP, type: "webp", format: "png", saved: "png" },
+    { id: "photo", source: STILL_AVIF, type: "avif", format: "jpeg", saved: "jpg" },
+    { id: "animated", source: ANIMATED_WEBP, type: "webp", format: "png", saved: "webp" },
+  ];
+  const server = http.createServer((req, res) => {
+    const found = cases.find(({ id }) => req.url?.includes(`-${id}.`));
+    res.writeHead(200, { "Content-Type": `image/${found?.type}` });
+    res.end(Buffer.from(found?.source ?? "", "base64"));
+  });
+  const port = await listenLocal(server);
+  const optionKeys = ["convertImages", "filenamePatterns"];
+  const previous = await control.storage.local.get(optionKeys);
+
+  try {
+    for (const { id, source, type, format, saved } of cases) {
+      await control.options.set({
+        convertImages: /** @type {"png" | "jpeg"} */ (format),
+        filenamePatterns: "actualfileext: ^(webp|avif)$\ninto: e2e/converted/:filename:",
+      });
+      const name = `${filename}-${id}`;
+      const url = `http://127.0.0.1:${port}/${name}.${type}`;
+      await control.background.startDownload({
+        url,
+        suggestedFilename: `${name}.${type}`,
+        pageUrl: `http://127.0.0.1:${port}/`,
+      });
+      const [row] = await waitForDownloads(`${name}.`);
+      const savedPath = requireValue(row, `${id} was not saved`).filename;
+      expect(path.basename(savedPath)).toBe(`${name}.${saved}`);
+      expect(path.basename(path.dirname(savedPath))).toBe("converted");
+
+      const bytes = fs.readFileSync(savedPath);
+      if (saved === "png") {
+        expect(bytes.subarray(1, 4).toString("latin1")).toBe("PNG");
+        expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([4, 4]);
+      } else if (saved === "jpg") {
+        expect(bytes.subarray(0, 3).toString("hex")).toBe("ffd8ff");
+      } else {
+        expect(bytes.toString("base64")).toBe(source);
+      }
+      const entries = await control.history.wait({ url, status: "complete" });
+      expect(entries.at(-1)?.finalFullPath).toContain(`${name}.${saved}`);
+    }
+  } finally {
+    try {
+      await control.storage.local.remove(optionKeys);
+      await control.storage.local.set(previous);
+      await control.runtime.reset();
+    } finally {
+      await closeLocal(server);
+    }
+  }
+};
+
 /**
  * Completes a real save, undoes it through the History protocol, and proves
  * the file is removed while the History entry is marked undone rather than

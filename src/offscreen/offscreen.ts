@@ -14,6 +14,8 @@ import {
   isOffscreenFetchCancelRequest,
   isOffscreenBlobReleaseRequest,
   isOffscreenFetchRequest,
+  isOffscreenImageConvertRequest,
+  type OffscreenImageConvertRequest,
   type OffscreenFetchResponse,
 } from "../shared/content-fetch-types.ts";
 import {
@@ -21,6 +23,7 @@ import {
   fetchFollowingRedirects,
 } from "../shared/redirect-fetch.ts";
 import { readResponseContent } from "../shared/streaming-content.ts";
+import { convertImageBlob } from "../shared/image-conversion.ts";
 
 const activeFetches = new Map<string, AbortController>();
 const blobUrls = new Map<string, string>();
@@ -57,6 +60,23 @@ const releaseBlob = (requestId: string): boolean => {
   blobUrls.delete(requestId);
   URL.revokeObjectURL(blobUrl);
   return true;
+};
+
+const convertHeldImage = async ({
+  requestId,
+  format,
+}: OffscreenImageConvertRequest): Promise<OffscreenFetchResponse> => {
+  const originalUrl = blobUrls.get(requestId);
+  if (!originalUrl) return { error: "offscreen image is no longer held" };
+  const converted = await convertImageBlob(await (await fetch(originalUrl)).blob(), format);
+  if (!converted) return {};
+  // A cancel during the conversion already released the original; a new URL
+  // stored now would have no owner left to release it.
+  if (blobUrls.get(requestId) !== originalUrl) return { error: "offscreen conversion canceled" };
+  URL.revokeObjectURL(originalUrl);
+  const blobUrl = URL.createObjectURL(converted.blob);
+  blobUrls.set(requestId, blobUrl);
+  return { blobUrl, converted: converted.extension };
 };
 
 chrome.runtime.onMessage.addListener(
@@ -103,6 +123,12 @@ chrome.runtime.onMessage.addListener(
       blobUrls.set(message.requestId, blobUrl);
       sendResponse({ blobUrl });
       return false;
+    }
+    if (isOffscreenImageConvertRequest(message)) {
+      convertHeldImage(message)
+        .catch((error): OffscreenFetchResponse => ({ error: String(error) }))
+        .then(sendResponse);
+      return true;
     }
     if (!isOffscreenFetchRequest(message)) {
       return false;

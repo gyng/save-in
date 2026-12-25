@@ -1128,6 +1128,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "Bei URLs ohne Erweiterung wird eine Dateiendung aus dem Content-Type des Servers abgeleitet. Dies verursacht nur bei Bedarf eine kurze Verzögerung."
   },
+  "o_cConvertImages": {
+    "message": "WebP- und AVIF-Bilder umwandeln in"
+  },
+  "o_cConvertImagesOff": {
+    "message": "Nicht umwandeln"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG (verlustfrei)"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG (kleinere Dateien)"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "Gilt für unbewegte Bilder. Animierte Bilder und Bilder, die sich nicht umwandeln lassen, behalten ihr ursprüngliches Format. Transparente Bereiche werden in JPEG weiß. Eingebettete Angaben wie Kamera oder Aufnahmeort gehen verloren. Save In ruft jedes Bild zum Umwandeln selbst ab."
+  },
   "o_cFallbackFetch": {
     "message": "Fehlgeschlagene Downloads über Save In wiederholen"
   },

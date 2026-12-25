@@ -114,3 +114,78 @@ test("omits an empty final URL and keeps plain errors unchanged", async () => {
   const networkResponse = await dispatchFetch("network-error");
   expect(networkResponse).toHaveBeenCalledWith({ error: "Failed to fetch" });
 });
+
+describe("image conversion", () => {
+  const holdImage = (requestId: string, bytes: string): string => {
+    dispatch({ type: "OFFSCREEN_BLOB_APPEND", requestId, data: btoa(bytes) });
+    const held = dispatch({ type: "OFFSCREEN_BLOB_COMPLETE", requestId, mime: "image/webp" });
+    return (held as { blobUrl: string }).blobUrl;
+  };
+  const convert = async (requestId: string): Promise<unknown> => {
+    const sendResponse = vi.fn();
+    const message = { type: "OFFSCREEN_IMAGE_CONVERT", requestId, format: "png" };
+    expect(capturedListener()(message, {} as chrome.runtime.MessageSender, sendResponse)).toBe(
+      true,
+    );
+    await vi.waitFor(() => expect(sendResponse).toHaveBeenCalled());
+    return sendResponse.mock.calls[0]![0] as unknown;
+  };
+  const release = (requestId: string) => dispatch({ type: "OFFSCREEN_BLOB_RELEASE", requestId });
+
+  beforeEach(() => {
+    vi.spyOn(globalThis, "fetch").mockImplementation((url) =>
+      Promise.resolve({
+        blob: () => Promise.resolve(resolveObjectURL(String(url))),
+      } as unknown as Response),
+    );
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn(() => Promise.resolve({ width: 1, height: 1, close: vi.fn() })),
+    );
+    vi.stubGlobal(
+      "OffscreenCanvas",
+      class {
+        getContext = () => ({ drawImage: vi.fn() });
+        convertToBlob = () => Promise.resolve(new Blob(["png"], { type: "image/png" }));
+      },
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  test("replaces the held image under the same releasable request", async () => {
+    const original = holdImage("convert", "RIFF0000WEBPVP8 ");
+
+    const response = (await convert("convert")) as { blobUrl: string };
+
+    expect(response).toEqual({ blobUrl: expect.any(String), converted: "png" });
+    expect(resolveObjectURL(original)).toBeUndefined();
+    expect(await resolveObjectURL(response.blobUrl)?.text()).toBe("png");
+    expect(release("convert")).toEqual({ canceled: true });
+    expect(resolveObjectURL(response.blobUrl)).toBeUndefined();
+  });
+
+  test("keeps the original when there is nothing to convert or decoding fails", async () => {
+    const other = holdImage("other", "GIF89a");
+    expect(await convert("other")).toEqual({});
+    expect(resolveObjectURL(other)).toBeDefined();
+
+    vi.mocked(createImageBitmap).mockRejectedValue(new Error("corrupt"));
+    const corrupt = holdImage("corrupt", "RIFF0000WEBPVP8 ");
+    expect(await convert("corrupt")).toEqual({ error: "Error: corrupt" });
+    expect(resolveObjectURL(corrupt)).toBeDefined();
+    release("other");
+    release("corrupt");
+  });
+
+  test("stores nothing for a save canceled during the conversion", async () => {
+    holdImage("canceled", "RIFF0000WEBPVP8 ");
+    vi.mocked(createImageBitmap).mockImplementation(() => {
+      dispatch({ type: "OFFSCREEN_FETCH_CANCEL", requestId: "canceled" });
+      return Promise.resolve({ width: 1, height: 1, close: vi.fn() } as unknown as ImageBitmap);
+    });
+
+    expect(await convert("canceled")).toEqual({ error: "offscreen conversion canceled" });
+    expect(release("canceled")).toEqual({ canceled: false });
+    expect(await convert("canceled")).toEqual({ error: "offscreen image is no longer held" });
+  });
+});

@@ -703,6 +703,21 @@
   "o_cAppendMimeExtensionHelp": {
     "message": "URL에 확장자가 없으면 서버의 Content-Type을 바탕으로 확장자를 정합니다. 필요한 경우에만 약간의 지연이 발생합니다."
   },
+  "o_cConvertImages": {
+    "message": "WebP 및 AVIF 이미지 변환 형식"
+  },
+  "o_cConvertImagesOff": {
+    "message": "변환 안 함"
+  },
+  "o_cConvertImagesPng": {
+    "message": "PNG(무손실)"
+  },
+  "o_cConvertImagesJpeg": {
+    "message": "JPEG(더 작은 파일)"
+  },
+  "o_cConvertImagesHelp": {
+    "message": "정지 이미지에 적용됩니다. 애니메이션 이미지와 변환할 수 없는 이미지는 원래 형식으로 저장됩니다. JPEG에서는 투명한 부분이 흰색이 됩니다. 카메라나 위치 같은 포함된 정보는 유지되지 않습니다. 변환을 위해 Save In이 각 이미지를 가져옵니다."
+  },
   "o_cFallbackFetch": {
     "message": "실패한 다운로드를 Save In을 통해 다시 시도"
   },
