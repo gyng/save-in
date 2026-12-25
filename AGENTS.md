@@ -300,6 +300,14 @@ browsers before reporting it as confirmed.
 
 ## Iteration workflow
 
+Before the first change of a session, run `git fetch origin` and
+`git rev-list --left-right --count HEAD...origin/master` (commits only here,
+then commits only on GitHub). Git does not report a stale checkout until it
+fetches, and work built on one has to be ported by hand, which loses behavior.
+If the branch is behind, update it or start a new branch from `origin/master`.
+If it has also diverged, do not merge, reset, or discard the local commits:
+work from a new branch and tell the user what the old one holds.
+
 - `npm install`: install the development dependencies with Node 24.15 or newer.
 - `npm run fmt:check` and `npm run fmt`: check or apply repository formatting.
 - `npm test` and `npm run test:watch`: sandbox-safe unit tests.
