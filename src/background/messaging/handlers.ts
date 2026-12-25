@@ -633,6 +633,12 @@ export const handleDownloadMessage = (
     // downloads API call. The response still acknowledges browser acceptance,
     // not eventual download completion.
     return launchDownload(clickState).then(async (result) => {
+      // Page Sources counts these answers. External callers keep the documented
+      // contract, where OK means the request was accepted.
+      if (internal && result.status === "failed") {
+        fail(API_ERRORS.DOWNLOAD_FAILED, "The browser could not start this download");
+        return;
+      }
       // Acknowledge the accepted primary save before doing optional child
       // work. Content-script batches must not wait for a second download,
       // and a sidecar failure must never turn the primary save into a retry.

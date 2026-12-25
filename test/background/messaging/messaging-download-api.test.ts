@@ -258,6 +258,28 @@ describe("handleDownloadMessage", () => {
     );
   });
 
+  test("tells a page when its save failed but keeps the external contract", async () => {
+    vi.mocked(Download.launchDownload)
+      .mockResolvedValueOnce({ status: "failed" })
+      .mockResolvedValueOnce({ status: "failed" });
+    const fromPage = vi.fn();
+    onMessage(
+      request(),
+      { id: browser.runtime.id, url: "https://x/", tab: { id: 1, url: "https://x/" } },
+      fromPage,
+    );
+    await waitForCall(fromPage);
+    expect(fromPage.mock.calls[0]![0].body).toMatchObject({
+      status: MESSAGE_TYPES.ERROR,
+      error: "DOWNLOAD_FAILED",
+    });
+
+    const fromElsewhere = vi.fn();
+    onMessage(request(), {}, fromElsewhere);
+    await waitForCall(fromElsewhere);
+    expect(fromElsewhere.mock.calls[0]![0].body.status).toBe(MESSAGE_TYPES.OK);
+  });
+
   test("acknowledges the primary media save without waiting for its deferred sidecar", async () => {
     options.saveSourceSidecar = true;
     const sendResponse = vi.fn();

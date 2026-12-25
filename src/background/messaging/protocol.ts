@@ -42,6 +42,7 @@ export const API_CAPABILITIES = [
 ];
 export const API_ERRORS = {
   BAD_REQUEST: "BAD_REQUEST", // malformed message (e.g. missing url)
+  DOWNLOAD_FAILED: "DOWNLOAD_FAILED", // the browser refused the save (told only to Save In's content script)
   INTERNAL_ERROR: "INTERNAL_ERROR", // the handler failed unexpectedly; the request may be retried
   INVALID_URL: "INVALID_URL", // url is not a fetchable http(s)/ftp/data URL
   RATE_LIMITED: "RATE_LIMITED", // caller exceeded the bounded validation burst rate
