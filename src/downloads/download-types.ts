@@ -30,6 +30,9 @@ export type DownloadScratch = {
   hasExtension?: boolean | RegExpMatchArray | "" | null | undefined;
   mimeExtension?: string | undefined;
   routeConversion?: ImageConversionRule | undefined;
+  // A rule reads the server's filename, but the server would not give it. Only the
+  // browser's own download can still learn it, so this save is not converted.
+  serverFilenameUnknown?: boolean | undefined;
   // Set once the bytes really were converted, so every later finalization of
   // this save names the new format.
   convertedExtension?: ConvertedImageExtension | undefined;

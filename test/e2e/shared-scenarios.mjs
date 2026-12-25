@@ -2210,6 +2210,11 @@ export const runSkipSavedSourceScenario = async ({ control, waitForDownloads, fi
 const STILL_WEBP = "UklGRh4AAABXRUJQVlA4TBEAAAAvA8AAEA8Q8x/zH4wyRPQ/AAA=";
 const ANIMATED_WEBP =
   "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAwAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAMAAGQAAAJWUDhMDwAAAC8DwAAABxDR//4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAMAAGQAAABWUDhMDwAAAC8DwAAABxD9j/4HIqL/AQA=";
+// 4x2 pixels tagged as rotated a quarter turn, as phone photos are.
+const ROTATED_JPEG =
+  "/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAACAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjRRRXOewf/9k=";
+const STILL_PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAFUlEQVR4nGPkOhH1nwEJMCFziBMAAI4cAjMjPSwjAAAAAElFTkSuQmCC";
 const STILL_AVIF =
   "AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAI21kYXQSAAoFGAR9gQgyEBgACiiihAAAsBNWX0Ck6vg=";
 
@@ -2231,10 +2236,53 @@ export const runImageConversionScenario = async ({ control, waitForDownloads, fi
     { id: "animated", source: ANIMATED_WEBP, type: "webp", format: "png", saved: "webp" },
     // The rule decides here: the option is off.
     { id: "ruled", source: STILL_WEBP, type: "webp", format: "off", rule: "jpeg 60", saved: "jpg" },
+    {
+      id: "rotated",
+      source: ROTATED_JPEG,
+      type: "jpeg",
+      format: "off",
+      rule: "jpeg -> png",
+      saved: "png",
+      size: [2, 4],
+    },
+    {
+      id: "lossless",
+      source: STILL_PNG,
+      type: "png",
+      format: "off",
+      rule: "png -> webp-lossless",
+      saved: "webp",
+      chunk: "VP8L",
+    },
+    // These rules match on the filename the server sends.
+    {
+      id: "served",
+      source: STILL_WEBP,
+      type: "webp",
+      format: "off",
+      rule: "png",
+      saved: "png",
+      matcher: "filename: -served\\.webp$",
+    },
+    {
+      id: "final",
+      source: STILL_WEBP,
+      type: "webp",
+      format: "png",
+      saved: "png",
+      matcher: "finalfilename: -final\\.webp$",
+    },
   ];
   const server = http.createServer((req, res) => {
-    const found = cases.find(({ id }) => req.url?.includes(`-${id}.`));
-    res.writeHead(200, { "Content-Type": `image/${found?.type}` });
+    const found = cases.find(({ id }) => req.url?.includes(`-${id}`));
+    res.writeHead(200, {
+      "Content-Type": `image/${found?.type}`,
+      ...(found?.matcher
+        ? {
+            "Content-Disposition": `inline; filename="${path.parse(req.url ?? "").name}.${found.type}"`,
+          }
+        : {}),
+    });
     res.end(Buffer.from(found?.source ?? "", "base64"));
   });
   const port = await listenLocal(server);
@@ -2242,17 +2290,17 @@ export const runImageConversionScenario = async ({ control, waitForDownloads, fi
   const previous = await control.storage.local.get(optionKeys);
 
   try {
-    for (const { id, source, type, format, rule, saved } of cases) {
+    for (const { id, source, type, format, rule, saved, size = [4, 4], chunk, matcher } of cases) {
       const convert = rule ? `convert: ${rule}\n` : "";
       await control.options.set({
         convertImages: /** @type {"off" | "png" | "jpeg"} */ (format),
-        filenamePatterns: `actualfileext: ^(webp|avif)$\n${convert}into: e2e/converted/:filename:`,
+        filenamePatterns: `${matcher ?? "actualfileext: ^(webp|avif|jpe?g|png)$"}\n${convert}into: e2e/converted/:filename:`,
       });
       const name = `${filename}-${id}`;
-      const url = `http://127.0.0.1:${port}/${name}.${type}`;
+      const url = `http://127.0.0.1:${port}/${name}.${id === "served" ? "jpg" : type}`;
       await control.background.startDownload({
         url,
-        suggestedFilename: `${name}.${type}`,
+        suggestedFilename: matcher ? "" : `${name}.${type}`,
         pageUrl: `http://127.0.0.1:${port}/`,
       });
       const [row] = await waitForDownloads(`${name}.`);
@@ -2263,9 +2311,12 @@ export const runImageConversionScenario = async ({ control, waitForDownloads, fi
       const bytes = fs.readFileSync(savedPath);
       if (saved === "png") {
         expect(bytes.subarray(1, 4).toString("latin1")).toBe("PNG");
-        expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([4, 4]);
+        expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual(size);
       } else if (saved === "jpg") {
         expect(bytes.subarray(0, 3).toString("hex")).toBe("ffd8ff");
+      } else if (chunk) {
+        expect(bytes.subarray(0, 4).toString("latin1")).toBe("RIFF");
+        expect(bytes.includes(chunk)).toBe(true);
       } else {
         expect(bytes.toString("base64")).toBe(source);
       }

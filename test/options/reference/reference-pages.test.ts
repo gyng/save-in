@@ -56,6 +56,15 @@ describe("clauselist reference surface", () => {
   });
 });
 
+test("keeps every action and output clause the parser accepts", () => {
+  const document = parseClauses();
+  syncReferenceVocabulary(document, "clauses", [], referenceMessage);
+  const kept = [...document.querySelectorAll("tbody code, table > tr code")].map((code) =>
+    code.textContent?.trim(),
+  );
+  expect(kept).toEqual(expect.arrayContaining(["exclude:", "after:", "convert:", "into:"]));
+});
+
 describe("reference controller", () => {
   beforeEach(() => {
     document.body.innerHTML = `

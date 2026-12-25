@@ -56,7 +56,7 @@ close a page. Ordinary browser-download routing also ignores post-save tab
 actions because it has no source tab to act on.
 
 A destination rule can also choose an image format with `convert: png`,
-`convert: jpeg 80`, or `convert: off`; see [Converting images](IMAGE-CONVERSION.md).
+`convert: png, bmp -> webp`, or `convert: off`; see [Converting images](IMAGE-CONVERSION.md).
 
 ## Page details for browser downloads
 

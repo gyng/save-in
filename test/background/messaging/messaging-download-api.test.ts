@@ -1007,6 +1007,26 @@ into: automatic/:pagedomain:/
 `).rules;
   };
 
+  test("carries the matched rule's image conversion into the save", async () => {
+    configure();
+    options.filenamePatterns = parseRulesCollecting(`
+context: ^auto$
+pageurl: ^https://example\\.test/gallery/
+sourcekind: image
+convert: off
+into: automatic/
+`).rules;
+    const sendResponse = vi.fn();
+    onMessage(
+      request,
+      { tab: { id: 7, url: "https://example.test/gallery/", incognito: false } },
+      sendResponse,
+    );
+    await waitForCall(sendResponse);
+    const state = vi.mocked(Download.launchDownload).mock.calls[0]![0]!;
+    expect(state.scratch.routeConversion).toEqual({ format: "off" });
+  });
+
   test("revalidates a candidate and launches it with the matching destination", async () => {
     configure();
     const sendResponse = vi.fn();

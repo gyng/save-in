@@ -123,7 +123,13 @@ describe("image conversion", () => {
   };
   const convert = async (requestId: string): Promise<unknown> => {
     const sendResponse = vi.fn();
-    const message = { type: "OFFSCREEN_IMAGE_CONVERT", requestId, format: "png", quality: 92 };
+    const message = {
+      type: "OFFSCREEN_IMAGE_CONVERT",
+      requestId,
+      format: "png",
+      quality: 92,
+      from: ["webp"],
+    };
     expect(capturedListener()(message, {} as chrome.runtime.MessageSender, sendResponse)).toBe(
       true,
     );
@@ -153,7 +159,7 @@ describe("image conversion", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   test("replaces the held image under the same releasable request", async () => {
-    const original = holdImage("convert", "RIFF0000WEBPVP8 ");
+    const original = holdImage("convert", "RIFF0000WEBPVP8 0000000000\u0001\0\u0001\0");
 
     const response = (await convert("convert")) as { blobUrl: string };
 
@@ -170,7 +176,7 @@ describe("image conversion", () => {
     expect(resolveObjectURL(other)).toBeDefined();
 
     vi.mocked(createImageBitmap).mockRejectedValue(new Error("corrupt"));
-    const corrupt = holdImage("corrupt", "RIFF0000WEBPVP8 ");
+    const corrupt = holdImage("corrupt", "RIFF0000WEBPVP8 0000000000\u0001\0\u0001\0");
     expect(await convert("corrupt")).toEqual({ error: "Error: corrupt" });
     expect(resolveObjectURL(corrupt)).toBeDefined();
     release("other");
@@ -178,7 +184,7 @@ describe("image conversion", () => {
   });
 
   test("stores nothing for a save canceled during the conversion", async () => {
-    holdImage("canceled", "RIFF0000WEBPVP8 ");
+    holdImage("canceled", "RIFF0000WEBPVP8 0000000000\u0001\0\u0001\0");
     vi.mocked(createImageBitmap).mockImplementation(() => {
       dispatch({ type: "OFFSCREEN_FETCH_CANCEL", requestId: "canceled" });
       return Promise.resolve({ width: 1, height: 1, close: vi.fn() } as unknown as ImageBitmap);

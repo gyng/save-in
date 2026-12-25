@@ -1727,8 +1727,8 @@
     "description": "Option control label or related help text. Used in src/options/options.html."
   },
   "o_cConvertImages": {
-    "message": "Convert WebP and AVIF images to",
-    "description": "Label of a dropdown whose choices are Don't convert, PNG, and JPEG. Used in src/options/options.html."
+    "message": "Convert images to",
+    "description": "Label of a dropdown of image formats, such as Don't convert, PNG, and JPEG. Used in src/options/options.html."
   },
   "o_cConvertImagesOff": {
     "message": "Don't convert",
@@ -1746,17 +1746,33 @@
     "message": "Applies to still images. Animated images, and images that can't be converted, keep their original format. Transparent areas become white in JPEG. Embedded details such as the camera or location are not kept. Save In fetches each image to convert it.",
     "description": "Help text for the image conversion dropdown. 'Embedded details' means photo metadata. Used in src/options/options.html."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (lossless)",
+    "description": "Dropdown choice: image format, with its benefit in parentheses. Used in src/options/options.html."
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (smaller files)",
+    "description": "Dropdown choice: image format, with its benefit in parentheses. Used in src/options/options.html."
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Formats to convert",
+    "description": "Heading of a group of checkboxes, one per image format such as WebP or PNG. Used in src/options/options.html and src/options/rule-editor/rule-convert-controls.ts."
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Only these are converted. A routing rule can list its own. Animated images are never converted.",
+    "description": "Help text for the checkboxes that choose which image formats are converted. Used in src/options/options.html."
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG quality",
-    "description": "Label of a number field from 1 to 100. Used in src/options/options.html."
+    "message": "JPEG/WebP quality",
+    "description": "Label of a number field from 1 to 100. Used in src/options/options.html and src/options/rule-editor/rule-convert-controls.ts."
   },
   "o_cConvertImagesQualityHelp": {
     "message": "From 1 to 100. Higher values look better and make larger files. A routing rule can set its own.",
     "description": "Help text for the JPEG quality field. Used in src/options/options.html."
   },
   "routeActionConvert": {
-    "message": "Saves still WebP and AVIF images in this format instead of the one chosen in Options. After jpeg, add a quality from 1 to 100 if you like; off keeps the original.",
-    "description": "Reference description of the convert: routing clause. Keep the literal values jpeg and off. Used in src/options/options.html and src/options/clauselist.html."
+    "message": "Saves still images in this format instead of the one chosen in Options. After webp or jpeg, add a quality from 1 to 100 if you like. List formats before -> to convert only those; off keeps the original.",
+    "description": "Reference description of the convert: routing clause. Keep the literal values webp, jpeg, ->, and off. Used in src/options/options.html and src/options/clauselist.html."
   },
   "routeVisualConvertLabel": {
     "message": "Convert images",

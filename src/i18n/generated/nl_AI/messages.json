@@ -1129,7 +1129,7 @@
     "message": "Voor URL's zonder extensie wordt er een afgeleid uit de Content-Type van de server. Dit voegt alleen een kleine vertraging toe als dat nodig is."
   },
   "o_cConvertImages": {
-    "message": "WebP- en AVIF-afbeeldingen converteren naar"
+    "message": "Afbeeldingen converteren naar"
   },
   "o_cConvertImagesOff": {
     "message": "Niet converteren"
@@ -1143,14 +1143,26 @@
   "o_cConvertImagesHelp": {
     "message": "Geldt voor stilstaande afbeeldingen. Geanimeerde afbeeldingen en afbeeldingen die niet kunnen worden geconverteerd, behouden hun oorspronkelijke indeling. Transparante delen worden wit in JPEG. Ingesloten gegevens, zoals camera of locatie, blijven niet behouden. Save In haalt elke afbeelding op om die te converteren."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (zonder kwaliteitsverlies)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (kleinere bestanden)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Te converteren indelingen"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Alleen deze worden geconverteerd. Een routeringsregel kan eigen indelingen opgeven. Geanimeerde afbeeldingen worden nooit geconverteerd."
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG-kwaliteit"
+    "message": "JPEG/WebP-kwaliteit"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "Van 1 tot 100. Hogere waarden zien er beter uit en geven grotere bestanden. Een routeringsregel kan een eigen waarde instellen."
   },
   "routeActionConvert": {
-    "message": "Slaat stilstaande WebP- en AVIF-afbeeldingen op in deze indeling in plaats van de indeling die in Opties is gekozen. Na jpeg kan een kwaliteit van 1 tot 100 volgen; off behoudt het origineel."
+    "message": "Slaat stilstaande afbeeldingen op in deze indeling in plaats van de indeling die in Opties is gekozen. Na webp of jpeg kan een kwaliteit van 1 tot 100 volgen. Alleen indelingen die vóór -> staan, worden geconverteerd; off behoudt het origineel."
   },
   "routeVisualConvertLabel": {
     "message": "Afbeeldingen converteren"

@@ -1010,7 +1010,7 @@
     "message": "Per gli URL senza estensione, ricavane una dal Content-Type restituito dal server. L'operazione aggiunge un breve ritardo soltanto quando necessario."
   },
   "o_cConvertImages": {
-    "message": "Converti le immagini WebP e AVIF in"
+    "message": "Converti le immagini in"
   },
   "o_cConvertImagesOff": {
     "message": "Non convertire"
@@ -1024,14 +1024,26 @@
   "o_cConvertImagesHelp": {
     "message": "Si applica alle immagini statiche. Le immagini animate e quelle che non si possono convertire mantengono il formato originale. In JPEG le aree trasparenti diventano bianche. I dati incorporati, come la fotocamera o la posizione, non vengono conservati. Save In recupera ogni immagine per convertirla."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (senza perdita)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (file più piccoli)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Formati da convertire"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Vengono convertiti solo questi. Una regola di instradamento può indicare i propri. Le immagini animate non vengono mai convertite."
+  },
   "o_cConvertImagesQuality": {
-    "message": "Qualità JPEG"
+    "message": "Qualità JPEG/WebP"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "Da 1 a 100. I valori più alti hanno un aspetto migliore e producono file più grandi. Una regola di instradamento può impostarne una propria."
   },
   "routeActionConvert": {
-    "message": "Salva le immagini WebP e AVIF statiche in questo formato invece di quello scelto nelle Opzioni. Dopo jpeg si può aggiungere una qualità da 1 a 100; off mantiene l'originale."
+    "message": "Salva le immagini statiche in questo formato invece di quello scelto nelle Opzioni. Dopo webp o jpeg si può aggiungere una qualità da 1 a 100. I formati indicati prima di -> sono gli unici convertiti; off mantiene l'originale."
   },
   "routeVisualConvertLabel": {
     "message": "Converti immagini"

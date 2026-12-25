@@ -532,14 +532,18 @@ export const registerFilenameAndObjectUrlListeners = (Download: FilenameDownload
               incognito: true,
             };
           }
-          const browserFilename = browserFilenameFor(recoveredState);
-          recoveredState.info.resolvedFilename = browserFilename
-            ? proposedFilename(browserFilename)
-            : undefined;
-          recoveredState.info.filename =
-            browserFilename ||
-            recoveredState.info.suggestedFilename ||
-            recoveredState.info.filename;
+          // For a copy Save In fetched, Chrome reports the blob's identifier. The
+          // plan's own names are the only real ones, as on the live path below.
+          if (!deferredUrl.startsWith("blob:")) {
+            const browserFilename = browserFilenameFor(recoveredState);
+            recoveredState.info.resolvedFilename = browserFilename
+              ? proposedFilename(browserFilename)
+              : undefined;
+            recoveredState.info.filename =
+              browserFilename ||
+              recoveredState.info.suggestedFilename ||
+              recoveredState.info.filename;
+          }
           try {
             await resolveFinalMimeExtension(recoveredState);
             const pathTemplateRaw = recoveredState.scratch.pathTemplateRaw || "";
@@ -669,7 +673,10 @@ export const registerFilenameAndObjectUrlListeners = (Download: FilenameDownload
     }
     pendingState.info.filename = pendingState.scratch?.browserFilenameResolution
       ? browserFilename || pendingState.info.suggestedFilename || pendingState.info.filename
-      : pendingState.info.suggestedFilename || browserFilename || pendingState.info.filename;
+      : savedInNamedIt && pendingState.info.resolvedFilename
+        ? // The plan already asked the server for this copy's name and matched on it.
+          pendingState.info.filename
+        : pendingState.info.suggestedFilename || browserFilename || pendingState.info.filename;
 
     const pathTemplateRaw = pendingState.scratch?.pathTemplateRaw;
     const routeTemplateRaw = pendingState.scratch?.routeTemplateRaw;

@@ -333,6 +333,31 @@ export const OPTION_KEYS = defineOptions([
       isNonnegativeSafeWholeNumber(value) && isImageQuality(normalizeWholeNumber(value)),
     default: OPTION_DEFAULTS.convertImagesQuality,
   },
+  {
+    name: "convertImagesFromWebp",
+    type: OPTION_TYPES.BOOL,
+    default: OPTION_DEFAULTS.convertImagesFromWebp,
+  },
+  {
+    name: "convertImagesFromAvif",
+    type: OPTION_TYPES.BOOL,
+    default: OPTION_DEFAULTS.convertImagesFromAvif,
+  },
+  {
+    name: "convertImagesFromPng",
+    type: OPTION_TYPES.BOOL,
+    default: OPTION_DEFAULTS.convertImagesFromPng,
+  },
+  {
+    name: "convertImagesFromJpeg",
+    type: OPTION_TYPES.BOOL,
+    default: OPTION_DEFAULTS.convertImagesFromJpeg,
+  },
+  {
+    name: "convertImagesFromBmp",
+    type: OPTION_TYPES.BOOL,
+    default: OPTION_DEFAULTS.convertImagesFromBmp,
+  },
   { name: "fetchViaFetch", type: OPTION_TYPES.BOOL, default: OPTION_DEFAULTS.fetchViaFetch },
   { name: "fallbackFetch", type: OPTION_TYPES.BOOL, default: OPTION_DEFAULTS.fallbackFetch },
   {

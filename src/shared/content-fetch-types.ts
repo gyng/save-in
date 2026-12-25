@@ -1,6 +1,7 @@
 import { MESSAGE_TYPES } from "./constants.ts";
 import {
   isImageConversionFormat,
+  isImageInput,
   isImageQuality,
   type ImageConversionTarget,
 } from "./image-conversion.ts";
@@ -125,7 +126,11 @@ export const isOffscreenImageConvertRequest = (
   value.type === MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT &&
   typeof value.requestId === "string" &&
   isImageConversionFormat(value.format) &&
-  isImageQuality(value.quality);
+  isImageQuality(value.quality) &&
+  Array.isArray(value.from) &&
+  value.from.every(isImageInput);
+
+export const OFFSCREEN_IMAGE_NOT_HELD = "offscreen image is no longer held";
 
 export const isOffscreenFetchResponse = (value: unknown): value is OffscreenFetchResponse =>
   isRecord(value) &&

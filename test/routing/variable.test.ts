@@ -913,6 +913,7 @@ describe(":mime: / :contenttype: / :mimeext: (async HEAD)", () => {
     await expect(Variable.resolveHead({ url: "https://source.test/file" })).resolves.toEqual({
       contentType: "",
       finalUrl: "",
+      failed: true,
     });
     expect(global.fetch).toHaveBeenCalledOnce();
   });

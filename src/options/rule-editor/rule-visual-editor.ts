@@ -21,7 +21,7 @@ import {
   updateRoutingClause,
   type VisualRoutingRule,
 } from "./rule-visual-editor-model.ts";
-import { createConvertControls } from "./rule-convert-controls.ts";
+import { CONVERT_OPTION_IDS, createConvertControls } from "./rule-convert-controls.ts";
 import { parseImageConversionRule } from "../../shared/image-conversion.ts";
 import { ROUTING_ACTION_VALUES } from "../../routing/action-values.ts";
 import { clauseGroup, sortClauses, sortVariables } from "../core/vocabulary-groups.ts";
@@ -1072,6 +1072,13 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
     },
     false,
   );
+  // A convert: clause shows the options it follows, and its next edit builds on
+  // what it shows.
+  CONVERT_OPTION_IDS.forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => {
+      if (visual) render();
+    });
+  });
   document.addEventListener("route-debugger-source-selected", (event) => {
     if (!(event instanceof CustomEvent) || !visual) return;
     const detail = event.detail ?? {};

@@ -182,6 +182,7 @@ export const handleAutoDownloadSource = async (
       routeTemplateRaw: match.destination,
       ...(match.fetch !== null ? { fetchTemplateRaw: match.fetch } : {}),
       ...(match.rename !== null ? { renameTemplate: match.rename } : {}),
+      ...(match.conversion ? { routeConversion: match.conversion } : {}),
     },
     info: {
       currentTab: senderTab,

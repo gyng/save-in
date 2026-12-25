@@ -1417,6 +1417,36 @@ describe("onDeterminingFilename listener (Chrome)", () => {
     });
   });
 
+  test("a converted copy recovered after a worker restart keeps its own name", async () => {
+    const url = "blob:chrome-extension://self-extension-id/39d6bba3-406d-434f-99ef-e06d4e99fa63";
+    sessionStore.siDeferredRoutes = {
+      [url]: {
+        version: 1,
+        id: "recovery-converted",
+        state: { info: { url: "https://x/photo.webp", filename: "photo.webp" } },
+        routeTemplateRaw: "gallery/:filename:",
+        convertedExtension: "png",
+      },
+    };
+    const suggest = vi.fn();
+
+    listener(
+      {
+        byExtensionId: "self-extension-id",
+        filename: "39d6bba3-406d-434f-99ef-e06d4e99fa63.png",
+        url,
+      },
+      suggest,
+    );
+
+    await vi.waitFor(() =>
+      expect(suggest).toHaveBeenCalledWith({
+        filename: "gallery/photo.png",
+        conflictAction: "uniquify",
+      }),
+    );
+  });
+
   // Measured on Chrome 150 with a Referer-protected pixiv image: the fetched
   // blob: copy reached onDeterminingFilename named after the blob's UUID, and a
   // :filename: route saved it as "<hash>-<uuid>.jpeg".
@@ -1432,6 +1462,8 @@ describe("onDeterminingFilename listener (Chrome)", () => {
       info: {
         url: "https://i.pximg.net/151846258_p0.jpg",
         filename: "151846258_p0.jpg",
+        // A page suggestion must not replace the name the plan matched on.
+        suggestedFilename: "Page title",
         resolvedFilename: "151846258_p0.jpg",
       },
     };

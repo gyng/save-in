@@ -140,6 +140,25 @@
   }
 }
 
+.rule-convert-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  inline-size: 100%;
+  font-size: var(--text-base);
+
+  & legend {
+    float: inline-start;
+    padding: 0;
+    color: var(--color-text-muted);
+  }
+
+  & label {
+    margin: 0;
+  }
+}
+
 /* Showing the field again restarts this, so choosing JPEG slides it in. */
 @keyframes rule-convert-quality-reveal {
   from {

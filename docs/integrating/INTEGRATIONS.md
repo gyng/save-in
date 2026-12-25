@@ -254,9 +254,10 @@ A rule may also carry one `fetch:` clause: a literal `http://` or `https://` URL
 
 A rule may also carry one `rename:` clause written as `find -> replacement`, split on the first raw ` -> ` sequence. `find` is a regular expression in the matcher dialect (flags follow the clause name, for example `rename/gi:`), and `replacement` is literal text in which routing variables and capture references expand; an empty replacement deletes matches. The transform edits the final filename component after the name fully resolves — including any `fetch:` rewrite — and before length limits; the directory part is never parsed, and separators a replacement introduces are sanitized as ordinary filename characters. A pattern that needs a literal ` -> ` writes it with regex escapes (for example `\x20->`) so the raw clause text never contains the separator. `VALIDATE` reports `ruleRenameMissingSeparator` (no ` -> ` separator), `ruleExtraRename` (more than one `rename:` clause), `ruleInvalidRegex` (the find pattern or flags do not compile), `ruleUnknownDestinationVariable` (an unknown variable in the replacement), and `ruleMissingCapture` (a capture reference without a usable capture clause). Unlike `fetch:`, ordinary `rename:` rules stay eligible for ordinary-browser-download routing when their output can resolve without reading file content. Rules whose `into:` destination or `rename:` replacement uses `:sha256:` or `:sha256full:` are skipped for downloads already in flight: hashing would require Save In to fetch and buffer the browser-owned download a second time. Hash variables remain available to downloads started through Save In's normal pipeline.
 
-A save rule may carry one `convert:` clause: `png`, `jpeg`, `jpeg` followed by a
-quality from 1 to 100, or `off`. It overrides the user's image-conversion option
-for still WebP and AVIF images, and `VALIDATE` rejects it beside `finalfilename:`.
+A save rule may carry one `convert:` clause: `png`, `webp-lossless`, `webp`,
+`jpeg`, or `off`. `webp` and `jpeg` may be followed by a quality from 1 to 100, and
+a list such as `png, bmp ->` before the output limits which formats are converted.
+It overrides the user's image-conversion options, and `VALIDATE` rejects it beside `finalfilename:`.
 See [Converting images](../using/IMAGE-CONVERSION.md).
 
 An exclusion rule uses `exclude: true` instead of `into:` and must contain at

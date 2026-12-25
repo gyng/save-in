@@ -308,7 +308,9 @@ describe("option dependencies", () => {
 
   test("offers the JPEG quality while the option or a rule relies on it", () => {
     document.body.innerHTML = `
-      <select id="convertImages"><option>off</option><option>png</option><option>jpeg</option></select>
+      <select id="convertImages"><option>off</option><option>png</option><option>webp</option><option>jpeg</option></select>
+      <input type="checkbox" id="convertImagesFromWebp">
+      <input type="checkbox" id="includeFetchCredentials">
       <input type="number" id="convertImagesQuality">
       <textarea id="filenamePatterns"></textarea>`;
     setupOptionDependencies();
@@ -327,8 +329,26 @@ describe("option dependencies", () => {
     };
     expect(quality.disabled).toBe(true);
     expect(choose("jpeg")).toBe(true);
+    expect(choose("webp")).toBe(true);
     expect(choose("png")).toBe(false);
     expect(write("filename: x\nconvert: jpeg 80\ninto: a/")).toBe(false);
     expect(write("filename: x\nconvert: jpeg\ninto: a/")).toBe(true);
+    expect(write("filename: x\nconvert: png -> webp\ninto: a/")).toBe(true);
+
+    // A rule's conversion fetches the image, so its sign-in setting applies.
+    const credentials = document.querySelector<HTMLInputElement>("#includeFetchCredentials")!;
+    choose("off");
+    write("filename: x\nconvert: off\ninto: a/");
+    expect(credentials.disabled).toBe(true);
+    write("filename: x\nconvert: png -> webp\ninto: a/");
+    expect(credentials.disabled).toBe(false);
+    choose("png");
+
+    const input = document.querySelector<HTMLInputElement>("#convertImagesFromWebp")!;
+    expect(input.disabled).toBe(false);
+    choose("off");
+    expect(input.disabled).toBe(true);
+    write("filename: x\nconvert: png\ninto: a/");
+    expect(input.disabled).toBe(false);
   });
 });

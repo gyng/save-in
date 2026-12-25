@@ -4,7 +4,7 @@
 export const ROUTING_ACTION_VALUES = {
   exclude: "true",
   after: "close-tab",
-  // convert: also takes "off", "jpeg", and "jpeg 80"; this is the value an
+  // convert: takes other formats, a quality, and an input list; this is the value an
   // editor inserts. parseImageConversionRule owns what is valid.
   convert: "png",
 } as const;

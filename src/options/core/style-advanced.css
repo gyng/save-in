@@ -54,12 +54,27 @@
   margin: 0;
 }
 
-/* The quality only applies to JPEG; let it come forward when JPEG is chosen. */
-.convert-quality-option > label {
+.convert-inputs-option {
+  column-gap: var(--space-4);
+
+  & legend {
+    padding: 0;
+    font-size: inherit;
+  }
+
+  & label {
+    margin: 0;
+  }
+}
+
+/* These apply only to some choices; let them come forward when they do. */
+.convert-quality-option > label,
+.convert-inputs-option {
   transition: opacity var(--motion-duration-fast) ease;
 }
 
-.convert-quality-option:has(#convertImagesQuality:disabled) > label {
+.convert-quality-option:has(input:disabled) > label,
+.convert-inputs-option:has(input:disabled) {
   opacity: 0.6;
 }
 

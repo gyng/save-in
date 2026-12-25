@@ -1129,7 +1129,7 @@
     "message": "Bei URLs ohne Erweiterung wird eine Dateiendung aus dem Content-Type des Servers abgeleitet. Dies verursacht nur bei Bedarf eine kurze Verzögerung."
   },
   "o_cConvertImages": {
-    "message": "WebP- und AVIF-Bilder umwandeln in"
+    "message": "Bilder umwandeln in"
   },
   "o_cConvertImagesOff": {
     "message": "Nicht umwandeln"
@@ -1143,14 +1143,26 @@
   "o_cConvertImagesHelp": {
     "message": "Gilt für unbewegte Bilder. Animierte Bilder und Bilder, die sich nicht umwandeln lassen, behalten ihr ursprüngliches Format. Transparente Bereiche werden in JPEG weiß. Eingebettete Angaben wie Kamera oder Aufnahmeort gehen verloren. Save In ruft jedes Bild zum Umwandeln selbst ab."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (verlustfrei)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (kleinere Dateien)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Umzuwandelnde Formate"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Nur diese werden umgewandelt. Eine Routing-Regel kann eigene Formate angeben. Animierte Bilder werden nie umgewandelt."
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG-Qualität"
+    "message": "JPEG/WebP-Qualität"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "Von 1 bis 100. Höhere Werte sehen besser aus und ergeben größere Dateien. Eine Routing-Regel kann einen eigenen Wert festlegen."
   },
   "routeActionConvert": {
-    "message": "Speichert unbewegte WebP- und AVIF-Bilder in diesem Format statt in dem in den Optionen gewählten. Nach jpeg kann eine Qualität von 1 bis 100 stehen; off behält das Original bei."
+    "message": "Speichert unbewegte Bilder in diesem Format statt in dem in den Optionen gewählten. Nach webp oder jpeg kann eine Qualität von 1 bis 100 stehen. Formate vor -> beschränken die Umwandlung auf diese; off behält das Original bei."
   },
   "routeVisualConvertLabel": {
     "message": "Bilder umwandeln"

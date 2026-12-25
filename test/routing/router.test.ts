@@ -975,7 +975,7 @@ describe("filename rewrite and routing", () => {
         "filename: x\nafter: later\ninto: x",
         "filename: x\nafter: close-tab\nafter: close-tab\ninto: x",
         "context: ^auto$\npageurl: example\nsourcekind: image\nafter: close-tab\ninto: x",
-        "filename: x\nconvert: webp\ninto: x",
+        "filename: x\nconvert: avif\ninto: x",
         "filename: x\nconvert: jpeg 0\ninto: x",
         "filename: x\nconvert: jpeg best\ninto: x",
         "filename: x\nconvert: jpeg 101\ninto: x",
@@ -999,6 +999,7 @@ describe("filename rewrite and routing", () => {
       ["JPEG", { format: "jpeg" }],
       ["jpeg 80", { format: "jpeg", quality: 80 }],
       ["off", { format: "off" }],
+      ["png, bmp -> webp", { format: "webp", from: ["png", "bmp"] }],
     ])("a matched convert: %s clause reaches the pipeline", (value, conversion) => {
       const rules = router.parseRules(`filename: x\nconvert: ${value}\ninto: images/`);
       expect(router.matchRulesDetailed(rules, { filename: "x" })).toMatchObject({ conversion });

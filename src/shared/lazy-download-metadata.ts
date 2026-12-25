@@ -4,6 +4,8 @@ export type HeadMetadata = {
   contentType: string;
   finalUrl: string;
   contentDisposition?: string | undefined;
+  // No usable answer: anything else here describes an error page.
+  failed?: true;
 };
 
 export type LazyDownloadMetadata<Content extends ContentFetchResult = ContentFetchResult> = {

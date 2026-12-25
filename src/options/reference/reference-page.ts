@@ -7,6 +7,7 @@ import {
 import { webExtensionApi } from "../../platform/web-extension-api.ts";
 import { MESSAGE_TYPES } from "../../shared/constants.ts";
 import { sendInternalMessage } from "../../platform/messaging.ts";
+import { ROUTING_ACTION_VALUES } from "../../routing/action-values.ts";
 import { getMessage } from "../../platform/localization.ts";
 import { copyText, copyValueFor, type CopyText } from "../ui/clipboard.ts";
 
@@ -33,8 +34,7 @@ export const syncReferenceVocabulary = (
   if (kind === "variables") required.add(":$1:");
   else {
     required.add("into:");
-    required.add("exclude:");
-    required.add("after:");
+    Object.keys(ROUTING_ACTION_VALUES).forEach((name) => required.add(`${name}:`));
     required.add("capture:");
     required.add("fetch:");
     required.add("rename:");

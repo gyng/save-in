@@ -1,4 +1,4 @@
-import { OffscreenClient } from "../../src/platform/offscreen-client.ts";
+import { OffscreenClient, OffscreenImageLostError } from "../../src/platform/offscreen-client.ts";
 
 describe("offscreen blob assembly client", () => {
   let sendMessage: ReturnType<typeof vi.fn>;
@@ -47,7 +47,7 @@ describe("offscreen blob assembly client", () => {
 
   test("returns a converted image, or null when the original was kept", async () => {
     sendMessage.mockResolvedValueOnce({ blobUrl: "blob:converted", converted: "jpg" });
-    const target = { format: "jpeg", quality: 80 } as const;
+    const target = { format: "jpeg", quality: 80, from: ["webp"] } as const;
     await expect(OffscreenClient.convertImage("r", target)).resolves.toEqual({
       blobUrl: "blob:converted",
       extension: "jpg",
@@ -63,12 +63,23 @@ describe("offscreen blob assembly client", () => {
   });
 
   test.each([
-    [undefined, "offscreen image conversion failed"],
-    [{ error: "Error: corrupt" }, "Error: corrupt"],
-  ])("rejects a failed conversion: %j", async (response, message) => {
-    sendMessage.mockResolvedValue(response);
-    await expect(OffscreenClient.convertImage("r", { format: "png", quality: 92 })).rejects.toThrow(
-      message,
-    );
+    ["dies", () => Promise.reject(new Error("message channel closed"))],
+    ["never answers", () => Promise.resolve(undefined)],
+    ["was replaced", () => Promise.resolve({ error: "offscreen image is no longer held" })],
+  ])("reports the image as lost when the document %s", async (_name, respond) => {
+    sendMessage.mockImplementation(respond);
+    await expect(
+      OffscreenClient.convertImage("r", { format: "png", quality: 92, from: ["webp"] }),
+    ).rejects.toBeInstanceOf(OffscreenImageLostError);
   });
+
+  test.each([[{ error: "Error: corrupt" }, "Error: corrupt"]])(
+    "rejects a failed conversion: %j",
+    async (response, message) => {
+      sendMessage.mockResolvedValue(response);
+      await expect(
+        OffscreenClient.convertImage("r", { format: "png", quality: 92, from: ["webp"] }),
+      ).rejects.toThrow(message);
+    },
+  );
 });

@@ -704,7 +704,7 @@
     "message": "URL에 확장자가 없으면 서버의 Content-Type을 바탕으로 확장자를 정합니다. 필요한 경우에만 약간의 지연이 발생합니다."
   },
   "o_cConvertImages": {
-    "message": "WebP 및 AVIF 이미지 변환 형식"
+    "message": "이미지 변환 형식"
   },
   "o_cConvertImagesOff": {
     "message": "변환 안 함"
@@ -718,14 +718,26 @@
   "o_cConvertImagesHelp": {
     "message": "정지 이미지에 적용됩니다. 애니메이션 이미지와 변환할 수 없는 이미지는 원래 형식으로 저장됩니다. JPEG에서는 투명한 부분이 흰색이 됩니다. 카메라나 위치 같은 포함된 정보는 유지되지 않습니다. 변환을 위해 Save In이 각 이미지를 가져옵니다."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP(무손실)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP(더 작은 파일)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "변환할 형식"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "선택한 형식만 변환합니다. 라우팅 규칙에서 따로 지정할 수 있습니다. 움직이는 이미지는 변환하지 않습니다."
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG 품질"
+    "message": "JPEG/WebP 품질"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "1~100 사이의 값입니다. 값이 클수록 화질이 좋고 파일이 커집니다. 라우팅 규칙에서 따로 지정할 수 있습니다."
   },
   "routeActionConvert": {
-    "message": "정지 WebP 및 AVIF 이미지를 옵션에서 선택한 형식 대신 이 형식으로 저장합니다. jpeg 뒤에 1~100 품질을 붙일 수 있으며, off는 원본을 유지합니다."
+    "message": "정지 이미지를 옵션에서 선택한 형식 대신 이 형식으로 저장합니다. webp 또는 jpeg 뒤에 1~100 품질을 붙일 수 있습니다. -> 앞에 형식을 나열하면 해당 형식만 변환하며, off는 원본을 유지합니다."
   },
   "routeVisualConvertLabel": {
     "message": "이미지 변환"

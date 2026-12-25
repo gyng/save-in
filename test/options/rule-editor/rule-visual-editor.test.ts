@@ -568,15 +568,28 @@ describe("routing visual editor", () => {
     expect(document.querySelector(".rule-clause-action")).toBeNull();
   });
 
-  test("shows the quality from Options where a rule sets none", () => {
+  test("shows the quality and formats from Options where a rule sets none", () => {
     document.body.insertAdjacentHTML(
       "beforeend",
-      '<input type="number" id="convertImagesQuality" value="75">',
+      '<input type="number" id="convertImagesQuality" value="75"><input type="checkbox" id="convertImagesFromBmp" checked>',
     );
     element<HTMLTextAreaElement>("#filenamePatterns").value =
       "filename: x\nconvert: jpeg\ninto: images/";
     setupRuleVisualEditor({ matchers: ["filename"] });
     expect(element<HTMLInputElement>('[name="routing-convert-quality"]').placeholder).toBe("75");
+    expect(
+      [
+        ...document.querySelectorAll<HTMLInputElement>('[name="routing-convert-input"]:checked'),
+      ].map(({ value }) => value),
+    ).toEqual(["bmp"]);
+
+    // A later change there must not leave the rule building on stale ticks.
+    const bmp = element<HTMLInputElement>("#convertImagesFromBmp");
+    bmp.checked = false;
+    bmp.dispatchEvent(new Event("change"));
+    expect(document.querySelector('[name="routing-convert-input"]:checked')).toBeNull();
+    element<HTMLButtonElement>("#rules-mode-text").click();
+    bmp.dispatchEvent(new Event("change"));
   });
 
   test("adds image conversion to a rule and edits its format and quality", () => {
@@ -611,6 +624,27 @@ describe("routing visual editor", () => {
     expect(quality.value).toBe("80");
     type("");
     expect(textarea.value).toBe(rule("jpeg"));
+
+    // Ticking inputs gives the rule its own list, whatever Options says.
+    const input = (name: string) =>
+      element<HTMLInputElement>(`[name="routing-convert-input"][value="${name}"]`);
+    input("png").click();
+    input("bmp").click();
+    expect(textarea.value).toBe(rule("png, bmp -> jpeg"));
+    input("bmp").click();
+    input("png").click();
+    // The last one that can be converted stays.
+    expect(input("png").checked).toBe(true);
+    expect(textarea.value).toBe(rule("png -> jpeg"));
+    // PNG to PNG would convert nothing, so the rule follows Options again.
+    format.value = "png";
+    format.dispatchEvent(new Event("change"));
+    expect(textarea.value).toBe(rule("png"));
+    expect(input("png").checked).toBe(false);
+    format.value = "off";
+    format.dispatchEvent(new Event("change"));
+    expect(textarea.value).toBe(rule("off"));
+    expect(input("png").closest("fieldset")?.hidden).toBe(true);
 
     element<HTMLButtonElement>('.rule-clause-action [data-rule-action="delete-clause"]').click();
     expect(textarea.value).toBe("filename/i: \\.jpg$\ninto: images/:filename:");

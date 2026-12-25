@@ -1129,7 +1129,7 @@
     "message": "För URL:er utan filändelse, härled en från serverns Content-Type. Detta medför en liten fördröjning endast när det behövs."
   },
   "o_cConvertImages": {
-    "message": "Konvertera WebP- och AVIF-bilder till"
+    "message": "Konvertera bilder till"
   },
   "o_cConvertImagesOff": {
     "message": "Konvertera inte"
@@ -1143,14 +1143,26 @@
   "o_cConvertImagesHelp": {
     "message": "Gäller stillbilder. Animerade bilder och bilder som inte kan konverteras behåller sitt ursprungliga format. Genomskinliga områden blir vita i JPEG. Inbäddade uppgifter, som kamera eller plats, behålls inte. Save In hämtar varje bild för att konvertera den."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (förlustfritt)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (mindre filer)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Format att konvertera"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Endast dessa konverteras. En routningsregel kan ange egna format. Animerade bilder konverteras aldrig."
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG-kvalitet"
+    "message": "JPEG/WebP-kvalitet"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "Från 1 till 100. Högre värden ser bättre ut och ger större filer. En routningsregel kan ange ett eget värde."
   },
   "routeActionConvert": {
-    "message": "Sparar WebP- och AVIF-stillbilder i det här formatet i stället för det som valts i Alternativ. Efter jpeg kan en kvalitet från 1 till 100 anges; off behåller originalet."
+    "message": "Sparar stillbilder i det här formatet i stället för det som valts i Alternativ. Efter webp eller jpeg kan en kvalitet från 1 till 100 anges. Endast format som står före -> konverteras; off behåller originalet."
   },
   "routeVisualConvertLabel": {
     "message": "Konvertera bilder"

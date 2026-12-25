@@ -48,6 +48,7 @@ const metadataFromResponse = async (res: Response): Promise<HeadResult> => {
       contentType: normalizeMimeType(res.headers.get("Content-Type")),
       finalUrl: res.url || "",
       ...(contentDisposition ? { contentDisposition } : {}),
+      ...(res.ok === false ? { failed: true as const } : {}),
     };
   } finally {
     if (res.body) await res.body.cancel().catch(() => {});
@@ -363,7 +364,7 @@ export const resolveHead = (opts: RoutingDownloadInfo): Promise<HeadResult> => {
       opts.resolvedHead = result;
       return result;
     } catch {
-      return { contentType: "", finalUrl: "" };
+      return { contentType: "", finalUrl: "", failed: true };
     }
   })();
   return opts.headPromise;

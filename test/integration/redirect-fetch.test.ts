@@ -240,6 +240,7 @@ describe("redirect-aware extension fetches over HTTP", () => {
       ).resolves.toEqual({
         contentType: "text/plain",
         finalUrl: `${origin}/final.bin`,
+        failed: true,
       });
     } finally {
       configureRoutingPorts({ withRequestReferer: original });

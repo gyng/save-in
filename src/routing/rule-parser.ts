@@ -380,7 +380,7 @@ const parseSemanticRule = (
         appendError(
           errors,
           routingPorts.getMessage("ruleBadClause"),
-          "convert must be off, png, jpeg, or jpeg with a quality from 1 to 100",
+          "convert must be off or an output format (png, webp-lossless, webp, jpeg), such as jpeg 80 or png, bmp -> webp",
           line.valueSpan,
         );
         return false;

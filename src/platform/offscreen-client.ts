@@ -6,7 +6,10 @@
 // reused. The Firefox event page has createObjectURL and never uses any of this.
 
 import { MESSAGE_TYPES } from "../shared/constants.ts";
-import { isOffscreenFetchResponse } from "../shared/content-fetch-types.ts";
+import {
+  isOffscreenFetchResponse,
+  OFFSCREEN_IMAGE_NOT_HELD,
+} from "../shared/content-fetch-types.ts";
 import type { ContentFetchResult } from "../shared/content-fetch-types.ts";
 import type { ExtensionFetchCredentials } from "../shared/content-fetch-types.ts";
 import {
@@ -40,6 +43,10 @@ export class OffscreenHttpError extends Error {
   status?: number;
   finalUrl?: string;
 }
+
+// The document died, taking every blob URL it made with it, as when decoding a
+// large image exhausts its memory. A newer document does not have the bytes.
+export class OffscreenImageLostError extends Error {}
 
 let ensurePromise: Promise<void | null> | null = null;
 
@@ -168,14 +175,21 @@ export const OffscreenClient: OffscreenClientApi = {
 
   // Null when the document kept the original. The request ID still owns the
   // blob either way, so release() is unchanged.
-  convertImage: async (requestId, { format, quality }) => {
-    const res: unknown = await chrome.runtime.sendMessage({
-      type: MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT,
-      requestId,
-      format,
-      quality,
-    });
-    if (!isOffscreenFetchResponse(res)) throw new Error("offscreen image conversion failed");
+  convertImage: async (requestId, { format, quality, from }) => {
+    const res: unknown = await chrome.runtime
+      .sendMessage({
+        type: MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT,
+        requestId,
+        format,
+        quality,
+        from: [...from],
+      })
+      .catch((error: unknown) => {
+        throw new OffscreenImageLostError(String(error));
+      });
+    if (!isOffscreenFetchResponse(res) || res.error === OFFSCREEN_IMAGE_NOT_HELD) {
+      throw new OffscreenImageLostError(OFFSCREEN_IMAGE_NOT_HELD);
+    }
     if (res.error) throw new Error(res.error);
     return res.blobUrl && isConvertedImageExtension(res.converted)
       ? { blobUrl: res.blobUrl, extension: res.converted }

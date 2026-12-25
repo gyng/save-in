@@ -1,11 +1,13 @@
 # 4.4.0 (unreleased)
 
-- New off-by-default **Convert WebP and AVIF images to** option, under
-  Advanced → Files and downloads. Saved still images become PNG or JPEG, with a
-  matching file extension. Animated images, and any image that can't be
-  converted, are saved in their original format. **JPEG quality** is adjustable.
-- New `convert:` routing clause, such as `convert: png`, `convert: jpeg 80`, or
-  `convert: off`, chooses the image format for the saves a rule matches.
+- New off-by-default **Convert images to** option, under Advanced → Files and
+  downloads. Saves still images as PNG, lossless WebP, WebP, or JPEG, with a
+  matching file extension. You choose which formats are converted (WebP, AVIF,
+  PNG, JPEG, BMP) and the quality. Animated images, and any image that can't be
+  converted, are saved in their original format.
+- New `convert:` routing clause, such as `convert: jpeg 80`,
+  `convert: png, bmp -> webp`, or `convert: off`, chooses the conversion for the
+  saves a rule matches.
 
 # 4.3.0
 

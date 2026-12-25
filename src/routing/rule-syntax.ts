@@ -28,7 +28,10 @@ rename-clause    = "rename", [ "/", regex-flags ], ":", [ " " ], regex,
                    " -> ", template ;
 action-clause    = "exclude:", [ " " ], "true"
                  | "after:", [ " " ], "close-tab"
-                 | "convert:", [ " " ], ( "off" | "png" | "jpeg", [ " ", quality ] ) ;
+                 | "convert:", [ " " ], ( "off" | [ inputs, "->" ], output ) ;
+inputs           = image-input, { ",", image-input } ;
+image-input      = "webp" | "avif" | "png" | "jpeg" | "bmp" ;
+output           = "png" | "webp-lossless" | ( "webp" | "jpeg" ), [ " ", quality ] ;
 quality          = integer from 1 to 100 ;
 disabled-clause  = "disabled:", [ " " ], ( "true" | "false" ) ;
 regex-flags      = non-whitespace, { non-whitespace } ;

@@ -15,6 +15,7 @@ import {
   isOffscreenBlobReleaseRequest,
   isOffscreenFetchRequest,
   isOffscreenImageConvertRequest,
+  OFFSCREEN_IMAGE_NOT_HELD,
   type OffscreenImageConvertRequest,
   type OffscreenFetchResponse,
 } from "../shared/content-fetch-types.ts";
@@ -66,12 +67,14 @@ const convertHeldImage = async ({
   requestId,
   format,
   quality,
+  from,
 }: OffscreenImageConvertRequest): Promise<OffscreenFetchResponse> => {
   const originalUrl = blobUrls.get(requestId);
-  if (!originalUrl) return { error: "offscreen image is no longer held" };
+  if (!originalUrl) return { error: OFFSCREEN_IMAGE_NOT_HELD };
   const converted = await convertImageBlob(await (await fetch(originalUrl)).blob(), {
     format,
     quality,
+    from,
   });
   if (!converted) return {};
   // A cancel during the conversion already released the original; a new URL

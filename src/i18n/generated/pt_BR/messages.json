@@ -1129,7 +1129,7 @@
     "message": "Para URLs sem extensão, derive uma do Content-Type do servidor. Isso adiciona um pequeno atraso somente quando necessário."
   },
   "o_cConvertImages": {
-    "message": "Converter imagens WebP e AVIF para"
+    "message": "Converter imagens para"
   },
   "o_cConvertImagesOff": {
     "message": "Não converter"
@@ -1143,14 +1143,26 @@
   "o_cConvertImagesHelp": {
     "message": "Aplica-se a imagens estáticas. Imagens animadas e as que não podem ser convertidas mantêm o formato original. Áreas transparentes ficam brancas em JPEG. Dados incorporados, como câmera ou localização, não são mantidos. O Save In busca cada imagem para convertê-la."
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP (sem perdas)"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP (arquivos menores)"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "Formatos a converter"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "Somente estes são convertidos. Uma regra de roteamento pode indicar os próprios. Imagens animadas nunca são convertidas."
+  },
   "o_cConvertImagesQuality": {
-    "message": "Qualidade JPEG"
+    "message": "Qualidade JPEG/WebP"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "De 1 a 100. Valores maiores têm melhor aparência e geram arquivos maiores. Uma regra de roteamento pode definir a própria."
   },
   "routeActionConvert": {
-    "message": "Salva imagens WebP e AVIF estáticas neste formato em vez do escolhido em Opções. Depois de jpeg, pode vir uma qualidade de 1 a 100; off mantém o original."
+    "message": "Salva imagens estáticas neste formato em vez do escolhido em Opções. Depois de webp ou jpeg, pode vir uma qualidade de 1 a 100. Os formatos listados antes de -> são os únicos convertidos; off mantém o original."
   },
   "routeVisualConvertLabel": {
     "message": "Converter imagens"

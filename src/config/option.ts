@@ -130,9 +130,14 @@ export const OptionsManagement: OptionsManagementApi = {
     appendMimeExtension:
       "Append a file extension from the server's Content-Type when the filename has none.",
     convertImages:
-      "Convert saved still WebP and AVIF images to png or jpeg (off, png, or jpeg); others keep their format.",
+      "Saves still images in another format: off, png, webp-lossless, webp, or jpeg. convertImagesFrom* choose which formats are converted; animated images and others keep theirs.",
     convertImagesQuality:
-      "JPEG quality for converted images, 1 to 100; a rule's convert: clause can override it.",
+      "Quality for images converted to jpeg or webp, 1 to 100; a rule's convert: clause can override it.",
+    convertImagesFromWebp: "Converts WebP images when convertImages is on.",
+    convertImagesFromAvif: "Converts AVIF images when convertImages is on.",
+    convertImagesFromPng: "Converts PNG images when convertImages is on.",
+    convertImagesFromJpeg: "Converts JPEG images when convertImages is on.",
+    convertImagesFromBmp: "Converts BMP images when convertImages is on.",
     fetchViaFetch: "Download via the Fetch API instead of the downloads API.",
     fallbackFetch: "Retry a failed download once via a background fetch.",
     includeFetchCredentials:

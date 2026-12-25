@@ -83,7 +83,7 @@ test("accepts only a known image conversion format", async () => {
       vi.fn(async () => undefined),
     );
   await expect(apply("png")).resolves.toMatchObject({ rejected: [] });
-  await expect(apply("webp")).resolves.toMatchObject({
+  await expect(apply("avif")).resolves.toMatchObject({
     rejected: [{ name: "convertImages", reason: "invalid value" }],
   });
 });

@@ -1,3 +1,5 @@
+import { formatUsesQuality } from "../../shared/image-conversion.ts";
+
 type Dependency = {
   parent: string;
   children: string[];
@@ -34,15 +36,21 @@ export const setupOptionDependencies = () => {
     const control = document.getElementById("convertImages");
     return control instanceof HTMLSelectElement && control.value !== "off";
   };
-  // A rule's bare "convert: jpeg" uses this quality even while the option is off.
+  // A rule leaves whatever it does not state to these options, even while the
+  // conversion option itself is off.
+  const hasRule = (clause: RegExp) => {
+    const rules = document.getElementById("filenamePatterns");
+    return rules instanceof HTMLTextAreaElement && clause.test(rules.value);
+  };
   const usesOptionQuality = () => {
     const format = document.getElementById("convertImages");
-    const rules = document.getElementById("filenamePatterns");
     return (
-      (format instanceof HTMLSelectElement && format.value === "jpeg") ||
-      (rules instanceof HTMLTextAreaElement && /^\s*convert:\s*jpeg\s*$/im.test(rules.value))
+      (format instanceof HTMLSelectElement && formatUsesQuality(format.value)) ||
+      hasRule(/^[ \t]*convert:(?:.*->)?[ \t]*(?:jpeg|webp)[ \t]*$/im)
     );
   };
+  const usesOptionInputs = () =>
+    convertsImages() || hasRule(/^[ \t]*convert:[ \t]*(?:png|webp|jpeg)(?!.*->)/im);
   const dependencies: Dependency[] = [
     // Not click-to-save's Apply or Add gesture buttons: shortcut-options.ts
     // enables those only for an unapplied change or a free gesture. This list
@@ -121,15 +129,31 @@ export const setupOptionDependencies = () => {
     },
     {
       parent: "fallbackFetch",
-      watches: ["fetchViaFetch", "convertImages"],
+      watches: ["fetchViaFetch", "convertImages", "filenamePatterns"],
       children: ["includeFetchCredentials"],
-      when: () => checked("fallbackFetch") || checked("fetchViaFetch") || convertsImages(),
+      when: () =>
+        checked("fallbackFetch") ||
+        checked("fetchViaFetch") ||
+        convertsImages() ||
+        hasRule(/^[ \t]*convert:(?![ \t]*off\b)/im),
     },
     {
       parent: "convertImages",
       watches: ["filenamePatterns"],
       children: ["convertImagesQuality"],
       when: usesOptionQuality,
+    },
+    {
+      parent: "convertImages",
+      watches: ["filenamePatterns"],
+      children: [
+        "convertImagesFromWebp",
+        "convertImagesFromAvif",
+        "convertImagesFromPng",
+        "convertImagesFromJpeg",
+        "convertImagesFromBmp",
+      ],
+      when: usesOptionInputs,
     },
     {
       parent: "browserDownloadFiltersEnabled",

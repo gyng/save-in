@@ -704,7 +704,7 @@
     "message": "拡張子のない URL の場合は、サーバーの Content-Type から拡張子を取得します。これにより、必要な場合にのみ小さな遅延が追加されます。"
   },
   "o_cConvertImages": {
-    "message": "WebP 画像と AVIF 画像の変換先"
+    "message": "画像の変換先"
   },
   "o_cConvertImagesOff": {
     "message": "変換しない"
@@ -718,14 +718,26 @@
   "o_cConvertImagesHelp": {
     "message": "静止画に適用されます。アニメーション画像と変換できない画像は元の形式のまま保存されます。JPEG では透明な部分が白になります。カメラや位置情報などの埋め込み情報は残りません。変換のため、Save In が各画像を取得します。"
   },
+  "o_cConvertImagesWebpLossless": {
+    "message": "WebP（無劣化）"
+  },
+  "o_cConvertImagesWebp": {
+    "message": "WebP（ファイルサイズ小）"
+  },
+  "o_cConvertImagesFrom": {
+    "message": "変換する形式"
+  },
+  "o_cConvertImagesFromHelp": {
+    "message": "ここで選んだ形式だけを変換します。ルーティングルールで個別に指定することもできます。アニメーション画像は変換しません。"
+  },
   "o_cConvertImagesQuality": {
-    "message": "JPEG の画質"
+    "message": "JPEG/WebP の画質"
   },
   "o_cConvertImagesQualityHelp": {
     "message": "1～100 で指定します。値が大きいほど画質が良く、ファイルも大きくなります。ルーティングルールで個別に指定することもできます。"
   },
   "routeActionConvert": {
-    "message": "WebP と AVIF の静止画を、オプションで選んだ形式ではなくこの形式で保存します。jpeg の後に 1～100 の画質を付けられます。off は元の形式のまま保存します。"
+    "message": "静止画を、オプションで選んだ形式ではなくこの形式で保存します。webp または jpeg の後に 1～100 の画質を付けられます。-> の前に形式を並べると、その形式だけを変換します。off は元の形式のまま保存します。"
   },
   "routeVisualConvertLabel": {
     "message": "画像を変換"

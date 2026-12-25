@@ -36,9 +36,12 @@ import type {
 } from "./download-types.ts";
 import { downloadRuntime } from "./download-runtime-instance.ts";
 import { preparePageBlob } from "./page-blob.ts";
-import { resolveDownloadPlan } from "./download-plan.ts";
-import { finalizeFullPath } from "./download-disposition.ts";
-import { convertAcquiredImage, plannedImageConversion } from "./image-conversion.ts";
+import { createDownloadPlan, resolveDownloadPlan } from "./download-plan.ts";
+import {
+  convertAcquiredImage,
+  mayFetchToConvert,
+  plannedImageConversion,
+} from "./image-conversion.ts";
 import { beginAnonymousPrivateDownloadGuard } from "./private-download-guard.ts";
 import { ensureHistoryEntry } from "./history-entry.ts";
 import { historyDisplayUrl, isDataUrl, truncateDataUrlForDisplay } from "../shared/data-url.ts";
@@ -309,8 +312,7 @@ const acquireForSave = async (
 
   let candidate = acquired;
   if (!acquired.ownedObjectUrl && !acquired.offscreenRequestId) {
-    // contentFetchDisabled: this save needs headers a fetch cannot carry.
-    if (acquired.source !== "direct" || state.info.contentFetchDisabled) return { plan, acquired };
+    if (acquired.source !== "direct" || !mayFetchToConvert(state)) return { plan, acquired };
     candidate = await acquireFetchedUrl(
       requireDownloadUrl(state),
       isPrivateDownloadState(state),
@@ -322,19 +324,27 @@ const acquireForSave = async (
   }
   const converted = await convertAcquiredImage(state, candidate, target);
   if (signal.aborted) {
-    await releaseAcquiredDownload(converted?.acquired ?? candidate);
+    await releaseAcquiredDownload(
+      converted && converted !== "lost" ? converted.acquired : candidate,
+    );
     throwIfAborted(signal);
   }
-  if (!converted) {
+  if (!converted || converted === "lost") {
     if (candidate !== acquired) await releaseAcquiredDownload(candidate);
+    else if (converted === "lost") {
+      return { plan, acquired: await acquireDownloadUrl(plan, signal, requestId) };
+    }
     return { plan, acquired };
   }
   state.scratch.convertedExtension = converted.extension;
-  const finalFullPath = finalizeFullPath(state);
+  // The new name can also settle why the plan wanted a Save As dialog, such as
+  // a missing extension.
+  const convertedPlan = { ...plan, ...createDownloadPlan(state) };
+  const { finalFullPath } = convertedPlan;
   void historyPort
     .patch(plan.historyEntryId, { finalFullPath })
     .catch((error) => addDownloadLog(state, "converted name history failed", String(error)));
-  return { plan: { ...plan, finalFullPath }, acquired: converted.acquired };
+  return { plan: convertedPlan, acquired: converted.acquired };
 };
 
 // Firefox rejects downloads.download with exactly this message when the user
