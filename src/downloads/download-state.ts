@@ -62,6 +62,8 @@ export type DownloadRecord = {
   // original id; absent means the record's own id, which is what every record
   // written before retries carried it, and every non-retry record, should mean.
   webhookDownloadId?: number | undefined;
+  // A requested image conversion failed, so the original was saved instead.
+  conversionFailed?: boolean | undefined;
   pendingSourceSidecar?: SourceSidecarRequest | undefined;
   historyEntryId?: string | undefined;
   offscreenRequestId?: string | undefined;
@@ -175,6 +177,7 @@ function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null
     "browserDownloadRouted",
     "saveAsPrompted",
     "askAboutExistingFile",
+    "conversionFailed",
   ] as const;
   strings.forEach((key) => {
     const item = value[key];

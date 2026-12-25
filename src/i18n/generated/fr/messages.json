@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Un élément de navigation privée n’a pas pu être enregistré."
   },
+  "failureNoSpace": {
+    "message": "Espace disque insuffisant"
+  },
+  "failureFolderAccess": {
+    "message": "Impossible d’écrire dans ce dossier"
+  },
+  "failureFileNotWritten": {
+    "message": "Le fichier n’a pas pu être écrit"
+  },
+  "failureNameTooLong": {
+    "message": "Le nom du fichier est trop long"
+  },
+  "failureFileBlocked": {
+    "message": "Bloqué car jugé dangereux"
+  },
+  "failureSiteRefused": {
+    "message": "Le site web a refusé l’accès"
+  },
+  "failureSiteNotFound": {
+    "message": "Ce fichier n’existe pas sur le site web"
+  },
+  "failureSiteError": {
+    "message": "Le site web a rencontré une erreur"
+  },
+  "notificationKeptOriginal": {
+    "message": "Format d’origine conservé"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Certaines images ont conservé leur format d’origine."
+  },
+  "notificationGroupMessage": {
+    "message": "Cliquez pour les voir dans l’Historique."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ éléments enregistrés",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ éléments n’ont pas pu être enregistrés",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ éléments de navigation privée ont été enregistrés.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ éléments de navigation privée n’ont pas pu être enregistrés.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Impossible de joindre la page qui contient ce fichier. Rechargez la page et réessayez."
   },
@@ -1043,6 +1112,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Avertir lorsqu’une règle de routage correspond"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "Lorsque les notifications de règle et de réussite sont activées, vous recevez une seule notification qui indique le dossier. Les enregistrements privés affichent toujours les deux."
   },
   "o_cSaveShortcutsAs": {
     "message": "Format de fichier"
@@ -1582,7 +1654,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 utilise la valeur par défaut du navigateur ou du système d’exploitation."
+    "message": "0 utilise la valeur par défaut du navigateur ou du système d’exploitation. Au-delà d’environ 30 secondes, une notification peut rester affichée jusqu’à la prochaine exécution de Save In."
   },
   "html_ctrl": {
     "message": "Ctrl"

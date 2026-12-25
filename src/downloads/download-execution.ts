@@ -312,7 +312,10 @@ const acquireForSave = async (
 
   let candidate = acquired;
   if (!acquired.ownedObjectUrl && !acquired.offscreenRequestId) {
-    if (acquired.source !== "direct" || !mayFetchToConvert(state)) return { plan, acquired };
+    if (acquired.source !== "direct" || !mayFetchToConvert(state)) {
+      if (acquired.source === "fetch-fallback-direct") state.scratch.conversionFailed = true;
+      return { plan, acquired };
+    }
     candidate = await acquireFetchedUrl(
       requireDownloadUrl(state),
       isPrivateDownloadState(state),
@@ -320,7 +323,10 @@ const acquireForSave = async (
       requestId,
       state.info.protectedFetchReferer,
     );
-    if (candidate.source !== "fetched") return { plan, acquired };
+    if (candidate.source !== "fetched") {
+      state.scratch.conversionFailed = true;
+      return { plan, acquired };
+    }
   }
   const converted = await convertAcquiredImage(state, candidate, target);
   if (signal.aborted) {
@@ -453,6 +459,7 @@ export const executeBrowserDownload = async (
     ...(plan.askAboutExistingFile ? { askAboutExistingFile: true } : {}),
     ...(historyEntryId ? { historyEntryId } : {}),
     ...(isSourceSidecar(state) ? { sourceSidecar: true } : {}),
+    ...(state.scratch.conversionFailed ? { conversionFailed: true } : {}),
     ...(pendingSourceSidecar ? { pendingSourceSidecar } : {}),
     privateContext,
   });
@@ -555,6 +562,7 @@ export const executeBrowserDownload = async (
         ...(acquired.offscreenRequestId ? { offscreenRequestId: acquired.offscreenRequestId } : {}),
         ...(historyEntryId ? { historyEntryId } : {}),
         ...(isSourceSidecar(state) ? { sourceSidecar: true } : {}),
+        ...(state.scratch.conversionFailed ? { conversionFailed: true } : {}),
         ...(pendingSourceSidecar ? { pendingSourceSidecar } : {}),
         // Answered here, where the tab and the save command are still in reach.
         // The completion path has neither, and must not have to guess.
@@ -903,7 +911,13 @@ export const renameAndDownload = async (
 
   // Trigger notifications
   if (state.route) {
-    if (options.notifyOnRuleMatch && state.info.context !== DOWNLOAD_TYPES.AUTO) {
+    // The success notification already names the folder the rule chose, except
+    // for a private save, which it may not describe.
+    if (
+      options.notifyOnRuleMatch &&
+      (!options.notifyOnSuccess || isPrivateDownloadState(state)) &&
+      state.info.context !== DOWNLOAD_TYPES.AUTO
+    ) {
       createExtensionNotification(
         getMessage("notificationRuleMatchedTitle"),
         isPrivateDownloadState(state)

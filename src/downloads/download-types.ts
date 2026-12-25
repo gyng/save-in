@@ -36,6 +36,7 @@ export type DownloadScratch = {
   // Set once the bytes really were converted, so every later finalization of
   // this save names the new format.
   convertedExtension?: ConvertedImageExtension | undefined;
+  conversionFailed?: boolean | undefined;
   pathTemplateRaw?: string | undefined;
   routeTemplateRaw?: string | undefined;
   fetchTemplateRaw?: string | undefined;

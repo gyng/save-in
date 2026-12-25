@@ -253,7 +253,7 @@ const renderRejectedCaller = (
   list.appendChild(row);
 };
 
-const renderExternalDownloadRejections = async () => {
+export const renderExternalDownloadRejections = async () => {
   const panel = document.querySelector<HTMLElement>("#external-download-rejections");
   const list = document.querySelector("#external-download-rejection-list");
   const status = document.querySelector<HTMLElement>("#external-download-rejection-status");

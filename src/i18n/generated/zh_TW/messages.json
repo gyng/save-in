@@ -131,6 +131,75 @@
   "notificationPrivateFailureTitle": {
     "message": "無法儲存隱私瀏覽項目。"
   },
+  "failureNoSpace": {
+    "message": "磁碟空間不足"
+  },
+  "failureFolderAccess": {
+    "message": "無法寫入此資料夾"
+  },
+  "failureFileNotWritten": {
+    "message": "無法寫入檔案"
+  },
+  "failureNameTooLong": {
+    "message": "檔案名稱過長"
+  },
+  "failureFileBlocked": {
+    "message": "因不安全而遭封鎖"
+  },
+  "failureSiteRefused": {
+    "message": "網站拒絕存取"
+  },
+  "failureSiteNotFound": {
+    "message": "網站上沒有此檔案"
+  },
+  "failureSiteError": {
+    "message": "網站發生錯誤"
+  },
+  "notificationKeptOriginal": {
+    "message": "保留了原始格式"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "部分圖片保留了原始格式。"
+  },
+  "notificationGroupMessage": {
+    "message": "按一下即可在歷史記錄中查看。"
+  },
+  "notificationSavedGroup": {
+    "message": "已儲存 $COUNT$ 個項目",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ 個項目無法儲存",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "已儲存 $COUNT$ 個隱私瀏覽項目。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ 個隱私瀏覽項目無法儲存。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "無法連線到包含此檔案的頁面。請重新載入頁面後再試一次。"
   },
@@ -606,6 +675,9 @@
   },
   "o_cNotifyMatch": {
     "message": "路由規則相符時顯示通知"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "同時開啟規則通知和成功通知時，只會顯示一則標明資料夾的通知。隱私瀏覽中的儲存仍會顯示兩則。"
   },
   "o_cSaveShortcutsAs": {
     "message": "檔案格式"
@@ -1145,7 +1217,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 會使用瀏覽器或作業系統的預設值。"
+    "message": "0 會使用瀏覽器或作業系統的預設值。超過約 30 秒時，通知可能會持續顯示，直到 Save In 下次執行。"
   },
   "html_ctrl": {
     "message": "Ctrl"

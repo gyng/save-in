@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Ein Element aus einem privaten Fenster konnte nicht gespeichert werden."
   },
+  "failureNoSpace": {
+    "message": "Nicht genügend Speicherplatz"
+  },
+  "failureFolderAccess": {
+    "message": "In diesen Ordner kann nicht geschrieben werden"
+  },
+  "failureFileNotWritten": {
+    "message": "Die Datei konnte nicht geschrieben werden"
+  },
+  "failureNameTooLong": {
+    "message": "Der Dateiname ist zu lang"
+  },
+  "failureFileBlocked": {
+    "message": "Als unsicher blockiert"
+  },
+  "failureSiteRefused": {
+    "message": "Die Website hat den Zugriff verweigert"
+  },
+  "failureSiteNotFound": {
+    "message": "Die Datei ist auf der Website nicht vorhanden"
+  },
+  "failureSiteError": {
+    "message": "Auf der Website ist ein Fehler aufgetreten"
+  },
+  "notificationKeptOriginal": {
+    "message": "Originalformat beibehalten"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Einige Bilder haben ihr Originalformat behalten."
+  },
+  "notificationGroupMessage": {
+    "message": "Klicke, um sie im Verlauf anzuzeigen."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ Elemente gespeichert",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ Elemente konnten nicht gespeichert werden",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ Elemente aus privaten Fenstern wurden gespeichert.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ Elemente aus privaten Fenstern konnten nicht gespeichert werden.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Die Seite mit dieser Datei ist nicht erreichbar. Laden Sie die Seite neu und versuchen Sie es erneut."
   },
@@ -1031,6 +1100,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Benachrichtigen, wenn eine Routing-Regel zutrifft"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "Wenn Regel- und Erfolgsbenachrichtigungen aktiviert sind, erhältst du eine einzige Benachrichtigung mit dem Ordner. Bei privaten Speichervorgängen werden weiterhin beide angezeigt."
   },
   "o_cSaveShortcutsAs": {
     "message": "Dateiformat"
@@ -1570,7 +1642,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 verwendet die Standardeinstellung des Browsers oder Betriebssystems."
+    "message": "0 verwendet die Standardeinstellung des Browsers oder Betriebssystems. Bei mehr als etwa 30 Sekunden kann eine Benachrichtigung geöffnet bleiben, bis Save In das nächste Mal ausgeführt wird."
   },
   "html_ctrl": {
     "message": "Ctrl"

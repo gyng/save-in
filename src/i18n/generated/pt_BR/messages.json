@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Não foi possível salvar um item da navegação privativa."
   },
+  "failureNoSpace": {
+    "message": "Espaço em disco insuficiente"
+  },
+  "failureFolderAccess": {
+    "message": "Não é possível gravar nesta pasta"
+  },
+  "failureFileNotWritten": {
+    "message": "Não foi possível gravar o arquivo"
+  },
+  "failureNameTooLong": {
+    "message": "O nome do arquivo é longo demais"
+  },
+  "failureFileBlocked": {
+    "message": "Bloqueado por não ser seguro"
+  },
+  "failureSiteRefused": {
+    "message": "O site recusou o acesso"
+  },
+  "failureSiteNotFound": {
+    "message": "O site não tem este arquivo"
+  },
+  "failureSiteError": {
+    "message": "O site apresentou um erro"
+  },
+  "notificationKeptOriginal": {
+    "message": "Formato original mantido"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Algumas imagens mantiveram o formato original."
+  },
+  "notificationGroupMessage": {
+    "message": "Clique para vê-los no Histórico."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ itens salvos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "Não foi possível salvar $COUNT$ itens",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ itens da navegação privativa foram salvos.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "Não foi possível salvar $COUNT$ itens da navegação privativa.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Não foi possível acessar a página que contém este arquivo. Recarregue a página e tente novamente."
   },
@@ -1031,6 +1100,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Notificar quando uma regra de roteamento corresponder"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "Quando as notificações de regra e de sucesso estão ativadas, você recebe uma única notificação que mostra a pasta. Itens salvos na navegação privativa continuam mostrando ambas."
   },
   "o_cSaveShortcutsAs": {
     "message": "Formato de arquivo"
@@ -1570,7 +1642,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 usa a configuração padrão do navegador ou do sistema operacional."
+    "message": "0 usa a configuração padrão do navegador ou do sistema operacional. Com mais de cerca de 30 segundos, uma notificação pode ficar aberta até o Save In ser executado novamente."
   },
   "html_ctrl": {
     "message": "Ctrl"

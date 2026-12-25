@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Det gick inte att spara ett objekt från privat surfning."
   },
+  "failureNoSpace": {
+    "message": "För lite diskutrymme"
+  },
+  "failureFolderAccess": {
+    "message": "Det går inte att skriva till mappen"
+  },
+  "failureFileNotWritten": {
+    "message": "Filen kunde inte skrivas"
+  },
+  "failureNameTooLong": {
+    "message": "Filnamnet är för långt"
+  },
+  "failureFileBlocked": {
+    "message": "Blockerad som osäker"
+  },
+  "failureSiteRefused": {
+    "message": "Webbplatsen nekade åtkomst"
+  },
+  "failureSiteNotFound": {
+    "message": "Filen finns inte på webbplatsen"
+  },
+  "failureSiteError": {
+    "message": "Ett fel uppstod på webbplatsen"
+  },
+  "notificationKeptOriginal": {
+    "message": "Originalformatet behölls"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Vissa bilder behöll sitt originalformat."
+  },
+  "notificationGroupMessage": {
+    "message": "Klicka för att se dem i Historik."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ objekt sparades",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ objekt kunde inte sparas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ objekt från privat surfning sparades.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ objekt från privat surfning kunde inte sparas.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Det gick inte att nå sidan som har filen. Läs in sidan igen och försök på nytt."
   },
@@ -1031,6 +1100,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Meddela när en routningsregel matchar"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "När aviseringar för både regler och lyckade nedladdningar är på får du en enda avisering som visar mappen. När du sparar från privat surfning visas fortfarande båda."
   },
   "o_cSaveShortcutsAs": {
     "message": "Filformat"
@@ -1570,7 +1642,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 använder webbläsarens eller operativsystemets standardinställning."
+    "message": "0 använder webbläsarens eller operativsystemets standardinställning. Vid mer än cirka 30 sekunder kan en avisering ligga kvar tills Save In körs nästa gång."
   },
   "html_ctrl": {
     "message": "Ctrl"

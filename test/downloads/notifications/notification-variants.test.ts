@@ -391,7 +391,7 @@ describe("notification variants", () => {
       "8",
       expect.objectContaining({
         title: "Translated<notificationPrivateFailureTitle>",
-        message: "FILE_FAILED",
+        message: "Translated<failureFileNotWritten>",
       }),
     );
     expect(JSON.stringify(vi.mocked(global.browser.notifications.create).mock.calls)).not.toContain(

@@ -223,6 +223,8 @@ describe("automatic fetch fallback (retryViaFetch)", () => {
 
   test("the expected record carries the entry so the event path can rebind", async () => {
     await seedStartedDownload();
+    const { mergeTrackedDownload } = await import("../../src/downloads/expected-downloads.ts");
+    await mergeTrackedDownload(101, { conversionFailed: true });
     global.fetch = vi.fn(() =>
       Promise.resolve({ ok: true, blob: () => Promise.resolve(new Blob(["bytes"])) }),
     ) as any;
@@ -234,7 +236,7 @@ describe("automatic fetch fallback (retryViaFetch)", () => {
     // event payload when it wins the race against cancelExpectedDownload.
     expect(Notifier.expectDownload).toHaveBeenCalledWith(
       expect.stringMatching(/^blob:/),
-      expect.objectContaining({ historyEntryId: "h-test" }),
+      expect.objectContaining({ historyEntryId: "h-test", conversionFailed: true }),
     );
   });
 

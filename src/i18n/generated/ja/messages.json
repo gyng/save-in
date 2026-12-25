@@ -131,6 +131,75 @@
   "notificationPrivateFailureTitle": {
     "message": "プライベートブラウジングの項目を保存できませんでした。"
   },
+  "failureNoSpace": {
+    "message": "ディスクの空き容量が不足しています"
+  },
+  "failureFolderAccess": {
+    "message": "このフォルダーに書き込めません"
+  },
+  "failureFileNotWritten": {
+    "message": "ファイルを書き込めませんでした"
+  },
+  "failureNameTooLong": {
+    "message": "ファイル名が長すぎます"
+  },
+  "failureFileBlocked": {
+    "message": "安全でないためブロックされました"
+  },
+  "failureSiteRefused": {
+    "message": "ウェブサイトがアクセスを拒否しました"
+  },
+  "failureSiteNotFound": {
+    "message": "ウェブサイトにこのファイルはありません"
+  },
+  "failureSiteError": {
+    "message": "ウェブサイトでエラーが発生しました"
+  },
+  "notificationKeptOriginal": {
+    "message": "元の形式のまま保存しました"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "一部の画像は元の形式のままです。"
+  },
+  "notificationGroupMessage": {
+    "message": "クリックすると履歴で確認できます。"
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ 件を保存しました",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ 件を保存できませんでした",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "プライベートブラウジングの項目を $COUNT$ 件保存しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "プライベートブラウジングの項目を $COUNT$ 件保存できませんでした。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "このファイルを持つページに接続できませんでした。ページを再読み込みしてから、もう一度お試しください。"
   },
@@ -606,6 +675,9 @@
   },
   "o_cNotifyMatch": {
     "message": "ルーティングルールが一致した場合に通知する"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "ルールと成功の通知が両方オンの場合は、フォルダーを示す通知が 1 件だけ表示されます。プライベートブラウジングでの保存では、引き続き両方が表示されます。"
   },
   "o_cSaveShortcutsAs": {
     "message": "ファイル形式"
@@ -1145,7 +1217,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 にすると、ブラウザーまたは OS の既定値を使用します。"
+    "message": "0 にすると、ブラウザーまたは OS の既定値を使用します。約 30 秒を超えると、次に Save In が動作するまで通知が残ることがあります。"
   },
   "html_ctrl": {
     "message": "Ctrl"

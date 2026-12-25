@@ -107,6 +107,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Non è stato possibile salvare un elemento di navigazione privata."
   },
+  "failureNoSpace": {
+    "message": "Spazio su disco insufficiente"
+  },
+  "failureFolderAccess": {
+    "message": "Impossibile scrivere in questa cartella"
+  },
+  "failureFileNotWritten": {
+    "message": "Impossibile scrivere il file"
+  },
+  "failureNameTooLong": {
+    "message": "Il nome del file è troppo lungo"
+  },
+  "failureFileBlocked": {
+    "message": "Bloccato perché non sicuro"
+  },
+  "failureSiteRefused": {
+    "message": "Il sito web ha negato l'accesso"
+  },
+  "failureSiteNotFound": {
+    "message": "Il sito web non ha questo file"
+  },
+  "failureSiteError": {
+    "message": "Il sito web ha riscontrato un errore"
+  },
+  "notificationKeptOriginal": {
+    "message": "Formato originale mantenuto"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Alcune immagini hanno mantenuto il formato originale."
+  },
+  "notificationGroupMessage": {
+    "message": "Fai clic per vederli nella Cronologia."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ elementi salvati",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "Non è stato possibile salvare $COUNT$ elementi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "Sono stati salvati $COUNT$ elementi di navigazione privata.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "Non è stato possibile salvare $COUNT$ elementi di navigazione privata.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Impossibile raggiungere la pagina che contiene questo file. Ricarica la pagina e riprova."
   },
@@ -913,6 +982,9 @@
   "o_cNotifyMatch": {
     "message": "Notifica quando una regola di routing corrisponde"
   },
+  "o_cNotifyMatchHelp": {
+    "message": "Quando sono attive sia le notifiche delle regole sia quelle di successo, ricevi una sola notifica che mostra la cartella. I salvataggi privati le mostrano ancora entrambe."
+  },
   "o_cSaveShortcutsAs": {
     "message": "Formato file"
   },
@@ -1523,7 +1595,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 usa l'impostazione predefinita del browser o del sistema operativo."
+    "message": "0 usa l'impostazione predefinita del browser o del sistema operativo. Oltre i 30 secondi circa, una notifica può restare aperta fino alla successiva esecuzione di Save In."
   },
   "html_ctrl": {
     "message": "Ctrl"

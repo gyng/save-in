@@ -93,6 +93,90 @@
     "message": "A private browsing item could not be saved.",
     "description": "Non-identifying notification title for a failed private browsing download. It must not include the filename, path, or URL. Used in src/downloads/notification-events.ts and src/downloads/notification.ts."
   },
+  "failureNoSpace": {
+    "message": "Not enough disk space",
+    "description": "Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureFolderAccess": {
+    "message": "Can't write to this folder",
+    "description": "The browser could not write the file to the destination folder. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureFileNotWritten": {
+    "message": "The file could not be written",
+    "description": "The browser could not write the file, without saying why: the disk may be full or the folder read-only. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureNameTooLong": {
+    "message": "The file name is too long",
+    "description": "Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureFileBlocked": {
+    "message": "Blocked as unsafe",
+    "description": "The browser or security software blocked the file. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureSiteRefused": {
+    "message": "The website refused access",
+    "description": "The server answered that access is not allowed, often because the user is not signed in. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureSiteNotFound": {
+    "message": "The website doesn't have this file",
+    "description": "The server answered that the file does not exist. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "failureSiteError": {
+    "message": "The website had an error",
+    "description": "The server failed to deliver the file. Reason a save failed, shown in a failure notification and as a History status. Used in src/shared/failure-reason.ts."
+  },
+  "notificationKeptOriginal": {
+    "message": "Kept the original format",
+    "description": "Second line of the success notification when the requested image conversion failed, so the file was saved unconverted. Used in src/downloads/notification-events.ts."
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Some images kept their original format.",
+    "description": "Line in the notification for several saves when the requested image conversion failed for at least one of them. Used in src/downloads/notification-groups.ts."
+  },
+  "notificationGroupMessage": {
+    "message": "Click to see them in History.",
+    "description": "Body of one notification that stands for several saves. Clicking it opens Save In's History. Used in src/downloads/notification-groups.ts."
+  },
+  "notificationSavedGroup": {
+    "message": "Saved $COUNT$ items",
+    "description": "Title of one notification that stands for several successful saves. The count is always above three. Used in src/downloads/notification-groups.ts.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ items could not be saved",
+    "description": "Title of one notification that stands for several failed saves. The count is always above three. Used in src/downloads/notification-groups.ts.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ private browsing items were saved.",
+    "description": "Non-identifying notification for several successful private browsing saves. The count is always above three. Used in src/downloads/notification-groups.ts.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ private browsing items could not be saved.",
+    "description": "Non-identifying notification for several failed private browsing saves. The count is always above three. Used in src/downloads/notification-groups.ts.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "Couldn't reach the page that has this file. Reload the page and try again.",
     "description": "Failure notification body when a file the page created (a blob: URL) can't be requested because the page's Save In script isn't answering, usually because the page was opened before Save In was installed or updated. Used in src/downloads/page-blob.ts."
@@ -1562,6 +1646,10 @@
     "message": "Notify when a routing rule matches",
     "description": "Option control label or related help text. Used in src/options/options.html."
   },
+  "o_cNotifyMatchHelp": {
+    "message": "When both rule and success notifications are on, you get one notification that shows the folder. Private saves still get both.",
+    "description": "Help below the notification checkboxes, about \"Notify when a routing rule matches\" and \"Notify when a download succeeds\". Used in src/options/options.html."
+  },
   "o_cSaveShortcutsAs": {
     "message": "File format",
     "description": "Option control label or related help text. Used in src/options/options.html."
@@ -2463,8 +2551,8 @@
     "description": "Text in the options page. Used in src/options/options.html."
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 uses the browser or operating system default.",
-    "description": "Text in the options page. Used in src/options/options.html."
+    "message": "0 uses the browser or operating system default. With more than about 30 seconds, a notification can stay open until Save In next runs.",
+    "description": "Help for the notification \"Dismiss after\" setting, in seconds. The browser can stop Save In when idle, so a long wait may end late. Used in src/options/options.html."
   },
   "html_ctrl": {
     "message": "Ctrl",

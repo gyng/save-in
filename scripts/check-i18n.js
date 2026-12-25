@@ -40,7 +40,9 @@ for (const file of [manifestFile, ...sourceFiles]) {
     }
     // Status labels pair a static message key with an English fallback, then
     // select the pair by the stored browser status at runtime.
-    for (const match of source.matchAll(/\[\s*["'](historyStatus[A-Za-z0-9_]+)["']\s*,\s*["']/g)) {
+    for (const match of source.matchAll(
+      /\[\s*["']((?:historyStatus|failure)[A-Za-z0-9_]+)["']\s*,\s*["']/g,
+    )) {
       runtimeKeys.add(match[1]);
     }
   }

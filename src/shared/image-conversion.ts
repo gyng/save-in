@@ -198,6 +198,8 @@ const stillImageInput = async (blob: Blob): Promise<ImageInput | null> => {
   return brands.includes("avif") && !brands.includes("avis") ? "avif" : null;
 };
 
+const TOO_LARGE = "image is too large to convert";
+
 type ImageSize = [width: number, height: number];
 
 // The longest side each format can store. Measured in Chrome 159: asked for a
@@ -268,9 +270,9 @@ const declaredSize = async (blob: Blob, input: ImageInput): Promise<ImageSize | 
   return [header.getUint16(26, true) & 0x3fff, header.getUint16(28, true) & 0x3fff];
 };
 
-// Null means "keep the original": not a still image in a format asked for, or
-// too large. A decoder or encoder failure rejects, and callers treat it the
-// same way.
+// Null means there was nothing to convert: not a still image in a format asked
+// for. Anything that stops a requested conversion rejects, so the user can be
+// told; callers keep the original either way.
 const convertOne = async (
   blob: Blob,
   { format, quality, from }: ImageConversionTarget,
@@ -278,15 +280,16 @@ const convertOne = async (
   const input = await stillImageInput(blob);
   if (!input || !convertibleInputs({ format, from }).includes(input)) return null;
   const size = await declaredSize(blob, input);
-  if (!size || !fits(size, format)) return null;
+  if (!size) throw new Error("image size could not be read");
+  if (!fits(size, format)) throw new Error(TOO_LARGE);
   const bitmap = await createImageBitmap(blob.slice(0, blob.size, `image/${input}`));
   try {
     const { width, height } = bitmap;
     // The header may have lied.
-    if (!fits([width, height], format)) return null;
+    if (!fits([width, height], format)) throw new Error(TOO_LARGE);
     const canvas = new OffscreenCanvas(width, height);
     const context = canvas.getContext("2d");
-    if (!context) return null;
+    if (!context) throw new Error("no canvas context");
     if (format === IMAGE_CONVERSION.JPEG) {
       // JPEG has no transparency; without this it would turn black.
       context.fillStyle = "#fff";
@@ -300,7 +303,7 @@ const convertOne = async (
       quality: format === IMAGE_CONVERSION.WEBP_LOSSLESS ? 1 : quality / 100,
     });
     // An encoder that lacks the format answers with PNG instead of failing.
-    if (converted.type !== output.type) return null;
+    if (converted.type !== output.type) throw new Error(`cannot encode ${output.type}`);
     return { blob: converted, extension: output.extension };
   } finally {
     bitmap.close();

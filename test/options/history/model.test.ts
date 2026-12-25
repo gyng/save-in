@@ -315,6 +315,7 @@ describe("history row flatteners", () => {
     expect(statusLabel("RULE_EXCLUDED", (key) => `Translated<${key}>`)).toBe(
       "Translated<routeActionExcluded>",
     );
+    expect(statusLabel("FILE_NO_SPACE")).toBe("Not enough disk space");
     expect(statusLabel("OTHER_THING")).toBe("other thing");
     expect(
       statusLabel("USER_CANCELED", (key) => (key === "historyStatusCanceled" ? "Stopped" : "")),

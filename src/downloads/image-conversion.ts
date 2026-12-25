@@ -140,6 +140,7 @@ export const convertAcquiredImage = async (
     };
   } catch (error) {
     addDownloadLog(state, "image conversion failed; saving the original", String(error));
+    state.scratch.conversionFailed = true;
     return error instanceof OffscreenImageLostError ? "lost" : null;
   }
 };

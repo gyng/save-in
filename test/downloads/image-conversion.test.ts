@@ -465,3 +465,28 @@ test("does not fetch a private image when its prepared copy turns out empty", as
   expect(OffscreenClient.fetchContent).not.toHaveBeenCalled();
   expect(downloadCall()?.url).toBe(IMAGE_URL);
 });
+
+test.each([
+  ["cannot be converted", "convertImage"],
+  ["cannot be fetched", "fetchContent"],
+] as const)(
+  "remembers that a requested conversion failed when the image %s",
+  async (_name, step) => {
+    vi.mocked(OffscreenClient[step]).mockRejectedValue(new Error("corrupt"));
+    const state = imageState();
+    await Download.renameAndDownload(state);
+    expect(state.scratch.conversionFailed).toBe(true);
+    expect(downloadCall()?.url).toBe(IMAGE_URL);
+  },
+);
+
+test("remembers a failed conversion when Save In was already fetching the image", async () => {
+  options.fetchViaFetch = true;
+  vi.mocked(OffscreenClient.fetchContent).mockRejectedValue(new Error("HTTP 403"));
+  const expected = vi.spyOn(Notifier, "expectDownload");
+  await Download.renameAndDownload(imageState());
+  expect(expected).toHaveBeenCalledWith(
+    IMAGE_URL,
+    expect.objectContaining({ conversionFailed: true }),
+  );
+});

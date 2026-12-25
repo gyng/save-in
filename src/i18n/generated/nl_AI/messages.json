@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "Een item uit privénavigatie kon niet worden opgeslagen."
   },
+  "failureNoSpace": {
+    "message": "Onvoldoende schijfruimte"
+  },
+  "failureFolderAccess": {
+    "message": "Kan niet naar deze map schrijven"
+  },
+  "failureFileNotWritten": {
+    "message": "Het bestand kon niet worden geschreven"
+  },
+  "failureNameTooLong": {
+    "message": "De bestandsnaam is te lang"
+  },
+  "failureFileBlocked": {
+    "message": "Geblokkeerd als onveilig"
+  },
+  "failureSiteRefused": {
+    "message": "De website weigerde toegang"
+  },
+  "failureSiteNotFound": {
+    "message": "De website heeft dit bestand niet"
+  },
+  "failureSiteError": {
+    "message": "De website gaf een fout"
+  },
+  "notificationKeptOriginal": {
+    "message": "Oorspronkelijke indeling behouden"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Sommige afbeeldingen hebben hun oorspronkelijke indeling behouden."
+  },
+  "notificationGroupMessage": {
+    "message": "Klik om ze in Geschiedenis te bekijken."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ items opgeslagen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ items konden niet worden opgeslagen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "$COUNT$ items uit privénavigatie zijn opgeslagen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ items uit privénavigatie konden niet worden opgeslagen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "De pagina met dit bestand is niet bereikbaar. Herlaad de pagina en probeer het opnieuw."
   },
@@ -1031,6 +1100,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Melden wanneer een routeringsregel overeenkomt"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "Als meldingen voor regels en geslaagde downloads allebei aanstaan, krijg je één melding die de map toont. Bij opslaan vanuit privénavigatie krijg je nog steeds beide."
   },
   "o_cSaveShortcutsAs": {
     "message": "Bestandsindeling"
@@ -1570,7 +1642,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 gebruikt de standaardinstelling van de browser of het besturingssysteem."
+    "message": "0 gebruikt de standaardinstelling van de browser of het besturingssysteem. Bij meer dan ongeveer 30 seconden kan een melding open blijven tot Save In weer actief is."
   },
   "html_ctrl": {
     "message": "Ctrl"

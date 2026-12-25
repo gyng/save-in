@@ -53,6 +53,12 @@ import {
   ERROR_ICON_URL,
   EXTENSION_NOTIFICATION_STREAMS,
 } from "./notification-runtime.ts";
+import { GROUP_NOTIFICATION_PREFIX, notifySaveOutcome } from "./notification-groups.ts";
+import { openOptionsAt } from "./open-options.ts";
+import { OPTIONS_TARGETS } from "../shared/options-target.ts";
+import type { OptionsTarget } from "../shared/options-target.ts";
+import { knownFailureReason } from "../shared/failure-reason.ts";
+import type { ExtensionNotificationStream } from "./notification-runtime.ts";
 import { resolveFirefoxDownloadContext } from "./auth-context.ts";
 import {
   mayBeAtRoute,
@@ -489,19 +495,43 @@ export const onNotificationButtonClicked = (notId: string, buttonIndex: number) 
   return task;
 };
 
-export const onNotificationClicked = (notId: string) => {
-  if (notId === `save-in-not-${EXTENSION_NOTIFICATION_STREAMS.EXTERNAL_DOWNLOAD_REJECTION}`) {
-    return webExtensionApi.runtime.openOptionsPage();
-  }
-  if (String(notId).startsWith("save-in-not-")) {
-    return;
+const STREAM_TARGETS = {
+  [EXTENSION_NOTIFICATION_STREAMS.BROWSER_LAST_USED]: OPTIONS_TARGETS.BROWSER_LAST_USED,
+  [EXTENSION_NOTIFICATION_STREAMS.CONFLICT_SKIP]: OPTIONS_TARGETS.HISTORY,
+  [EXTENSION_NOTIFICATION_STREAMS.DOWNLOAD_FAILURE]: OPTIONS_TARGETS.HISTORY,
+  [EXTENSION_NOTIFICATION_STREAMS.EXTERNAL_DOWNLOAD_REJECTION]: OPTIONS_TARGETS.EXTERNAL_REQUESTS,
+  [EXTENSION_NOTIFICATION_STREAMS.LINK_PREFERRED]: OPTIONS_TARGETS.PREFER_LINKS,
+  [EXTENSION_NOTIFICATION_STREAMS.PREFER_LINKS_PATTERN_ERROR]: OPTIONS_TARGETS.PREFER_LINKS_FILTER,
+  [EXTENSION_NOTIFICATION_STREAMS.ROUTE_MATCH]: OPTIONS_TARGETS.RULES,
+  [EXTENSION_NOTIFICATION_STREAMS.ROUTE_MISS]: OPTIONS_TARGETS.RULES,
+  [EXTENSION_NOTIFICATION_STREAMS.SAVED_SOURCE_SKIP]: OPTIONS_TARGETS.HISTORY,
+} satisfies Record<Exclude<ExtensionNotificationStream, "general">, OptionsTarget>;
+const NOTIFICATION_TARGETS = new Map<string, OptionsTarget>(
+  Object.entries(STREAM_TARGETS).map(([stream, target]) => [`save-in-not-${stream}`, target]),
+);
+
+export const onNotificationClicked = async (notId: string): Promise<void> => {
+  const target = NOTIFICATION_TARGETS.get(notId);
+  if (target) return openOptionsAt(target);
+  if (notId.startsWith(GROUP_NOTIFICATION_PREFIX)) {
+    // Isolated private saves leave nothing in History to look at.
+    const isPrivate = notId.startsWith(`${GROUP_NOTIFICATION_PREFIX}private-`);
+    // The click may be what started this background, before the options loaded.
+    if (isPrivate) await backgroundRuntime.ready?.catch(() => {});
+    if (isPrivate && !shouldPersistActivity(true)) return;
+    return openOptionsAt(OPTIONS_TARGETS.HISTORY);
   }
 
   // notification ID should be set to download ID on download creation
   if (!/^(0|[1-9]\d*)$/.test(notId)) return;
   const downloadId = Number(notId);
   if (!Number.isSafeInteger(downloadId)) return;
-  return webExtensionApi.downloads.show(downloadId);
+  const [item] = await webExtensionApi.downloads.search({ id: downloadId });
+  // There is no file to show for a failed save or one deleted since.
+  if (item?.state !== "complete" || item.exists === false) {
+    return openOptionsAt(OPTIONS_TARGETS.HISTORY);
+  }
+  await webExtensionApi.downloads.show(downloadId);
 };
 
 // How this delta's outcome gets reported, read once when it arrives. The
@@ -622,7 +652,7 @@ const handleObservedBrowserDownload = async (
           [BROWSER_LAST_USED_NOTICE_SESSION_KEY]: noticeReason,
         });
         createNotification(
-          "save-in-not-browser-last-used",
+          `save-in-not-${EXTENSION_NOTIFICATION_STREAMS.BROWSER_LAST_USED}`,
           {
             type: "basic",
             title: getMessage("browserLastUsedNoticeTitle"),
@@ -691,7 +721,9 @@ const notifyDownloadFailure = async (
 ): Promise<void> => {
   if (notify.onFailure && record.sourceSidecar !== true) {
     const privateContext = isPrivateDownloadRecord(record);
-    createNotification(
+    const reason = downloadFailureReason(failed) || "";
+    notifySaveOutcome(
+      "failed",
       String(downloadDelta.id),
       {
         type: "basic",
@@ -699,10 +731,10 @@ const notifyDownloadFailure = async (
           ? getMessage("notificationPrivateFailureTitle")
           : getMessage("notificationFailureTitle", [filename]),
         iconUrl: ERROR_ICON_URL,
-        message: downloadFailureReason(failed) || getMessage("genericUnknownError"),
+        message:
+          knownFailureReason(reason, getMessage) || reason || getMessage("genericUnknownError"),
       },
-      notify.duration,
-      { privateContext },
+      { duration: notify.duration, privateContext },
     );
   }
 
@@ -808,9 +840,20 @@ const isSuccessNotificationDelta = (
     downloadDelta.state.previous === "in_progress",
   );
 
+// The folder tells a routed save's user which rule applied, so the notice needs
+// no second "rule matched" one beside it.
+const savedFolder = async (record: DownloadRecord, fullFilename: string): Promise<string> => {
+  const root =
+    (record.saveAsPrompted ? null : deriveDownloadsRoot(fullFilename, record.filename || "")) ??
+    (await getDownloadsRoot().catch(() => null));
+  const folder = root === null ? null : relativeDirectoryWithinRoot(fullFilename, root);
+  return folder && folder !== "." ? `${folder}/` : "";
+};
+
 const notifyDownloadSuccess = async (
   downloadDelta: HostDownloadDelta,
   record: DownloadRecord,
+  fullFilename: string,
   filename: string,
   notify: NotifySettings,
 ): Promise<void> => {
@@ -828,11 +871,17 @@ const notifyDownloadSuccess = async (
     );
   }
 
+  const folder = privateContext ? "" : await savedFolder(record, fullFilename);
+  const message = privateContext
+    ? getMessage("notificationPrivateSuccessMessage")
+    : `${folder}${filename}`;
+  // Only an image can be converted, so a private save must not mention it.
+  const keptOriginal = !privateContext && record.conversionFailed === true;
   const successDetails: SaveInNotificationOptions = {
     type: "basic",
     title,
     iconUrl: SUCCESS_ICON_URL,
-    message: privateContext ? getMessage("notificationPrivateSuccessMessage") : filename,
+    message: keptOriginal ? `${message}\n${getMessage("notificationKeptOriginal")}` : message,
   };
   // Undo needs a History row to mark. Isolated private saves have no row;
   // opted-in private saves carry one and can use the normal Chrome action.
@@ -844,8 +893,11 @@ const notifyDownloadSuccess = async (
       buttons: [{ title: getMessage("notificationUndoSave") || "Undo save" }],
     });
   }
-  createNotification(String(downloadDelta.id), successDetails, notify.duration, {
+  notifySaveOutcome("saved", String(downloadDelta.id), successDetails, {
+    duration: notify.duration,
     privateContext,
+    keptOriginal,
+    folder,
   });
 
   if (backgroundRuntime.debug && !isPrivateDownloadRecord(record)) {
@@ -948,7 +1000,7 @@ const handleDownloadChanged = async (downloadDelta: HostDownloadDelta): Promise<
   if (isFromSelf && failed && !isUserCancelled) {
     await handleFailedDownload(downloadDelta, record, filename, failed, notify);
   } else if (isSuccessNotificationDelta(downloadDelta, record, isFromSelf, notify)) {
-    await notifyDownloadSuccess(downloadDelta, record, filename, notify);
+    await notifyDownloadSuccess(downloadDelta, record, fullFilename, filename, notify);
   }
 
   const isComplete = downloadDelta.state && downloadDelta.state.current === "complete";

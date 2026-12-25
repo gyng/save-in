@@ -556,6 +556,75 @@
   "notificationPrivateFailureTitle": {
     "message": "No se pudo guardar un elemento de navegación privada."
   },
+  "failureNoSpace": {
+    "message": "No hay suficiente espacio en disco"
+  },
+  "failureFolderAccess": {
+    "message": "No se puede escribir en esta carpeta"
+  },
+  "failureFileNotWritten": {
+    "message": "No se pudo escribir el archivo"
+  },
+  "failureNameTooLong": {
+    "message": "El nombre del archivo es demasiado largo"
+  },
+  "failureFileBlocked": {
+    "message": "Bloqueado por no ser seguro"
+  },
+  "failureSiteRefused": {
+    "message": "El sitio web denegó el acceso"
+  },
+  "failureSiteNotFound": {
+    "message": "El sitio web no tiene este archivo"
+  },
+  "failureSiteError": {
+    "message": "El sitio web tuvo un error"
+  },
+  "notificationKeptOriginal": {
+    "message": "Se conservó el formato original"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "Algunas imágenes conservaron su formato original."
+  },
+  "notificationGroupMessage": {
+    "message": "Haz clic para verlos en el Historial."
+  },
+  "notificationSavedGroup": {
+    "message": "$COUNT$ elementos guardados",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "No se pudieron guardar $COUNT$ elementos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "Se guardaron $COUNT$ elementos de navegación privada.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "No se pudieron guardar $COUNT$ elementos de navegación privada.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "No se pudo contactar con la página que contiene este archivo. Recargue la página e inténtelo de nuevo."
   },
@@ -1031,6 +1100,9 @@
   },
   "o_cNotifyMatch": {
     "message": "Notificar cuando una regla de enrutamiento coincida"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "Si las notificaciones de reglas y de descargas correctas están activadas, recibirás una sola notificación que muestra la carpeta. Los guardados privados siguen mostrando ambas."
   },
   "o_cSaveShortcutsAs": {
     "message": "Formato de archivo"
@@ -1570,7 +1642,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 usa el valor predeterminado del navegador o del sistema operativo."
+    "message": "0 usa el valor predeterminado del navegador o del sistema operativo. Con más de unos 30 segundos, una notificación puede quedar abierta hasta que Save In vuelva a ejecutarse."
   },
   "html_ctrl": {
     "message": "Ctrl"

@@ -1067,7 +1067,10 @@ describe("download lifecycle notifications", () => {
     expect(adoptedIds(sessionStore)).toEqual([]);
   });
 
-  test("clicking a download notification opens its file", () => {
+  test("clicking a download notification opens its file", async () => {
+    vi.mocked(global.browser.downloads.search).mockResolvedValue([
+      { id: 42, state: "complete", exists: true } as any,
+    ]);
     const [onClicked] = vi.mocked(global.browser.notifications.onClicked.addListener).mock
       .calls[0]!;
 
@@ -1075,7 +1078,7 @@ describe("download lifecycle notifications", () => {
     expect(global.browser.downloads.show).not.toHaveBeenCalled();
 
     onClicked("42");
-    expect(global.browser.downloads.show).toHaveBeenCalledWith(42);
+    await vi.waitFor(() => expect(global.browser.downloads.show).toHaveBeenCalledWith(42));
   });
 
   test("picks the filename up from Chrome's delta", async () => {
@@ -1389,9 +1392,9 @@ describe("download lifecycle notifications", () => {
   test("contains rejected registered event tasks", async () => {
     // The registered listeners call the real handlers directly, so drive a real
     // rejection from each: malformed download events throw inside the async
-    // handlers, and a rejecting downloads.show rejects the click handler.
+    // handlers, and a rejecting downloads.search rejects the click handler.
     // runEventTask must contain and log all three instead of letting them escape.
-    vi.mocked(global.browser.downloads.show).mockRejectedValueOnce(new Error("click failed"));
+    vi.mocked(global.browser.downloads.search).mockRejectedValueOnce(new Error("click failed"));
     const { mergeTrackedDownload } = await import("../../../src/downloads/expected-downloads.ts");
     await mergeTrackedDownload(90, { adopted: true });
     const [created] = vi.mocked(global.browser.downloads.onCreated.addListener).mock.calls[0]!;
@@ -1405,7 +1408,7 @@ describe("download lifecycle notifications", () => {
   });
 
   test("does not log an unclassified notification after its private record is gone", async () => {
-    vi.mocked(global.browser.downloads.show).mockRejectedValueOnce(new Error("click failed"));
+    vi.mocked(global.browser.downloads.search).mockRejectedValueOnce(new Error("click failed"));
     const [clicked] = vi.mocked(global.browser.notifications.onClicked.addListener).mock.calls[0]!;
     vi.mocked(Log.addLogEntry).mockClear();
 

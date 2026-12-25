@@ -7,7 +7,12 @@
 // the other to reach this file (the import graph must stay acyclic) — the
 // same shape as downloads/download-pipeline-state.ts.
 import { webExtensionApi } from "../platform/web-extension-api.ts";
-import { options } from "../config/options-data.ts";
+import { extensionSessionStorage } from "../platform/storage-areas.ts";
+import { options, shouldPersistActivity } from "../config/options-data.ts";
+import { getSession, updateSession } from "../shared/session-state.ts";
+import { NOTIFICATION_DEADLINES_SESSION_KEY } from "../shared/storage-keys.ts";
+import { isStringKeyedRecord } from "../shared/util.ts";
+import { sessionWriteState } from "./download-state-instances.ts";
 import type { PrivateWriteOptions } from "../shared/persistence-context.ts";
 import { downloadPorts } from "./ports.ts";
 
@@ -25,6 +30,7 @@ export const EXTENSION_NOTIFICATION_STREAMS = Object.freeze({
   CONFLICT_SKIP: "conflict-skip",
   DOWNLOAD_FAILURE: "download-failure",
   EXTERNAL_DOWNLOAD_REJECTION: "external-download-rejection",
+  BROWSER_LAST_USED: "browser-last-used",
   LINK_PREFERRED: "link-preferred",
   PREFER_LINKS_PATTERN_ERROR: "prefer-links-pattern-error",
   ROUTE_MATCH: "route-match",
@@ -50,17 +56,72 @@ const addNotificationLog = (
     ? logPort.add(message, String(error), { privateContext: true })
     : logPort.add(message, String(error));
 
+// The browser may stop an idle background after 30 seconds, taking its timers
+// with it. A notification due later than this also records its deadline, so the
+// next wake can close it. The margin covers a burst summary, which appears up to
+// 5 seconds after the last browser event.
+const LONGEST_RELIABLE_TIMER_MS = 20_000;
+
+// IDs this background raised or cleared itself: a stored deadline for one of
+// them describes an earlier notification.
+const handledIds = new Set<string>();
+const storedDeadlineIds = new Set<string>();
+
+const readDeadlines = (value: unknown): Record<string, number> =>
+  isStringKeyedRecord(value)
+    ? Object.fromEntries(
+        Object.entries(value).filter(
+          (entry): entry is [string, number] =>
+            typeof entry[1] === "number" && Number.isFinite(entry[1]),
+        ),
+      )
+    : {};
+
+const storeDeadline = (id: string, deadline?: number): void => {
+  if (deadline === undefined && !storedDeadlineIds.delete(id)) return;
+  if (deadline !== undefined) storedDeadlineIds.add(id);
+  void updateSession<unknown>(
+    sessionWriteState,
+    extensionSessionStorage,
+    NOTIFICATION_DEADLINES_SESSION_KEY,
+    (stored) => {
+      const deadlines = readDeadlines(stored);
+      if (deadline === undefined) delete deadlines[id];
+      else deadlines[id] = deadline;
+      return deadlines;
+    },
+  );
+};
+
+const cancelTimer = (timers: Map<string, TimerHandle>, id: string): void => {
+  globalThis.clearTimeout(timers.get(id));
+  timers.delete(id);
+};
+
+export const clearNotification = (id: string, writeOptions: PrivateWriteOptions = {}): void => {
+  handledIds.add(id);
+  cancelTimer(notificationClearTimers, id);
+  storeDeadline(id);
+  void Promise.resolve(webExtensionApi.notifications.clear(id)).catch((error) =>
+    addNotificationLog("notification clear failed", error, writeOptions),
+  );
+};
+
+const scheduleClear = (id: string, delay: number, writeOptions: PrivateWriteOptions): void => {
+  notificationClearTimers.set(
+    id,
+    globalThis.setTimeout(() => clearNotification(id, writeOptions), delay),
+  );
+};
+
 export const createNotification = (
   id: string,
   details: SaveInNotificationOptions,
   duration = options.notifyDuration,
   writeOptions: PrivateWriteOptions = {},
 ) => {
-  const previousClearTimer = notificationClearTimers.get(id);
-  if (previousClearTimer !== undefined) {
-    globalThis.clearTimeout(previousClearTimer);
-    notificationClearTimers.delete(id);
-  }
+  handledIds.add(id);
+  cancelTimer(notificationClearTimers, id);
 
   const created = Promise.resolve(webExtensionApi.notifications.create(id, details)).then(
     () => undefined,
@@ -68,16 +129,28 @@ export const createNotification = (
       addNotificationLog("notification create failed", error, writeOptions);
     },
   );
-  if (duration > 0) {
-    const clearTimer = globalThis.setTimeout(() => {
-      notificationClearTimers.delete(id);
-      void Promise.resolve(webExtensionApi.notifications.clear(id)).catch((error) =>
-        addNotificationLog("notification clear failed", error, writeOptions),
-      );
-    }, duration);
-    notificationClearTimers.set(id, clearTimer);
-  }
+  if (duration > 0) scheduleClear(id, duration, writeOptions);
+  storeDeadline(
+    id,
+    duration > LONGEST_RELIABLE_TIMER_MS &&
+      shouldPersistActivity(writeOptions.privateContext === true)
+      ? Date.now() + duration
+      : undefined,
+  );
   return created;
+};
+
+export const restoreNotificationDeadlines = async (): Promise<void> => {
+  const stored = await getSession(extensionSessionStorage, NOTIFICATION_DEADLINES_SESSION_KEY);
+  Object.entries(readDeadlines(stored[NOTIFICATION_DEADLINES_SESSION_KEY])).forEach(
+    ([id, deadline]) => {
+      if (handledIds.has(id)) return;
+      storedDeadlineIds.add(id);
+      const remaining = deadline - Date.now();
+      if (remaining > 0) scheduleClear(id, remaining, {});
+      else clearNotification(id);
+    },
+  );
 };
 
 export const queueExtensionNotification = (
@@ -86,15 +159,8 @@ export const queueExtensionNotification = (
   duration = options.notifyDuration,
   writeOptions: PrivateWriteOptions = {},
 ) => {
-  const previousClearTimer = notificationClearTimers.get(id);
-  if (previousClearTimer !== undefined) {
-    globalThis.clearTimeout(previousClearTimer);
-    notificationClearTimers.delete(id);
-  }
-
-  const previousDebounceTimer = extensionNotificationDebounceTimers.get(id);
-  if (previousDebounceTimer !== undefined) globalThis.clearTimeout(previousDebounceTimer);
-
+  cancelTimer(notificationClearTimers, id);
+  cancelTimer(extensionNotificationDebounceTimers, id);
   const debounceTimer = globalThis.setTimeout(() => {
     extensionNotificationDebounceTimers.delete(id);
     createNotification(id, details, duration, writeOptions);
@@ -107,4 +173,6 @@ export const resetNotificationTimers = (): void => {
   for (const timer of extensionNotificationDebounceTimers.values()) globalThis.clearTimeout(timer);
   notificationClearTimers.clear();
   extensionNotificationDebounceTimers.clear();
+  handledIds.clear();
+  storedDeadlineIds.clear();
 };

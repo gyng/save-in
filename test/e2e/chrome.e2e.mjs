@@ -1220,6 +1220,29 @@ test("success notifications are created by the real download listener", async ()
     const notification = await control.background.waitForNotification(notificationId);
     if (!notification) throw new Error("Success notification call was not captured");
     expect(notification.message).toContain("notification-e2e");
+
+    // A burst ends as one notification.
+    await Promise.all(
+      [1, 2, 3, 4].map((index) =>
+        control.background.startDownload({
+          content: `burst ${index}`,
+          suggestedFilename: `notification-burst-${index}.txt`,
+          pageUrl: "https://example.com/",
+        }),
+      ),
+    );
+    const summary = await control.background.waitForNotification("save-in-not-group-saved");
+    expect(summary.title).toMatch(/^Saved [45] items$/);
+    await control.storage.session.set({
+      siOptionsTarget: { target: "preferLinks", at: Date.now() },
+    });
+    await cdp.openTab(PORT, `chrome-extension://${extensionId}/src/options/options.html`);
+    await waitForPageCondition(
+      (expression, timeoutMs) =>
+        cdp.evalInTarget(PORT, "src/options/options.html", expression, timeoutMs),
+      "document.activeElement?.id === 'preferLinks'",
+      { description: "setting focused from a notification" },
+    );
     const failures = (await control.logs.get())
       .slice(beforeLog)
       .filter((entry) => entry.message === "notification create failed");

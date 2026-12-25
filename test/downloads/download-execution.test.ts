@@ -872,6 +872,20 @@ describe("renameAndDownload: notification triggers", () => {
     );
   });
 
+  test("leaves a rule match to the success notification when that is on", async () => {
+    setCurrentBrowser("CHROME");
+    options.filenamePatterns = [routingRule()];
+    vi.mocked(router.matchRules).mockReturnValue("matched/route.txt");
+    Object.assign(options, { notifyOnRuleMatch: true, notifyOnSuccess: true });
+
+    await Download.renameAndDownload(makeState());
+    expect(Notifier.createExtensionNotification).not.toHaveBeenCalled();
+
+    // A private success notification names no folder, so it cannot stand in.
+    await Download.renameAndDownload(makeState({ info: { currentTab: { incognito: true } } }));
+    expect(Notifier.createExtensionNotification).toHaveBeenCalledOnce();
+  });
+
   test("does not notify on rule match when notifyOnRuleMatch is disabled", async () => {
     setCurrentBrowser("CHROME");
     options.filenamePatterns = [routingRule()];

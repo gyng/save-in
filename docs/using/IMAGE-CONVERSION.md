@@ -36,6 +36,9 @@ that has more than 100 million pixels, or a side too long for the chosen format
 (16,383 pixels for WebP). Those are downloaded as if the option
 were off.
 
+If a conversion was attempted and failed, the "Saved" notification says that the
+original format was kept.
+
 AVIF can't be chosen as an output, and GIF, HEIC, and JPEG XL can't be converted:
 browsers either can't write or read them reliably, or, for GIF, nearly always use
 them for animation.

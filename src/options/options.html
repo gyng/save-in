@@ -2815,12 +2815,20 @@ Explain each rule briefly, check for regex and path mistakes, then provide one f
           <div class="option-choice-grid">
             <label> <input type="checkbox" id="notifyOnFailure" /> __MSG_o_cNotifyFailure__ </label>
             <label> <input type="checkbox" id="notifyOnSuccess" /> __MSG_o_cNotifySuccess__ </label>
-            <label> <input type="checkbox" id="notifyOnRuleMatch" /> __MSG_o_cNotifyMatch__ </label>
+            <label>
+              <input
+                type="checkbox"
+                id="notifyOnRuleMatch"
+                aria-describedby="notify-rule-match-help"
+              />
+              __MSG_o_cNotifyMatch__
+            </label>
             <label>
               <input type="checkbox" id="notifyOnLinkPreferred" />
               __MSG_o_cNotifyLinkPreferred__
             </label>
           </div>
+          <p class="caption" id="notify-rule-match-help">__MSG_o_cNotifyMatchHelp__</p>
           <div class="option-subcontrol notification-timing">
             <label for="notifyDurationSeconds">__MSG_html_dismissEarlyAfter__</label>
             <span class="unit-control">

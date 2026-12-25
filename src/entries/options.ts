@@ -6,6 +6,7 @@
 // needs re-exposing on globalThis.
 
 // <head> scripts
+import { applyOptionsTarget, setupOptionsTarget } from "../options/core/options-target-intake.ts";
 import "../platform/web-extension-api.ts";
 import { initializeLocalizedDocument, localizeDocument } from "../options/core/l10n.ts";
 import { getMessage, initializeLocalization } from "../platform/localization.ts";
@@ -114,9 +115,12 @@ document.addEventListener(
       setupPromptAssistantPanel(getMessage, { appendRule });
       setupSourceRuleDraft();
       await applySourceRuleDraft();
+      setupOptionsTarget();
     } finally {
       root.classList.remove("localization-pending");
     }
+    // The page is hidden until here, and a hidden control cannot take focus.
+    await applyOptionsTarget();
   },
   { once: true },
 );

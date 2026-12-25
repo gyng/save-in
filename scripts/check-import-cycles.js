@@ -400,6 +400,7 @@ const listenerOwners = new Set([
   "src/options/ui/permissions-banner.ts",
   "src/options/ui/script-media-permission.ts",
   "src/options/rule-editor/source-rule-draft-intake.ts",
+  "src/options/core/options-target-intake.ts",
 ]);
 for (const file of files) {
   const source = fs.readFileSync(file, "utf8");

@@ -131,6 +131,75 @@
   "notificationPrivateFailureTitle": {
     "message": "无法保存隐私浏览项目。"
   },
+  "failureNoSpace": {
+    "message": "磁盘空间不足"
+  },
+  "failureFolderAccess": {
+    "message": "无法写入此文件夹"
+  },
+  "failureFileNotWritten": {
+    "message": "无法写入文件"
+  },
+  "failureNameTooLong": {
+    "message": "文件名过长"
+  },
+  "failureFileBlocked": {
+    "message": "因不安全而被阻止"
+  },
+  "failureSiteRefused": {
+    "message": "网站拒绝访问"
+  },
+  "failureSiteNotFound": {
+    "message": "网站上没有此文件"
+  },
+  "failureSiteError": {
+    "message": "网站出错"
+  },
+  "notificationKeptOriginal": {
+    "message": "保留了原始格式"
+  },
+  "notificationGroupKeptOriginal": {
+    "message": "部分图片保留了原始格式。"
+  },
+  "notificationGroupMessage": {
+    "message": "点击可在历史记录中查看。"
+  },
+  "notificationSavedGroup": {
+    "message": "已保存 $COUNT$ 个项目",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationFailedGroup": {
+    "message": "$COUNT$ 个项目无法保存",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateSavedGroup": {
+    "message": "已保存 $COUNT$ 个隐私浏览项目。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "notificationPrivateFailedGroup": {
+    "message": "$COUNT$ 个隐私浏览项目无法保存。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
   "pageBlobReloadPage": {
     "message": "无法连接到包含此文件的页面。请重新加载页面后重试。"
   },
@@ -606,6 +675,9 @@
   },
   "o_cNotifyMatch": {
     "message": "当路由规则匹配时发出通知"
+  },
+  "o_cNotifyMatchHelp": {
+    "message": "同时开启规则通知和成功通知时，只会显示一条标明文件夹的通知。隐私浏览中的保存仍会显示两条。"
   },
   "o_cSaveShortcutsAs": {
     "message": "文件格式"
@@ -1145,7 +1217,7 @@
     "message": "Command / Windows key"
   },
   "html_copy0LeavesDismissalToTheBrowserOrOperatingSystem": {
-    "message": "0 表示使用浏览器或操作系统默认值。"
+    "message": "0 表示使用浏览器或操作系统默认值。超过约 30 秒时，通知可能会一直显示，直到 Save In 下次运行。"
   },
   "html_ctrl": {
     "message": "Ctrl"

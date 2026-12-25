@@ -18,6 +18,10 @@ export const PENDING_DOWNLOADS_SESSION_KEY = "siPendingDownloads";
 // every Incognito/extension ownership signal across a service-worker restart.
 export const PRIVATE_PENDING_DOWNLOADS_SESSION_KEY = "siPrivatePendingDownloads";
 export const NOTIFICATION_RECOVERY_SESSION_KEY = "siNotificationRecovery";
+// When long-lived notifications are due to close: { [notificationId]: epoch ms }.
+export const NOTIFICATION_DEADLINES_SESSION_KEY = "siNotificationDeadlines";
+// Where the options page should go when a notification click opens it.
+export const OPTIONS_TARGET_SESSION_KEY = "siOptionsTarget";
 export const FINAL_FILENAMES_SESSION_KEY = "siFinalFilenames";
 export const DEFERRED_ROUTES_SESSION_KEY = "siDeferredRoutes";
 export const ACTIVE_TRANSFERS_SESSION_KEY = "siActiveTransfers";

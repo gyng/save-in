@@ -134,6 +134,7 @@ export const retryViaFetch = async (
     expected = services.notifier.expectDownload(downloadUrl, {
       privateContext,
       ...(record.sourceSidecar === true ? { sourceSidecar: true } : {}),
+      ...(record.conversionFailed === true ? { conversionFailed: true } : {}),
       // Carry the pending sidecar so a completion merged from the provisional
       // record (before rememberStartedDownload persists the full one) still
       // writes the source shortcut for a retried save.

@@ -24,6 +24,8 @@ import {
   onNotificationButtonClicked,
   onNotificationClicked,
 } from "./notification-events.ts";
+import { resetNotificationGroups } from "./notification-groups.ts";
+import { failureCodeOfError, knownFailureReason } from "../shared/failure-reason.ts";
 import { isStringKeyedRecord } from "../shared/util.ts";
 import { isPrivateDownloadRecord } from "./download-state.ts";
 import type { PrivateWriteOptions } from "../shared/persistence-context.ts";
@@ -79,6 +81,7 @@ const INFO_ICON_URL = "icons/ic_archive_black_128px.png";
 
 export const resetNotifierTransientState = (): void => {
   resetNotificationTimers();
+  resetNotificationGroups();
   resetExpectedDownloads();
 };
 
@@ -128,13 +131,14 @@ export const reportDownloadFailure = (
     return;
   }
   const privateContext = context.privateContext === true;
+  const code = failureCodeOfError(message ?? "");
+  const reason = knownFailureReason(code, getMessage);
   createExtensionNotification(
     privateContext
       ? getMessage("notificationPrivateFailureTitle")
       : getMessage("notificationFailureTitle", [name || ""]),
-    privateContext
-      ? getMessage("genericUnknownError")
-      : message || getMessage("genericUnknownError"),
+    // Raw error text can name the file or address.
+    reason || (privateContext ? "" : code) || getMessage("genericUnknownError"),
     true,
     EXTENSION_NOTIFICATION_STREAMS.DOWNLOAD_FAILURE,
     context,

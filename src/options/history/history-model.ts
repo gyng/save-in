@@ -6,6 +6,7 @@
 // Its callers own the DOM: history-panel-state.ts keeps the mutable view state,
 // history-table.ts and history-row.ts render it.
 
+import { knownFailureReason } from "../../shared/failure-reason.ts";
 import type {
   DownloadProgress,
   HistoryEntry,
@@ -209,11 +210,6 @@ export const statusLabel = (
   }
   const knownStatuses: Record<string, [string, string]> = {
     USER_CANCELED: ["historyStatusCanceled", "Canceled"],
-    NETWORK_FAILED: ["historyStatusNetworkFailed", "Network failed"],
-    DOWNLOAD_API_FAILED: ["historyStatusDownloadFailed", "Download failed"],
-    // Firefox reports CRASH for a generic save failure such as a refused
-    // connection (Mozilla bug 1633191), not a browser crash.
-    CRASH: ["historyStatusDownloadFailed", "Download failed"],
     DOWNLOAD_PREPARATION_FAILED: ["historyStatusPreparationFailed", "Preparation failed"],
     DOWNLOAD_PREPARATION_INTERRUPTED: ["historyStatusPreparationInterrupted", "Interrupted"],
     DOWNLOAD_STATE_LOST: ["historyStatusStateLost", "Download state lost"],
@@ -224,7 +220,9 @@ export const statusLabel = (
   };
   const known = knownStatuses[status];
   if (known) return getMessage(known[0]) || known[1];
-  // a browser error name (SERVER_FORBIDDEN, NETWORK_FAILED) shown lowercased
+  const reason = knownFailureReason(status, getMessage);
+  if (reason) return reason;
+  // any other browser error name, shown lowercased
   return status.toLowerCase().replace(/_/g, " ");
 };
 

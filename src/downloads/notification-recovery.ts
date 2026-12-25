@@ -18,6 +18,7 @@ import { hydrateDownloads } from "./download-state.ts";
 import { downloadPorts } from "./ports.ts";
 import { isStringKeyedRecord } from "../shared/util.ts";
 import { abandonPendingHistoryMove, completePendingHistoryMove } from "./history-move.ts";
+import { restoreNotificationDeadlines } from "./notification-runtime.ts";
 import { releaseTerminalDownload } from "./terminal-download.ts";
 import { isDiscardedConflictDownload } from "./conflict-resolution.ts";
 
@@ -331,7 +332,7 @@ const initializeRecovery = async (): Promise<void> => {
 };
 
 export const recoverNotificationState = (): Promise<void> => {
-  recovery ??= initializeRecovery();
+  recovery ??= Promise.all([initializeRecovery(), restoreNotificationDeadlines()]).then(() => {});
   return recovery;
 };
 

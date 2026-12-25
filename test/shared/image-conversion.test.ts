@@ -195,10 +195,17 @@ describe("convertImageBlob", () => {
     ["text that opens like a BMP", new Uint8Array(text("BM is not always a bitmap"))],
     ["an HTML sign-in page", new Uint8Array(text("<!doctype html><title>Sign in"))],
     ["an empty body", new Uint8Array()],
-  ])("keeps %s without decoding it", async (_name, bytes) => {
+  ])("keeps %s without decoding it", async (name, bytes) => {
     const blob = new Blob([bytes], { type: "image/webp" });
-    expect(await convertImageBlob(blob, PNG)).toBeNull();
-    expect(await convertImageBlob(blob, JPEG)).toBeNull();
+    const outcomes = await Promise.all(
+      [PNG, JPEG].map((target) => convertImageBlob(blob, target).catch(String)),
+    );
+    // Only an image that was asked for and could not be converted is a failure.
+    const fails = /huge|never states|no frame|JPEG of endless/.test(name);
+    expect(outcomes.some((outcome) => outcome !== null)).toBe(fails);
+    outcomes.forEach((outcome) =>
+      expect(outcome ?? "too large").toMatch(/too large|could not be read/),
+    );
     expect(createImageBitmap).not.toHaveBeenCalled();
   });
 
@@ -237,13 +244,13 @@ describe("convertImageBlob", () => {
 
   test("keeps an image larger than its header said and still frees its bitmap", async () => {
     Object.assign(bitmap, { width: 16_383, height: 16_383 });
-    expect(await convertImageBlob(new Blob([webp()]), PNG)).toBeNull();
+    await expect(convertImageBlob(new Blob([webp()]), PNG)).rejects.toThrow("too large");
     expect(bitmap.close).toHaveBeenCalledOnce();
   });
 
   test("keeps a strip too tall for WebP, which Chrome would cut short", async () => {
     const strip = new Blob([sizedPng(8, 16_384, chunk("IDAT"))]);
-    expect(await convertImageBlob(strip, { ...PNG, format: "webp" })).toBeNull();
+    await expect(convertImageBlob(strip, { ...PNG, format: "webp" })).rejects.toThrow("too large");
     expect(await convertImageBlob(strip, JPEG)).not.toBeNull();
   });
 
@@ -275,13 +282,13 @@ describe("convertImageBlob", () => {
         getContext = () => null;
       },
     );
-    expect(await convertImageBlob(new Blob([webp()]), PNG)).toBeNull();
+    await expect(convertImageBlob(new Blob([webp()]), PNG)).rejects.toThrow("canvas");
     expect(bitmap.close).toHaveBeenCalledOnce();
   });
 
   test("refuses output the encoder labelled as another format", async () => {
     encodedType = "image/png";
-    expect(await convertImageBlob(new Blob([webp()]), JPEG)).toBeNull();
+    await expect(convertImageBlob(new Blob([webp()]), JPEG)).rejects.toThrow("cannot encode");
   });
 });
 

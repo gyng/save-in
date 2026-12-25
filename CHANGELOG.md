@@ -8,6 +8,20 @@
 - New `convert:` routing clause, such as `convert: jpeg 80`,
   `convert: png, bmp -> webp`, or `convert: off`, chooses the conversion for the
   saves a rule matches.
+- Notifications are clearer:
+  - Saving many files at once shows one summary instead of one notification per
+    file. The first few still appear on their own, with **Undo save** in Chrome.
+  - The "Saved" notification names the folder. A save that matches a rule no
+    longer shows a second notification while success notifications are on, except
+    in private windows.
+  - Failures give a readable reason, such as "Not enough disk space", here and in
+    History.
+  - Clicking a notification about a rule, a setting, or a save without a file
+    opens the matching part of Options.
+  - A notification says when an image could not be converted and was saved in its
+    original format.
+  - Notifications set to stay longer than about 30 seconds are closed the next
+    time Save In runs if the browser stopped it first.
 
 # 4.3.0
 
