@@ -1143,6 +1143,27 @@
   "o_cConvertImagesHelp": {
     "message": "Geldt voor stilstaande afbeeldingen. Geanimeerde afbeeldingen en afbeeldingen die niet kunnen worden geconverteerd, behouden hun oorspronkelijke indeling. Transparante delen worden wit in JPEG. Ingesloten gegevens, zoals camera of locatie, blijven niet behouden. Save In haalt elke afbeelding op om die te converteren."
   },
+  "o_cConvertImagesQuality": {
+    "message": "JPEG-kwaliteit"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "Van 1 tot 100. Hogere waarden zien er beter uit en geven grotere bestanden. Een routeringsregel kan een eigen waarde instellen."
+  },
+  "routeActionConvert": {
+    "message": "Slaat stilstaande WebP- en AVIF-afbeeldingen op in deze indeling in plaats van de indeling die in Opties is gekozen. Na jpeg kan een kwaliteit van 1 tot 100 volgen; off behoudt het origineel."
+  },
+  "routeVisualConvertLabel": {
+    "message": "Afbeeldingen converteren"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "Regel $RULE$: afbeeldingen converteren naar",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "Mislukte downloads opnieuw proberen via Save In"
   },

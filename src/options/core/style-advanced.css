@@ -54,6 +54,15 @@
   margin: 0;
 }
 
+/* The quality only applies to JPEG; let it come forward when JPEG is chosen. */
+.convert-quality-option > label {
+  transition: opacity var(--motion-duration-fast) ease;
+}
+
+.convert-quality-option:has(#convertImagesQuality:disabled) > label {
+  opacity: 0.6;
+}
+
 .theme-picker.saved-base {
   --saved-check-offset: 0;
   --saved-check-y-rest: top 1px;

@@ -48,6 +48,7 @@ export const setupPathInsertMenu = (
       "into",
       "fetch",
       "rename",
+      "convert",
       "exclude",
       "after",
       "capture",

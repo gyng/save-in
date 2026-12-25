@@ -1912,7 +1912,7 @@ describe("onMessage", () => {
       body: {
         matchers: [...Object.keys(router.matcherFunctions), "css", "pagetext"],
         variables: [":date:", ":year:"],
-        routingActions: ["exclude: true", "after: close-tab"],
+        routingActions: ["exclude: true", "after: close-tab", "convert: png"],
         automaticMatchers: [
           "pageurl",
           "pagedomain",

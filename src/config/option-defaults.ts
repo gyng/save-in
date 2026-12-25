@@ -1,4 +1,4 @@
-import { IMAGE_CONVERSION } from "../shared/image-conversion.ts";
+import { DEFAULT_JPEG_QUALITY, IMAGE_CONVERSION } from "../shared/image-conversion.ts";
 import { CONFLICT_ACTION, SHORTCUT_TYPES, SKIP_SAVED_SOURCES } from "../shared/constants.ts";
 import { CONTENT_OPTION_DEFAULTS } from "./content-options.ts";
 
@@ -56,6 +56,7 @@ export const OPTION_DEFAULTS = {
   // network to decide a name, until asked.
   appendMimeExtension: false,
   convertImages: IMAGE_CONVERSION.OFF,
+  convertImagesQuality: DEFAULT_JPEG_QUALITY,
   fetchViaFetch: false,
   fallbackFetch: true,
   includeFetchCredentials: true,

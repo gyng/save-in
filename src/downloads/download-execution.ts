@@ -303,9 +303,9 @@ const acquireForSave = async (
   const { state } = plan;
   // Decided first: acquisition consumes the loader and object-URL ownership
   // that tell a page's image from a file this extension generated.
-  const format = await plannedImageConversion(state);
+  const target = await plannedImageConversion(state);
   const acquired = await acquireDownloadUrl(plan, signal, requestId);
-  if (!format) return { plan, acquired };
+  if (!target) return { plan, acquired };
 
   let candidate = acquired;
   if (!acquired.ownedObjectUrl && !acquired.offscreenRequestId) {
@@ -320,7 +320,7 @@ const acquireForSave = async (
     );
     if (candidate.source !== "fetched") return { plan, acquired };
   }
-  const converted = await convertAcquiredImage(state, candidate, format);
+  const converted = await convertAcquiredImage(state, candidate, target);
   if (signal.aborted) {
     await releaseAcquiredDownload(converted?.acquired ?? candidate);
     throwIfAborted(signal);

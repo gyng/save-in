@@ -21,6 +21,7 @@ export interface E2EStoredOptionValues {
   contentClickToSaveCombo: string | number;
   contentClickToSaveLongPressMs: string | number;
   convertImages: "off" | "png" | "jpeg";
+  convertImagesQuality: string | number;
   externalDownloadAllowlist: string;
   fallbackFetch: boolean;
   fetchViaFetch: boolean;
@@ -63,10 +64,15 @@ export interface E2EStoredOptionValues {
 
 export interface E2ERuntimeOptionValues extends Omit<
   E2EStoredOptionValues,
-  "autoDownloadMaxPerPage" | "contentClickToSaveLongPressMs" | "filenamePatterns" | "notifyDuration"
+  | "autoDownloadMaxPerPage"
+  | "contentClickToSaveLongPressMs"
+  | "convertImagesQuality"
+  | "filenamePatterns"
+  | "notifyDuration"
 > {
   autoDownloadMaxPerPage: number;
   contentClickToSaveLongPressMs: number;
+  convertImagesQuality: number;
   notifyDuration: number;
 }
 

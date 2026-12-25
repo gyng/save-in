@@ -470,6 +470,7 @@ export const setupRoutingAutocomplete = (keywords: RoutingKeywords) => {
     "into",
     "fetch",
     "rename",
+    "convert",
     "capture",
     "capturegroups",
     "exclude",

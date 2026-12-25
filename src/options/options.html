@@ -956,8 +956,9 @@ Save In syntax:
 - Common matchers include filename:, finalfilename:, actualfileext:, mime:, sourceurl:, sourcedomain:, sourcerootdomain:, sourcekind:, gesture:, keys:, css:, pageurl:, pagedomain:, pagerootdomain:, referrerurl:, referrerdomain:, pagetitle:, context:, and mediatype:.
 - Add /i to a matcher name for case-insensitive matching, for example filename/i: \.pdf$. Regex flags are allowed only on matcher names and rename:.
 - Every saving rule must contain exactly one into: clause. Its value is a relative destination or filename template and cannot contain .. path components.
-- To stop processing without saving, replace into: with exclude: true. An exclusion must contain at least one matcher and cannot contain after:, capture:, capturegroups:, fetch:, or rename:.
+- To stop processing without saving, replace into: with exclude: true. An exclusion must contain at least one matcher and cannot contain after:, capture:, capturegroups:, convert:, fetch:, or rename:.
 - Add after: close-tab to a destination rule to close the source tab only after the browser accepts a user-initiated save. Automatic Page Sources rules cannot close tabs.
+- Add convert: png, convert: jpeg, or convert: jpeg 80 (quality 1 to 100) to a destination rule to save still WebP and AVIF images in that format, or convert: off to keep them. It overrides the user's setting. Do not combine it with finalfilename:.
 - End into: with / to move the file while preserving its resolved filename.
 - Otherwise include :filename: unless the goal explicitly requests renaming.
 - To name a save after text on its page, add one pagetext: clause with a CSS selector for the element and use :pagetext: in into: or rename:. The rule matches only when that element exists on the top-level page and contains text. Use at most one pagetext: clause in a rule and 64 across the configuration.
@@ -2908,6 +2909,22 @@ Explain each rule briefly, check for regex and path mistakes, then provide one f
             __MSG_o_cConvertImagesHelp__
           </div>
         </div>
+        <div class="advanced-option-row advanced-field-option convert-quality-option">
+          <label>
+            <span>__MSG_o_cConvertImagesQuality__</span>
+            <input
+              type="number"
+              id="convertImagesQuality"
+              min="1"
+              max="100"
+              step="1"
+              aria-describedby="convertImagesQualityHelp"
+            />
+          </label>
+          <div class="caption advanced-option-help" id="convertImagesQualityHelp">
+            __MSG_o_cConvertImagesQualityHelp__
+          </div>
+        </div>
 
         <div class="background-fetch-options">
           <div class="advanced-option-row advanced-checkbox-option">
@@ -4123,6 +4140,16 @@ Explain each rule briefly, check for regex and path mistakes, then provide one f
                 </td>
                 <td><code>close-tab</code></td>
                 <td>__MSG_routeActionCloseTab__.</td>
+              </tr>
+              <tr>
+                <td><code class="click-to-copy" data-copy-value="convert: png">convert:</code></td>
+                <td>
+                  <code>png</code>
+                  <code>jpeg</code>
+                  <code>jpeg 80</code>
+                  <code>off</code>
+                </td>
+                <td>__MSG_routeActionConvert__</td>
               </tr>
               <tr>
                 <td>

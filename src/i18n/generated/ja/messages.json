@@ -718,6 +718,27 @@
   "o_cConvertImagesHelp": {
     "message": "静止画に適用されます。アニメーション画像と変換できない画像は元の形式のまま保存されます。JPEG では透明な部分が白になります。カメラや位置情報などの埋め込み情報は残りません。変換のため、Save In が各画像を取得します。"
   },
+  "o_cConvertImagesQuality": {
+    "message": "JPEG の画質"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "1～100 で指定します。値が大きいほど画質が良く、ファイルも大きくなります。ルーティングルールで個別に指定することもできます。"
+  },
+  "routeActionConvert": {
+    "message": "WebP と AVIF の静止画を、オプションで選んだ形式ではなくこの形式で保存します。jpeg の後に 1～100 の画質を付けられます。off は元の形式のまま保存します。"
+  },
+  "routeVisualConvertLabel": {
+    "message": "画像を変換"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "ルール $RULE$: 画像の変換先",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "失敗したダウンロードを Save In で再試行"
   },

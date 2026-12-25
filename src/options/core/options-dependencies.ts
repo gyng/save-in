@@ -34,6 +34,15 @@ export const setupOptionDependencies = () => {
     const control = document.getElementById("convertImages");
     return control instanceof HTMLSelectElement && control.value !== "off";
   };
+  // A rule's bare "convert: jpeg" uses this quality even while the option is off.
+  const usesOptionQuality = () => {
+    const format = document.getElementById("convertImages");
+    const rules = document.getElementById("filenamePatterns");
+    return (
+      (format instanceof HTMLSelectElement && format.value === "jpeg") ||
+      (rules instanceof HTMLTextAreaElement && /^\s*convert:\s*jpeg\s*$/im.test(rules.value))
+    );
+  };
   const dependencies: Dependency[] = [
     // Not click-to-save's Apply or Add gesture buttons: shortcut-options.ts
     // enables those only for an unapplied change or a free gesture. This list
@@ -117,6 +126,12 @@ export const setupOptionDependencies = () => {
       when: () => checked("fallbackFetch") || checked("fetchViaFetch") || convertsImages(),
     },
     {
+      parent: "convertImages",
+      watches: ["filenamePatterns"],
+      children: ["convertImagesQuality"],
+      when: usesOptionQuality,
+    },
+    {
       parent: "browserDownloadFiltersEnabled",
       children: ["browserDownloadFilter", "browserDownloadExcludeFilter"],
     },
@@ -148,7 +163,12 @@ export const setupOptionDependencies = () => {
     });
   };
   [...new Set(dependencies.flatMap(({ parent, watches = [] }) => [parent, ...watches]))].forEach(
-    (id) => disableableControl(id)?.addEventListener("change", update),
+    (id) => {
+      const control = disableableControl(id);
+      // The visual rule editor writes the rules text and reports it as input.
+      const event = control instanceof HTMLTextAreaElement ? "input" : "change";
+      control?.addEventListener(event, update);
+    },
   );
   update();
   return update;

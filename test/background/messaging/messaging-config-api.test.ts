@@ -65,7 +65,7 @@ describe("config API", () => {
     expect(vocabularyResponse.mock.calls[0]![0]!.body).toMatchObject({
       matchers: expect.any(Array),
       variables: [":date:", ":year:"],
-      routingActions: ["exclude: true", "after: close-tab"],
+      routingActions: ["exclude: true", "after: close-tab", "convert: png"],
       automaticMatchers: expect.arrayContaining(["pagedomain", "sourcekind", "mediatype"]),
       automaticContext: "auto",
       sourceKinds: expect.arrayContaining(["image", "document", "link"]),

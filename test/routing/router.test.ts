@@ -975,6 +975,14 @@ describe("filename rewrite and routing", () => {
         "filename: x\nafter: later\ninto: x",
         "filename: x\nafter: close-tab\nafter: close-tab\ninto: x",
         "context: ^auto$\npageurl: example\nsourcekind: image\nafter: close-tab\ninto: x",
+        "filename: x\nconvert: webp\ninto: x",
+        "filename: x\nconvert: jpeg 0\ninto: x",
+        "filename: x\nconvert: jpeg best\ninto: x",
+        "filename: x\nconvert: jpeg 101\ninto: x",
+        "filename: x\nconvert: png 80\ninto: x",
+        "filename: x\nconvert: png\nconvert: off\ninto: x",
+        "filename: x\nconvert: png\nexclude: true",
+        "finalfilename: x\nconvert: png\ninto: x",
       ]) {
         diagnostics = { filenamePatterns: [], paths: [] };
         expect(router.parseRules(source)).toEqual([]);
@@ -984,6 +992,17 @@ describe("filename rewrite and routing", () => {
       diagnostics = { filenamePatterns: [], paths: [] };
       expect(router.parseRules("disabled: true\nfilename: x\nexclude: true")).toEqual([]);
       expect(diagnostics.filenamePatterns).toEqual([]);
+    });
+
+    test.each([
+      ["png", { format: "png" }],
+      ["JPEG", { format: "jpeg" }],
+      ["jpeg 80", { format: "jpeg", quality: 80 }],
+      ["off", { format: "off" }],
+    ])("a matched convert: %s clause reaches the pipeline", (value, conversion) => {
+      const rules = router.parseRules(`filename: x\nconvert: ${value}\ninto: images/`);
+      expect(router.matchRulesDetailed(rules, { filename: "x" })).toMatchObject({ conversion });
+      expect(router.matchRulesDetailed(rules, { filename: "y" })).toBeNull();
     });
 
     test("accepts disabled false and rejects other control values", () => {

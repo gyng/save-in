@@ -13,7 +13,7 @@ into: images/:filename:
 ```
 
 An exclusion must have at least one matcher. It cannot contain `into:`,
-`capture:`, `capturegroups:`, `fetch:`, `rename:`, or `after:`. Put narrow
+`capture:`, `capturegroups:`, `convert:`, `fetch:`, `rename:`, or `after:`. Put narrow
 exclusions before broader destinations. For an ordinary browser download that
 has already started, exclusion leaves the browser's download unchanged; it does
 not cancel it. Chrome learns a Save In download's `finalfilename:` only during
@@ -54,6 +54,9 @@ open.
 Automatic rules cannot use `after: close-tab`: unattended source discovery must not
 close a page. Ordinary browser-download routing also ignores post-save tab
 actions because it has no source tab to act on.
+
+A destination rule can also choose an image format with `convert: png`,
+`convert: jpeg 80`, or `convert: off`; see [Converting images](IMAGE-CONVERSION.md).
 
 ## Page details for browser downloads
 

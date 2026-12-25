@@ -1,3 +1,4 @@
+import { parseImageConversionRule } from "../shared/image-conversion.ts";
 import { RULE_TYPES } from "../shared/constants.ts";
 import { matcherFunctions } from "./matchers.ts";
 import { routingPorts } from "./ports.ts";
@@ -202,6 +203,7 @@ const clauseAcceptsRegexFlags = (line: RoutingRuleNode["clauses"][number]): bool
     "after",
     "capture",
     "capturegroups",
+    "convert",
     "css",
     "pagetext",
     "disabled",
@@ -372,6 +374,19 @@ const parseSemanticRule = (
       }
       return { name, value: "close-tab", type: RULE_TYPES.ACTION };
     }
+    if (name === "convert") {
+      const conversion = parseImageConversionRule(rawValue);
+      if (!conversion) {
+        appendError(
+          errors,
+          routingPorts.getMessage("ruleBadClause"),
+          "convert must be off, png, jpeg, or jpeg with a quality from 1 to 100",
+          line.valueSpan,
+        );
+        return false;
+      }
+      return { name, value: rawValue.trim(), conversion, type: RULE_TYPES.ACTION };
+    }
     if (name === "rename") {
       const parts = splitRenameValue(rawValue);
       if (!parts) {
@@ -510,9 +525,34 @@ const parseSemanticRule = (
     );
     return false;
   }
+  const convertNodes = lines.filter((line) => line.name === "convert");
+  const convertNode = convertNodes[0];
+  const extraConvertNode = convertNodes[1];
+  if (extraConvertNode) {
+    appendError(
+      errors,
+      routingPorts.getMessage("ruleBadClause"),
+      "convert may appear only once",
+      extraConvertNode.span,
+    );
+    return false;
+  }
+  if (convertNode && lines.some((line) => line.name === "finalfilename")) {
+    // As with fetch: below, Chrome learns finalfilename only once the original
+    // bytes are already downloading, too late to convert them.
+    appendError(
+      errors,
+      routingPorts.getMessage("ruleBadClause"),
+      "convert cannot be combined with finalfilename",
+      convertNode.span,
+    );
+    return false;
+  }
   if (exclusionNodes.length === 1) {
     const incompatible = lines.find((line) =>
-      ["after", "capture", "capturegroups", "fetch", "into", "rename"].includes(line.name),
+      ["after", "capture", "capturegroups", "convert", "fetch", "into", "rename"].includes(
+        line.name,
+      ),
     );
     if (incompatible) {
       appendError(

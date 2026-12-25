@@ -9,6 +9,10 @@ export const IMAGE_CONVERSION = {
 } as const;
 export type ImageConversion = (typeof IMAGE_CONVERSION)[keyof typeof IMAGE_CONVERSION];
 export type ImageConversionFormat = Exclude<ImageConversion, "off">;
+// Quality is a percentage and only JPEG reads it.
+export type ImageConversionTarget = { format: ImageConversionFormat; quality: number };
+// A rule's convert: clause. An omitted quality leaves the option's in force.
+export type ImageConversionRule = { format: ImageConversion; quality?: number };
 export type ConvertedImageExtension = "png" | "jpg";
 
 export const isImageConversionFormat = (value: unknown): value is ImageConversionFormat =>
@@ -17,8 +21,25 @@ export const isImageConversionFormat = (value: unknown): value is ImageConversio
 export const isConvertedImageExtension = (value: unknown): value is ConvertedImageExtension =>
   value === "png" || value === "jpg";
 
+export const DEFAULT_JPEG_QUALITY = 92;
+
+export const isImageQuality = (value: unknown): value is number =>
+  typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 100;
+
+// "off", "png", "jpeg", or "jpeg 80".
+export const parseImageConversionRule = (raw: string): ImageConversionRule | null => {
+  const [format, quality, ...rest] = raw.trim().toLowerCase().split(/\s+/);
+  if (rest.length || (format !== IMAGE_CONVERSION.OFF && !isImageConversionFormat(format))) {
+    return null;
+  }
+  if (quality === undefined) return { format };
+  const parsed = /^\d{1,3}$/.test(quality) ? Number(quality) : NaN;
+  return format === IMAGE_CONVERSION.JPEG && isImageQuality(parsed)
+    ? { format, quality: parsed }
+    : null;
+};
+
 const HEADER_BYTES = 4096;
-const JPEG_QUALITY = 0.92;
 // Four bytes per pixel, held twice while drawing. Past this the original is
 // worth more than the risk of the browser killing the background.
 const MAX_PIXELS = 100_000_000;
@@ -68,7 +89,7 @@ const stillImageType = (header: Uint8Array): "image/webp" | "image/avif" | null 
 // decoder or encoder failure rejects, and callers treat it the same way.
 export const convertImageBlob = async (
   blob: Blob,
-  format: ImageConversionFormat,
+  { format, quality }: ImageConversionTarget,
 ): Promise<{ blob: Blob; extension: ConvertedImageExtension } | null> => {
   const type = stillImageType(new Uint8Array(await blob.slice(0, HEADER_BYTES).arrayBuffer()));
   if (!type) return null;
@@ -86,7 +107,7 @@ export const convertImageBlob = async (
     }
     context.drawImage(bitmap, 0, 0);
     const outputType = `image/${format}`;
-    const converted = await canvas.convertToBlob({ type: outputType, quality: JPEG_QUALITY });
+    const converted = await canvas.convertToBlob({ type: outputType, quality: quality / 100 });
     if (converted.type !== outputType) return null;
     return { blob: converted, extension: format === IMAGE_CONVERSION.PNG ? "png" : "jpg" };
   } finally {

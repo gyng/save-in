@@ -1,3 +1,4 @@
+import type { ImageConversionRule } from "../shared/image-conversion.ts";
 import { RULE_TYPES } from "../shared/constants.ts";
 import type { ContentFetchResult } from "../shared/content-fetch-types.ts";
 import type { LazyDownloadMetadata } from "../shared/lazy-download-metadata.ts";
@@ -172,7 +173,13 @@ export type PostSaveActionClause = {
   value: "close-tab";
   type: typeof RULE_TYPES.ACTION;
 };
-export type RoutingActionClause = ExcludeClause | PostSaveActionClause;
+export type ConvertClause = {
+  name: "convert";
+  value: string;
+  conversion: ImageConversionRule;
+  type: typeof RULE_TYPES.ACTION;
+};
+export type RoutingActionClause = ExcludeClause | PostSaveActionClause | ConvertClause;
 export type RuleClause =
   | MatcherClause
   | CaptureClause

@@ -1505,6 +1505,7 @@ describe("onDeterminingFilename listener (Chrome)", () => {
         id: "recovery-final-url",
         state: { info: {} },
         renameTemplate: { find: "recovered", flags: "", replacement: "renamed" },
+        convertedExtension: "png",
       },
     };
     freshOptions.filenamePatterns = [[{ name: "actualfileext" }]] as any;
@@ -1552,6 +1553,8 @@ describe("onDeterminingFilename listener (Chrome)", () => {
     // The persisted rename transform survives the recovery record round-trip
     // and is re-expanded before the final path settles.
     const finalized = vi.mocked(freshDownload.finalizeFullPath).mock.calls[0]![0]!;
+    // So does a finished image conversion: the bytes are already PNG.
+    expect(finalized.scratch?.convertedExtension).toBe("png");
     expect(finalized.scratch?.renameTemplate).toEqual({
       find: "recovered",
       flags: "",

@@ -392,6 +392,7 @@ describe("setupRoutingAutocomplete wiring", () => {
       "after",
       "fetch",
       "rename",
+      "convert",
       "capture",
       "capturegroups",
       "filename",

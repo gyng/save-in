@@ -44,4 +44,31 @@ describe("offscreen blob assembly client", () => {
       );
     },
   );
+
+  test("returns a converted image, or null when the original was kept", async () => {
+    sendMessage.mockResolvedValueOnce({ blobUrl: "blob:converted", converted: "jpg" });
+    const target = { format: "jpeg", quality: 80 } as const;
+    await expect(OffscreenClient.convertImage("r", target)).resolves.toEqual({
+      blobUrl: "blob:converted",
+      extension: "jpg",
+    });
+    expect(sendMessage).toHaveBeenCalledWith({
+      type: "OFFSCREEN_IMAGE_CONVERT",
+      requestId: "r",
+      ...target,
+    });
+
+    sendMessage.mockResolvedValueOnce({});
+    await expect(OffscreenClient.convertImage("r", target)).resolves.toBeNull();
+  });
+
+  test.each([
+    [undefined, "offscreen image conversion failed"],
+    [{ error: "Error: corrupt" }, "Error: corrupt"],
+  ])("rejects a failed conversion: %j", async (response, message) => {
+    sendMessage.mockResolvedValue(response);
+    await expect(OffscreenClient.convertImage("r", { format: "png", quality: 92 })).rejects.toThrow(
+      message,
+    );
+  });
 });

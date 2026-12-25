@@ -65,10 +65,14 @@ const releaseBlob = (requestId: string): boolean => {
 const convertHeldImage = async ({
   requestId,
   format,
+  quality,
 }: OffscreenImageConvertRequest): Promise<OffscreenFetchResponse> => {
   const originalUrl = blobUrls.get(requestId);
   if (!originalUrl) return { error: "offscreen image is no longer held" };
-  const converted = await convertImageBlob(await (await fetch(originalUrl)).blob(), format);
+  const converted = await convertImageBlob(await (await fetch(originalUrl)).blob(), {
+    format,
+    quality,
+  });
   if (!converted) return {};
   // A cancel during the conversion already released the original; a new URL
   // stored now would have no owner left to release it.

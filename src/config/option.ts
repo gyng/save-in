@@ -131,6 +131,8 @@ export const OptionsManagement: OptionsManagementApi = {
       "Append a file extension from the server's Content-Type when the filename has none.",
     convertImages:
       "Convert saved still WebP and AVIF images to png or jpeg (off, png, or jpeg); others keep their format.",
+    convertImagesQuality:
+      "JPEG quality for converted images, 1 to 100; a rule's convert: clause can override it.",
     fetchViaFetch: "Download via the Fetch API instead of the downloads API.",
     fallbackFetch: "Retry a failed download once via a background fetch.",
     includeFetchCredentials:

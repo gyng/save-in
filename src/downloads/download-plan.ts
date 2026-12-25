@@ -234,6 +234,7 @@ export const resolveDownloadPlan = async (
     if (match?.outcome === "exclude") {
       state.scratch.routeOutcome = "exclude";
       delete state.scratch.routeTabAction;
+      delete state.scratch.routeConversion;
       delete state.scratch.renameTemplate;
       downloadRuntime.forgetPendingState(state);
       return null;
@@ -246,6 +247,9 @@ export const resolveDownloadPlan = async (
       match !== null && (match.fetch !== null || !isRenameOnlyEligibleMatch(match));
     if (match?.tabAction) state.scratch.routeTabAction = match.tabAction;
     else delete state.scratch.routeTabAction;
+    if (match?.outcome === "route" && match.conversion) {
+      state.scratch.routeConversion = match.conversion;
+    } else delete state.scratch.routeConversion;
     if (match?.rename) state.scratch.renameTemplate = match.rename;
     else delete state.scratch.renameTemplate;
   }

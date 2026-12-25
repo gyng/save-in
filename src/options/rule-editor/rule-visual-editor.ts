@@ -21,6 +21,9 @@ import {
   updateRoutingClause,
   type VisualRoutingRule,
 } from "./rule-visual-editor-model.ts";
+import { createConvertControls } from "./rule-convert-controls.ts";
+import { parseImageConversionRule } from "../../shared/image-conversion.ts";
+import { ROUTING_ACTION_VALUES } from "../../routing/action-values.ts";
 import { clauseGroup, sortClauses, sortVariables } from "../core/vocabulary-groups.ts";
 import { isAutomaticRuleClauses } from "../../routing/automatic-rule.ts";
 import {
@@ -437,7 +440,9 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
               : clause.kind === "action"
                 ? clause.name === "exclude"
                   ? "⊘"
-                  : "✓"
+                  : clause.name === "convert"
+                    ? "◩"
+                    : "✓"
                 : "if";
     marker.setAttribute("aria-hidden", "true");
     row.append(marker);
@@ -465,12 +470,15 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
             : clause.kind === "action"
               ? clause.name === "exclude"
                 ? localize("routeActionOutcome", "Rule outcome")
-                : localize("routeActionAfterSave", "After saving")
+                : clause.name === "convert"
+                  ? localize("routeVisualConvertLabel", "Convert images")
+                  : localize("routeActionAfterSave", "After saving")
               : clause.name;
       row.append(name);
     }
 
-    if (clause.kind === "action") {
+    // Unlike the fixed actions, convert: has a value to choose.
+    if (clause.kind === "action" && clause.name !== "convert") {
       const actionValue = document.createElement("span");
       actionValue.className = "rule-clause-value rule-clause-action-value";
       actionValue.textContent =
@@ -489,6 +497,55 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
         );
         row.append(remove);
       }
+      activateRowOnClick(row);
+      return row;
+    }
+
+    const appendRemove = (): void => {
+      if (clause.kind === "destination") return;
+      const remove = button(
+        "×",
+        "delete-clause",
+        conditionNumber === undefined
+          ? localize("routeVisualDeleteCondition", "Delete condition")
+          : contextualLabel(
+              localize(
+                "routeVisualDeleteConditionAccessible",
+                "Delete condition $CONDITION$ from rule $RULE$",
+                [rule.index + 1, conditionNumber],
+              ),
+              rule.index + 1,
+              conditionNumber,
+            ),
+      );
+      remove.addEventListener("click", () => {
+        commit(deleteRoutingClause(textarea.value, rule.index, clause.index));
+        focusInRule(rule.index, ".rule-editor-add-condition");
+      });
+      row.append(remove);
+    };
+
+    const conversion = clause.name === "convert" && parseImageConversionRule(clause.value);
+    if (conversion) {
+      row.append(
+        createConvertControls(
+          conversion,
+          contextualLabel(
+            localize(
+              "routeVisualConvertAccessible",
+              "Rule $RULE$: convert images to",
+              rule.index + 1,
+            ),
+            rule.index + 1,
+          ),
+          (next) =>
+            commit(
+              updateRoutingClause(textarea.value, rule.index, clause.index, { value: next }),
+              false,
+            ),
+        ),
+      );
+      appendRemove();
       activateRowOnClick(row);
       return row;
     }
@@ -602,28 +659,7 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
       row.append(insensitive);
     }
 
-    if (clause.kind !== "destination") {
-      const remove = button(
-        "×",
-        "delete-clause",
-        conditionNumber === undefined
-          ? localize("routeVisualDeleteCondition", "Delete condition")
-          : contextualLabel(
-              localize(
-                "routeVisualDeleteConditionAccessible",
-                "Delete condition $CONDITION$ from rule $RULE$",
-                [rule.index + 1, conditionNumber],
-              ),
-              rule.index + 1,
-              conditionNumber,
-            ),
-      );
-      remove.addEventListener("click", () => {
-        commit(deleteRoutingClause(textarea.value, rule.index, clause.index));
-        focusInRule(rule.index, ".rule-editor-add-condition");
-      });
-      row.append(remove);
-    }
+    appendRemove();
     activateRowOnClick(row);
     return row;
   };
@@ -830,6 +866,34 @@ export const setupRuleVisualEditor = (options: RuleVisualEditorOptions = {}): vo
       closeActions();
     });
     actionsMenu.append(excludeToggle);
+    // The parser rejects a second convert:, and one beside finalfilename:.
+    if (
+      !exclusion &&
+      !rule.clauses.some((clause) => ["convert", "finalfilename"].includes(clause.name))
+    ) {
+      const convert = button(
+        localize("routeVisualConvertLabel", "Convert images"),
+        "add-convert",
+        localize("routeVisualConvertLabel", "Convert images"),
+      );
+      convert.disabled = !rule.editable;
+      convert.addEventListener("click", () => {
+        commit(
+          addRoutingClause(textarea.value, rule.index, {
+            name: "convert",
+            value: ROUTING_ACTION_VALUES.convert,
+          }),
+        );
+        closeActions();
+        const selector = 'select[name="routing-convert-format"]';
+        focusInRule(rule.index, selector);
+        cards
+          .querySelector(`.rule-editor-card[data-rule-index="${rule.index}"] ${selector}`)
+          ?.closest(".rule-clause-row")
+          ?.classList.add("path-editor-row-flash");
+      });
+      actionsMenu.append(convert);
+    }
     if (!automatic && !exclusion) {
       const postSaveAction = button(
         closeTab

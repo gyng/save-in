@@ -1,4 +1,5 @@
 import { ROUTING_ACTION_VALUES, routingActionValue } from "../../routing/action-values.ts";
+import { parseImageConversionRule } from "../../shared/image-conversion.ts";
 import { isSelectorMatcherName } from "../../routing/rule-types.ts";
 import {
   parseRoutingRuleAst,
@@ -142,7 +143,9 @@ const supportsActionValues = (clauses: RoutingClauseNode[]): boolean =>
   clauses.every(
     (clause) =>
       clause.clauseKind !== "action" ||
-      clause.value.trim().toLowerCase() === routingActionValue(clause.name),
+      (clause.name === "convert"
+        ? parseImageConversionRule(clause.value) !== null
+        : clause.value.trim().toLowerCase() === routingActionValue(clause.name)),
   );
 
 export const parseVisualRoutingRules = (source: string): VisualRoutingDocument => {
@@ -307,10 +310,10 @@ export const addRoutingClause = (
   clause: NewRoutingClause,
 ): string => {
   const { unit } = editableRule(source, ruleIndex);
-  // Output and action clauses follow matchers. fetch:, rename:, and after: stay
+  // Output and action clauses follow matchers. fetch:, rename:, convert:, and after: stay
   // next to into:, while a new matcher also stays before a terminal exclude:.
   const name = clause.name.trim().toLowerCase();
-  const anchorsToDestination = name === "fetch" || name === "rename" || name === "after";
+  const anchorsToDestination = ["fetch", "rename", "convert", "after"].includes(name);
   const before = unit.rule.clauses.find((candidate) =>
     anchorsToDestination
       ? candidate.clauseKind === "destination"
@@ -418,7 +421,7 @@ const isExcludeIncompatible = (clause: RoutingClauseNode): boolean =>
   clause.clauseKind === "capture" ||
   clause.clauseKind === "fetch" ||
   clause.clauseKind === "rename" ||
-  (clause.clauseKind === "action" && clause.name === "after");
+  (clause.clauseKind === "action" && clause.name !== "exclude");
 
 // An exclusion needs a matcher to be valid. Without one, stripping the last
 // incompatible clause deletes the whole rule, and the re-read by index would

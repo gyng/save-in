@@ -123,7 +123,7 @@ describe("image conversion", () => {
   };
   const convert = async (requestId: string): Promise<unknown> => {
     const sendResponse = vi.fn();
-    const message = { type: "OFFSCREEN_IMAGE_CONVERT", requestId, format: "png" };
+    const message = { type: "OFFSCREEN_IMAGE_CONVERT", requestId, format: "png", quality: 92 };
     expect(capturedListener()(message, {} as chrome.runtime.MessageSender, sendResponse)).toBe(
       true,
     );

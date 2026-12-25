@@ -2229,6 +2229,8 @@ export const runImageConversionScenario = async ({ control, waitForDownloads, fi
     { id: "still", source: STILL_WEBP, type: "webp", format: "png", saved: "png" },
     { id: "photo", source: STILL_AVIF, type: "avif", format: "jpeg", saved: "jpg" },
     { id: "animated", source: ANIMATED_WEBP, type: "webp", format: "png", saved: "webp" },
+    // The rule decides here: the option is off.
+    { id: "ruled", source: STILL_WEBP, type: "webp", format: "off", rule: "jpeg 60", saved: "jpg" },
   ];
   const server = http.createServer((req, res) => {
     const found = cases.find(({ id }) => req.url?.includes(`-${id}.`));
@@ -2240,10 +2242,11 @@ export const runImageConversionScenario = async ({ control, waitForDownloads, fi
   const previous = await control.storage.local.get(optionKeys);
 
   try {
-    for (const { id, source, type, format, saved } of cases) {
+    for (const { id, source, type, format, rule, saved } of cases) {
+      const convert = rule ? `convert: ${rule}\n` : "";
       await control.options.set({
-        convertImages: /** @type {"png" | "jpeg"} */ (format),
-        filenamePatterns: "actualfileext: ^(webp|avif)$\ninto: e2e/converted/:filename:",
+        convertImages: /** @type {"off" | "png" | "jpeg"} */ (format),
+        filenamePatterns: `actualfileext: ^(webp|avif)$\n${convert}into: e2e/converted/:filename:`,
       });
       const name = `${filename}-${id}`;
       const url = `http://127.0.0.1:${port}/${name}.${type}`;

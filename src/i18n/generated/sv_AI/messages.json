@@ -1143,6 +1143,27 @@
   "o_cConvertImagesHelp": {
     "message": "Gäller stillbilder. Animerade bilder och bilder som inte kan konverteras behåller sitt ursprungliga format. Genomskinliga områden blir vita i JPEG. Inbäddade uppgifter, som kamera eller plats, behålls inte. Save In hämtar varje bild för att konvertera den."
   },
+  "o_cConvertImagesQuality": {
+    "message": "JPEG-kvalitet"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "Från 1 till 100. Högre värden ser bättre ut och ger större filer. En routningsregel kan ange ett eget värde."
+  },
+  "routeActionConvert": {
+    "message": "Sparar WebP- och AVIF-stillbilder i det här formatet i stället för det som valts i Alternativ. Efter jpeg kan en kvalitet från 1 till 100 anges; off behåller originalet."
+  },
+  "routeVisualConvertLabel": {
+    "message": "Konvertera bilder"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "Regel $RULE$: konvertera bilder till",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "Försök misslyckade nedladdningar igen via Save In"
   },

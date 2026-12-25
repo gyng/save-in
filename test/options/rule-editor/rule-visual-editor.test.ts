@@ -568,6 +568,54 @@ describe("routing visual editor", () => {
     expect(document.querySelector(".rule-clause-action")).toBeNull();
   });
 
+  test("shows the quality from Options where a rule sets none", () => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<input type="number" id="convertImagesQuality" value="75">',
+    );
+    element<HTMLTextAreaElement>("#filenamePatterns").value =
+      "filename: x\nconvert: jpeg\ninto: images/";
+    setupRuleVisualEditor({ matchers: ["filename"] });
+    expect(element<HTMLInputElement>('[name="routing-convert-quality"]').placeholder).toBe("75");
+  });
+
+  test("adds image conversion to a rule and edits its format and quality", () => {
+    setupRuleVisualEditor({ matchers: ["filename"] });
+    const textarea = element<HTMLTextAreaElement>("#filenamePatterns");
+    const rule = (convert: string) =>
+      `filename/i: \\.jpg$\nconvert: ${convert}\ninto: images/:filename:`;
+
+    element<HTMLButtonElement>('[data-rule-action="add-convert"]').click();
+    expect(textarea.value).toBe(rule("png"));
+    expect(document.querySelector('[data-rule-action="add-convert"]')).toBeNull();
+    const format = element<HTMLSelectElement>('[name="routing-convert-format"]');
+    const quality = element<HTMLInputElement>('[name="routing-convert-quality"]');
+    expect(document.activeElement).toBe(format);
+    expect(quality.closest("label")?.hidden).toBe(true);
+
+    format.value = "jpeg";
+    format.dispatchEvent(new Event("change"));
+    expect(textarea.value).toBe(rule("jpeg"));
+    expect(quality.closest("label")?.hidden).toBe(false);
+
+    const type = (value: string) => {
+      quality.value = value;
+      quality.dispatchEvent(new Event("input"));
+    };
+    type("80");
+    expect(textarea.value).toBe(rule("jpeg 80"));
+    // An impossible quality never reaches the rule, and leaving restores it.
+    type("800");
+    expect(textarea.value).toBe(rule("jpeg 80"));
+    quality.dispatchEvent(new Event("change"));
+    expect(quality.value).toBe("80");
+    type("");
+    expect(textarea.value).toBe(rule("jpeg"));
+
+    element<HTMLButtonElement>('.rule-clause-action [data-rule-action="delete-clause"]').click();
+    expect(textarea.value).toBe("filename/i: \\.jpg$\ninto: images/:filename:");
+  });
+
   test("converts a rule to an exclusion and back from the rule menu", () => {
     setupRuleVisualEditor({ matchers: ["filename"] });
     const textarea = element<HTMLTextAreaElement>("#filenamePatterns");

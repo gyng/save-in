@@ -307,6 +307,7 @@ test("groups Advanced into navigable sections with described controls", () => {
     ["replacementChar", "replacementCharHelp"],
     ["appendMimeExtension", "appendMimeExtensionHelp"],
     ["convertImages", "convertImagesHelp"],
+    ["convertImagesQuality", "convertImagesQualityHelp"],
     ["fallbackFetch", "fallbackFetchHelp"],
     ["fetchViaFetch", "fetchViaFetchHelp"],
     ["includeFetchCredentials", "includeFetchCredentialsHelp"],

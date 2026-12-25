@@ -1,3 +1,4 @@
+import type { ImageConversionRule } from "../shared/image-conversion.ts";
 import { RULE_TYPES } from "../shared/constants.ts";
 import type { RenameTransform } from "./rename.ts";
 import type {
@@ -31,6 +32,8 @@ export type RuleEvaluation = {
   fetch: string | false;
   rename: RenameTransform | false;
   tabAction: "close" | false;
+  // Present only when the rule has a convert: clause.
+  conversion?: ImageConversionRule;
   // The page text the rule's pagetext: clause captured. It stays out of the
   // templates above: only the :pagetext: variable may place it, as one
   // sanitized path component.
@@ -46,6 +49,7 @@ export type RuleMatch =
       fetch: string | null;
       rename: RenameTransform | null;
       tabAction: "close" | null;
+      conversion?: ImageConversionRule;
       // Present only when the rule's pagetext: clause captured page text.
       pageText?: string | undefined;
     }
@@ -255,6 +259,7 @@ const runRule = (rule: RoutingRule, info: RoutingInfo, explain: boolean): RuleEv
   const captured = capture ? captureValues(capture) : null;
   const fetchClause = findFetchClause(rule);
   const renameClause = findRenameClause(rule);
+  const convertClause = rule.find((clause) => clause.name === "convert");
   const destination = substituteCaptures(destinationClause.value, captured);
   if (!destination || !isSafeRelativeDestination(destination)) return withoutDestination(clauses);
   return {
@@ -276,6 +281,9 @@ const runRule = (rule: RoutingRule, info: RoutingInfo, explain: boolean): RuleEv
     )
       ? "close"
       : false,
+    ...(convertClause && "conversion" in convertClause
+      ? { conversion: convertClause.conversion }
+      : {}),
     pageText: capturedPageText(clauses),
     clauses,
   };
@@ -318,6 +326,7 @@ export const matchRulesDetailed = (
         fetch: evaluation.fetch || null,
         rename: evaluation.rename || null,
         tabAction: evaluation.tabAction || null,
+        ...(evaluation.conversion ? { conversion: evaluation.conversion } : {}),
         ...(evaluation.pageText ? { pageText: evaluation.pageText } : {}),
       };
       if (isMatchEligible(match)) return match;

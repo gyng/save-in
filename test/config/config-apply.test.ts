@@ -72,6 +72,45 @@ test("persists exact whole-millisecond long-press durations", async () => {
   expect(storage.set).toHaveBeenCalledTimes(1);
 });
 
+test("accepts only a known image conversion format", async () => {
+  const storage = { get: vi.fn(), set: vi.fn(async () => undefined) };
+  const apply = (convertImages: unknown) =>
+    applyConfigSerialized(
+      { queue: Promise.resolve() },
+      storage,
+      { convertImages },
+      undefined,
+      vi.fn(async () => undefined),
+    );
+  await expect(apply("png")).resolves.toMatchObject({ rejected: [] });
+  await expect(apply("webp")).resolves.toMatchObject({
+    rejected: [{ name: "convertImages", reason: "invalid value" }],
+  });
+});
+
+test("accepts only a JPEG quality from 1 to 100", async () => {
+  const storage = { get: vi.fn(), set: vi.fn(async () => undefined) };
+  const apply = (convertImagesQuality: unknown) =>
+    applyConfigSerialized(
+      { queue: Promise.resolve() },
+      storage,
+      { convertImagesQuality },
+      undefined,
+      vi.fn(async () => undefined),
+    );
+
+  await expect(apply("80")).resolves.toEqual({
+    applied: { convertImagesQuality: 80 },
+    rejected: [],
+  });
+  for (const value of [0, 101, "", "high"]) {
+    await expect(apply(value)).resolves.toEqual({
+      applied: {},
+      rejected: [{ name: "convertImagesQuality", reason: "invalid value" }],
+    });
+  }
+});
+
 test("rejects unsafe automatic rules before writing configuration", async () => {
   const storage = { get: vi.fn(), set: vi.fn() };
   const reset = vi.fn();

@@ -1143,6 +1143,27 @@
   "o_cConvertImagesHelp": {
     "message": "Gilt für unbewegte Bilder. Animierte Bilder und Bilder, die sich nicht umwandeln lassen, behalten ihr ursprüngliches Format. Transparente Bereiche werden in JPEG weiß. Eingebettete Angaben wie Kamera oder Aufnahmeort gehen verloren. Save In ruft jedes Bild zum Umwandeln selbst ab."
   },
+  "o_cConvertImagesQuality": {
+    "message": "JPEG-Qualität"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "Von 1 bis 100. Höhere Werte sehen besser aus und ergeben größere Dateien. Eine Routing-Regel kann einen eigenen Wert festlegen."
+  },
+  "routeActionConvert": {
+    "message": "Speichert unbewegte WebP- und AVIF-Bilder in diesem Format statt in dem in den Optionen gewählten. Nach jpeg kann eine Qualität von 1 bis 100 stehen; off behält das Original bei."
+  },
+  "routeVisualConvertLabel": {
+    "message": "Bilder umwandeln"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "Regel $RULE$: Bilder umwandeln in",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "Fehlgeschlagene Downloads über Save In wiederholen"
   },

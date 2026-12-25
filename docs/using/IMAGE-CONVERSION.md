@@ -8,7 +8,7 @@ runs inside the browser; no image is sent anywhere.
 | ------------- | ------------------------------------------------------------------------------- |
 | Don't convert | Images are saved exactly as the site sent them (the default)                    |
 | PNG           | No further quality loss and transparency is kept, but files are often larger    |
-| JPEG          | Smaller files at 92% quality; transparent areas become white                    |
+| JPEG          | Smaller files; transparent areas become white. **JPEG quality** defaults to 92   |
 
 ## What is converted
 
@@ -26,7 +26,36 @@ only its first frame. So does any image that can't be fetched or decoded, or
 that has more than 100 million pixels. Those are downloaded as if the option
 were off.
 
-## With routing rules
+## Choosing the format in a rule
+
+A routing rule can carry one `convert:` clause. It overrides the setting for the
+saves that rule wins, so it works even while the setting is **Don't convert**:
+
+```text
+pagedomain: ^gallery\.example$
+convert: jpeg 80
+into: gallery/:filename:
+
+pagedomain: ^archive\.example$
+convert: off
+into: archive/:filename:
+```
+
+| Value              | Result                                             |
+| ------------------ | -------------------------------------------------- |
+| `convert: png`     | PNG                                                |
+| `convert: jpeg`    | JPEG at the **JPEG quality** set in Options        |
+| `convert: jpeg 80` | JPEG at quality 80; any whole number from 1 to 100 |
+| `convert: off`     | Keeps the original format                          |
+
+In the visual rule editor, choose **Convert images** from the rule's menu.
+
+Only still WebP and AVIF images are converted, whatever else the rule matches.
+Automatic rules can use `convert:`. It can't be combined with `exclude:`, or
+with `finalfilename:`, which Chrome learns only after the original image has
+started downloading.
+
+## How conversion meets the rest of a rule
 
 Rules see the original image. `mime:`, `fileext:`, and `:mimeext:` still say
 `webp`, and `:sha256:` is the hash of the file the site sent. The new extension
@@ -42,5 +71,5 @@ and other previews show the name before conversion.
   page instead.
 - With **Include website sign-in cookies** off, and in private windows, images
   behind a sign-in are saved in their original format.
-- Ordinary browser downloads are not converted, including those routed by Save
-  In, nor are saves retried after a network failure.
+- Ordinary browser downloads are not converted, even by a rule with `convert:`.
+  Nor are saves retried after a network failure.

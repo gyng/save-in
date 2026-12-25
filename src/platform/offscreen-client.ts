@@ -12,7 +12,7 @@ import type { ExtensionFetchCredentials } from "../shared/content-fetch-types.ts
 import {
   isConvertedImageExtension,
   type ConvertedImageExtension,
-  type ImageConversionFormat,
+  type ImageConversionTarget,
 } from "../shared/image-conversion.ts";
 
 type OffscreenClientApi = {
@@ -30,7 +30,7 @@ type OffscreenClientApi = {
   completeBlob: (requestId: string, mime: string) => Promise<string>;
   convertImage: (
     requestId: string,
-    format: ImageConversionFormat,
+    target: ImageConversionTarget,
   ) => Promise<{ blobUrl: string; extension: ConvertedImageExtension } | null>;
 };
 
@@ -168,11 +168,12 @@ export const OffscreenClient: OffscreenClientApi = {
 
   // Null when the document kept the original. The request ID still owns the
   // blob either way, so release() is unchanged.
-  convertImage: async (requestId, format) => {
+  convertImage: async (requestId, { format, quality }) => {
     const res: unknown = await chrome.runtime.sendMessage({
       type: MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT,
       requestId,
       format,
+      quality,
     });
     if (!isOffscreenFetchResponse(res)) throw new Error("offscreen image conversion failed");
     if (res.error) throw new Error(res.error);

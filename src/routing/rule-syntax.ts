@@ -27,7 +27,9 @@ fetch-clause     = "fetch:", [ " " ], http-template ;
 rename-clause    = "rename", [ "/", regex-flags ], ":", [ " " ], regex,
                    " -> ", template ;
 action-clause    = "exclude:", [ " " ], "true"
-                 | "after:", [ " " ], "close-tab" ;
+                 | "after:", [ " " ], "close-tab"
+                 | "convert:", [ " " ], ( "off" | "png" | "jpeg", [ " ", quality ] ) ;
+quality          = integer from 1 to 100 ;
 disabled-clause  = "disabled:", [ " " ], ( "true" | "false" ) ;
 regex-flags      = non-whitespace, { non-whitespace } ;
 comment-line     = optional-whitespace, "//", { character } ;
@@ -194,7 +196,7 @@ const clauseKind = (name: string): RoutingClauseNode["clauseKind"] =>
       ? "fetch"
       : name === "rename"
         ? "rename"
-        : name === "exclude" || name === "after"
+        : name === "exclude" || name === "after" || name === "convert"
           ? "action"
           : name === "capture" || name === "capturegroups"
             ? "capture"

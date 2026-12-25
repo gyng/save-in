@@ -305,4 +305,30 @@ describe("option dependencies", () => {
       expect(child.disabled).toBe(false);
     }
   });
+
+  test("offers the JPEG quality while the option or a rule relies on it", () => {
+    document.body.innerHTML = `
+      <select id="convertImages"><option>off</option><option>png</option><option>jpeg</option></select>
+      <input type="number" id="convertImagesQuality">
+      <textarea id="filenamePatterns"></textarea>`;
+    setupOptionDependencies();
+    const format = document.querySelector<HTMLSelectElement>("#convertImages")!;
+    const quality = document.querySelector<HTMLInputElement>("#convertImagesQuality")!;
+    const rules = document.querySelector<HTMLTextAreaElement>("#filenamePatterns")!;
+    const choose = (value: string) => {
+      format.value = value;
+      format.dispatchEvent(new Event("change"));
+      return !quality.disabled;
+    };
+    const write = (value: string) => {
+      rules.value = value;
+      rules.dispatchEvent(new Event("input"));
+      return !quality.disabled;
+    };
+    expect(quality.disabled).toBe(true);
+    expect(choose("jpeg")).toBe(true);
+    expect(choose("png")).toBe(false);
+    expect(write("filename: x\nconvert: jpeg 80\ninto: a/")).toBe(false);
+    expect(write("filename: x\nconvert: jpeg\ninto: a/")).toBe(true);
+  });
 });

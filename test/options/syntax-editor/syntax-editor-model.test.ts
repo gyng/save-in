@@ -315,6 +315,7 @@ describe("syntax editor model", () => {
         "capturegroups",
         "exclude",
         "after",
+        "convert",
         "css",
         "pagetext",
       ],

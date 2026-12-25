@@ -718,6 +718,27 @@
   "o_cConvertImagesHelp": {
     "message": "適用於靜態圖片。動畫圖片和無法轉換的圖片會保留原始格式。轉換為 JPEG 時，透明區域會變成白色。相機、位置等內嵌資訊不會保留。Save In 會擷取每張圖片以進行轉換。"
   },
+  "o_cConvertImagesQuality": {
+    "message": "JPEG 品質"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "數值為 1 到 100。數值越高，畫質越好，檔案也越大。路由規則可以單獨設定。"
+  },
+  "routeActionConvert": {
+    "message": "將靜態 WebP 和 AVIF 圖片儲存為此格式，而不使用選項中選擇的格式。jpeg 後可加上 1 到 100 的品質值；off 會保留原始格式。"
+  },
+  "routeVisualConvertLabel": {
+    "message": "轉換圖片"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "規則 $RULE$：圖片轉換為",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "透過 Save In 重試失敗的下載"
   },

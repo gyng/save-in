@@ -892,6 +892,7 @@ describe("insert menu targets its editor via data-insert-target", () => {
       "after:",
       "fetch:",
       "rename:",
+      "convert:",
       "capture:",
       "capturegroups:",
       "context:",

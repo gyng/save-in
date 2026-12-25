@@ -1,5 +1,9 @@
 import { MESSAGE_TYPES } from "./constants.ts";
-import { isImageConversionFormat, type ImageConversionFormat } from "./image-conversion.ts";
+import {
+  isImageConversionFormat,
+  isImageQuality,
+  type ImageConversionTarget,
+} from "./image-conversion.ts";
 
 // Which credentials an extension-owned fetch sends. The type is a fetch
 // contract, so it lives here with the rest of them; config/fetch-credentials.ts
@@ -51,10 +55,9 @@ export type OffscreenBlobCompleteRequest = {
   mime: string;
 };
 
-export type OffscreenImageConvertRequest = {
+export type OffscreenImageConvertRequest = ImageConversionTarget & {
   type: typeof MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT;
   requestId: string;
-  format: ImageConversionFormat;
 };
 
 export type OffscreenFetchResponse = {
@@ -121,7 +124,8 @@ export const isOffscreenImageConvertRequest = (
   isRecord(value) &&
   value.type === MESSAGE_TYPES.OFFSCREEN_IMAGE_CONVERT &&
   typeof value.requestId === "string" &&
-  isImageConversionFormat(value.format);
+  isImageConversionFormat(value.format) &&
+  isImageQuality(value.quality);
 
 export const isOffscreenFetchResponse = (value: unknown): value is OffscreenFetchResponse =>
   isRecord(value) &&

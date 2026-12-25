@@ -114,6 +114,40 @@
   max-inline-size: none;
 }
 
+.rule-convert-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.tab-panel .rule-clause-row .rule-convert-controls select {
+  inline-size: auto;
+}
+
+.rule-convert-quality {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  animation: rule-convert-quality-reveal var(--motion-duration-quick) ease-out;
+
+  & input {
+    margin: 0;
+    inline-size: 5rem;
+  }
+}
+
+/* Showing the field again restarts this, so choosing JPEG slides it in. */
+@keyframes rule-convert-quality-reveal {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
 .rule-clause-flag {
   grid-column: 4;
   /* Drop the global `p, label` bottom margin: it offsets the flag from the

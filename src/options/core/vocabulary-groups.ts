@@ -101,6 +101,7 @@ const CLAUSE_ORDER = [
   "after",
   "fetch",
   "rename",
+  "convert",
   "capture",
   "capturegroups",
   "context",
@@ -145,7 +146,7 @@ export const clauseGroup = (clause: string): ClauseGroup => {
   // fetch: chooses what gets downloaded and rename: edits the final name,
   // same as into: chooses where — group them together so the reference table
   // doesn't split one output decision across several headings.
-  if (["into", "exclude", "after", "fetch", "rename"].includes(name)) return "Output";
+  if (["into", "exclude", "after", "fetch", "rename", "convert"].includes(name)) return "Output";
   if (name === "capture" || name === "capturegroups") return "Capture setup";
   if (
     /^(context|gesture|keys|menuindex|comment|directory|linktext|linktitle|linkdownload|alttext|selectiontext|css|pagetext)$/.test(

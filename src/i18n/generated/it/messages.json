@@ -1024,6 +1024,27 @@
   "o_cConvertImagesHelp": {
     "message": "Si applica alle immagini statiche. Le immagini animate e quelle che non si possono convertire mantengono il formato originale. In JPEG le aree trasparenti diventano bianche. I dati incorporati, come la fotocamera o la posizione, non vengono conservati. Save In recupera ogni immagine per convertirla."
   },
+  "o_cConvertImagesQuality": {
+    "message": "Qualità JPEG"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "Da 1 a 100. I valori più alti hanno un aspetto migliore e producono file più grandi. Una regola di instradamento può impostarne una propria."
+  },
+  "routeActionConvert": {
+    "message": "Salva le immagini WebP e AVIF statiche in questo formato invece di quello scelto nelle Opzioni. Dopo jpeg si può aggiungere una qualità da 1 a 100; off mantiene l'originale."
+  },
+  "routeVisualConvertLabel": {
+    "message": "Converti immagini"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "Regola $RULE$: converti le immagini in",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "Riprova i download non riusciti tramite Save In"
   },

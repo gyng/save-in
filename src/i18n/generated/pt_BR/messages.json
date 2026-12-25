@@ -1143,6 +1143,27 @@
   "o_cConvertImagesHelp": {
     "message": "Aplica-se a imagens estáticas. Imagens animadas e as que não podem ser convertidas mantêm o formato original. Áreas transparentes ficam brancas em JPEG. Dados incorporados, como câmera ou localização, não são mantidos. O Save In busca cada imagem para convertê-la."
   },
+  "o_cConvertImagesQuality": {
+    "message": "Qualidade JPEG"
+  },
+  "o_cConvertImagesQualityHelp": {
+    "message": "De 1 a 100. Valores maiores têm melhor aparência e geram arquivos maiores. Uma regra de roteamento pode definir a própria."
+  },
+  "routeActionConvert": {
+    "message": "Salva imagens WebP e AVIF estáticas neste formato em vez do escolhido em Opções. Depois de jpeg, pode vir uma qualidade de 1 a 100; off mantém o original."
+  },
+  "routeVisualConvertLabel": {
+    "message": "Converter imagens"
+  },
+  "routeVisualConvertAccessible": {
+    "message": "Regra $RULE$: converter imagens para",
+    "placeholders": {
+      "rule": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
   "o_cFallbackFetch": {
     "message": "Tentar novamente downloads com falha pelo Save In"
   },
