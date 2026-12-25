@@ -113,6 +113,14 @@ inspect the artifact's process counts, whole-tree samples, stable-cohort
 samples, and final retained values. A real extension leak remains in processes
 that were already present when the workload began.
 
+The pinned-browser CI job stays on `ubuntu-24.04` because of this case. When
+`ubuntu-latest` moved to 26.04 (between 2026-11-12 and 2026-12-12), Chrome 150's
+retained draw-up went over its 64 MiB ceiling. Sixteen commits, from the last one
+that passed on 24.04 through 2026-12-25, each ran three times on 26.04 and all
+measured 67–152 MiB, so no Save In change caused it. Chrome 159 stayed under
+20 MiB on the same image. Why Chrome 150 differs there is unknown. Before moving
+the job to a newer image or pinning a newer Chrome, measure this case there first.
+
 ## Running stress campaigns
 
 The normal commands are:

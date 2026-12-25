@@ -129,7 +129,10 @@ jobs:
           if-no-files-found: warn
 
   e2e-minimum:
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-26.04, Chrome 150 exceeds the History memory ceiling
+    # whatever the Save In version. See "Browser RSS measurement" in
+    # docs/contributing/E2E.md before moving this job.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
