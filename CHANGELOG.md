@@ -26,6 +26,8 @@
 - Webhook `complete` and `failed` events now carry the same `url` as the `save`
   event. They could name the address a rule downloaded instead.
 - Fixes a missing `complete` webhook when a very small file finished at once.
+- Saving tabs to the left skips pinned tabs, unless you use it on a pinned tab.
+  They were saved too, and closed when saved tabs are set to close.
 - `VALIDATE` traces include `selectedConversion`, and `VALIDATE` waits for the
   user's settings instead of sometimes using the default filename settings.
 

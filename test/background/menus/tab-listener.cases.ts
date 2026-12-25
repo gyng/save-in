@@ -152,6 +152,31 @@ describe("addTabMenuListener tabstrip downloads", () => {
     expect(downloads().every((state: any) => state.needRouteMatch === false)).toBe(true);
   });
 
+  test.each(["TO_LEFT", "TO_LEFT_MATCH"] as const)(
+    "%s skips pinned tabs unless a pinned tab was clicked",
+    async (action) => {
+      const menuItemId = Menus.IDS.TABSTRIP[action];
+      const tab = (id: number, pinned: boolean) => ({
+        id,
+        index: id,
+        pinned,
+        windowId: 7,
+        url: `https://example.test/${id}`,
+        title: `${id}`,
+      });
+      const tabs = [tab(0, true), tab(1, true), tab(2, false), tab(3, false)];
+      vi.mocked(global.browser.tabs.query).mockResolvedValue(tabs as any);
+      const saved = () => downloads().map((state: any) => state.info.currentTab.id);
+
+      await listener({ menuItemId }, tabs[3]);
+      expect(saved()).toEqual([2, 3]);
+
+      vi.mocked(Download.launchDownload).mockClear();
+      await listener({ menuItemId }, tabs[1]);
+      expect(saved()).toEqual([0, 1]);
+    },
+  );
+
   test("TO_LEFT_MATCH additionally requires a routing match", async () => {
     await listener(
       { menuItemId: Menus.IDS.TABSTRIP.TO_LEFT_MATCH },

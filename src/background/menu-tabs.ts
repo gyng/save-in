@@ -98,7 +98,9 @@ export const handleTabMenuClick = async (
       break;
     case MENU_IDS.TABSTRIP.TO_LEFT:
     case MENU_IDS.TABSTRIP.TO_LEFT_MATCH:
-      filter = (t) => t.index <= fromTab.index;
+      // Pinned tabs always come first, so they are left of every ordinary tab.
+      // Leave them out, or closing saved tabs would also close every pinned one.
+      filter = (t) => t.index <= fromTab.index && (fromTab.pinned || !t.pinned);
       break;
     case MENU_IDS.TABSTRIP.TO_RIGHT:
     case MENU_IDS.TABSTRIP.TO_RIGHT_MATCH:
