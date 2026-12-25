@@ -1,3 +1,4 @@
+import type { ImageConversionRule } from "../shared/image-conversion.ts";
 import { RULE_TYPES } from "../shared/constants.ts";
 import { options } from "../config/options-data.ts";
 import { getFilenameDiagnostics, Path, ROUTES_TO_FOLDER_REGEX } from "./path.ts";
@@ -69,6 +70,8 @@ export type RuleTrace = {
   selectedRule: number | null;
   selectedOutcome: "route" | "exclude" | null;
   selectedTabAction: "close" | null;
+  // The winning rule's convert: clause; null leaves conversion to the options.
+  selectedConversion: ImageConversionRule | null;
   // Capture-substituted fetch template of the winning rule, then the fully
   // expanded URL it rewrites the download to. Destination expansion below
   // runs against the rewritten URL so the preview matches the pipeline.
@@ -174,6 +177,7 @@ export const traceRules = async (
     selectedIndex >= 0 ? evaluatedRules[selectedIndex]?.evaluation : undefined;
   const selectedOutcome = selectedEvaluation?.outcome ?? null;
   const selectedTabAction = selectedEvaluation?.tabAction || null;
+  const selectedConversion = selectedEvaluation?.conversion ?? null;
   const destination = selectedEvaluation?.destination || null;
   const selectedFetchTemplate = selectedEvaluation ? selectedEvaluation.fetch || null : null;
   const actualFilename = info.filename || "";
@@ -240,6 +244,7 @@ export const traceRules = async (
     selectedRule,
     selectedOutcome,
     selectedTabAction,
+    selectedConversion,
     selectedFetchTemplate,
     rewrittenUrl,
     selectedRename,

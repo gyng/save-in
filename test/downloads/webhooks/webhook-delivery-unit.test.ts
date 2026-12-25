@@ -3,6 +3,7 @@ import type { DownloadInfo, DownloadPlan } from "../../../src/downloads/download
 import {
   deliverDownloadOutcomeWebhook,
   deliverSaveWebhook,
+  webhookRecordFields,
 } from "../../../src/downloads/webhook-delivery.ts";
 
 const configuration = () => ({
@@ -305,6 +306,26 @@ describe("download outcome events", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  test("names the address the save event named, not the one that was fetched", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true } as Response);
+
+    await deliverDownloadOutcomeWebhook(
+      configuration(),
+      {
+        url: "https://cdn.example/full.jpg",
+        webhookReportedUrl: "https://page.example/thumb.jpg",
+        webhookEligible: true,
+      },
+      9,
+      { status: "complete", path: "Images/full.jpg" },
+      { add: vi.fn() },
+    );
+
+    expect(JSON.parse(String(fetchMock.mock.calls[0]![1]!.body))).toMatchObject({
+      url: "https://page.example/thumb.jpg",
+    });
+  });
+
   test("reports the outcome of a save whose own url is an inline payload", async () => {
     // The save event names the page when the source is a data: payload, and the
     // record never persists such a url at all — for the same reason. Reading
@@ -480,5 +501,12 @@ describe("download outcome events", () => {
     // websiteContent is not granted, and the save event would have been skipped.
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(JSON.parse(String(fetchMock.mock.calls[0]![1]!.body))).not.toHaveProperty("pageUrl");
+  });
+});
+
+// The outcome falls back to the record's own page, so eligibility must survive.
+test("records no address for an eligible save that names only inline payloads", () => {
+  expect(webhookRecordFields(plan({ url: "data:image/png;base64,AAAA" }), false)).toEqual({
+    webhookEligible: true,
   });
 });

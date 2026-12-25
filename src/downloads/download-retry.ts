@@ -153,6 +153,7 @@ export const retryViaFetch = async (
       // this provisional one, and a missing field there fails closed — for a
       // retried PUBLIC save that silently drops an otherwise-eligible webhook.
       webhookEligible: record.webhookEligible === true && privateContext !== true,
+      ...(record.webhookReportedUrl ? { webhookReportedUrl: record.webhookReportedUrl } : {}),
       // The replacement reports its outcome under the id the save event used.
       // A replacement is viaFetch and never retried again, so the failed
       // download is always the original here.

@@ -46,6 +46,17 @@ const selectedUrl = (plan: DownloadPlan): string | undefined => {
   );
 };
 
+// What a download's outcome events need, decided at the start: the outcome has
+// neither the tab nor the save command to consult.
+export const webhookRecordFields = (
+  plan: DownloadPlan,
+  privateContext: boolean,
+): Pick<DownloadRecord, "webhookEligible" | "webhookReportedUrl"> => {
+  if (plan.state.info.webhookEligible !== true || privateContext) return { webhookEligible: false };
+  const url = selectedUrl(plan);
+  return { webhookEligible: true, ...(url ? { webhookReportedUrl: url } : {}) };
+};
+
 const hasDataCollectionConsent = async (types: WebhookDataType[]): Promise<boolean> => {
   const permissions: unknown = webExtensionApi.permissions;
   if (!isStringKeyedRecord(permissions)) return true;
@@ -165,7 +176,7 @@ export const deliverDownloadOutcomeWebhook = async (
   // so reading only the url would drop the outcome of every such save rather
   // than report it without the payload — a start with no complete, and with
   // webhookOnStart off by default no event for that save at all.
-  const recordUrl = record.url;
+  const recordUrl = record.webhookReportedUrl ?? record.url;
   const url = recordUrl && !OPAQUE_URL_REGEX.test(recordUrl) ? recordUrl : record.pageUrl;
   if (!url || OPAQUE_URL_REGEX.test(url)) return;
 

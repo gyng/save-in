@@ -22,6 +22,11 @@
     original format.
   - Notifications set to stay longer than about 30 seconds are closed the next
     time Save In runs if the browser stopped it first.
+- Webhook `complete` and `failed` events now carry the same `url` as the `save`
+  event. They could name the address a rule downloaded instead.
+- Fixes a missing `complete` webhook when a very small file finished at once.
+- `VALIDATE` traces include `selectedConversion`, and `VALIDATE` waits for the
+  user's settings instead of sometimes using the default filename settings.
 
 # 4.3.0
 

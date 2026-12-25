@@ -246,6 +246,9 @@ export const handleValidate = async (
   sendResponse: ProtocolSendResponse<MessageOf<typeof MESSAGE_TYPES.VALIDATE>>,
   external = false,
 ): Promise<void> => {
+  // Filename limits and replacement come from the options. A failed startup
+  // leaves the defaults, which still answer whether the rules are valid.
+  if (backgroundRuntime.ready) await backgroundRuntime.ready.catch(() => {});
   const body = request.body || {};
   const result: Extract<
     ResponseFor<MessageOf<typeof MESSAGE_TYPES.VALIDATE>>,

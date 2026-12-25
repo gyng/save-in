@@ -959,6 +959,19 @@ describe("filename rewrite and routing", () => {
       });
     });
 
+    test("traces the conversion the winning rule asks for", async () => {
+      const trace = (source: string) =>
+        router.traceRules(router.parseRules(source), { filename: "cat.png" });
+      await expect(
+        trace("filename: .*\nconvert: png, bmp -> webp 80\ninto: images/"),
+      ).resolves.toMatchObject({
+        selectedConversion: { format: "webp", quality: 80, from: ["png", "bmp"] },
+      });
+      await expect(trace("filename: .*\ninto: images/")).resolves.toMatchObject({
+        selectedConversion: null,
+      });
+    });
+
     test("validates exclusion and post-save action cardinality and combinations", () => {
       expect(router.parseRules("filename: ^thumb-\nexclude: true")).toHaveLength(1);
       expect(

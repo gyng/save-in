@@ -471,6 +471,7 @@ describe("automatic fetch fallback (retryViaFetch)", () => {
       info: {
         url: "https://example.com/dir/file.png",
         pageUrl: "https://example.com/page",
+        selectedUrl: "https://example.com/picked.png",
         webhookEligible: true,
       },
     });
@@ -487,7 +488,10 @@ describe("automatic fetch fallback (retryViaFetch)", () => {
     // an otherwise-eligible public retry's completion webhook silently drops.
     expect(Notifier.expectDownload).toHaveBeenCalledWith(
       expect.stringMatching(/^blob:/),
-      expect.objectContaining({ webhookEligible: true }),
+      expect.objectContaining({
+        webhookEligible: true,
+        webhookReportedUrl: "https://example.com/picked.png",
+      }),
     );
   });
 

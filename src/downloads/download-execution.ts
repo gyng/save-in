@@ -72,7 +72,7 @@ import {
   releaseTransferKeepalive,
   updateActiveTransfer,
 } from "./active-transfers.ts";
-import { deliverSaveWebhook } from "./webhook-delivery.ts";
+import { deliverSaveWebhook, webhookRecordFields } from "./webhook-delivery.ts";
 import {
   beginConflictCheck,
   discardConflictingDownload,
@@ -446,6 +446,7 @@ export const executeBrowserDownload = async (
   );
 
   const conflictCheck = conflictResolution ? beginConflictCheck() : undefined;
+  const webhookFields = webhookRecordFields(plan, privateContext);
   const expected = expectDownload(acquired.url, {
     url: state.info.url,
     pageUrl: state.info.pageUrl,
@@ -461,6 +462,8 @@ export const executeBrowserDownload = async (
     ...(isSourceSidecar(state) ? { sourceSidecar: true } : {}),
     ...(state.scratch.conversionFailed ? { conversionFailed: true } : {}),
     ...(pendingSourceSidecar ? { pendingSourceSidecar } : {}),
+    // A tiny file can complete on this record, before the full one is written.
+    ...webhookFields,
     privateContext,
   });
   try {
@@ -566,7 +569,7 @@ export const executeBrowserDownload = async (
         ...(pendingSourceSidecar ? { pendingSourceSidecar } : {}),
         // Answered here, where the tab and the save command are still in reach.
         // The completion path has neither, and must not have to guess.
-        webhookEligible: state.info.webhookEligible === true && privateContext !== true,
+        ...webhookFields,
         privateContext,
         adopted: true,
       });

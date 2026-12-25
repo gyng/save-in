@@ -1,4 +1,12 @@
-import { Download, Log, makeState, options, setCurrentBrowser } from "../download-flow.fixture.ts";
+import {
+  Download,
+  Log,
+  Notifier,
+  downloadState,
+  makeState,
+  options,
+  setCurrentBrowser,
+} from "../download-flow.fixture.ts";
 
 const enableWebhook = () => {
   vi.mocked(global.browser.permissions.getAll).mockResolvedValue({ permissions: [], origins: [] });
@@ -126,4 +134,33 @@ test("a webhook failure does not change the successful download result or expose
   // The endpoint is named by its line, never by its URL: the rejection above
   // carries a query-string token, and nothing it says may reach the log.
   expect(JSON.stringify(vi.mocked(Log.addLogEntry).mock.calls)).not.toContain("secret");
+});
+
+test("a file that finishes at once can still report it, under the address the save event named", async () => {
+  setCurrentBrowser("CHROME");
+  enableWebhook();
+  const reported = {
+    webhookEligible: true,
+    webhookReportedUrl: "https://page.example/picked.jpg",
+  };
+
+  await Download.renameAndDownload(
+    webhookState({ selectedUrl: "https://page.example/picked.jpg" }),
+  );
+
+  // The completion can arrive before the full record replaces this one.
+  expect(Notifier.expectDownload).toHaveBeenCalledWith(
+    expect.any(String),
+    expect.objectContaining(reported),
+  );
+  expect(downloadState.records.get(101)).toMatchObject(reported);
+});
+
+test("keeps no address to report for a save that sends no webhook", async () => {
+  setCurrentBrowser("CHROME");
+  enableWebhook();
+  await Download.renameAndDownload(
+    makeState({ info: { selectedUrl: "https://page.example/picked.jpg" } }),
+  );
+  expect(downloadState.records.get(101)?.webhookReportedUrl).toBeUndefined();
 });

@@ -62,6 +62,10 @@ export type DownloadRecord = {
   // original id; absent means the record's own id, which is what every record
   // written before retries carried it, and every non-retry record, should mean.
   webhookDownloadId?: number | undefined;
+  // The address this download's save event named, which the outcome events repeat.
+  // It is the one the user picked, so a rewritten or resolved url can differ.
+  // Absent on older records, which report their own url.
+  webhookReportedUrl?: string | undefined;
   // A requested image conversion failed, so the original was saved instead.
   conversionFailed?: boolean | undefined;
   pendingSourceSidecar?: SourceSidecarRequest | undefined;
@@ -165,6 +169,7 @@ function normalizeDownloadRecord(value: unknown): PersistedDownloadRecord | null
     "offscreenRequestId",
     "conflictCheck",
     "proposedName",
+    "webhookReportedUrl",
   ] as const;
   const booleans = [
     "viaFetch",

@@ -220,7 +220,10 @@ action, and ordinary browser-download routing ignores it because it has no
 source tab to act on. A `target: "activeTab"` request explicitly owns that tab
 for the action; an explicit-URL request does not close a caller or ambient tab.
 `VALIDATE` traces expose `selectedOutcome`,
-`selectedTabAction`, and each rule's `outcome`; these fields are additive.
+`selectedTabAction`, `selectedConversion`, and each rule's `outcome`; these
+fields are additive. `selectedConversion` is the matching rule's `convert:`
+clause as `{ format, quality?, from? }`, or `null` when the rule has none and the
+user's own conversion option applies.
 
 External validation is isolated from Save In's browser state: a trace uses only the sample fields supplied by the caller and never falls back to the active tab. Requests are bounded to 32,768 characters for each editable grammar; 8,192 characters per sample URL (`info.url` and every `info` key ending in `Url`, such as `srcUrl`, `pageUrl`, `linkUrl`, `frameUrl`, and `referrerUrl`, plus `automaticCandidate.pageUrl` and `sourceUrl`); 4,096 characters per other sample string, including `info.pageText` and `automaticCandidate.pageText`; 1,024 characters for `automaticCandidate.suggestedFilename`; and 65,536 characters for the whole request, counting every string and key. A request over any bound returns `BAD_REQUEST`. Bursts above 20 validation requests per 10 seconds per sender return `RATE_LIMITED`.
 
@@ -350,7 +353,8 @@ separately enabled in Options:
   event; the retry's own outcome is reported instead.
 
 Every event about one download carries the same `id`, including the outcome of
-a retried download, so a receiver can match them up.
+a retried download, so a receiver can match them up. They also carry the same
+`url`: the address the user picked, even when a rule downloads another one.
 
 The endpoint must be a direct HTTPS URL without embedded username/password
 credentials or a fragment; an explicit, off-by-default option also accepts plain

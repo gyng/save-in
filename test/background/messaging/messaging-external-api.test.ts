@@ -1,4 +1,5 @@
 import {
+  backgroundRuntime,
   MESSAGE_TYPES,
   Messaging,
   options,
@@ -438,6 +439,37 @@ describe("external DOWNLOAD API v1", () => {
         version: 1,
       },
     });
+  });
+
+  test.each([
+    ["loaded", () => undefined],
+    ["failed to load", () => Promise.reject(new Error("init failed"))],
+  ])("VALIDATE answers once the settings have %s", async (_name, outcome) => {
+    const previousReady = backgroundRuntime.ready;
+    let finish!: () => void;
+    backgroundRuntime.ready = new Promise<void>((resolve) => {
+      finish = resolve;
+    }).then(outcome);
+    try {
+      const sendResponse = vi.fn();
+      onMessageExternal(
+        { type: MESSAGE_TYPES.VALIDATE, body: { paths: "cats" } },
+        { id: "validation-startup" },
+        sendResponse,
+      );
+      await new Promise((resolve) => setTimeout(resolve));
+      expect(sendResponse).not.toHaveBeenCalled();
+
+      finish();
+      await vi.waitFor(() =>
+        expect(sendResponse).toHaveBeenCalledWith(
+          expect.objectContaining({ type: MESSAGE_TYPES.VALIDATE_RESULT }),
+        ),
+      );
+    } finally {
+      if (previousReady) backgroundRuntime.ready = previousReady;
+      else delete backgroundRuntime.ready;
+    }
   });
 
   test("rejects oversized WebMCP validation before parsing", () => {
