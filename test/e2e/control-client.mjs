@@ -316,15 +316,20 @@ export const dispatchControlRequest = async (
   // A tab finishing load does not mean its content script has registered its
   // onMessage listener yet: on a slow runner the message can arrive first and
   // reject with "Receiving end does not exist", which is what content.ts guards
-  // against in the other direction. Retry the send until it connects. Each
-  // failed send is a real message round-trip, so the loop paces itself without a
-  // timer (control-client.mjs holds no fixed delays), bounded by the deadline.
+  // against in the other direction. The page-blob script loads separately and
+  // listens too, also on a new tab's about:blank, so a readiness request that
+  // only it heard comes back unanswered instead. Retry either until the content
+  // script answers. Each failed send is a real message round-trip, so the loop
+  // paces itself without a timer (control-client.mjs holds no fixed delays),
+  // bounded by the deadline.
   /** @param {number} id @param {Record<string, unknown>} message @param {number} timeoutMs */
   const sendToTab = async (id, message, timeoutMs = 8000) => {
     const timeout = AbortSignal.timeout(timeoutMs);
     for (;;) {
       try {
-        return await browserApi.tabs.sendMessage(id, message);
+        const response = await browserApi.tabs.sendMessage(id, message);
+        const unheard = message.type === CONTENT_READY_MESSAGE_TYPE && response == null;
+        if (!unheard || timeout.aborted) return response;
       } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);
         const notReady = /Receiving end does not exist|Could not establish connection/.test(reason);

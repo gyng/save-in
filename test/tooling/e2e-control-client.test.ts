@@ -658,6 +658,34 @@ describe("structured E2E control client", () => {
     expect(browser.storage.onChanged.removeListener).toHaveBeenCalledWith(onChanged);
   });
 
+  test("asks again when only another script heard the readiness request", async () => {
+    const ready = { type: "SAVE_IN_E2E_CONTENT_READY" };
+    // The page-blob script listens too, and leaves the request unanswered.
+    const sendMessage = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Receiving end does not exist"))
+      .mockResolvedValueOnce(undefined)
+      .mockResolvedValueOnce(ready);
+    const host = { tabs: { sendMessage } };
+    vi.stubGlobal("chrome", host);
+    vi.stubGlobal("browser", host);
+
+    try {
+      const send = (message: object) =>
+        dispatchControlRequest(
+          JSON.stringify({ operation: "tabs.sendMessage", id: 7, message }),
+        ).then((response) => JSON.parse(response));
+      await expect(send(ready)).resolves.toEqual({ ok: true, value: ready });
+      expect(sendMessage).toHaveBeenCalledTimes(3);
+
+      // Other messages may go unanswered by design, so they are sent once.
+      await send({ type: "SET_SOURCE_PANEL", body: { open: true } });
+      expect(sendMessage).toHaveBeenCalledTimes(4);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   test("resets and verifies browser and worker state during case cleanup", async () => {
     const sendMessage = vi.fn(async (message: { type: string }) => {
       if (message.type === "SAVE_IN_E2E_RESET_STATE") {
